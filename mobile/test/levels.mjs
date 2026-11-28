@@ -1,16 +1,17 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { startSession } from '../../game/src/session.js';
+import { toneNumber } from '../../game/src/tones.js';
 import { battleRounds } from '../../game/src/battle.js';
 
 async function swipeTone(page, word) {
-  const shapes = { ā: [0.5, 0.5, 0.5], á: [0.8, 0.5, 0.2], ǎ: [0.2, 0.8, 0.2], à: [0.2, 0.5, 0.8] };
+  const shapes = [[0.5, 0.5, 0.5], [0.8, 0.5, 0.2], [0.2, 0.8, 0.2], [0.2, 0.5, 0.8]];
   const pad = page.locator('[data-tone-pad]');
   await pad.scrollIntoViewIfNeeded();
   const box = await pad.boundingBox();
   const cdp = await page.context().newCDPSession(page);
   try {
-    for (const [i, y] of shapes[word].entries()) {
+    for (const [i, y] of shapes[toneNumber(word) - 1].entries()) {
       const point = { x: box.x + (0.2 + 0.3 * i) * box.width, y: box.y + y * box.height };
       await cdp.send('Input.dispatchTouchEvent', { type: i ? 'touchMove' : 'touchStart', touchPoints: [point] });
     }
@@ -42,7 +43,7 @@ export async function verifyLevels(page, button, tap, subjectId, range) {
             if (stage.order) {
               for (const [index, word] of stage.order.entries()) {
                 if (stage.voice && stage.lang === 'en-US') assert.equal(await page.evaluate(() => window.spoken.at(-1)), stage.voice[index]);
-                if (stage.motion === 'tone' && ['G-011', 'G-012', 'G-013', 'G-014'].includes(level.level_id)) await swipeTone(page, word);
+                if (stage.motion === 'tone') await swipeTone(page, word);
                 else await tap('object', word);
               }
             }
