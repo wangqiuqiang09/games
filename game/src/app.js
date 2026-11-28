@@ -82,7 +82,8 @@ async function persist() {
 }
 function speak(text, lang = 'zh-CN') {
   if (!progress.sound || !text) return;
-  if (!narrate(text, lang)) notice('此设备暂时无法朗读，可看图继续。');
+  narrate(text, lang, catalog.theme.voice_clips?.[lang]?.[text],
+    () => notice('本句暂时无法播放，可以看图继续。'));
 }
 function render() {
   const track = catalog.subjects[progress.track];

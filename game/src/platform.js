@@ -37,17 +37,37 @@ export function saveProgress(data) {
     );
   return writeQueue;
 }
+let player, narrationId = 0;
 export function silence() {
+  narrationId++;
+  if (player) {
+    player.onerror = null;
+    player.pause();
+  }
   window.speechSynthesis?.cancel();
 }
-export function narrate(text, lang) {
-  if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) return false;
+export function narrate(text, lang, clip, unavailable) {
   silence();
-  const voice = new SpeechSynthesisUtterance(text);
-  voice.lang = lang;
-  voice.rate = 0.85;
-  window.speechSynthesis.speak(voice);
-  return true;
+  const id = narrationId;
+  let triedSpeech = false;
+  function systemVoice() {
+    if (id !== narrationId || triedSpeech) return;
+    triedSpeech = true;
+    if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) {
+      unavailable();
+      return;
+    }
+    const voice = new SpeechSynthesisUtterance(text);
+    voice.lang = lang;
+    voice.rate = 0.85;
+    voice.onerror = () => { if (id === narrationId) unavailable(); };
+    window.speechSynthesis.speak(voice);
+  }
+  if (!clip) return systemVoice();
+  player ||= new Audio();
+  player.src = clip;
+  player.onerror = systemVoice;
+  player.play().catch(systemVoice);
 }
 export function connectControls({ back, activeChanged }) {
   let nativeActive = true,

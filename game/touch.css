@@ -379,8 +379,7 @@ dialog button,
   font-size: 1.125rem;
 }
 
-/* The fight uses one touch surface: arena above the controls in portrait,
-   arena beside them when height is limited. */
+/* Frame the actors between the status bar and the answer tray. */
 .fight-screen.stage {
   grid-template: 'toolbar' auto 'arena' minmax(0, 1fr) 'panel' auto / minmax(
       0,
@@ -673,29 +672,59 @@ dialog button,
     grid-template-columns: 1fr 1fr;
   }
 }
-@media (orientation: landscape) and (max-height: 600px) {
-  .fight-screen.stage {
-    grid-template:
-      'toolbar toolbar' auto 'arena panel' minmax(0, 1fr) / minmax(0, 0.92fr)
-      minmax(0, 1.08fr);
+/* The HUD uses space beside the level title on broad screens, and one extra
+   row on narrower ones. Both renderers frame the same remaining duel area. */
+.fight-screen .stage-top {
+  display: grid;
+  grid-template: 'back hero title foe listen' auto / auto minmax(0, auto) minmax(0, 1fr) minmax(0, auto) auto;
+  gap: 8px;
+}
+.fight-screen .stage-top strong { grid-area: title; text-align: center; text-wrap: balance; }
+.fight-screen .arena-back { grid-area: back; min-height: 56px; }
+.fight-screen .listen-round { grid-area: listen; }
+.fight-screen .battle-hud { display: contents; }
+.hero-meter { grid-area: hero; justify-self: start; }
+.enemy-meter { grid-area: foe; justify-self: end; }
+.arena { grid-template-rows: minmax(0, 1fr); }
+.duel { width: min(100%, 950px); justify-self: center; }
+.impact-caption { position: absolute; bottom: 0; }
+.fight-screen .battle-controls {
+  width: min(100%, 930px); padding: clamp(6px, 1.2vmin, 14px) clamp(9px, 2vw, 26px);
+  color: #fffaf0; background: #132e42ed; border: 1px solid #76949d; border-radius: 20px;
+}
+.battle-controls .round-line { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; }
+.battle-controls .round-line h2 { color: inherit; font-size: clamp(20px, 3.4vmin, 30px); line-height: 1.28; }
+.battle-controls .stage-label { color: #a1e3e7; font-size: clamp(15px, 2.4vmin, 19px); }
+.battle-controls p { color: #e2edf0; }
+.battle-controls .battle-tool { background: #27475c; color: #f7f9fa; }
+.stage .attack-card {
+  display: flex; align-items: center; justify-content: center; gap: .35em;
+  min-width: 0; min-height: clamp(56px, 8vh, 88px); overflow-wrap: anywhere;
+  background: #fff7e4; border-color: #e4c79a; color: #233950;
+}
+@media (max-width: 620px) and (orientation: portrait) {
+  .fight-screen .stage-top {
+    grid-template: 'back title listen' auto 'hero hero foe' auto / auto minmax(0, 1fr) auto;
   }
-  .fight-screen .battle-controls {
-    max-height: 100%;
-    padding: 8px 12px;
-  }
-  .battle-hud > div {
-    min-width: 0;
-    padding: 6px 10px;
-  }
-  .battle-controls h2 {
-    margin: 3px auto 8px;
-  }
-  .stage .attack-card {
-    min-height: 60px;
-  }
-  .arena {
-    grid-template-rows: auto minmax(0, 1fr) 34px;
-  }
+  .battle-controls .round-line { grid-template-columns: minmax(0, 1fr) auto; }
+  .battle-controls .round-line .stage-label { text-align: left; }
+  .round-line h2 { grid-row: 2; grid-column: 1 / -1; }
+  .fight-screen .arena-back { padding-inline: 10px; }
+  .field { align-items: end; padding-bottom: 10px; }
+  .field-hero { inset: 0 0 82px; place-items: center; }
+  .story-bubble:after { display: none; }
+}
+@media (orientation: landscape) and (max-height: 520px) {
+  .fight-screen.stage { gap: 4px; }
+  .battle-hud > div { padding: 3px 10px; min-width: 0; }
+  .fight-screen .battle-controls { padding-block: 3px 6px; }
+  .battle-controls h2, .battle-controls .attack-grid { margin-block: 2px; }
+  .stage button.battle-tool { font-size: 16px; }
+  .stage[data-phase='act'] { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+  .stage[data-phase='act'] .stage-panel { padding: 8px 10px; }
+  .stage[data-phase='act'] .stage-panel h2 { font-size: clamp(20px, 3.3vw, 24px); margin: 3px 0; }
+  .stage[data-phase='act'] .coop { padding: 3px; margin-block: 3px; gap: 5px; }
+  .stage[data-phase='act'] .actions { margin-top: 3px; }
 }
 
 @media (max-width: 650px) {

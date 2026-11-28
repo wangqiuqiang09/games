@@ -248,6 +248,17 @@ def game_page(brand, *, packaged):
 def prepare_assets(output=OUTPUT, *, package=None):
     release = release_profile()
     course = prepare_course(release)
+    voices = ROOT / relative_path(release['content_dir']) / 'voice'
+    for key, pack in course['theme_packs'].items():
+        manifest = voices / relative_path(f'{key}.json')
+        if manifest.is_file():
+            clips = read_json(manifest)
+            for lines in clips.values():
+                for text, name in lines.items():
+                    path = relative_path(key) / relative_path(name)
+                    write_if_changed(output / 'voice' / path, (voices / path).read_bytes())
+                    lines[text] = f'./assets/voice/{path}'
+            pack['voice_clips'] = clips
     index = prepare_art(release, course, output, package)
     for name, data in [('art-index.json', index), ('levels.json', course)]:
         write_if_changed(output / name, json.dumps(data, ensure_ascii=False).encode())

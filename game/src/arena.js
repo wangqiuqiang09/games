@@ -408,7 +408,9 @@ export function createArena(host, config) {
       screen.height,
     );
     const halfFov = Math.tan((camera.fov * Math.PI) / 360);
-    distance = Math.max(5, 7.45 / camera.aspect) / (2 * halfFov);
+    // In a shallow landscape arena the actors can use more of the available height.
+    const stageHeight = Math.min(5, Math.max(3.8, h / 65));
+    distance = Math.max(stageHeight, 7.45 / camera.aspect) / (2 * halfFov);
     camera.updateProjectionMatrix();
     const bgHeight = (distance + 11) * 2 * halfFov * 1.18;
     const bgRatio = bgTex.image

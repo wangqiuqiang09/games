@@ -6,6 +6,7 @@ import { readFile } from 'node:fs/promises';
 import { createInterface } from 'node:readline/promises';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright-core';
+import { verifyAdaptiveSample } from './adaptive.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const fixture = process.argv.includes('--release-fixture');
@@ -174,6 +175,7 @@ try {
       .locator('[data-action="answer"]:not([data-value="山"])')
       .first();
     const shield = page.locator('.enemy-meter');
+    await shield.getByText('敌盾 3/3', { exact: true }).waitFor();
     assert.equal(await shield.locator('.lit').count(), 3);
     await wrong.tap();
     assert.equal(await shield.locator('.lit').count(), 3);
@@ -214,6 +216,7 @@ try {
     assert.equal(await page.evaluate(() => window.spoken.at(-1)), intro);
     if (!packed) await page.locator('.arena-world.live').waitFor();
     assert.deepEqual(errors, []);
+    await verifyAdaptiveSample(browser, page.url());
     console.log(
       `${packed ? '离线包轻量战场' : '源码 WebGL 战场'} 触屏通关、复习、家长门禁和重载通过`,
     );

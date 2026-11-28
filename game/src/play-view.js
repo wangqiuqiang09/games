@@ -176,18 +176,17 @@ function combatView(catalog, track, s) {
         );
       })
       .join('');
-    controls = `<div class="round-line"><span class="stage-label">第 ${b.charge + 1} 击 · ${esc(catalog.text(s.rules.round_labels[b.charge]))}</span>${button('listen', icon('sound') + '听题', '', 'battle-tool')}</div>
-      <h2>${esc(catalog.text(round.prompt))}</h2>${round.picture ? `<div class="question-picture">${esc(s.task.kind === 'load' ? round.picture.replaceAll(s.task.objects[0].icon, catalog.style.cargo.icon) : round.picture)}</div>` : ''}
-      ${s.coopMode === 'family' && !s.shieldReady ? button('support', '请家长点亮护盾', '', 'primary') : `<div class="attack-grid" data-count="${round.options.length}" style="--choices:${round.options.length}">${choices}</div>`}
-      ${button('review', icon('book') + '回去学一学', '', 'battle-tool')}`;
+    controls = `<div class="round-line"><span class="stage-label">第 ${b.charge + 1} 击 · ${esc(catalog.text(s.rules.round_labels[b.charge]))}</span><h2>${esc(catalog.text(round.prompt))}</h2>${button('review', icon('book') + '复习', '', 'battle-tool')}</div>${round.picture ? `<div class="question-picture">${esc(s.task.kind === 'load' ? round.picture.replaceAll(s.task.objects[0].icon, catalog.style.cargo.icon) : round.picture)}</div>` : ''}
+      ${s.coopMode === 'family' && !s.shieldReady ? button('support', '请家长点亮护盾', '', 'primary') : `<div class="attack-grid" data-count="${round.options.length}" style="--choices:${round.options.length}">${choices}</div>`}`;
   }
   let feedback = b.combo > 0 ? `${b.combo} 连击` : '';
   if (blocked) feedback = '光盾格挡 · 试试发光的答案';
   if (won) feedback = skill;
   return `<section class="stage fight-screen" data-effect="${won ? 'ultimate' : b.effect}" style="--scene:url('${sceneForLevel(catalog, l)}');--attack-time:${s.rules.attack_ms}ms;--finish-time:${s.rules.finish_ms}ms">
-    ${arenaWorld}<div class="stage-top">${button(won ? 'map' : 'back', icon('map') + '地图', '', 'arena-back')}<strong>${esc(catalog.text(l.title))}</strong></div>
-    <div class="arena">
+    ${arenaWorld}<div class="stage-top">${button(won ? 'map' : 'back', icon('map') + '地图', '', 'arena-back')}<strong>${esc(catalog.text(l.title))}</strong>
       <div class="battle-hud"><div class="hero-meter"><span>${esc(hero)}${form ? ` · ${esc(form.name)}` : ''}</span><b><i class="timer-lamp"></i>能量 ${b.charge}/${b.rounds.length}</b>${meter(b.charge)}</div><div class="enemy-meter"><span>${esc(enemyName)}</span><b>敌盾 ${b.rounds.length - b.charge}/${b.rounds.length}</b>${meter(b.rounds.length - b.charge)}</div></div>
+      ${s.phase === 'fight' ? button('listen', icon('sound') + '听题', '', 'arena-back listen-round') : ''}</div>
+    <div class="arena">
       <div class="duel"><figure class="fighter player${form?.tint ? ' tinted' : ''}"${form?.tint ? ` style="--form-tint:${form.tint}"` : ''}>${combatPortrait(track, blocked ? 'guard' : showRay ? 'cast' : 'ready')}<figcaption>${esc(hero)}</figcaption></figure>
         ${showRay ? `<div class="ray-path">${beamFX(track.actor.effect, b.charge, won)}</div>` : ''}
         <figure class="fighter enemy">${enemyArt}<figcaption>${esc(enemyName)}</figcaption></figure></div>
@@ -223,12 +222,12 @@ export function playView(catalog, track, s) {
     content = `<h2>和伙伴一起做</h2><p>${esc(catalog.text(l.task_prompt))}</p><div class="teach-target">${esc(s.task.kind === 'load' ? catalog.style.cargo.icon.repeat(s.task.goal) : teachingExample(s.task))}</div>${button('fight', '变身出战', '', 'primary')}`;
   } else if (s.phase === 'act') {
     const partner = coop
-      ? `<div class="coop"><strong>${esc(track.partner)} · 携手合作</strong>${button('coop', s.coopMode === 'partner' ? '切换亲子接力' : '切换伙伴协作')}${s.coopMode === 'family' && !s.shieldReady ? button('support', '家长点亮护盾') : '<span>护盾已就绪 ✓</span>'}</div>`
+      ? `<div class="coop"><strong>${esc(track.partner)}</strong>${button('coop', s.coopMode === 'partner' ? '亲子接力' : '伙伴协作')}${s.coopMode === 'family' && !s.shieldReady ? button('support', '家长点亮护盾') : '<span>护盾已就绪 ✓</span>'}</div>`
       : '';
     content = `<h2>${esc(catalog.text(l.task_prompt))}</h2>${partner}${board(s, catalog)}<p class="feedback" role="status">${esc(catalog.text(s.message))}</p><div class="actions">${button('listen', icon('sound') + '再听一次')}${button('hint', '伙伴提示')}${s.hint >= 3 ? button('assist', '和伙伴一起完成') : ''}</div>`;
   }
   const [enemyArt, enemyName] = monster(track);
-  return `<section class="stage" style="--scene:url('${scene}')">${arenaWorld}<div class="stage-top">${button('back', icon('map') + '返回地图')}<span>${l.level_id} · ${track.subjectName}</span></div>
+  return `<section class="stage" data-phase="${s.phase}" style="--scene:url('${scene}')">${arenaWorld}<div class="stage-top">${button('back', icon('map') + '返回地图')}<span>${l.level_id} · ${track.subjectName}</span></div>
     <div class="stage-art">${heroImg(track, 'stage-hero')}${s.phase === 'teach' ? `<figure class="opponent intro-enemy">${enemyArt}<figcaption>${esc(enemyName)}</figcaption></figure>` : ''}</div>
     <div class="stage-panel"><div class="stage-label">${esc(track.name)}　/　${phaseNames[s.phase]}</div>${content}</div></section>`;
 }
