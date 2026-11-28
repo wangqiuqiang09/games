@@ -1,0 +1,1897 @@
+[
+  {
+    "id": "G-061",
+    "title": "声母小站·河",
+    "skill": "h · hé、hú",
+    "method": "initial_and_syllable",
+    "scene": "scene_01",
+    "requires": "G-060",
+    "reuse": "G-062",
+    "stages": [
+      {
+        "prompt": "听汉字读音，再找出拼音开头的字母。",
+        "order": [
+          "h"
+        ],
+        "choices": [
+          "h",
+          "j",
+          "zh",
+          "r"
+        ],
+        "cues": [
+          "hé（河）的开头是？"
+        ],
+        "voice": [
+          "河"
+        ]
+      },
+      {
+        "prompt": "先找声母，再放韵母，试着连起来读。",
+        "order": [
+          "h",
+          "e"
+        ],
+        "choices": [
+          "h",
+          "e",
+          "o",
+          "a"
+        ],
+        "cues": [
+          "读「河」，先点声母。",
+          "再点原来的韵母。"
+        ]
+      },
+      {
+        "prompt": "读字卡，给每个字找带声调的音节。",
+        "sockets": {
+          "河": "hé",
+          "湖": "hú"
+        },
+        "choices": [
+          "hé",
+          "hú",
+          "jī",
+          "xǐ",
+          "shā"
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "听「河」，哪张音节卡读对了？",
+        "answer": "hé",
+        "choices": [
+          "hé",
+          "hú",
+          "jī",
+          "xǐ",
+          "shā"
+        ],
+        "voice": "河"
+      },
+      {
+        "prompt": "hé 的开头怎么写？",
+        "answer": "h",
+        "choices": [
+          "h",
+          "j",
+          "zh",
+          "r"
+        ]
+      },
+      {
+        "prompt": "「湖」该配哪张带调音节卡？",
+        "answer": "hú",
+        "choices": [
+          "hú",
+          "hé",
+          "jī",
+          "xǐ",
+          "shā"
+        ]
+      }
+    ],
+    "trace": "h"
+  },
+  {
+    "id": "G-062",
+    "title": "声母小站·鸡",
+    "skill": "j · jī、jú",
+    "method": "initial_and_syllable",
+    "scene": "scene_16",
+    "requires": "G-061",
+    "reuse": "G-063",
+    "stages": [
+      {
+        "prompt": "听汉字读音，再找出拼音开头的字母。",
+        "order": [
+          "j"
+        ],
+        "choices": [
+          "j",
+          "q",
+          "ch",
+          "z"
+        ],
+        "cues": [
+          "jī（鸡）的开头是？"
+        ],
+        "voice": [
+          "鸡"
+        ]
+      },
+      {
+        "prompt": "先找声母，再放韵母，试着连起来读。",
+        "order": [
+          "j",
+          "i"
+        ],
+        "choices": [
+          "j",
+          "i",
+          "o",
+          "a",
+          "e"
+        ],
+        "cues": [
+          "读「鸡」，先点声母。",
+          "再点原来的韵母。"
+        ]
+      },
+      {
+        "prompt": "读字卡，给每个字找带声调的音节。",
+        "sockets": {
+          "鸡": "jī",
+          "菊": "jú"
+        },
+        "choices": [
+          "jī",
+          "jú",
+          "qí",
+          "zhā",
+          "rè"
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "听「鸡」，哪张音节卡读对了？",
+        "answer": "jī",
+        "choices": [
+          "jī",
+          "jú",
+          "qí",
+          "zhā",
+          "rè"
+        ],
+        "voice": "鸡"
+      },
+      {
+        "prompt": "jī 的开头怎么写？",
+        "answer": "j",
+        "choices": [
+          "j",
+          "q",
+          "ch",
+          "z"
+        ]
+      },
+      {
+        "prompt": "「菊」该配哪张带调音节卡？",
+        "answer": "jú",
+        "choices": [
+          "jú",
+          "jī",
+          "qí",
+          "zhā",
+          "rè"
+        ]
+      }
+    ],
+    "trace": "j"
+  },
+  {
+    "id": "G-063",
+    "title": "声母小站·旗",
+    "skill": "q · qí、qǔ",
+    "method": "initial_and_syllable",
+    "scene": "scene_06",
+    "requires": "G-062",
+    "reuse": "G-064",
+    "stages": [
+      {
+        "prompt": "听汉字读音，再找出拼音开头的字母。",
+        "order": [
+          "q"
+        ],
+        "choices": [
+          "q",
+          "x",
+          "sh",
+          "c"
+        ],
+        "cues": [
+          "qí（旗）的开头是？"
+        ],
+        "voice": [
+          "旗"
+        ]
+      },
+      {
+        "prompt": "先找声母，再放韵母，试着连起来读。",
+        "order": [
+          "q",
+          "i"
+        ],
+        "choices": [
+          "q",
+          "i",
+          "o",
+          "a",
+          "e"
+        ],
+        "cues": [
+          "读「旗」，先点声母。",
+          "再点原来的韵母。"
+        ]
+      },
+      {
+        "prompt": "读字卡，给每个字找带声调的音节。",
+        "sockets": {
+          "旗": "qí",
+          "取": "qǔ"
+        },
+        "choices": [
+          "qí",
+          "qǔ",
+          "xǐ",
+          "chá",
+          "zá"
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "听「旗」，哪张音节卡读对了？",
+        "answer": "qí",
+        "choices": [
+          "qí",
+          "qǔ",
+          "xǐ",
+          "chá",
+          "zá"
+        ],
+        "voice": "旗"
+      },
+      {
+        "prompt": "qí 的开头怎么写？",
+        "answer": "q",
+        "choices": [
+          "q",
+          "x",
+          "sh",
+          "c"
+        ]
+      },
+      {
+        "prompt": "「取」该配哪张带调音节卡？",
+        "answer": "qǔ",
+        "choices": [
+          "qǔ",
+          "qí",
+          "xǐ",
+          "chá",
+          "zá"
+        ]
+      }
+    ],
+    "trace": "q"
+  },
+  {
+    "id": "G-064",
+    "title": "声母小站·洗",
+    "skill": "x · xǐ、xū",
+    "method": "initial_and_syllable",
+    "scene": "scene_11",
+    "requires": "G-063",
+    "reuse": "G-065",
+    "stages": [
+      {
+        "prompt": "听汉字读音，再找出拼音开头的字母。",
+        "order": [
+          "x"
+        ],
+        "choices": [
+          "x",
+          "zh",
+          "r",
+          "s"
+        ],
+        "cues": [
+          "xǐ（洗）的开头是？"
+        ],
+        "voice": [
+          "洗"
+        ]
+      },
+      {
+        "prompt": "先找声母，再放韵母，试着连起来读。",
+        "order": [
+          "x",
+          "i"
+        ],
+        "choices": [
+          "x",
+          "i",
+          "o",
+          "a",
+          "e"
+        ],
+        "cues": [
+          "读「洗」，先点声母。",
+          "再点原来的韵母。"
+        ]
+      },
+      {
+        "prompt": "读字卡，给每个字找带声调的音节。",
+        "sockets": {
+          "洗": "xǐ",
+          "须": "xū"
+        },
+        "choices": [
+          "xǐ",
+          "xū",
+          "zhā",
+          "shā",
+          "cā"
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "听「洗」，哪张音节卡读对了？",
+        "answer": "xǐ",
+        "choices": [
+          "xǐ",
+          "xū",
+          "zhā",
+          "shā",
+          "cā"
+        ],
+        "voice": "洗"
+      },
+      {
+        "prompt": "xǐ 的开头怎么写？",
+        "answer": "x",
+        "choices": [
+          "x",
+          "zh",
+          "r",
+          "s"
+        ]
+      },
+      {
+        "prompt": "「须」该配哪张带调音节卡？",
+        "answer": "xū",
+        "choices": [
+          "xū",
+          "xǐ",
+          "zhā",
+          "shā",
+          "cā"
+        ]
+      }
+    ],
+    "trace": "x"
+  },
+  {
+    "id": "G-065",
+    "title": "声母小站·扎",
+    "skill": "zh · zhā、zhú",
+    "method": "initial_and_syllable",
+    "scene": "scene_17",
+    "requires": "G-064",
+    "reuse": "G-066",
+    "stages": [
+      {
+        "prompt": "听汉字读音，再找出拼音开头的字母。",
+        "order": [
+          "zh"
+        ],
+        "choices": [
+          "zh",
+          "ch",
+          "z",
+          "y"
+        ],
+        "cues": [
+          "zhā（扎）的开头是？"
+        ],
+        "voice": [
+          "扎"
+        ]
+      },
+      {
+        "prompt": "先找声母，再放韵母，试着连起来读。",
+        "order": [
+          "zh",
+          "a"
+        ],
+        "choices": [
+          "zh",
+          "a",
+          "o",
+          "e"
+        ],
+        "cues": [
+          "读「扎」，先点声母。",
+          "再点原来的韵母。"
+        ]
+      },
+      {
+        "prompt": "读字卡，给每个字找带声调的音节。",
+        "sockets": {
+          "扎": "zhā",
+          "竹": "zhú"
+        },
+        "choices": [
+          "zhā",
+          "zhú",
+          "chá",
+          "rè",
+          "sè"
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "听「扎」，哪张音节卡读对了？",
+        "answer": "zhā",
+        "choices": [
+          "zhā",
+          "zhú",
+          "chá",
+          "rè",
+          "sè"
+        ],
+        "voice": "扎"
+      },
+      {
+        "prompt": "zhā 的开头怎么写？",
+        "answer": "zh",
+        "choices": [
+          "zh",
+          "ch",
+          "z",
+          "y"
+        ]
+      },
+      {
+        "prompt": "「竹」该配哪张带调音节卡？",
+        "answer": "zhú",
+        "choices": [
+          "zhú",
+          "zhā",
+          "chá",
+          "rè",
+          "sè"
+        ]
+      }
+    ],
+    "trace": "zh"
+  },
+  {
+    "id": "G-066",
+    "title": "声母小站·茶",
+    "skill": "ch · chá、chū",
+    "method": "initial_and_syllable",
+    "scene": "scene_04",
+    "requires": "G-065",
+    "reuse": "G-067",
+    "stages": [
+      {
+        "prompt": "听汉字读音，再找出拼音开头的字母。",
+        "order": [
+          "ch"
+        ],
+        "choices": [
+          "ch",
+          "sh",
+          "c",
+          "w"
+        ],
+        "cues": [
+          "chá（茶）的开头是？"
+        ],
+        "voice": [
+          "茶"
+        ]
+      },
+      {
+        "prompt": "先找声母，再放韵母，试着连起来读。",
+        "order": [
+          "ch",
+          "a"
+        ],
+        "choices": [
+          "ch",
+          "a",
+          "o",
+          "e"
+        ],
+        "cues": [
+          "读「茶」，先点声母。",
+          "再点原来的韵母。"
+        ]
+      },
+      {
+        "prompt": "读字卡，给每个字找带声调的音节。",
+        "sockets": {
+          "茶": "chá",
+          "出": "chū"
+        },
+        "choices": [
+          "chá",
+          "chū",
+          "shā",
+          "zá",
+          "yā"
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "听「茶」，哪张音节卡读对了？",
+        "answer": "chá",
+        "choices": [
+          "chá",
+          "chū",
+          "shā",
+          "zá",
+          "yā"
+        ],
+        "voice": "茶"
+      },
+      {
+        "prompt": "chá 的开头怎么写？",
+        "answer": "ch",
+        "choices": [
+          "ch",
+          "sh",
+          "c",
+          "w"
+        ]
+      },
+      {
+        "prompt": "「出」该配哪张带调音节卡？",
+        "answer": "chū",
+        "choices": [
+          "chū",
+          "chá",
+          "shā",
+          "zá",
+          "yā"
+        ]
+      }
+    ],
+    "trace": "ch"
+  },
+  {
+    "id": "G-067",
+    "title": "声母小站·沙",
+    "skill": "sh · shā、shū",
+    "method": "initial_and_syllable",
+    "scene": "scene_09",
+    "requires": "G-066",
+    "reuse": "G-068",
+    "stages": [
+      {
+        "prompt": "听汉字读音，再找出拼音开头的字母。",
+        "order": [
+          "sh"
+        ],
+        "choices": [
+          "sh",
+          "r",
+          "s",
+          "b"
+        ],
+        "cues": [
+          "shā（沙）的开头是？"
+        ],
+        "voice": [
+          "沙"
+        ]
+      },
+      {
+        "prompt": "先找声母，再放韵母，试着连起来读。",
+        "order": [
+          "sh",
+          "a"
+        ],
+        "choices": [
+          "sh",
+          "a",
+          "o",
+          "e"
+        ],
+        "cues": [
+          "读「沙」，先点声母。",
+          "再点原来的韵母。"
+        ]
+      },
+      {
+        "prompt": "读字卡，给每个字找带声调的音节。",
+        "sockets": {
+          "沙": "shā",
+          "书": "shū"
+        },
+        "choices": [
+          "shā",
+          "shū",
+          "rè",
+          "cā",
+          "wā"
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "听「沙」，哪张音节卡读对了？",
+        "answer": "shā",
+        "choices": [
+          "shā",
+          "shū",
+          "rè",
+          "cā",
+          "wā"
+        ],
+        "voice": "沙"
+      },
+      {
+        "prompt": "shā 的开头怎么写？",
+        "answer": "sh",
+        "choices": [
+          "sh",
+          "r",
+          "s",
+          "b"
+        ]
+      },
+      {
+        "prompt": "「书」该配哪张带调音节卡？",
+        "answer": "shū",
+        "choices": [
+          "shū",
+          "shā",
+          "rè",
+          "cā",
+          "wā"
+        ]
+      }
+    ],
+    "trace": "sh"
+  },
+  {
+    "id": "G-068",
+    "title": "声母小站·热",
+    "skill": "r · rè、rú",
+    "method": "initial_and_syllable",
+    "scene": "scene_14",
+    "requires": "G-067",
+    "reuse": "G-069",
+    "stages": [
+      {
+        "prompt": "听汉字读音，再找出拼音开头的字母。",
+        "order": [
+          "r"
+        ],
+        "choices": [
+          "r",
+          "z",
+          "y",
+          "p"
+        ],
+        "cues": [
+          "rè（热）的开头是？"
+        ],
+        "voice": [
+          "热"
+        ]
+      },
+      {
+        "prompt": "先找声母，再放韵母，试着连起来读。",
+        "order": [
+          "r",
+          "e"
+        ],
+        "choices": [
+          "r",
+          "e",
+          "o",
+          "a"
+        ],
+        "cues": [
+          "读「热」，先点声母。",
+          "再点原来的韵母。"
+        ]
+      },
+      {
+        "prompt": "读字卡，给每个字找带声调的音节。",
+        "sockets": {
+          "热": "rè",
+          "如": "rú"
+        },
+        "choices": [
+          "rè",
+          "rú",
+          "zá",
+          "sè",
+          "bā"
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "听「热」，哪张音节卡读对了？",
+        "answer": "rè",
+        "choices": [
+          "rè",
+          "rú",
+          "zá",
+          "sè",
+          "bā"
+        ],
+        "voice": "热"
+      },
+      {
+        "prompt": "rè 的开头怎么写？",
+        "answer": "r",
+        "choices": [
+          "r",
+          "z",
+          "y",
+          "p"
+        ]
+      },
+      {
+        "prompt": "「如」该配哪张带调音节卡？",
+        "answer": "rú",
+        "choices": [
+          "rú",
+          "rè",
+          "zá",
+          "sè",
+          "bā"
+        ]
+      }
+    ],
+    "trace": "r"
+  },
+  {
+    "id": "G-069",
+    "title": "声母小站·杂",
+    "skill": "z · zá、zǔ",
+    "method": "initial_and_syllable",
+    "scene": "scene_10",
+    "requires": "G-068",
+    "reuse": "G-070",
+    "stages": [
+      {
+        "prompt": "听汉字读音，再找出拼音开头的字母。",
+        "order": [
+          "z"
+        ],
+        "choices": [
+          "z",
+          "c",
+          "w",
+          "m"
+        ],
+        "cues": [
+          "zá（杂）的开头是？"
+        ],
+        "voice": [
+          "杂"
+        ]
+      },
+      {
+        "prompt": "先找声母，再放韵母，试着连起来读。",
+        "order": [
+          "z",
+          "a"
+        ],
+        "choices": [
+          "z",
+          "a",
+          "o",
+          "e"
+        ],
+        "cues": [
+          "读「杂」，先点声母。",
+          "再点原来的韵母。"
+        ]
+      },
+      {
+        "prompt": "读字卡，给每个字找带声调的音节。",
+        "sockets": {
+          "杂": "zá",
+          "组": "zǔ"
+        },
+        "choices": [
+          "zá",
+          "zǔ",
+          "cā",
+          "yā",
+          "pá"
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "听「杂」，哪张音节卡读对了？",
+        "answer": "zá",
+        "choices": [
+          "zá",
+          "zǔ",
+          "cā",
+          "yā",
+          "pá"
+        ],
+        "voice": "杂"
+      },
+      {
+        "prompt": "zá 的开头怎么写？",
+        "answer": "z",
+        "choices": [
+          "z",
+          "c",
+          "w",
+          "m"
+        ]
+      },
+      {
+        "prompt": "「组」该配哪张带调音节卡？",
+        "answer": "zǔ",
+        "choices": [
+          "zǔ",
+          "zá",
+          "cā",
+          "yā",
+          "pá"
+        ]
+      }
+    ],
+    "trace": "z"
+  },
+  {
+    "id": "G-070",
+    "title": "声母小站·擦",
+    "skill": "c · cā、cū",
+    "method": "initial_and_syllable",
+    "scene": "scene_16",
+    "requires": "G-069",
+    "reuse": "G-071",
+    "stages": [
+      {
+        "prompt": "听汉字读音，再找出拼音开头的字母。",
+        "order": [
+          "c"
+        ],
+        "choices": [
+          "c",
+          "s",
+          "b",
+          "f"
+        ],
+        "cues": [
+          "cā（擦）的开头是？"
+        ],
+        "voice": [
+          "擦"
+        ]
+      },
+      {
+        "prompt": "先找声母，再放韵母，试着连起来读。",
+        "order": [
+          "c",
+          "a"
+        ],
+        "choices": [
+          "c",
+          "a",
+          "o",
+          "e"
+        ],
+        "cues": [
+          "读「擦」，先点声母。",
+          "再点原来的韵母。"
+        ]
+      },
+      {
+        "prompt": "读字卡，给每个字找带声调的音节。",
+        "sockets": {
+          "擦": "cā",
+          "粗": "cū"
+        },
+        "choices": [
+          "cā",
+          "cū",
+          "sè",
+          "wā",
+          "mā"
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "听「擦」，哪张音节卡读对了？",
+        "answer": "cā",
+        "choices": [
+          "cā",
+          "cū",
+          "sè",
+          "wā",
+          "mā"
+        ],
+        "voice": "擦"
+      },
+      {
+        "prompt": "cā 的开头怎么写？",
+        "answer": "c",
+        "choices": [
+          "c",
+          "s",
+          "b",
+          "f"
+        ]
+      },
+      {
+        "prompt": "「粗」该配哪张带调音节卡？",
+        "answer": "cū",
+        "choices": [
+          "cū",
+          "cā",
+          "sè",
+          "wā",
+          "mā"
+        ]
+      }
+    ],
+    "trace": "c"
+  },
+  {
+    "id": "G-071",
+    "title": "声母小站·色",
+    "skill": "s · sè、sù",
+    "method": "initial_and_syllable",
+    "scene": "scene_01",
+    "requires": "G-070",
+    "reuse": "G-072",
+    "stages": [
+      {
+        "prompt": "听汉字读音，再找出拼音开头的字母。",
+        "order": [
+          "s"
+        ],
+        "choices": [
+          "s",
+          "y",
+          "p",
+          "d"
+        ],
+        "cues": [
+          "sè（色）的开头是？"
+        ],
+        "voice": [
+          "色"
+        ]
+      },
+      {
+        "prompt": "先找声母，再放韵母，试着连起来读。",
+        "order": [
+          "s",
+          "e"
+        ],
+        "choices": [
+          "s",
+          "e",
+          "o",
+          "a"
+        ],
+        "cues": [
+          "读「色」，先点声母。",
+          "再点原来的韵母。"
+        ]
+      },
+      {
+        "prompt": "读字卡，给每个字找带声调的音节。",
+        "sockets": {
+          "色": "sè",
+          "速": "sù"
+        },
+        "choices": [
+          "sè",
+          "sù",
+          "yā",
+          "bā",
+          "fǔ"
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "听「色」，哪张音节卡读对了？",
+        "answer": "sè",
+        "choices": [
+          "sè",
+          "sù",
+          "yā",
+          "bā",
+          "fǔ"
+        ],
+        "voice": "色"
+      },
+      {
+        "prompt": "sè 的开头怎么写？",
+        "answer": "s",
+        "choices": [
+          "s",
+          "y",
+          "p",
+          "d"
+        ]
+      },
+      {
+        "prompt": "「速」该配哪张带调音节卡？",
+        "answer": "sù",
+        "choices": [
+          "sù",
+          "sè",
+          "yā",
+          "bā",
+          "fǔ"
+        ]
+      }
+    ],
+    "trace": "s"
+  },
+  {
+    "id": "G-072",
+    "title": "声母小站·鸭",
+    "skill": "y · yā、yé",
+    "method": "initial_and_syllable",
+    "scene": "scene_16",
+    "requires": "G-071",
+    "reuse": "G-073",
+    "stages": [
+      {
+        "prompt": "听汉字读音，再找出拼音开头的字母。",
+        "order": [
+          "y"
+        ],
+        "choices": [
+          "y",
+          "w",
+          "m",
+          "t"
+        ],
+        "cues": [
+          "yā（鸭）的开头是？"
+        ],
+        "voice": [
+          "鸭"
+        ]
+      },
+      {
+        "prompt": "读字卡，给每个字找带声调的音节。",
+        "sockets": {
+          "鸭": "yā",
+          "爷": "yé"
+        },
+        "choices": [
+          "yā",
+          "yé",
+          "wā",
+          "pá",
+          "dà"
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "听「鸭」，哪张音节卡读对了？",
+        "answer": "yā",
+        "choices": [
+          "yā",
+          "yé",
+          "wā",
+          "pá",
+          "dà"
+        ],
+        "voice": "鸭"
+      },
+      {
+        "prompt": "yā 的开头怎么写？",
+        "answer": "y",
+        "choices": [
+          "y",
+          "w",
+          "m",
+          "t"
+        ]
+      },
+      {
+        "prompt": "「爷」该配哪张带调音节卡？",
+        "answer": "yé",
+        "choices": [
+          "yé",
+          "yā",
+          "wā",
+          "pá",
+          "dà"
+        ]
+      }
+    ],
+    "trace": "y"
+  },
+  {
+    "id": "G-073",
+    "title": "声母小站·蛙",
+    "skill": "w · wā、wǒ",
+    "method": "initial_and_syllable",
+    "scene": "scene_06",
+    "requires": "G-072",
+    "reuse": "G-074",
+    "stages": [
+      {
+        "prompt": "听汉字读音，再找出拼音开头的字母。",
+        "order": [
+          "w"
+        ],
+        "choices": [
+          "w",
+          "b",
+          "f",
+          "n"
+        ],
+        "cues": [
+          "wā（蛙）的开头是？"
+        ],
+        "voice": [
+          "蛙"
+        ]
+      },
+      {
+        "prompt": "读字卡，给每个字找带声调的音节。",
+        "sockets": {
+          "蛙": "wā",
+          "我": "wǒ"
+        },
+        "choices": [
+          "wā",
+          "wǒ",
+          "bā",
+          "mā",
+          "tǎ"
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "听「蛙」，哪张音节卡读对了？",
+        "answer": "wā",
+        "choices": [
+          "wā",
+          "wǒ",
+          "bā",
+          "mā",
+          "tǎ"
+        ],
+        "voice": "蛙"
+      },
+      {
+        "prompt": "wā 的开头怎么写？",
+        "answer": "w",
+        "choices": [
+          "w",
+          "b",
+          "f",
+          "n"
+        ]
+      },
+      {
+        "prompt": "「我」该配哪张带调音节卡？",
+        "answer": "wǒ",
+        "choices": [
+          "wǒ",
+          "wā",
+          "bā",
+          "mā",
+          "tǎ"
+        ]
+      }
+    ],
+    "trace": "w"
+  },
+  {
+    "id": "G-074",
+    "title": "韵母对接舱·笔",
+    "skill": "b · bǐ、bā",
+    "method": "initial_and_syllable",
+    "scene": "scene_11",
+    "requires": "G-073",
+    "reuse": "G-075",
+    "stages": [
+      {
+        "prompt": "听汉字读音，再找出拼音开头的字母。",
+        "order": [
+          "b"
+        ],
+        "choices": [
+          "b",
+          "p",
+          "d",
+          "l"
+        ],
+        "cues": [
+          "bǐ（笔）的开头是？"
+        ],
+        "voice": [
+          "笔"
+        ]
+      },
+      {
+        "prompt": "先找声母，再放韵母，试着连起来读。",
+        "order": [
+          "b",
+          "i"
+        ],
+        "choices": [
+          "b",
+          "i",
+          "o",
+          "a",
+          "e"
+        ],
+        "cues": [
+          "读「笔」，先点声母。",
+          "再点原来的韵母。"
+        ]
+      },
+      {
+        "prompt": "读字卡，给每个字找带声调的音节。",
+        "sockets": {
+          "笔": "bǐ",
+          "八": "bā"
+        },
+        "choices": [
+          "bǐ",
+          "bā",
+          "pá",
+          "fǔ",
+          "ná"
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "听「笔」，哪张音节卡读对了？",
+        "answer": "bǐ",
+        "choices": [
+          "bǐ",
+          "bā",
+          "pá",
+          "fǔ",
+          "ná"
+        ],
+        "voice": "笔"
+      },
+      {
+        "prompt": "bǐ 的开头怎么写？",
+        "answer": "b",
+        "choices": [
+          "b",
+          "p",
+          "d",
+          "l"
+        ]
+      },
+      {
+        "prompt": "「八」该配哪张带调音节卡？",
+        "answer": "bā",
+        "choices": [
+          "bā",
+          "bǐ",
+          "pá",
+          "fǔ",
+          "ná"
+        ]
+      }
+    ],
+    "trace": "b"
+  },
+  {
+    "id": "G-075",
+    "title": "韵母对接舱·谱",
+    "skill": "p · pǔ、pá",
+    "method": "initial_and_syllable",
+    "scene": "scene_17",
+    "requires": "G-074",
+    "reuse": "G-076",
+    "stages": [
+      {
+        "prompt": "听汉字读音，再找出拼音开头的字母。",
+        "order": [
+          "p"
+        ],
+        "choices": [
+          "p",
+          "m",
+          "t",
+          "g"
+        ],
+        "cues": [
+          "pǔ（谱）的开头是？"
+        ],
+        "voice": [
+          "谱"
+        ]
+      },
+      {
+        "prompt": "先找声母，再放韵母，试着连起来读。",
+        "order": [
+          "p",
+          "u"
+        ],
+        "choices": [
+          "p",
+          "u",
+          "o",
+          "a",
+          "e"
+        ],
+        "cues": [
+          "读「谱」，先点声母。",
+          "再点原来的韵母。"
+        ]
+      },
+      {
+        "prompt": "读字卡，给每个字找带声调的音节。",
+        "sockets": {
+          "谱": "pǔ",
+          "爬": "pá"
+        },
+        "choices": [
+          "pǔ",
+          "pá",
+          "mā",
+          "dà",
+          "lā"
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "听「谱」，哪张音节卡读对了？",
+        "answer": "pǔ",
+        "choices": [
+          "pǔ",
+          "pá",
+          "mā",
+          "dà",
+          "lā"
+        ],
+        "voice": "谱"
+      },
+      {
+        "prompt": "pǔ 的开头怎么写？",
+        "answer": "p",
+        "choices": [
+          "p",
+          "m",
+          "t",
+          "g"
+        ]
+      },
+      {
+        "prompt": "「爬」该配哪张带调音节卡？",
+        "answer": "pá",
+        "choices": [
+          "pá",
+          "pǔ",
+          "mā",
+          "dà",
+          "lā"
+        ]
+      }
+    ],
+    "trace": "p"
+  },
+  {
+    "id": "G-076",
+    "title": "韵母对接舱·米",
+    "skill": "m · mǐ、mā",
+    "method": "initial_and_syllable",
+    "scene": "scene_04",
+    "requires": "G-075",
+    "reuse": "G-077",
+    "stages": [
+      {
+        "prompt": "听汉字读音，再找出拼音开头的字母。",
+        "order": [
+          "m"
+        ],
+        "choices": [
+          "m",
+          "f",
+          "n",
+          "k"
+        ],
+        "cues": [
+          "mǐ（米）的开头是？"
+        ],
+        "voice": [
+          "米"
+        ]
+      },
+      {
+        "prompt": "先找声母，再放韵母，试着连起来读。",
+        "order": [
+          "m",
+          "i"
+        ],
+        "choices": [
+          "m",
+          "i",
+          "o",
+          "a",
+          "e"
+        ],
+        "cues": [
+          "读「米」，先点声母。",
+          "再点原来的韵母。"
+        ]
+      },
+      {
+        "prompt": "读字卡，给每个字找带声调的音节。",
+        "sockets": {
+          "米": "mǐ",
+          "妈": "mā"
+        },
+        "choices": [
+          "mǐ",
+          "mā",
+          "fǔ",
+          "tǎ",
+          "gē"
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "听「米」，哪张音节卡读对了？",
+        "answer": "mǐ",
+        "choices": [
+          "mǐ",
+          "mā",
+          "fǔ",
+          "tǎ",
+          "gē"
+        ],
+        "voice": "米"
+      },
+      {
+        "prompt": "mǐ 的开头怎么写？",
+        "answer": "m",
+        "choices": [
+          "m",
+          "f",
+          "n",
+          "k"
+        ]
+      },
+      {
+        "prompt": "「妈」该配哪张带调音节卡？",
+        "answer": "mā",
+        "choices": [
+          "mā",
+          "mǐ",
+          "fǔ",
+          "tǎ",
+          "gē"
+        ]
+      }
+    ],
+    "trace": "m"
+  },
+  {
+    "id": "G-077",
+    "title": "韵母对接舱·佛",
+    "skill": "f · fó、fǔ",
+    "method": "initial_and_syllable",
+    "scene": "scene_09",
+    "requires": "G-076",
+    "reuse": "G-078",
+    "stages": [
+      {
+        "prompt": "听汉字读音，再找出拼音开头的字母。",
+        "order": [
+          "f"
+        ],
+        "choices": [
+          "f",
+          "d",
+          "l",
+          "h"
+        ],
+        "cues": [
+          "fó（佛）的开头是？"
+        ],
+        "voice": [
+          "佛"
+        ]
+      },
+      {
+        "prompt": "先找声母，再放韵母，试着连起来读。",
+        "order": [
+          "f",
+          "o"
+        ],
+        "choices": [
+          "f",
+          "o",
+          "a",
+          "e"
+        ],
+        "cues": [
+          "读「佛」，先点声母。",
+          "再点原来的韵母。"
+        ]
+      },
+      {
+        "prompt": "读字卡，给每个字找带声调的音节。",
+        "sockets": {
+          "佛": "fó",
+          "斧": "fǔ"
+        },
+        "choices": [
+          "fó",
+          "fǔ",
+          "dà",
+          "ná",
+          "kè"
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "听「佛」，哪张音节卡读对了？",
+        "answer": "fó",
+        "choices": [
+          "fó",
+          "fǔ",
+          "dà",
+          "ná",
+          "kè"
+        ],
+        "voice": "佛"
+      },
+      {
+        "prompt": "fó 的开头怎么写？",
+        "answer": "f",
+        "choices": [
+          "f",
+          "d",
+          "l",
+          "h"
+        ]
+      },
+      {
+        "prompt": "「斧」该配哪张带调音节卡？",
+        "answer": "fǔ",
+        "choices": [
+          "fǔ",
+          "fó",
+          "dà",
+          "ná",
+          "kè"
+        ]
+      }
+    ],
+    "trace": "f"
+  },
+  {
+    "id": "G-078",
+    "title": "韵母对接舱·读",
+    "skill": "d · dú、dà",
+    "method": "initial_and_syllable",
+    "scene": "scene_14",
+    "requires": "G-077",
+    "reuse": "G-079",
+    "stages": [
+      {
+        "prompt": "听汉字读音，再找出拼音开头的字母。",
+        "order": [
+          "d"
+        ],
+        "choices": [
+          "d",
+          "t",
+          "g",
+          "j"
+        ],
+        "cues": [
+          "dú（读）的开头是？"
+        ],
+        "voice": [
+          "读"
+        ]
+      },
+      {
+        "prompt": "先找声母，再放韵母，试着连起来读。",
+        "order": [
+          "d",
+          "u"
+        ],
+        "choices": [
+          "d",
+          "u",
+          "o",
+          "a",
+          "e"
+        ],
+        "cues": [
+          "读「读」，先点声母。",
+          "再点原来的韵母。"
+        ]
+      },
+      {
+        "prompt": "读字卡，给每个字找带声调的音节。",
+        "sockets": {
+          "读": "dú",
+          "大": "dà"
+        },
+        "choices": [
+          "dú",
+          "dà",
+          "tǎ",
+          "lā",
+          "hé"
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "听「读」，哪张音节卡读对了？",
+        "answer": "dú",
+        "choices": [
+          "dú",
+          "dà",
+          "tǎ",
+          "lā",
+          "hé"
+        ],
+        "voice": "读"
+      },
+      {
+        "prompt": "dú 的开头怎么写？",
+        "answer": "d",
+        "choices": [
+          "d",
+          "t",
+          "g",
+          "j"
+        ]
+      },
+      {
+        "prompt": "「大」该配哪张带调音节卡？",
+        "answer": "dà",
+        "choices": [
+          "dà",
+          "dú",
+          "tǎ",
+          "lā",
+          "hé"
+        ]
+      }
+    ],
+    "trace": "d"
+  },
+  {
+    "id": "G-079",
+    "title": "韵母对接舱·兔",
+    "skill": "t · tù、tǎ",
+    "method": "initial_and_syllable",
+    "scene": "scene_10",
+    "requires": "G-078",
+    "reuse": "G-080",
+    "stages": [
+      {
+        "prompt": "听汉字读音，再找出拼音开头的字母。",
+        "order": [
+          "t"
+        ],
+        "choices": [
+          "t",
+          "n",
+          "k",
+          "q"
+        ],
+        "cues": [
+          "tù（兔）的开头是？"
+        ],
+        "voice": [
+          "兔"
+        ]
+      },
+      {
+        "prompt": "先找声母，再放韵母，试着连起来读。",
+        "order": [
+          "t",
+          "u"
+        ],
+        "choices": [
+          "t",
+          "u",
+          "o",
+          "a",
+          "e"
+        ],
+        "cues": [
+          "读「兔」，先点声母。",
+          "再点原来的韵母。"
+        ]
+      },
+      {
+        "prompt": "读字卡，给每个字找带声调的音节。",
+        "sockets": {
+          "兔": "tù",
+          "塔": "tǎ"
+        },
+        "choices": [
+          "tù",
+          "tǎ",
+          "ná",
+          "gē",
+          "jī"
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "听「兔」，哪张音节卡读对了？",
+        "answer": "tù",
+        "choices": [
+          "tù",
+          "tǎ",
+          "ná",
+          "gē",
+          "jī"
+        ],
+        "voice": "兔"
+      },
+      {
+        "prompt": "tù 的开头怎么写？",
+        "answer": "t",
+        "choices": [
+          "t",
+          "n",
+          "k",
+          "q"
+        ]
+      },
+      {
+        "prompt": "「塔」该配哪张带调音节卡？",
+        "answer": "tǎ",
+        "choices": [
+          "tǎ",
+          "tù",
+          "ná",
+          "gē",
+          "jī"
+        ]
+      }
+    ],
+    "trace": "t"
+  },
+  {
+    "id": "G-080",
+    "title": "韵母对接舱·女",
+    "skill": "n · nǚ、ná",
+    "method": "initial_and_syllable",
+    "scene": "scene_16",
+    "requires": "G-079",
+    "reuse": "G-081",
+    "stages": [
+      {
+        "prompt": "听汉字读音，再找出拼音开头的字母。",
+        "order": [
+          "n"
+        ],
+        "choices": [
+          "n",
+          "l",
+          "h",
+          "x"
+        ],
+        "cues": [
+          "nǚ（女）的开头是？"
+        ],
+        "voice": [
+          "女"
+        ]
+      },
+      {
+        "prompt": "先找声母，再放韵母，试着连起来读。",
+        "order": [
+          "n",
+          "ü"
+        ],
+        "choices": [
+          "n",
+          "ü",
+          "o",
+          "a",
+          "e"
+        ],
+        "cues": [
+          "读「女」，先点声母。",
+          "再点原来的韵母。"
+        ]
+      },
+      {
+        "prompt": "读字卡，给每个字找带声调的音节。",
+        "sockets": {
+          "女": "nǚ",
+          "拿": "ná"
+        },
+        "choices": [
+          "nǚ",
+          "ná",
+          "lā",
+          "kè",
+          "qí"
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "听「女」，哪张音节卡读对了？",
+        "answer": "nǚ",
+        "choices": [
+          "nǚ",
+          "ná",
+          "lā",
+          "kè",
+          "qí"
+        ],
+        "voice": "女"
+      },
+      {
+        "prompt": "nǚ 的开头怎么写？",
+        "answer": "n",
+        "choices": [
+          "n",
+          "l",
+          "h",
+          "x"
+        ]
+      },
+      {
+        "prompt": "「拿」该配哪张带调音节卡？",
+        "answer": "ná",
+        "choices": [
+          "ná",
+          "nǚ",
+          "lā",
+          "kè",
+          "qí"
+        ]
+      }
+    ],
+    "trace": "n"
+  }
+]
