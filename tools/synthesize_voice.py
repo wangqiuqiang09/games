@@ -6,6 +6,7 @@ import re
 import subprocess
 import tempfile
 
+from picture_books import recording_name
 from piper import PiperVoice, SynthesisConfig
 
 
@@ -24,13 +25,19 @@ def spoken_parts(text, language):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('manifest', type=Path)
+    parser.add_argument('--book', action='store_true', help='Read narration directly from picture book pages')
     parser.add_argument('--model', action='append', required=True, metavar='LANG=MODEL.onnx')
     args = parser.parse_args()
     voices = {lang: PiperVoice.load(path) for lang, path in (item.split('=', 1) for item in args.model)}
     output = args.manifest.with_suffix('')
     output.mkdir(exist_ok=True)
     config = SynthesisConfig(length_scale=1.08)
-    for lang, lines in json.loads(args.manifest.read_text()).items():
+    lines_by_lang = json.loads(args.manifest.read_text())
+    if args.book:
+        pages = lines_by_lang['pages']
+        lines_by_lang = {lang: {p['text'][lang]: recording_name(lang, p['text'][lang]) for p in pages}
+                         for lang in ('zh-CN', 'en-US')}
+    for lang, lines in lines_by_lang.items():
         for text, name in lines.items():
             if Path(name).name != name or not name.endswith('.mp3'):
                 raise ValueError(name)

@@ -69,6 +69,7 @@ export function selectTheme(source, requested) {
     battle: data.battle,
     strokes: data.strokes,
     rewards,
+    books: data.books ?? [],
     scenes: art.scenes,
     text: (value) =>
       pattern ? value.replace(pattern, (word) => words[word]) : value,

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Compile one offline game from its release profile, lessons and selected IP packs."""
 from curriculum import extend_subject
+from picture_books import prepare_books
 import argparse
 from contextlib import ExitStack
 import hashlib
@@ -144,6 +145,10 @@ def prepare_course(release):
 
 def art_references(course):
     """Enumerate exactly what the two renderers may request, including preview levels."""
+    for book in course.get('books', []):
+        for page in book['pages']:
+            yield 'direct', page['scene']
+            yield 'direct', page['prop']
     for pack in course['theme_packs'].values():
         style = pack['presentation']
         for entry in [style['boss'], *style['rewards']]:
@@ -160,6 +165,8 @@ def art_references(course):
                 for level in subject['levels']:
                     yield 'scenes', level['scene_slot']
             actor = track['actor']
+            if course.get('books') and actor.get('reading_image'):
+                yield 'direct', actor['reading_image']
             enemy = track.get('enemy') or style['enemy']
             for figure, moves in [(actor, ('ready', 'guard', 'cast')), (enemy, ('ready', 'recoil', 'counter'))]:
                 for field, group in [('image','direct'), ('portrait','direct'), ('idle','heroes'), ('item','items')]:
@@ -248,7 +255,9 @@ def game_page(brand, *, packaged):
 def prepare_assets(output=OUTPUT, *, package=None):
     release = release_profile()
     course = prepare_course(release)
-    voices = ROOT / relative_path(release['content_dir']) / 'voice'
+    content = ROOT / relative_path(release['content_dir'])
+    course['books'] = prepare_books(content, output, write_if_changed)
+    voices = content / 'voice'
     for key, pack in course['theme_packs'].items():
         manifest = voices / relative_path(f'{key}.json')
         if manifest.is_file():

@@ -1,0 +1,102 @@
+{
+  "order": 3,
+  "touch": "让风吹一吹",
+  "id": "wind-letter",
+  "title": "风把信寄给谁",
+  "english": "A Letter from the Wind",
+  "topic": "观察与推理",
+  "talk": "在你家附近，还能从哪里看出风往哪边吹？",
+  "cast": {
+    "lead": "chinese",
+    "friend": "math"
+  },
+  "pages": [
+    {
+      "scene": "./art/books/hill.webp",
+      "speaker": "lead",
+      "cast": [
+        "lead"
+      ],
+      "prop": "./art/books/windsock.webp",
+      "position": [
+        65,
+        48
+      ],
+      "motion": "sway",
+      "text": {
+        "zh-CN": "我们给风挂了一只布口袋。风没有手，怎么给我们写信？",
+        "en-US": "We hang up a cloth sock. The wind has no hands. How can it write to us?"
+      }
+    },
+    {
+      "scene": "./art/books/hill.webp",
+      "speaker": "friend",
+      "cast": [
+        "friend"
+      ],
+      "prop": "./art/books/windsock.webp",
+      "position": [
+        52,
+        47
+      ],
+      "motion": "droop",
+      "text": {
+        "zh-CN": "刚才袋尾垂下来，像一根煮软的面条。风大概在打盹。",
+        "en-US": "The tail hangs down like a floppy noodle. Maybe the wind is napping."
+      }
+    },
+    {
+      "scene": "./art/books/hill.webp",
+      "speaker": "lead",
+      "cast": [
+        "lead",
+        "friend"
+      ],
+      "prop": "./art/books/windsock.webp",
+      "position": [
+        56,
+        47
+      ],
+      "motion": "flutter",
+      "text": {
+        "zh-CN": "呼！袋口鼓起来，尾巴指向海湾。风把空气从袋口送进来了。",
+        "en-US": "Whoosh! The sock fills up. Its tail points toward the bay."
+      }
+    },
+    {
+      "scene": "./art/books/evening.webp",
+      "speaker": "friend",
+      "cast": [
+        "friend"
+      ],
+      "prop": "./art/books/windsock.webp",
+      "position": [
+        60,
+        49
+      ],
+      "motion": "flutter",
+      "text": {
+        "zh-CN": "我先猜：草尖也会朝海湾歪。我蹲下来一看，猜中了！",
+        "en-US": "I guess the grass will bend toward the bay too. I crouch down. It does!"
+      }
+    },
+    {
+      "scene": "./art/books/evening.webp",
+      "speaker": "lead",
+      "cast": [
+        "lead",
+        "friend"
+      ],
+      "prop": "./art/books/windsock.webp",
+      "position": [
+        55,
+        46
+      ],
+      "motion": "sway",
+      "text": {
+        "zh-CN": "今天的信收到了！信上一个字也没有，草尖和袋尾都读懂了。",
+        "en-US": "We got the letter! It has no words. The grass and the sock can read it."
+      }
+    }
+  ]
+}

@@ -6,6 +6,7 @@ import { readFile } from 'node:fs/promises';
 import { createInterface } from 'node:readline/promises';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright-core';
+import { verifyPictureBooks } from './books.mjs';
 import { verifyAdaptiveSample } from './adaptive.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
@@ -217,6 +218,7 @@ try {
     if (!packed) await page.locator('.arena-world.live').waitFor();
     assert.deepEqual(errors, []);
     await verifyAdaptiveSample(browser, page.url());
+    await verifyPictureBooks(browser, page.url());
     console.log(
       `${packed ? '离线包轻量战场' : '源码 WebGL 战场'} 触屏通关、复习、家长门禁和重载通过`,
     );

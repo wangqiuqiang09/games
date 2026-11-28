@@ -47,6 +47,7 @@
       "chinese": {
         "actor": {
           "symbol": "🦊",
+          "reading_image": "./art/books/fox.webp",
           "effect": "rainbow",
           "portrait": "./art/map/fox.jpg"
         },
@@ -55,6 +56,7 @@
       "math": {
         "actor": {
           "symbol": "🐿️",
+          "reading_image": "./art/books/squirrel.webp",
           "effect": "rainbow"
         },
         "scene": "scene_11"

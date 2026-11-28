@@ -16,6 +16,7 @@ import { enterLevel, recordResult } from './progress.js';
 import { currentRound } from './battle.js';
 import { baseView, chaptersView, mapView, levelsView, shortcutsView } from './map-view.js';
 import { branchesView, parentView, collectionView } from './reports-view.js';
+import { shelfView, readerView } from './books-view.js';
 import { playView } from './play-view.js';
 import { button, esc } from './ui.js';
 import { spokenTarget } from './tasks.js';
@@ -26,6 +27,7 @@ const dialog = document.querySelector('dialog');
 const progress = await loadProgress();
 let lockedUntil = 0;
 let source, catalog, selected, session, gateAnswer;
+let book, bookIndex = 0, bookLang = 'zh-CN';
 let arenaOwner, arenaHost, arena;
 function syncArena() {
   const slot = app.querySelector('.arena-world');
@@ -96,6 +98,8 @@ function render() {
       chapter,
       selected,
     );
+  if (page === 'books') app.innerHTML = shelfView(catalog, progress.bookmarks);
+  if (page === 'reader') app.innerHTML = readerView(catalog, book, bookIndex, bookLang, progress.sound);
   if (page === 'levels')
     app.innerHTML = levelsView(catalog, progress, progress.track, chapter);
   if (page === 'branches')
@@ -266,6 +270,10 @@ function back() {
     return true;
   }
   if (page === 'map') return false;
+  if (page === 'reader') {
+    navigate('books');
+    return true;
+  }
   if (page === 'play' && session.phase !== 'result') {
     clearTimeout(hintTimer);
     silence();
@@ -278,9 +286,52 @@ function back() {
 }
 connectControls({ back, activeChanged: setActive });
 
+function readAloud() {
+  if (!progress.sound || !isActive) return;
+  const spread = book.pages[bookIndex];
+  narrate(spread.text[bookLang], bookLang, spread.audio[bookLang],
+    () => notice('本页暂时无法朗读。'));
+}
+function bookmark(index) {
+  progress.bookmarks = { ...progress.bookmarks, [book.id]: index };
+  persist();
+}
 function action(name, value, objectId) {
   if (!catalog) return;
   switch (name) {
+    case 'books':
+      navigate('books');
+      return;
+    case 'read-book': {
+      book = catalog.books.find((item) => item.id === value);
+      if (!book) return;
+      const saved = progress.bookmarks?.[book.id];
+      bookIndex = Number.isInteger(saved) && saved >= 0 && saved < book.pages.length ? saved : 0;
+      navigate('reader');
+      readAloud();
+      return;
+    }
+    case 'turn-book':
+      if (page !== 'reader') return;
+      bookIndex = Math.max(0, Math.min(book.pages.length - 1, bookIndex + Number(value)));
+      bookmark(bookIndex);
+      render();
+      readAloud();
+      return;
+    case 'finish-book':
+      if (page === 'reader') { bookmark(book.pages.length); navigate('books'); }
+      return;
+    case 'book-lang':
+      bookLang = bookLang === 'zh-CN' ? 'en-US' : 'zh-CN';
+      render();
+      readAloud();
+      return;
+    case 'book-listen':
+      readAloud();
+      return;
+    case 'animate-book':
+      app.querySelector('.book-spread')?.classList.toggle('explored');
+      return;
     case 'leave':
       dialog.close();
       navigate('map');

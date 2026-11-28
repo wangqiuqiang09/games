@@ -1,0 +1,103 @@
+{
+  "order": 2,
+  "touch": "看看光影",
+  "id": "long-ears",
+  "title": "墙上的长耳朵",
+  "english": "Long Ears on the Wall",
+  "topic": "想象与勇气",
+  "talk": "下次看见陌生的影子，你想请谁陪你一起看看？",
+  "cast": {
+    "lead": "math",
+    "friend": "chinese"
+  },
+  "pages": [
+    {
+      "scene": "./art/books/shed.webp",
+      "speaker": "lead",
+      "cast": [
+        "lead"
+      ],
+      "prop": "./art/books/torch.webp",
+      "position": [
+        61,
+        64
+      ],
+      "motion": "nod",
+      "text": {
+        "zh-CN": "天刚擦黑，工具屋里竖起一双长耳朵。咦，谁比扫帚还高？",
+        "en-US": "At dusk, two long ears appear on the wall. Who is taller than a broom?"
+      }
+    },
+    {
+      "scene": "./art/books/shed.webp",
+      "speaker": "lead",
+      "cast": [
+        "lead",
+        "friend"
+      ],
+      "prop": "./art/books/torch.webp",
+      "position": [
+        50,
+        67
+      ],
+      "motion": "glow",
+      "text": {
+        "zh-CN": "我往后挪了半步。你陪我照一照，好吗？",
+        "en-US": "I take a little step back. Will you shine the light with me?"
+      }
+    },
+    {
+      "scene": "./art/books/mitten-wall.webp",
+      "speaker": "friend",
+      "cast": [
+        "friend"
+      ],
+      "prop": "./art/books/mitten.webp",
+      "position": [
+        58,
+        45
+      ],
+      "motion": "rock",
+      "text": {
+        "zh-CN": "我举起手套，耳朵也动了。原来长耳朵有个毛线拇指！",
+        "en-US": "I lift the mitten. The ears move too! One ear is a woolly thumb!"
+      }
+    },
+    {
+      "scene": "./art/books/shed.webp",
+      "speaker": "lead",
+      "cast": [
+        "lead",
+        "friend"
+      ],
+      "prop": "./art/books/mitten.webp",
+      "position": [
+        63,
+        49
+      ],
+      "motion": "grow",
+      "text": {
+        "zh-CN": "我把手套往灯边移。哇，墙上的耳朵长大了！",
+        "en-US": "I move the mitten closer to the light. Wow! The ears on the wall grow big!"
+      }
+    },
+    {
+      "scene": "./art/books/mitten-wall.webp",
+      "speaker": "lead",
+      "cast": [
+        "lead",
+        "friend"
+      ],
+      "prop": "./art/books/mitten.webp",
+      "position": [
+        59,
+        50
+      ],
+      "motion": "nod",
+      "text": {
+        "zh-CN": "晚安，长耳朵。我朝它挥挥手。它也挥手，因为手套在我手上呀！",
+        "en-US": "Good night, long ears! I wave. The mitten waves back. It is on my hand!"
+      }
+    }
+  ]
+}
