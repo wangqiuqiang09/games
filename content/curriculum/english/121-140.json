@@ -1,0 +1,1432 @@
+[
+  {
+    "id": "TR-121",
+    "title": "字母音实验室·U",
+    "skill": "u /ʌ/ · up, umbrella",
+    "method": "letter_sounds",
+    "scene": "scene_01",
+    "requires": "TR-120",
+    "reuse": "TR-122",
+    "stages": [
+      {
+        "prompt": "听英语，找出共同的开头拼写。",
+        "order": [
+          "u"
+        ],
+        "choices": [
+          "u",
+          "v",
+          "y",
+          "b"
+        ],
+        "cues": [
+          "up、umbrella 的开头音是 /ʌ/。"
+        ],
+        "voice": [
+          "up, umbrella"
+        ],
+        "lang": "en-US"
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "听 up，开头的 /ʌ/ 用哪个字母组合或字母表示？",
+        "answer": "u",
+        "choices": [
+          "u",
+          "v",
+          "y",
+          "b"
+        ],
+        "voice": "up",
+        "lang": "en-US"
+      },
+      {
+        "prompt": "哪个词的开头和 up 一样，都有 /ʌ/ 音？",
+        "answer": "umbrella",
+        "choices": [
+          "umbrella",
+          "box",
+          "dog"
+        ]
+      },
+      {
+        "prompt": "「under」的开头该用哪个拼写？",
+        "answer": "u",
+        "choices": [
+          "u",
+          "v",
+          "y",
+          "b"
+        ]
+      }
+    ],
+    "trace": "u"
+  },
+  {
+    "id": "TR-122",
+    "title": "字母音实验室·V",
+    "skill": "v /v/ · van, vet",
+    "method": "letter_sounds",
+    "scene": "scene_16",
+    "requires": "TR-121",
+    "reuse": "TR-123",
+    "stages": [
+      {
+        "prompt": "听英语，找出共同的开头拼写。",
+        "order": [
+          "v"
+        ],
+        "choices": [
+          "v",
+          "w",
+          "z",
+          "c"
+        ],
+        "cues": [
+          "van、vet 的开头音是 /v/。"
+        ],
+        "voice": [
+          "van, vet"
+        ],
+        "lang": "en-US"
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "听 van，开头的 /v/ 用哪个字母组合或字母表示？",
+        "answer": "v",
+        "choices": [
+          "v",
+          "w",
+          "z",
+          "c"
+        ],
+        "voice": "van",
+        "lang": "en-US"
+      },
+      {
+        "prompt": "哪个词的开头和 van 一样，都有 /v/ 音？",
+        "answer": "vet",
+        "choices": [
+          "vet",
+          "yes",
+          "egg"
+        ]
+      },
+      {
+        "prompt": "「vest」的开头该用哪个拼写？",
+        "answer": "v",
+        "choices": [
+          "v",
+          "w",
+          "z",
+          "c"
+        ]
+      }
+    ],
+    "trace": "v"
+  },
+  {
+    "id": "TR-123",
+    "title": "字母音实验室·W",
+    "skill": "w /w/ · web, wet",
+    "method": "letter_sounds",
+    "scene": "scene_06",
+    "requires": "TR-122",
+    "reuse": "TR-124",
+    "stages": [
+      {
+        "prompt": "听英语，找出共同的开头拼写。",
+        "order": [
+          "w"
+        ],
+        "choices": [
+          "w",
+          "x",
+          "a",
+          "d"
+        ],
+        "cues": [
+          "web、wet 的开头音是 /w/。"
+        ],
+        "voice": [
+          "web, wet"
+        ],
+        "lang": "en-US"
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "听 web，开头的 /w/ 用哪个字母组合或字母表示？",
+        "answer": "w",
+        "choices": [
+          "w",
+          "x",
+          "a",
+          "d"
+        ],
+        "voice": "web",
+        "lang": "en-US"
+      },
+      {
+        "prompt": "哪个词的开头和 web 一样，都有 /w/ 音？",
+        "answer": "wet",
+        "choices": [
+          "wet",
+          "zip",
+          "fan"
+        ]
+      },
+      {
+        "prompt": "「wig」的开头该用哪个拼写？",
+        "answer": "w",
+        "choices": [
+          "w",
+          "x",
+          "a",
+          "d"
+        ]
+      }
+    ],
+    "trace": "w"
+  },
+  {
+    "id": "TR-124",
+    "title": "字母音实验室·X",
+    "skill": "x /ks/ · box, fox",
+    "method": "letter_sounds",
+    "scene": "scene_11",
+    "requires": "TR-123",
+    "reuse": "TR-125",
+    "stages": [
+      {
+        "prompt": "听英语，找出共同的末尾拼写。",
+        "order": [
+          "x"
+        ],
+        "choices": [
+          "x",
+          "y",
+          "b",
+          "e"
+        ],
+        "cues": [
+          "box、fox 的末尾音是 /ks/。"
+        ],
+        "voice": [
+          "box, fox"
+        ],
+        "lang": "en-US"
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "听 box，末尾的 /ks/ 用哪个字母组合或字母表示？",
+        "answer": "x",
+        "choices": [
+          "x",
+          "y",
+          "b",
+          "e"
+        ],
+        "voice": "box",
+        "lang": "en-US"
+      },
+      {
+        "prompt": "哪个词的末尾和 box 一样，都有 /ks/ 音？",
+        "answer": "fox",
+        "choices": [
+          "fox",
+          "ant",
+          "goat"
+        ]
+      },
+      {
+        "prompt": "「six」的末尾该用哪个拼写？",
+        "answer": "x",
+        "choices": [
+          "x",
+          "y",
+          "b",
+          "e"
+        ]
+      }
+    ],
+    "trace": "x"
+  },
+  {
+    "id": "TR-125",
+    "title": "字母音实验室·Y",
+    "skill": "y /j/ · yes, yak",
+    "method": "letter_sounds",
+    "scene": "scene_17",
+    "requires": "TR-124",
+    "reuse": "TR-126",
+    "stages": [
+      {
+        "prompt": "听英语，找出共同的开头拼写。",
+        "order": [
+          "y"
+        ],
+        "choices": [
+          "y",
+          "z",
+          "c",
+          "f"
+        ],
+        "cues": [
+          "yes、yak 的开头音是 /j/。"
+        ],
+        "voice": [
+          "yes, yak"
+        ],
+        "lang": "en-US"
+      },
+      {
+        "prompt": "把小球的位置配到英文指令。",
+        "sockets": {
+          "在盒子里面": "in"
+        },
+        "choices": [
+          "in",
+          "on",
+          "under"
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "听 yes，开头的 /j/ 用哪个字母组合或字母表示？",
+        "answer": "y",
+        "choices": [
+          "y",
+          "z",
+          "c",
+          "f"
+        ],
+        "voice": "yes",
+        "lang": "en-US"
+      },
+      {
+        "prompt": "哪个词的开头和 yes 一样，都有 /j/ 音？",
+        "answer": "yak",
+        "choices": [
+          "yak",
+          "bat",
+          "hat"
+        ]
+      },
+      {
+        "prompt": "球在盒子里面。The ball is □ the box.",
+        "answer": "in",
+        "choices": [
+          "in",
+          "on",
+          "under"
+        ]
+      }
+    ],
+    "trace": "y"
+  },
+  {
+    "id": "TR-126",
+    "title": "字母音实验室·Z",
+    "skill": "z /z/ · zip, zoo",
+    "method": "letter_sounds",
+    "scene": "scene_04",
+    "requires": "TR-125",
+    "reuse": "TR-127",
+    "stages": [
+      {
+        "prompt": "听英语，找出共同的开头拼写。",
+        "order": [
+          "z"
+        ],
+        "choices": [
+          "z",
+          "a",
+          "d",
+          "g"
+        ],
+        "cues": [
+          "zip、zoo 的开头音是 /z/。"
+        ],
+        "voice": [
+          "zip, zoo"
+        ],
+        "lang": "en-US"
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "听 zip，开头的 /z/ 用哪个字母组合或字母表示？",
+        "answer": "z",
+        "choices": [
+          "z",
+          "a",
+          "d",
+          "g"
+        ],
+        "voice": "zip",
+        "lang": "en-US"
+      },
+      {
+        "prompt": "哪个词的开头和 zip 一样，都有 /z/ 音？",
+        "answer": "zoo",
+        "choices": [
+          "zoo",
+          "cat",
+          "ink"
+        ]
+      },
+      {
+        "prompt": "「zebra」的开头该用哪个拼写？",
+        "answer": "z",
+        "choices": [
+          "z",
+          "a",
+          "d",
+          "g"
+        ]
+      }
+    ],
+    "trace": "z"
+  },
+  {
+    "id": "TR-127",
+    "title": "星舰寻物·C",
+    "skill": "c /k/ · cat, cup / under",
+    "method": "letter_sounds",
+    "scene": "scene_09",
+    "requires": "TR-126",
+    "reuse": "TR-128",
+    "stages": [
+      {
+        "prompt": "听英语，找出共同的开头拼写。",
+        "order": [
+          "c"
+        ],
+        "choices": [
+          "c",
+          "d",
+          "g",
+          "j"
+        ],
+        "cues": [
+          "cat、cup 的开头音是 /k/。"
+        ],
+        "voice": [
+          "cat, cup"
+        ],
+        "lang": "en-US"
+      },
+      {
+        "prompt": "把小球的位置配到英文指令。",
+        "sockets": {
+          "在盒子下面": "under"
+        },
+        "choices": [
+          "in",
+          "on",
+          "under"
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "听 cat，开头的 /k/ 用哪个字母组合或字母表示？",
+        "answer": "c",
+        "choices": [
+          "c",
+          "d",
+          "g",
+          "j"
+        ],
+        "voice": "cat",
+        "lang": "en-US"
+      },
+      {
+        "prompt": "哪个词的开头和 cat 一样，都有 /k/ 音？",
+        "answer": "cup",
+        "choices": [
+          "cup",
+          "fan",
+          "leg"
+        ]
+      },
+      {
+        "prompt": "球在盒子下面。The ball is □ the box.",
+        "answer": "under",
+        "choices": [
+          "under",
+          "in",
+          "on"
+        ]
+      }
+    ],
+    "trace": "c"
+  },
+  {
+    "id": "TR-128",
+    "title": "星舰寻物·H",
+    "skill": "h /h/ · hat, hen / in",
+    "method": "letter_sounds",
+    "scene": "scene_14",
+    "requires": "TR-127",
+    "reuse": "TR-129",
+    "stages": [
+      {
+        "prompt": "听英语，找出共同的开头拼写。",
+        "order": [
+          "h"
+        ],
+        "choices": [
+          "h",
+          "i",
+          "l",
+          "o"
+        ],
+        "cues": [
+          "hat、hen 的开头音是 /h/。"
+        ],
+        "voice": [
+          "hat, hen"
+        ],
+        "lang": "en-US"
+      },
+      {
+        "prompt": "把小球的位置配到英文指令。",
+        "sockets": {
+          "在盒子里面": "in"
+        },
+        "choices": [
+          "in",
+          "on",
+          "under"
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "听 hat，开头的 /h/ 用哪个字母组合或字母表示？",
+        "answer": "h",
+        "choices": [
+          "h",
+          "i",
+          "l",
+          "o"
+        ],
+        "voice": "hat",
+        "lang": "en-US"
+      },
+      {
+        "prompt": "哪个词的开头和 hat 一样，都有 /h/ 音？",
+        "answer": "hen",
+        "choices": [
+          "hen",
+          "kite",
+          "queen"
+        ]
+      },
+      {
+        "prompt": "球在盒子里面。The ball is □ the box.",
+        "answer": "in",
+        "choices": [
+          "in",
+          "on",
+          "under"
+        ]
+      }
+    ],
+    "trace": "h"
+  },
+  {
+    "id": "TR-129",
+    "title": "星舰寻物·M",
+    "skill": "m /m/ · moon, map / on",
+    "method": "letter_sounds",
+    "scene": "scene_10",
+    "requires": "TR-128",
+    "reuse": "TR-130",
+    "stages": [
+      {
+        "prompt": "听英语，找出共同的开头拼写。",
+        "order": [
+          "m"
+        ],
+        "choices": [
+          "m",
+          "n",
+          "q",
+          "t"
+        ],
+        "cues": [
+          "moon、map 的开头音是 /m/。"
+        ],
+        "voice": [
+          "moon, map"
+        ],
+        "lang": "en-US"
+      },
+      {
+        "prompt": "把小球的位置配到英文指令。",
+        "sockets": {
+          "在盒子上面": "on"
+        },
+        "choices": [
+          "in",
+          "on",
+          "under"
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "听 moon，开头的 /m/ 用哪个字母组合或字母表示？",
+        "answer": "m",
+        "choices": [
+          "m",
+          "n",
+          "q",
+          "t"
+        ],
+        "voice": "moon",
+        "lang": "en-US"
+      },
+      {
+        "prompt": "哪个词的开头和 moon 一样，都有 /m/ 音？",
+        "answer": "map",
+        "choices": [
+          "map",
+          "pen",
+          "van"
+        ]
+      },
+      {
+        "prompt": "球在盒子上面。The ball is □ the box.",
+        "answer": "on",
+        "choices": [
+          "on",
+          "in",
+          "under"
+        ]
+      }
+    ],
+    "trace": "m"
+  },
+  {
+    "id": "TR-130",
+    "title": "星舰寻物·R",
+    "skill": "r /ɹ/ · red, rug / under",
+    "method": "letter_sounds",
+    "scene": "scene_16",
+    "requires": "TR-129",
+    "reuse": "TR-131",
+    "stages": [
+      {
+        "prompt": "听英语，找出共同的开头拼写。",
+        "order": [
+          "r"
+        ],
+        "choices": [
+          "r",
+          "s",
+          "v",
+          "y"
+        ],
+        "cues": [
+          "red、rug 的开头音是 /ɹ/。"
+        ],
+        "voice": [
+          "red, rug"
+        ],
+        "lang": "en-US"
+      },
+      {
+        "prompt": "把小球的位置配到英文指令。",
+        "sockets": {
+          "在盒子下面": "under"
+        },
+        "choices": [
+          "in",
+          "on",
+          "under"
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "听 red，开头的 /ɹ/ 用哪个字母组合或字母表示？",
+        "answer": "r",
+        "choices": [
+          "r",
+          "s",
+          "v",
+          "y"
+        ],
+        "voice": "red",
+        "lang": "en-US"
+      },
+      {
+        "prompt": "哪个词的开头和 red 一样，都有 /ɹ/ 音？",
+        "answer": "rug",
+        "choices": [
+          "rug",
+          "up",
+          "ant"
+        ]
+      },
+      {
+        "prompt": "球在盒子下面。The ball is □ the box.",
+        "answer": "under",
+        "choices": [
+          "under",
+          "in",
+          "on"
+        ]
+      }
+    ],
+    "trace": "r"
+  },
+  {
+    "id": "TR-131",
+    "title": "星舰寻物·W",
+    "skill": "w /w/ · web, wet / in",
+    "method": "letter_sounds",
+    "scene": "scene_01",
+    "requires": "TR-130",
+    "reuse": "TR-132",
+    "stages": [
+      {
+        "prompt": "听英语，找出共同的开头拼写。",
+        "order": [
+          "w"
+        ],
+        "choices": [
+          "w",
+          "x",
+          "a",
+          "d"
+        ],
+        "cues": [
+          "web、wet 的开头音是 /w/。"
+        ],
+        "voice": [
+          "web, wet"
+        ],
+        "lang": "en-US"
+      },
+      {
+        "prompt": "把小球的位置配到英文指令。",
+        "sockets": {
+          "在盒子里面": "in"
+        },
+        "choices": [
+          "in",
+          "on",
+          "under"
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "听 web，开头的 /w/ 用哪个字母组合或字母表示？",
+        "answer": "w",
+        "choices": [
+          "w",
+          "x",
+          "a",
+          "d"
+        ],
+        "voice": "web",
+        "lang": "en-US"
+      },
+      {
+        "prompt": "哪个词的开头和 web 一样，都有 /w/ 音？",
+        "answer": "wet",
+        "choices": [
+          "wet",
+          "zip",
+          "fan"
+        ]
+      },
+      {
+        "prompt": "球在盒子里面。The ball is □ the box.",
+        "answer": "in",
+        "choices": [
+          "in",
+          "on",
+          "under"
+        ]
+      }
+    ],
+    "trace": "w"
+  },
+  {
+    "id": "TR-132",
+    "title": "星舰寻物·B",
+    "skill": "b /b/ · bat, bed / on",
+    "method": "letter_sounds",
+    "scene": "scene_16",
+    "requires": "TR-131",
+    "reuse": "TR-133",
+    "stages": [
+      {
+        "prompt": "听英语，找出共同的开头拼写。",
+        "order": [
+          "b"
+        ],
+        "choices": [
+          "b",
+          "c",
+          "f",
+          "i"
+        ],
+        "cues": [
+          "bat、bed 的开头音是 /b/。"
+        ],
+        "voice": [
+          "bat, bed"
+        ],
+        "lang": "en-US"
+      },
+      {
+        "prompt": "把小球的位置配到英文指令。",
+        "sockets": {
+          "在盒子上面": "on"
+        },
+        "choices": [
+          "in",
+          "on",
+          "under"
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "听 bat，开头的 /b/ 用哪个字母组合或字母表示？",
+        "answer": "b",
+        "choices": [
+          "b",
+          "c",
+          "f",
+          "i"
+        ],
+        "voice": "bat",
+        "lang": "en-US"
+      },
+      {
+        "prompt": "哪个词的开头和 bat 一样，都有 /b/ 音？",
+        "answer": "bed",
+        "choices": [
+          "bed",
+          "egg",
+          "kite"
+        ]
+      },
+      {
+        "prompt": "球在盒子上面。The ball is □ the box.",
+        "answer": "on",
+        "choices": [
+          "on",
+          "in",
+          "under"
+        ]
+      }
+    ],
+    "trace": "b"
+  },
+  {
+    "id": "TR-133",
+    "title": "星舰寻物·G",
+    "skill": "g /ɡ/ · goat, gum / under",
+    "method": "letter_sounds",
+    "scene": "scene_06",
+    "requires": "TR-132",
+    "reuse": "TR-134",
+    "stages": [
+      {
+        "prompt": "听英语，找出共同的开头拼写。",
+        "order": [
+          "g"
+        ],
+        "choices": [
+          "g",
+          "h",
+          "k",
+          "n"
+        ],
+        "cues": [
+          "goat、gum 的开头音是 /ɡ/。"
+        ],
+        "voice": [
+          "goat, gum"
+        ],
+        "lang": "en-US"
+      },
+      {
+        "prompt": "把小球的位置配到英文指令。",
+        "sockets": {
+          "在盒子下面": "under"
+        },
+        "choices": [
+          "in",
+          "on",
+          "under"
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "听 goat，开头的 /ɡ/ 用哪个字母组合或字母表示？",
+        "answer": "g",
+        "choices": [
+          "g",
+          "h",
+          "k",
+          "n"
+        ],
+        "voice": "goat",
+        "lang": "en-US"
+      },
+      {
+        "prompt": "哪个词的开头和 goat 一样，都有 /ɡ/ 音？",
+        "answer": "gum",
+        "choices": [
+          "gum",
+          "jam",
+          "pen"
+        ]
+      },
+      {
+        "prompt": "球在盒子下面。The ball is □ the box.",
+        "answer": "under",
+        "choices": [
+          "under",
+          "in",
+          "on"
+        ]
+      }
+    ],
+    "trace": "g"
+  },
+  {
+    "id": "TR-134",
+    "title": "星舰寻物·L",
+    "skill": "l /l/ · leg, lid / in",
+    "method": "letter_sounds",
+    "scene": "scene_11",
+    "requires": "TR-133",
+    "reuse": "TR-135",
+    "stages": [
+      {
+        "prompt": "听英语，找出共同的开头拼写。",
+        "order": [
+          "l"
+        ],
+        "choices": [
+          "l",
+          "m",
+          "p",
+          "s"
+        ],
+        "cues": [
+          "leg、lid 的开头音是 /l/。"
+        ],
+        "voice": [
+          "leg, lid"
+        ],
+        "lang": "en-US"
+      },
+      {
+        "prompt": "把小球的位置配到英文指令。",
+        "sockets": {
+          "在盒子里面": "in"
+        },
+        "choices": [
+          "in",
+          "on",
+          "under"
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "听 leg，开头的 /l/ 用哪个字母组合或字母表示？",
+        "answer": "l",
+        "choices": [
+          "l",
+          "m",
+          "p",
+          "s"
+        ],
+        "voice": "leg",
+        "lang": "en-US"
+      },
+      {
+        "prompt": "哪个词的开头和 leg 一样，都有 /l/ 音？",
+        "answer": "lid",
+        "choices": [
+          "lid",
+          "ox",
+          "up"
+        ]
+      },
+      {
+        "prompt": "球在盒子里面。The ball is □ the box.",
+        "answer": "in",
+        "choices": [
+          "in",
+          "on",
+          "under"
+        ]
+      }
+    ],
+    "trace": "l"
+  },
+  {
+    "id": "TR-135",
+    "title": "星舰寻物·QU",
+    "skill": "qu /kw/ · queen, quilt / on",
+    "method": "letter_sounds",
+    "scene": "scene_17",
+    "requires": "TR-134",
+    "reuse": "TR-136",
+    "stages": [
+      {
+        "prompt": "听英语，找出共同的开头拼写。",
+        "order": [
+          "qu"
+        ],
+        "choices": [
+          "qu",
+          "r",
+          "u",
+          "x"
+        ],
+        "cues": [
+          "queen、quilt 的开头音是 /kw/。"
+        ],
+        "voice": [
+          "queen, quilt"
+        ],
+        "lang": "en-US"
+      },
+      {
+        "prompt": "把小球的位置配到英文指令。",
+        "sockets": {
+          "在盒子上面": "on"
+        },
+        "choices": [
+          "in",
+          "on",
+          "under"
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "听 queen，开头的 /kw/ 用哪个字母组合或字母表示？",
+        "answer": "qu",
+        "choices": [
+          "qu",
+          "r",
+          "u",
+          "x"
+        ],
+        "voice": "queen",
+        "lang": "en-US"
+      },
+      {
+        "prompt": "哪个词的开头和 queen 一样，都有 /kw/ 音？",
+        "answer": "quilt",
+        "choices": [
+          "quilt",
+          "top",
+          "zip"
+        ]
+      },
+      {
+        "prompt": "球在盒子上面。The ball is □ the box.",
+        "answer": "on",
+        "choices": [
+          "on",
+          "in",
+          "under"
+        ]
+      }
+    ],
+    "trace": "q"
+  },
+  {
+    "id": "TR-136",
+    "title": "星舰寻物·V",
+    "skill": "v /v/ · van, vet / under",
+    "method": "letter_sounds",
+    "scene": "scene_04",
+    "requires": "TR-135",
+    "reuse": "TR-137",
+    "stages": [
+      {
+        "prompt": "听英语，找出共同的开头拼写。",
+        "order": [
+          "v"
+        ],
+        "choices": [
+          "v",
+          "w",
+          "z",
+          "c"
+        ],
+        "cues": [
+          "van、vet 的开头音是 /v/。"
+        ],
+        "voice": [
+          "van, vet"
+        ],
+        "lang": "en-US"
+      },
+      {
+        "prompt": "把小球的位置配到英文指令。",
+        "sockets": {
+          "在盒子下面": "under"
+        },
+        "choices": [
+          "in",
+          "on",
+          "under"
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "听 van，开头的 /v/ 用哪个字母组合或字母表示？",
+        "answer": "v",
+        "choices": [
+          "v",
+          "w",
+          "z",
+          "c"
+        ],
+        "voice": "van",
+        "lang": "en-US"
+      },
+      {
+        "prompt": "哪个词的开头和 van 一样，都有 /v/ 音？",
+        "answer": "vet",
+        "choices": [
+          "vet",
+          "yes",
+          "egg"
+        ]
+      },
+      {
+        "prompt": "球在盒子下面。The ball is □ the box.",
+        "answer": "under",
+        "choices": [
+          "under",
+          "in",
+          "on"
+        ]
+      }
+    ],
+    "trace": "v"
+  },
+  {
+    "id": "TR-137",
+    "title": "星舰寻物·A",
+    "skill": "a /æ/ · ant, apple / in",
+    "method": "letter_sounds",
+    "scene": "scene_09",
+    "requires": "TR-136",
+    "reuse": "TR-138",
+    "stages": [
+      {
+        "prompt": "听英语，找出共同的开头拼写。",
+        "order": [
+          "a"
+        ],
+        "choices": [
+          "a",
+          "b",
+          "e",
+          "h"
+        ],
+        "cues": [
+          "ant、apple 的开头音是 /æ/。"
+        ],
+        "voice": [
+          "ant, apple"
+        ],
+        "lang": "en-US"
+      },
+      {
+        "prompt": "把小球的位置配到英文指令。",
+        "sockets": {
+          "在盒子里面": "in"
+        },
+        "choices": [
+          "in",
+          "on",
+          "under"
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "听 ant，开头的 /æ/ 用哪个字母组合或字母表示？",
+        "answer": "a",
+        "choices": [
+          "a",
+          "b",
+          "e",
+          "h"
+        ],
+        "voice": "ant",
+        "lang": "en-US"
+      },
+      {
+        "prompt": "哪个词的开头和 ant 一样，都有 /æ/ 音？",
+        "answer": "apple",
+        "choices": [
+          "apple",
+          "dog",
+          "jam"
+        ]
+      },
+      {
+        "prompt": "球在盒子里面。The ball is □ the box.",
+        "answer": "in",
+        "choices": [
+          "in",
+          "on",
+          "under"
+        ]
+      }
+    ],
+    "trace": "a"
+  },
+  {
+    "id": "TR-138",
+    "title": "星舰寻物·F",
+    "skill": "f /f/ · fan, fox / on",
+    "method": "letter_sounds",
+    "scene": "scene_14",
+    "requires": "TR-137",
+    "reuse": "TR-139",
+    "stages": [
+      {
+        "prompt": "听英语，找出共同的开头拼写。",
+        "order": [
+          "f"
+        ],
+        "choices": [
+          "f",
+          "g",
+          "j",
+          "m"
+        ],
+        "cues": [
+          "fan、fox 的开头音是 /f/。"
+        ],
+        "voice": [
+          "fan, fox"
+        ],
+        "lang": "en-US"
+      },
+      {
+        "prompt": "把小球的位置配到英文指令。",
+        "sockets": {
+          "在盒子上面": "on"
+        },
+        "choices": [
+          "in",
+          "on",
+          "under"
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "听 fan，开头的 /f/ 用哪个字母组合或字母表示？",
+        "answer": "f",
+        "choices": [
+          "f",
+          "g",
+          "j",
+          "m"
+        ],
+        "voice": "fan",
+        "lang": "en-US"
+      },
+      {
+        "prompt": "哪个词的开头和 fan 一样，都有 /f/ 音？",
+        "answer": "fox",
+        "choices": [
+          "fox",
+          "ink",
+          "ox"
+        ]
+      },
+      {
+        "prompt": "球在盒子上面。The ball is □ the box.",
+        "answer": "on",
+        "choices": [
+          "on",
+          "in",
+          "under"
+        ]
+      }
+    ],
+    "trace": "f"
+  },
+  {
+    "id": "TR-139",
+    "title": "星舰寻物·K",
+    "skill": "k /k/ · kite, kid / under",
+    "method": "letter_sounds",
+    "scene": "scene_10",
+    "requires": "TR-138",
+    "reuse": "TR-140",
+    "stages": [
+      {
+        "prompt": "听英语，找出共同的开头拼写。",
+        "order": [
+          "k"
+        ],
+        "choices": [
+          "k",
+          "l",
+          "o",
+          "r"
+        ],
+        "cues": [
+          "kite、kid 的开头音是 /k/。"
+        ],
+        "voice": [
+          "kite, kid"
+        ],
+        "lang": "en-US"
+      },
+      {
+        "prompt": "把小球的位置配到英文指令。",
+        "sockets": {
+          "在盒子下面": "under"
+        },
+        "choices": [
+          "in",
+          "on",
+          "under"
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "听 kite，开头的 /k/ 用哪个字母组合或字母表示？",
+        "answer": "k",
+        "choices": [
+          "k",
+          "l",
+          "o",
+          "r"
+        ],
+        "voice": "kite",
+        "lang": "en-US"
+      },
+      {
+        "prompt": "哪个词的开头和 kite 一样，都有 /k/ 音？",
+        "answer": "kid",
+        "choices": [
+          "kid",
+          "net",
+          "top"
+        ]
+      },
+      {
+        "prompt": "球在盒子下面。The ball is □ the box.",
+        "answer": "under",
+        "choices": [
+          "under",
+          "in",
+          "on"
+        ]
+      }
+    ],
+    "trace": "k"
+  },
+  {
+    "id": "TR-140",
+    "title": "星舰寻物·P",
+    "skill": "p /p/ · pen, pig / in",
+    "method": "letter_sounds",
+    "scene": "scene_16",
+    "requires": "TR-139",
+    "reuse": "TR-141",
+    "stages": [
+      {
+        "prompt": "听英语，找出共同的开头拼写。",
+        "order": [
+          "p"
+        ],
+        "choices": [
+          "p",
+          "q",
+          "t",
+          "w"
+        ],
+        "cues": [
+          "pen、pig 的开头音是 /p/。"
+        ],
+        "voice": [
+          "pen, pig"
+        ],
+        "lang": "en-US"
+      },
+      {
+        "prompt": "把小球的位置配到英文指令。",
+        "sockets": {
+          "在盒子里面": "in"
+        },
+        "choices": [
+          "in",
+          "on",
+          "under"
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "听 pen，开头的 /p/ 用哪个字母组合或字母表示？",
+        "answer": "p",
+        "choices": [
+          "p",
+          "q",
+          "t",
+          "w"
+        ],
+        "voice": "pen",
+        "lang": "en-US"
+      },
+      {
+        "prompt": "哪个词的开头和 pen 一样，都有 /p/ 音？",
+        "answer": "pig",
+        "choices": [
+          "pig",
+          "sun",
+          "yes"
+        ]
+      },
+      {
+        "prompt": "球在盒子里面。The ball is □ the box.",
+        "answer": "in",
+        "choices": [
+          "in",
+          "on",
+          "under"
+        ]
+      }
+    ],
+    "trace": "p"
+  }
+]
