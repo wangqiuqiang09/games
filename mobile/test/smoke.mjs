@@ -162,10 +162,17 @@ try {
     const wrong = page
       .locator('[data-action="answer"]:not([data-value="山"])')
       .first();
+    const shield = page.locator('.enemy-meter');
+    assert.equal(await shield.locator('.lit').count(), 3);
     await wrong.tap();
+    assert.equal(await shield.locator('.lit').count(), 3);
     await tap('review');
     await tap('begin');
-    for (let i = 0; i < 3; i++) await tap('answer', '山');
+    for (const remaining of [2, 1, 0]) {
+      await tap('answer', '山');
+      await shield.getByText(`敌盾 ${remaining}/3`, { exact: true }).waitFor();
+      assert.equal(await shield.locator('.lit').count(), remaining);
+    }
     await tap('finish');
     await page.getByText('A 级 · 格挡 1 次').waitFor();
     await tap('map');

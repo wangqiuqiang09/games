@@ -1,4 +1,4 @@
-// The battle plays on one lane. Depth, camera, shields and projectiles share
+// The battle plays on one lane. Depth, camera and projectiles share
 // world coordinates. The illustrated actors pivot at the soles of their feet.
 import * as T from '../vendor/three-r180.js';
 import { battleForm, poseImage } from './themes.js';
@@ -289,24 +289,6 @@ export function createArena(host, config) {
     enemyPoses.ready,
     '#ff9b97',
   );
-  const shields = Array.from({ length: rounds }, (_, i) => {
-    const o = group(enemy.root, -0.94 + 0.045 * i, 0.76 + i / Math.max(1, rounds - 1), 0.35);
-    o.rotation.y = -0.4;
-    mesh(
-      o,
-      new T.CylinderGeometry(0.25, 0.25, 0.09, 6),
-      simple('#a9558c', { transparent: true, opacity: 0.74 }),
-    ).rotation.x = Math.PI / 2;
-    mesh(
-      o,
-      new T.TorusGeometry(0.24, 0.023, 5, 6),
-      simple('#ffd4f1'),
-      0,
-      0,
-      0.055,
-    );
-    return o;
-  });
   const barrier = group(hero.root, 0.27, 1.15, 0.1);
   mesh(barrier, new T.SphereGeometry(1.38, 24, 16), glow('#5acaff', 0.21));
   mesh(
@@ -408,10 +390,9 @@ export function createArena(host, config) {
     won = false,
     isRed = false;
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let framingArea;
   function resize() {
-    const box = host.parentElement
-      ?.querySelector('.arena, .stage-art')
-      ?.getBoundingClientRect();
+    const box = framingArea?.getBoundingClientRect();
     if (!box) return;
     const screen = host.getBoundingClientRect();
     const w = box.width,
@@ -508,10 +489,6 @@ export function createArena(host, config) {
     timer.material.color.set(
       isRed && Math.sin(time * 11) > -0.2 ? '#ff4b54' : '#65efff',
     );
-    shields.forEach((s, i) => {
-      s.visible = i < rounds - charge + (casting && !ult && p < 0.54 ? 1 : 0);
-      s.rotation.y = -0.4 + Math.sin(time * 1.7 + i) * 0.16;
-    });
     barrier.visible = blocking && p > 0.25;
     barrier.rotation.y = time * 1.4;
     projectile.visible = blocking;
@@ -616,8 +593,9 @@ export function createArena(host, config) {
   function observeStage() {
     observer.disconnect();
     observer.observe(host);
-    const area = host.parentElement?.querySelector('.arena, .stage-art');
-    if (area) observer.observe(area);
+    // Frame the actors inside the same space reserved for the lightweight duel.
+    framingArea = host.parentElement?.querySelector('.duel, .stage-art');
+    if (framingArea) observer.observe(framingArea);
     resize();
   }
   observeStage();
