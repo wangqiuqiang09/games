@@ -6,7 +6,7 @@ export function battleRounds(level, task, tier) {
   let words = [];
   let options = level.scene_objects.filter((o) => o.label).map(face);
   let pictures = [];
-  if (level.subject === 'math' && task.kind !== 'shape') {
+  if (level.subject === 'math' && !['shape', 'practice'].includes(task.kind)) {
     let answers;
     switch (task.kind) {
       case 'count':
@@ -39,18 +39,19 @@ export function battleRounds(level, task, tier) {
     words = Array(level.battle_lesson.length).fill(face(task.target).word);
   }
   return level.battle_lesson.map(
-    ({ prompt, answer: authored, distractors }, i) => {
+    ({ prompt, answer: authored, distractors, choices, picture }, i) => {
       const word = authored ?? words[i];
-      const answer = options.find((o) => o.word === word);
+      const cards = choices ? choices.map((word) => options.find((o) => o.word === word) ?? { word }) : options;
+      const answer = cards.find((o) => o.word === word);
       if (!answer)
         throw new Error(`${level.level_id} 第 ${i + 1} 击缺少选项 ${word}`);
-      const pool = options.filter(
+      const pool = cards.filter(
         (o) => o !== answer && (!distractors || distractors.includes(o.word)),
       );
       const others = shuffled(pool).slice(0, choiceLimit[tier] - 1);
       return {
         prompt,
-        picture: pictures[i] || '',
+        picture: picture ?? pictures[i] ?? '',
         answer: answer.word,
         options: shuffled([answer, ...others]),
       };

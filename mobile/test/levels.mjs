@@ -1,0 +1,58 @@
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { startSession } from '../../game/src/session.js';
+import { battleRounds } from '../../game/src/battle.js';
+
+// Drive only public touch controls. Compute the test inputs from the shipped curriculum.
+export async function verifyLevels(page, button, tap, subjectId) {
+  const data = JSON.parse(await readFile(new URL('../dist/assets/levels.json', import.meta.url)));
+  const subject = Object.values(data.subjects).find((s) => s.subject_id === subjectId);
+  await tap('track', subjectId);
+  await page.clock.install();
+  for (const level of subject.levels) {
+    try {
+      await tap('chap', level.chapter);
+      await tap('select', level.level_id);
+      await tap('play', level.level_id);
+      await tap('begin');
+      if (await button('support').count()) await tap('support');
+      const { task } = startSession(level, data.battle);
+      const drop = async (word, slot) => { await tap('object', word); await tap('drop', slot); };
+      switch (task.kind) {
+        case 'practice':
+          for (const stage of task.stages) {
+            if (stage.order) for (const word of stage.order) await tap('object', word);
+            else for (const [slot, word] of Object.entries(stage.sockets)) await drop(word, slot);
+          }
+          break;
+        case 'memory':
+          for (const pair of new Set(task.objects.map((card) => card.pair))) {
+            await tap('object', `${pair}_icon`); await tap('object', `${pair}_word`);
+          }
+          break;
+        case 'place': await drop(task.target.id, 'goal'); break;
+        case 'pick': await tap('object', task.target.id); break;
+        case 'shape': for (const o of task.objects) await drop(o.id, o.shape); break;
+        case 'sequence': for (const label of task.targets) await drop(task.objects.find((o) => o.label === label).id, 'goal'); break;
+        case 'load': case 'count':
+          for (const o of task.objects.slice(0, task.goal)) await tap('object', o.id);
+          if (task.kind === 'load') await tap('check');
+          break;
+        default: assert.fail(task.kind);
+      }
+      for (const round of battleRounds(level, task, 'A')) {
+        await tap('answer', round.answer);
+        await page.clock.fastForward(data.battle.attack_ms + 50);
+      }
+      await tap('finish');
+      await page.clock.fastForward(data.battle.finish_ms + 50);
+      await page.getByText('S 级 · 格挡 0 次').waitFor();
+      await tap('map');
+    } catch (cause) { throw new Error(`触屏关卡 ${level.level_id}`, { cause }); }
+  }
+  await page.reload();
+  await button('menu').waitFor();
+  const records = await page.evaluate(() => JSON.parse(localStorage.getItem('bay-guardian.v1')).records);
+  for (const level of subject.levels) assert.ok(records[level.level_id]?.cleared, level.level_id);
+  console.log(`${subjectId} 的 ${subject.levels.length} 关均由离线包触屏通关并重载存档`);
+}

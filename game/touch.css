@@ -807,3 +807,7 @@ dialog button,
   background: radial-gradient(ellipse, #546176 25%, #384557 67%, #243449 69%);
   box-shadow: 0 6px 0 #293749;
 }
+.practice-board .instructions b { white-space: nowrap; }
+.practice-board.beat .choice { animation: beat-pulse 1s ease-in-out infinite; }
+@keyframes beat-pulse { 50% { box-shadow: 0 0 0 4px #ffd46a; } }
+@media (prefers-reduced-motion: reduce) { .practice-board.beat .choice { animation: none; } }

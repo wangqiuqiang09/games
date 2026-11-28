@@ -9,8 +9,9 @@ const data = JSON.parse(
   await readFile(new URL('../game/assets/levels.json', import.meta.url)),
 );
 const subjects = Object.values(data.subjects);
+const released = { chinese: 20, math: 5, english: 5, pinyin: 5 };
 const answers = {
-  chinese: ['山', '火', '飞', '光', '大/小/山'],
+  chinese: ['山', '火', '飞', '光', '大/小/大'],
   math: ['3', '4', '5/5/4', '圆形/方形/三角形', '3/2/5'],
   english: ['Hello', 'Bird', 'Blue', 'Sun', 'Apple/Bird/Sun'],
   pinyin: ['a', 'o', 'e', 'a/o/e', 'a/o/e'],
@@ -19,12 +20,12 @@ for (const { subject_id, levels } of subjects) {
   test(`${subject_id} 的开放范围、三档难度和三击答案`, () => {
     assert.equal(levels.length, 20);
     const open = levels.filter(playable);
-    assert.deepEqual(open, levels.slice(0, 5));
+    assert.deepEqual(open, levels.slice(0, released[subject_id]));
     for (const [i, l] of open.entries())
       for (const tier of ['S', 'A', 'B']) {
         const s = startSession(l, data.battle, tier);
         const rounds = battleRounds(l, s.task, tier);
-        const expected = answers[subject_id][i].split('/');
+        const expected = answers[subject_id][i]?.split('/') ?? l.battle_lesson.map((r) => r.answer);
         assert.deepEqual(
           rounds.map((r) => r.answer),
           expected.length === 1 ? Array(3).fill(expected[0]) : expected,
@@ -49,7 +50,7 @@ for (const { subject_id, levels } of subjects) {
 import { respond, nextHintDelay } from '../game/src/session.js';
 import { enterLevel, learned, recordResult } from '../game/src/progress.js';
 
-test('20 关从真实练习进入战斗、复习再结算，旧最佳记录永久保留', () => {
+test('所有开放关从真实练习进入战斗、复习再结算，旧最佳记录永久保留', () => {
   for (const { levels } of subjects)
     for (const level of levels.filter(playable)) {
       const records = { [level.level_id]: { best: 'transfer', cleared: true } };
@@ -58,7 +59,14 @@ test('20 关从真实练习进入战斗、复习再结算，旧最佳记录永�
       const t = s.task;
       act('begin');
       assert.ok(nextHintDelay(s) > 0);
+      if (s.coopMode === 'family') act('support');
       switch (t.kind) {
+        case 'practice':
+          for (const stage of t.stages) {
+            if (stage.order) for (const word of stage.order) act('object', word);
+            else for (const [slot, word] of Object.entries(stage.sockets)) act('drop', slot, word);
+          }
+          break;
         case 'pick':
           act('object', t.target.id);
           break;

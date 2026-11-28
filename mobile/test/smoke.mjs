@@ -72,7 +72,12 @@ try {
       )
       .first();
   const tap = (action, value) => button(action, value).tap();
-  if (fixture) {
+  const course = process.argv.indexOf('--course');
+  if (course !== -1) {
+    const { verifyLevels } = await import('./levels.mjs');
+    await verifyLevels(page, button, tap, process.argv[course + 1]);
+    assert.deepEqual(errors, []);
+  } else if (fixture) {
     assert.equal(await page.title(), '星图 <出发>');
     await page.getByRole('button', { name: '航天员汉字' }).waitFor();
     await tap('menu');

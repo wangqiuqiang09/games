@@ -1,3 +1,4 @@
+import { practiceAction } from './practice.js';
 import { mission } from './tasks.js';
 import { battleRounds, strike } from './battle.js';
 
@@ -17,6 +18,7 @@ export function startSession(level, rules, tier = 'A') {
     open: [],
     counts: {},
     step: 0,
+    stageIndex: 0,
     shieldReady: false,
     coopMode: level.gameplay_mode.startsWith('coop_parent')
       ? 'family'
@@ -171,6 +173,22 @@ export function respond(s, name, value, objectId) {
   }
   if (s.phase !== 'act') return;
   if (name !== 'listen') s.message = '';
+  if (s.task.kind === 'practice' && ['object', 'drop', 'check', 'remove'].includes(name)) {
+    if (!familyReady(s)) return;
+    const feedback = practiceAction(s, name, value, objectId);
+    if (feedback === 'retry') return retry(s);
+    if (feedback === 'advance') success(s, false);
+    if (feedback === 'complete') {
+      if (s.stageIndex + 1 === s.task.stages.length) return success(s, true);
+      s.stageIndex++;
+      s.step = 0;
+      s.used.clear();
+      s.counts = {};
+      s.selected = null;
+      success(s, false);
+    }
+    return;
+  }
   switch (name) {
     case 'listen':
       s.highestHint = Math.max(1, s.highestHint);

@@ -1,3 +1,4 @@
+import { currentStage } from './practice.js';
 import { loadCatalog } from './catalog.js';
 import { playable, nextPlayable } from './course.js';
 import {
@@ -152,7 +153,10 @@ function listen() {
     speak(catalog.text(currentRound(s).prompt));
     return;
   }
-  if (s.phase === 'act') respond(s, 'listen');
+  if (s.phase === 'act') {
+    respond(s, 'listen');
+    if (s.task.kind === 'practice') return listenTaskCue();
+  }
   const term = spokenTarget(s.task);
   if (s.level.subject === 'english' && s.task.target) speak(term, 'en-US');
   else if (s.phase === 'teach' && s.task.target)
@@ -202,6 +206,7 @@ function finish() {
   recordResult(progress.records, s);
   const levels = catalog.subjects[s.level.subject].levels;
   selected = nextPlayable(levels, s.level) ?? s.level;
+  chapter = selected.chapter;
   persist();
   if (progress.sound) combatTone('win');
   speak(clearLine(catalog, s.level));
@@ -346,6 +351,7 @@ function action(name, value, objectId) {
     scheduleHint();
     return;
   }
+  const previousStep = s.step, previousStage = s.stageIndex;
   const previousPhase = s.phase;
   const previousCharge = s.battle?.charge;
   const previousBlocks = s.battle?.blocks;
@@ -369,6 +375,7 @@ function action(name, value, objectId) {
     return;
   }
   render();
+  if (s.phase === 'act' && s.task.kind === 'practice' && (previousStep !== s.step || previousStage !== s.stageIndex)) listenTaskCue();
   if (previousPhase !== s.phase) {
     if (s.phase === 'act') listenTaskCue();
     if (s.phase === 'teach') listen();
@@ -382,6 +389,12 @@ function action(name, value, objectId) {
 }
 function listenTaskCue() {
   const s = session;
+  if (s.task.kind === 'practice') {
+    const stage = currentStage(s);
+    if (stage.voice?.[s.step]) speak(stage.voice[s.step], stage.lang ?? 'zh-CN');
+    else speak(catalog.text(stage.cues?.[s.step] ?? stage.prompt));
+    return;
+  }
   if (s.level.subject === 'english' && s.task.target)
     speak(spokenTarget(s.task), 'en-US');
   else speak(catalog.text(s.level.task_prompt));

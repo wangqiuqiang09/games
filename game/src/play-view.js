@@ -1,3 +1,4 @@
+import { practiceBoard } from './practice-board.js';
 import { nextPlayable } from './course.js';
 import {
   levelIntro,
@@ -39,6 +40,7 @@ function teachingExample(task) {
 }
 function board(s, catalog) {
   const { task: t } = s;
+  if (t.kind === 'practice') return practiceBoard(s, catalog);
   let slots = '',
     extra = '',
     prompt = '';

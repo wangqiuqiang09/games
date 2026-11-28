@@ -25,20 +25,20 @@
           "subject": "chinese",
           "chapter": 1,
           "scene_slot": "scene_01_blue",
-          "title": "山字唤醒灯塔",
+          "title": "金字塔苏醒",
           "rhythm_type": "daily_action",
           "prerequisite_skill": "日常看图识物",
-          "target_skill": "识记象形字「山」",
+          "target_skill": "山",
           "next_reuse_level": "T-005",
           "teach_mode": "pictograph",
           "tracing_policy": {
-            "mode": "outline_free",
+            "mode": "guided_stroke",
             "target_glyph": "山",
             "age_3_4_behavior": "free_outline_optional",
             "age_5_6_behavior": "guided_stroke_optional"
           },
           "gameplay_mode": "drag_match_and_light",
-          "task_prompt": "把写着「山」的能量石放到发光石碑上，点亮海湾灯塔！",
+          "task_prompt": "把「山」字石放回金字塔石碑，唤醒迪迦！",
           "scene_objects": [
             {
               "id": "stone_shan",
@@ -132,20 +132,20 @@
           "subject": "chinese",
           "chapter": 1,
           "scene_slot": "scene_16_sunset",
-          "title": "火山营地的小火苗",
+          "title": "哥尔赞的岩浆",
           "rhythm_type": "daily_action",
           "prerequisite_skill": "T-001 象形变字",
-          "target_skill": "识记象形字「火」",
+          "target_skill": "火",
           "next_reuse_level": "T-005",
           "teach_mode": "pictograph",
           "tracing_policy": {
-            "mode": "outline_free",
+            "mode": "guided_stroke",
             "target_glyph": "火",
             "age_3_4_behavior": "free_outline_optional",
             "age_5_6_behavior": "guided_stroke_optional"
           },
           "gameplay_mode": "drag_match_and_light",
-          "task_prompt": "找出「火」字能量块，点燃营地安全火盆！",
+          "task_prompt": "选出「火」字能量块，把岩浆引回火山口。",
           "scene_objects": [
             {
               "id": "blk_huo",
@@ -234,10 +234,10 @@
           "subject": "chinese",
           "chapter": 1,
           "scene_slot": "scene_06_rainbow",
-          "title": "送小鸟飞过桥",
+          "title": "胜利飞燕来帮忙",
           "rhythm_type": "daily_action",
           "prerequisite_skill": "T-002 象形识字",
-          "target_skill": "识记动词「飞」",
+          "target_skill": "飞",
           "next_reuse_level": "T-010",
           "teach_mode": "pictograph",
           "tracing_policy": {
@@ -247,7 +247,7 @@
             "age_5_6_behavior": "guided_stroke_optional"
           },
           "gameplay_mode": "coop_ai_action",
-          "task_prompt": "点选「飞」字按钮，和伙伴一起护送小飞鸟过彩虹桥！",
+          "task_prompt": "点亮「飞」字，让胜利飞燕号飞去救援。",
           "scene_objects": [
             {
               "id": "btn_fei",
@@ -331,20 +331,20 @@
           "subject": "chinese",
           "chapter": 1,
           "scene_slot": "scene_11_sunny",
-          "title": "给果树一束光",
+          "title": "闪耀的迪迦之光",
           "rhythm_type": "daily_action",
           "prerequisite_skill": "T-003 象形识字",
-          "target_skill": "识记高频字「光」",
+          "target_skill": "光",
           "next_reuse_level": "T-010",
           "teach_mode": "pictograph",
           "tracing_policy": {
-            "mode": "outline_free",
+            "mode": "guided_stroke",
             "target_glyph": "光",
             "age_3_4_behavior": "free_outline_optional",
             "age_5_6_behavior": "guided_stroke_optional"
           },
           "gameplay_mode": "drag_match_and_light",
-          "task_prompt": "把「光」字晶石装进温室顶灯，帮苹果树晒太阳！",
+          "task_prompt": "把「光」字晶石放到树旁，照亮果园。",
           "scene_objects": [
             {
               "id": "gem_guang",
@@ -433,47 +433,47 @@
           "subject": "chinese",
           "chapter": 1,
           "scene_slot": "scene_17_sky",
-          "title": "巨人和小不点",
+          "title": "巨人的脚步",
           "rhythm_type": "tokusatsu_climax",
           "prerequisite_skill": "T-001~T-004 识字",
-          "target_skill": "对比识记「大/小」并复习前4字",
+          "target_skill": "大/小",
           "next_reuse_level": "T-010",
           "teach_mode": "pictograph",
           "tracing_policy": {
-            "mode": "none",
-            "target_glyph": null,
+            "mode": "outline_free",
+            "target_glyph": "大",
             "age_3_4_behavior": "skip_use_physical_action",
             "age_5_6_behavior": "skip_use_physical_action"
           },
           "gameplay_mode": "boss_memory_match",
-          "task_prompt": "翻开 6 块能量石板，把「大/小/山/火」和对应图卡配对，击退分身怪兽！",
+          "task_prompt": "翻开图卡和字卡，配出巨人和小不点的脚印。",
           "scene_objects": [
             {
-              "id": "card_da",
+              "id": "card_0",
               "label": "大",
               "icon": "🐘"
             },
             {
-              "id": "card_xiao",
+              "id": "card_1",
               "label": "小",
               "icon": "🐜"
             },
             {
-              "id": "card_shan",
-              "label": "山",
-              "icon": "⛰️"
+              "id": "card_2",
+              "label": "太",
+              "icon": "🌞"
             },
             {
-              "id": "card_huo",
-              "label": "火",
-              "icon": "🔥"
+              "id": "card_3",
+              "label": "天",
+              "icon": "🌤️"
             }
           ],
           "allowed_actions": [
             "flip_match"
           ],
           "success_condition": {
-            "matched_pairs": 3,
+            "matched_pairs": 2,
             "trigger_effect": "mid_boss_clear"
           },
           "hint_ladder": {
@@ -529,20 +529,20 @@
           "subject": "chinese",
           "chapter": 1,
           "scene_slot": "scene_04_forge",
-          "title": "清泉流进花田",
+          "title": "海底的加库玛",
           "rhythm_type": "daily_action",
           "prerequisite_skill": "T-005 反义识字",
-          "target_skill": "识记象形字「水」",
+          "target_skill": "水",
           "next_reuse_level": "T-010",
           "teach_mode": "pictograph",
           "tracing_policy": {
-            "mode": "outline_free",
+            "mode": "guided_stroke",
             "target_glyph": "水",
             "age_3_4_behavior": "free_outline_optional",
             "age_5_6_behavior": "guided_stroke_optional"
           },
-          "gameplay_mode": "drag_match_and_light",
-          "task_prompt": "把「水」字阀门装回水渠，让清泉流进海湾花田！",
+          "gameplay_mode": "coop_ai_repair",
+          "task_prompt": "和伙伴把「水」字阀门装回堤坝，让海水退去。",
           "scene_objects": [
             {
               "id": "valve_shui",
@@ -631,10 +631,10 @@
           "subject": "chinese",
           "chapter": 1,
           "scene_slot": "scene_09_rain",
-          "title": "给小风车充电",
+          "title": "雷电云中的加佐特",
           "rhythm_type": "daily_action",
           "prerequisite_skill": "T-006 象形识字",
-          "target_skill": "识记自然字「电」",
+          "target_skill": "电",
           "next_reuse_level": "T-010",
           "teach_mode": "pictograph",
           "tracing_policy": {
@@ -644,7 +644,7 @@
             "age_5_6_behavior": "guided_stroke_optional"
           },
           "gameplay_mode": "rhythm_tap",
-          "task_prompt": "跟着气象站节奏点亮「电」字云朵，给风车充好电！",
+          "task_prompt": "跟着光环拍三下，每次都点「电」字云朵。",
           "scene_objects": [
             {
               "id": "cloud_dian",
@@ -668,11 +668,28 @@
             }
           ],
           "allowed_actions": [
+            "tap_listen",
             "tap_choice",
             "trace_optional"
           ],
           "success_condition": {
-            "selected_id": "cloud_dian",
+            "stages": [
+              {
+                "prompt": "跟着光环拍三下，每次都点「电」字云朵。",
+                "choices": [
+                  "电",
+                  "雨",
+                  "风",
+                  "云"
+                ],
+                "order": [
+                  "电",
+                  "电",
+                  "电"
+                ],
+                "motion": "beat"
+              }
+            ],
             "trigger_effect": "windmill_spin"
           },
           "hint_ladder": {
@@ -720,7 +737,7 @@
             "shuffled_layout": true,
             "start_without_hint": true
           },
-          "skill_slot": "ult_slot_02",
+          "skill_slot": "coop_slot_01",
           "vo_pack_id": "VO_T007"
         },
         {
@@ -728,10 +745,10 @@
           "subject": "chinese",
           "chapter": 1,
           "scene_slot": "scene_10_sunset",
-          "title": "斑马线上的小脚步",
+          "title": "守护城市的人们",
           "rhythm_type": "daily_action",
           "prerequisite_skill": "T-007 自然字",
-          "target_skill": "识记象形字「人」",
+          "target_skill": "人",
           "next_reuse_level": "T-009",
           "teach_mode": "pictograph",
           "tracing_policy": {
@@ -741,7 +758,7 @@
             "age_5_6_behavior": "guided_stroke_optional"
           },
           "gameplay_mode": "maze_path",
-          "task_prompt": "沿着标有「人」字的斑马线地砖，护送小朋友安全过马路！",
+          "task_prompt": "踩着「人」字脚印前进，走完三段路。",
           "scene_objects": [
             {
               "id": "tile_ren",
@@ -765,11 +782,28 @@
             }
           ],
           "allowed_actions": [
-            "tap_path_tile",
+            "tap_listen",
+            "tap_choice",
             "trace_optional"
           ],
           "success_condition": {
-            "path_steps_completed": 3,
+            "stages": [
+              {
+                "prompt": "踩着「人」字脚印前进，走完三段路。",
+                "choices": [
+                  "人",
+                  "入",
+                  "八",
+                  "大"
+                ],
+                "order": [
+                  "人",
+                  "人",
+                  "人"
+                ],
+                "motion": "path"
+              }
+            ],
             "trigger_effect": "crosswalk_safe"
           },
           "hint_ladder": {
@@ -825,20 +859,20 @@
           "subject": "chinese",
           "chapter": 1,
           "scene_slot": "scene_10_night",
-          "title": "大手牵小手",
+          "title": "牵手传递光能量",
           "rhythm_type": "daily_action",
           "prerequisite_skill": "T-008 人字",
-          "target_skill": "识记身体字「手」",
+          "target_skill": "手",
           "next_reuse_level": "T-010",
           "teach_mode": "pictograph",
           "tracing_policy": {
-            "mode": "outline_free",
+            "mode": "guided_stroke",
             "target_glyph": "手",
             "age_3_4_behavior": "free_outline_optional",
             "age_5_6_behavior": "guided_stroke_optional"
           },
           "gameplay_mode": "coop_parent_relay",
-          "task_prompt": "爸爸妈妈点亮左岸，小朋友选出「手」字拉起光之桥！",
+          "task_prompt": "大手先点亮光盾，小手再找出能牵伙伴的字。",
           "scene_objects": [
             {
               "id": "card_shou",
@@ -862,12 +896,26 @@
             }
           ],
           "allowed_actions": [
-            "parent_hold",
+            "tap_listen",
             "tap_choice",
+            "parent_hold",
             "trace_optional"
           ],
           "success_condition": {
-            "relay_completed": true,
+            "stages": [
+              {
+                "prompt": "大手先点亮光盾，小手再找出能牵伙伴的字。",
+                "choices": [
+                  "手",
+                  "足",
+                  "口",
+                  "目"
+                ],
+                "order": [
+                  "手"
+                ]
+              }
+            ],
             "trigger_effect": "parent_child_bridge"
           },
           "hint_ladder": {
@@ -923,20 +971,20 @@
           "subject": "chinese",
           "chapter": 1,
           "scene_slot": "scene_16_star",
-          "title": "金字塔亮起来了",
+          "title": "闪耀迪迦大决战",
           "rhythm_type": "tokusatsu_climax",
           "prerequisite_skill": "T-001~T-009 全部9字",
-          "target_skill": "综合应用山/火/光/水/人/手",
+          "target_skill": "综合:山火光大水",
           "next_reuse_level": "T-020",
           "teach_mode": "pictograph",
           "tracing_policy": {
-            "mode": "none",
-            "target_glyph": null,
+            "mode": "guided_stroke",
+            "target_glyph": "光",
             "age_3_4_behavior": "skip_use_physical_action",
             "age_5_6_behavior": "skip_use_physical_action"
           },
           "gameplay_mode": "boss_sandbox_repair",
-          "task_prompt": "把「山、火、水、光」摆回被破坏的海湾模型，蓄满能量释放必杀技！",
+          "task_prompt": "把山、火、水的能量送回对应地点。",
           "scene_objects": [
             {
               "id": "piece_shan",
@@ -964,11 +1012,40 @@
             }
           ],
           "allowed_actions": [
+            "tap_listen",
+            "tap_choice",
             "drag_to_slot",
-            "tap_ult"
+            "trace_optional"
           ],
           "success_condition": {
-            "repaired_slots": 4,
+            "stages": [
+              {
+                "prompt": "把山、火、水的能量送回对应地点。",
+                "choices": [
+                  "山",
+                  "火",
+                  "水",
+                  "光"
+                ],
+                "sockets": {
+                  "山峰": "山",
+                  "火口": "火",
+                  "水渠": "水"
+                }
+              },
+              {
+                "prompt": "大石门已打开！点亮能照明的字。",
+                "choices": [
+                  "光",
+                  "大",
+                  "山",
+                  "水"
+                ],
+                "order": [
+                  "光"
+                ]
+              }
+            ],
             "trigger_effect": "chapter1_boss_clear"
           },
           "hint_ladder": {
@@ -1343,7 +1420,7 @@
             "age_5_6_behavior": "guided_stroke_optional"
           },
           "gameplay_mode": "assemble_parts",
-          "task_prompt": "把两个「木」字能量块拼在一起，变出「林」字照亮蘑菇林！",
+          "task_prompt": "把两块「木」分别放进左右树坑，合成「林」。",
           "scene_objects": [
             {
               "id": "part_mu1",
@@ -1365,11 +1442,25 @@
             }
           ],
           "allowed_actions": [
-            "drag_combine",
+            "tap_listen",
+            "tap_choice",
+            "drag_to_slot",
             "trace_optional"
           ],
           "success_condition": {
-            "combined_result": "林",
+            "stages": [
+              {
+                "prompt": "把两块「木」分别放进左右树坑，合成「林」。",
+                "choices": [
+                  "木",
+                  "水"
+                ],
+                "sockets": {
+                  "左树坑": "木",
+                  "右树坑": "木"
+                }
+              }
+            ],
             "trigger_effect": "forest_bloom"
           },
           "hint_ladder": {
@@ -1733,7 +1824,7 @@
             "age_5_6_behavior": "guided_stroke_optional"
           },
           "gameplay_mode": "maze_path",
-          "task_prompt": "沿着标着「足」字的沙地脚印，带小骆驼找到清泉！",
+          "task_prompt": "踩着「足」字脚印前进，走完三段路。",
           "scene_objects": [
             {
               "id": "step_zu",
@@ -1757,11 +1848,28 @@
             }
           ],
           "allowed_actions": [
-            "tap_path_tile",
+            "tap_listen",
+            "tap_choice",
             "trace_optional"
           ],
           "success_condition": {
-            "path_steps_completed": 3,
+            "stages": [
+              {
+                "prompt": "踩着「足」字脚印前进，走完三段路。",
+                "choices": [
+                  "足",
+                  "手",
+                  "人",
+                  "口"
+                ],
+                "order": [
+                  "足",
+                  "足",
+                  "足"
+                ],
+                "motion": "path"
+              }
+            ],
             "trigger_effect": "oasis_found"
           },
           "hint_ladder": {
@@ -1830,7 +1938,7 @@
             "age_5_6_behavior": "guided_stroke_optional"
           },
           "gameplay_mode": "coop_parent_relay",
-          "task_prompt": "听语音指令，把「上」字灯装到桥顶、把「下」字灯装到桥底！",
+          "task_prompt": "大手点盾，小手把两盏灯送到桥顶和桥底。",
           "scene_objects": [
             {
               "id": "lamp_shang",
@@ -1846,13 +1954,26 @@
             }
           ],
           "allowed_actions": [
-            "parent_hold",
+            "tap_listen",
+            "tap_choice",
             "drag_to_slot",
+            "parent_hold",
             "trace_optional"
           ],
           "success_condition": {
-            "upper_slot": "lamp_shang",
-            "lower_slot": "lamp_xia",
+            "stages": [
+              {
+                "prompt": "大手点盾，小手把两盏灯送到桥顶和桥底。",
+                "choices": [
+                  "上",
+                  "下"
+                ],
+                "sockets": {
+                  "桥顶": "上",
+                  "桥底": "下"
+                }
+              }
+            ],
             "trigger_effect": "bridge_full_lit"
           },
           "hint_ladder": {
@@ -1921,7 +2042,7 @@
             "age_5_6_behavior": "skip_use_physical_action"
           },
           "gameplay_mode": "boss_assemble_shield",
-          "task_prompt": "按语音把「日、月、木、口、上」装入城市防御阵，合体释放必杀技！",
+          "task_prompt": "把日、月、木、口放进对应的城市防御槽。",
           "scene_objects": [
             {
               "id": "c_ri",
@@ -1949,11 +2070,38 @@
             }
           ],
           "allowed_actions": [
-            "drag_to_slot",
-            "tap_ult"
+            "tap_listen",
+            "tap_choice",
+            "drag_to_slot"
           ],
           "success_condition": {
-            "repaired_slots": 4,
+            "stages": [
+              {
+                "prompt": "把日、月、木、口放进对应的城市防御槽。",
+                "choices": [
+                  "日",
+                  "月",
+                  "木",
+                  "口"
+                ],
+                "sockets": {
+                  "太阳": "日",
+                  "月亮": "月",
+                  "大树": "木",
+                  "喇叭": "口"
+                }
+              },
+              {
+                "prompt": "点亮上方的信号，启动防御阵。",
+                "choices": [
+                  "上",
+                  "下"
+                ],
+                "order": [
+                  "上"
+                ]
+              }
+            ],
             "trigger_effect": "chapter2_boss_clear"
           },
           "hint_ladder": {

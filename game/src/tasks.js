@@ -29,6 +29,11 @@ export function mission(level, tier) {
   const c = level.success_condition;
   const objects = level.scene_objects;
   const mode = level.gameplay_mode;
+  if (c.stages) {
+    const icons = Object.fromEntries(objects.map((o) => [face(o).word, face(o).icon]));
+    const stages = c.stages.map((stage) => ({ ...stage, choices: shuffled(stage.choices ?? Object.keys(icons)) }));
+    return { kind: 'practice', stages, icons, example: level.target_skill };
+  }
   if (mode === 'boss_memory_match') {
     const pairs = c.matched_pairs
       ? objects.slice(0, c.matched_pairs)
@@ -85,13 +90,14 @@ export function mission(level, tier) {
     objects.filter((o) => o !== target && (o.label || o.items)),
   ).slice(0, options - 1);
   return {
-    kind: mode.startsWith('drag_') ? 'place' : 'pick',
+    kind: mode.startsWith('drag_') || c.placed_object_id ? 'place' : 'pick',
     target,
     objects: shuffled([target, ...others]),
   };
 }
 
 export function targetText(task) {
+  if (task.kind === 'practice') return task.example;
   if (task.target)
     return task.target.items
       ? `${task.target.items} 个苹果`
