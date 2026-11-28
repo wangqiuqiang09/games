@@ -1,52 +1,4 @@
 /* Map HUD and handbook share the indigo navigation and floating controls of the reference. */
-:root {
-  --map-blue: #4743ce;
-  --paper: #f1f5f9;
-  --line: #dce2ee;
-}
-#header {
-  position: sticky;
-  top: 0;
-  z-index: 5;
-  background: #fffffff5;
-}
-.bar {
-  min-height: 62px;
-  gap: 22px;
-}
-.crest {
-  transform: none;
-  background: linear-gradient(135deg, #4269ef, #4439c4);
-  box-shadow: none;
-  border-radius: 10px;
-  font-size: 1.38rem;
-  font-family: inherit;
-}
-.bar nav {
-  margin-left: auto;
-  align-self: center;
-  gap: 4px;
-  background: #eef1f7;
-  padding: 4px;
-  border-radius: 12px;
-}
-.bar .tab {
-  padding: 9px 14px;
-  border-radius: 9px;
-  font-size: 0.91rem;
-}
-.bar .tab.active {
-  color: #4338b3;
-  background: white;
-  box-shadow: 0 1px 4px #25265a23;
-}
-.tab.active:after {
-  display: none;
-}
-.tools {
-  margin-left: 0;
-}
-.cabinet,
 .file-link,
 .map-parent,
 .launch,
@@ -58,15 +10,6 @@
   justify-content: center;
   gap: 7px;
 }
-.cabinet {
-  min-height: 40px;
-  padding: 6px 13px;
-  background: #fff5d9;
-  border: 1px solid #edcf7e;
-  border-radius: 11px;
-  color: #79530b;
-}
-.map-shell,
 .handbook {
   color: #202d4d;
 }
@@ -88,12 +31,6 @@
 }
 .map-heading .selected {
   color: #4338af !important;
-}
-.map-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 3.05fr) minmax(235px, 1fr);
-  gap: 18px;
-  align-items: start;
 }
 .adventure-map {
   isolation: isolate;
@@ -196,7 +133,6 @@
   border-width: 0 2px 2px 0;
 }
 .story-bubble small,
-.file-content small,
 .mission-entry small,
 .branch-list small {
   color: #54627b;
@@ -208,7 +144,6 @@
   font-size: clamp(1rem, 1.65vw, 1.45rem);
   line-height: 1.25;
 }
-.story-portrait,
 .node-hero,
 .identity > img,
 .identity > .actor-symbol {
@@ -220,11 +155,6 @@
   border-radius: 11px;
   background: #e8eaff;
 }
-.story-portrait {
-  width: 50px;
-  height: 50px;
-}
-.story-portrait img,
 .node-hero img {
   width: 100%;
   height: 100%;
@@ -426,7 +356,6 @@
 .shortcut:nth-child(2) .icon {
   color: #1c796e;
 }
-.mission-file,
 .mission-entry,
 .branch-list article {
   border: 1px solid var(--line);
@@ -434,59 +363,16 @@
   border-radius: 18px;
   overflow: hidden;
 }
-.file-art {
-  aspect-ratio: 1.9;
-  background: #334564 var(--scene) center/cover;
-  position: relative;
-}
-.file-art span {
-  display: inline-flex;
-  gap: 6px;
-  align-items: center;
-  position: absolute;
-  top: 12px;
-  left: 12px;
-  background: white;
-  color: #37357c;
-  border-radius: 8px;
-  padding: 5px 9px;
-  font-size: 0.79rem;
-  font-weight: 750;
-}
-.file-content {
-  padding: 17px;
-}
-.file-content h2,
 .mission-entry h2 {
   margin: 5px 0;
   font-size: 1.28rem;
 }
-.file-content p,
 .mission-entry p,
 .branch-list p {
   color: #475670;
   font-size: 0.93rem;
   line-height: 1.6;
   margin: 8px 0;
-}
-.file-content dl {
-  border-top: 1px solid #e5e8ed;
-  margin: 15px 0 13px;
-  padding: 11px 0 0;
-}
-.file-content dl div {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 9px;
-  padding: 3px 0;
-  font-size: 0.85rem;
-  line-height: 1.5;
-}
-.file-content dt {
-  color: #64718a;
-}
-.file-content dd {
-  margin: 0;
 }
 .file-link {
   color: #4942ae;
@@ -543,10 +429,6 @@
   font-size: 1.5rem;
 }
 @media (max-width: 1080px) {
-  .map-layout {
-    grid-template-columns: minmax(0, 1fr) 230px;
-    gap: 12px;
-  }
   .track-switch button {
     padding: 9px 8px;
   }
@@ -558,49 +440,12 @@
   }
 }
 @media (max-width: 890px) {
-  .map-layout {
-    grid-template-columns: minmax(0, 1fr);
-  }
   .adventure-map {
     min-height: 400px;
     aspect-ratio: 16/9;
   }
-  .mission-file {
-    display: grid;
-    grid-template-columns: 26% minmax(0, 1fr);
-  }
-  .file-art {
-    height: 100%;
-    aspect-ratio: auto;
-  }
-  .file-content dl {
-    margin: 7px 0;
-  }
-  .file-content {
-    padding: 14px;
-  }
 }
 @media (max-width: 650px) {
-  .bar {
-    gap: 5px;
-    padding-top: 6px;
-  }
-  .bar nav {
-    margin: 0 0 5px;
-    justify-content: center;
-    height: auto;
-  }
-  .bar .tab {
-    flex: 1;
-    justify-content: center;
-    padding: 6px 10px;
-  }
-  .tools {
-    margin-left: auto;
-  }
-  .brand {
-    font-size: 1.18rem;
-  }
   .map-heading {
     margin-bottom: 10px;
   }
@@ -635,10 +480,6 @@
     gap: 7px;
     margin-top: 11px;
     padding: 8px;
-  }
-  .story-portrait {
-    width: 35px;
-    height: 35px;
   }
   .story-bubble small {
     font-size: 0.7rem;
@@ -680,12 +521,6 @@
   .route-caption span {
     padding: 4px 7px;
   }
-  .file-art {
-    min-height: 102px;
-  }
-  .mission-file {
-    grid-template-columns: 26% minmax(0, 1fr);
-  }
   .mission-grid {
     grid-template-columns: 1fr;
   }
@@ -707,15 +542,8 @@
   .story-bubble {
     max-width: 100%;
   }
-  .story-portrait {
-    width: 29px;
-    height: 29px;
-  }
 }
 @media (max-height: 520px) and (orientation: landscape) {
-  .bar {
-    min-height: 42px;
-  }
   .map-heading h1 {
     font-size: 1.25rem;
   }
@@ -730,10 +558,6 @@
   .story-bubble {
     margin-top: 5px;
     padding: 5px 9px;
-  }
-  .story-portrait {
-    width: 32px;
-    height: 32px;
   }
   .story-bubble small {
     font-size: 0.7rem;
@@ -760,20 +584,6 @@
   }
   .node-title {
     font-size: 0.75rem;
-  }
-  .map-layout {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .mission-file {
-    display: none;
-  }
-}
-@media (max-width: 650px) {
-  .file-art span {
-    left: 5px;
-    gap: 3px;
-    padding: 4px 5px;
-    white-space: nowrap;
   }
 }
 @media (max-height: 520px) and (orientation: landscape) {
