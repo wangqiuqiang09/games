@@ -1,0 +1,1684 @@
+[
+  {
+    "id": "TR-061",
+    "title": "心情气球·听音报到",
+    "skill": "happy / sad / angry",
+    "method": "listening",
+    "scene": "scene_01",
+    "requires": "TR-060",
+    "reuse": "TR-062",
+    "stages": [
+      {
+        "prompt": "听英语，点和声音相配的卡片。",
+        "order": [
+          "happy",
+          "sad"
+        ],
+        "choices": [
+          "happy",
+          "sad",
+          "angry",
+          "tired",
+          "scared"
+        ],
+        "voice": [
+          "happy",
+          "sad"
+        ],
+        "lang": "en-US"
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "看图，找出表示「开心」的英文。",
+        "answer": "happy",
+        "choices": [
+          "happy",
+          "sad",
+          "angry",
+          "tired",
+          "scared"
+        ],
+        "picture": "😄"
+      },
+      {
+        "prompt": "广播说的是哪个词？",
+        "answer": "sad",
+        "choices": [
+          "sad",
+          "happy",
+          "angry",
+          "tired",
+          "scared"
+        ],
+        "voice": "sad",
+        "lang": "en-US"
+      },
+      {
+        "prompt": "给「生气」选英文标签。",
+        "answer": "angry",
+        "choices": [
+          "angry",
+          "happy",
+          "sad",
+          "tired",
+          "scared"
+        ]
+      }
+    ],
+    "icons": {
+      "happy": "😄",
+      "sad": "😢",
+      "angry": "😠",
+      "tired": "🥱",
+      "scared": "😨"
+    }
+  },
+  {
+    "id": "TR-062",
+    "title": "厨房任务·听音报到",
+    "skill": "wash / cut / mix",
+    "method": "listening",
+    "scene": "scene_16",
+    "requires": "TR-061",
+    "reuse": "TR-063",
+    "stages": [
+      {
+        "prompt": "听英语，点和声音相配的卡片。",
+        "order": [
+          "wash",
+          "cut"
+        ],
+        "choices": [
+          "wash",
+          "cut",
+          "mix",
+          "pour",
+          "cook"
+        ],
+        "voice": [
+          "wash",
+          "cut"
+        ],
+        "lang": "en-US"
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "看图，找出表示「洗」的英文。",
+        "answer": "wash",
+        "choices": [
+          "wash",
+          "cut",
+          "mix",
+          "pour",
+          "cook"
+        ],
+        "picture": "🫧"
+      },
+      {
+        "prompt": "广播说的是哪个词？",
+        "answer": "cut",
+        "choices": [
+          "cut",
+          "wash",
+          "mix",
+          "pour",
+          "cook"
+        ],
+        "voice": "cut",
+        "lang": "en-US"
+      },
+      {
+        "prompt": "给「搅拌」选英文标签。",
+        "answer": "mix",
+        "choices": [
+          "mix",
+          "wash",
+          "cut",
+          "pour",
+          "cook"
+        ]
+      }
+    ],
+    "icons": {
+      "wash": "🫧",
+      "cut": "🔪",
+      "mix": "🥣",
+      "pour": "🫗",
+      "cook": "🍳"
+    }
+  },
+  {
+    "id": "TR-063",
+    "title": "家族聚会·听音报到",
+    "skill": "grandma / grandpa / aunt",
+    "method": "listening",
+    "scene": "scene_06",
+    "requires": "TR-062",
+    "reuse": "TR-064",
+    "stages": [
+      {
+        "prompt": "听英语，点和声音相配的卡片。",
+        "order": [
+          "grandma",
+          "grandpa"
+        ],
+        "choices": [
+          "grandma",
+          "grandpa",
+          "aunt",
+          "uncle",
+          "cousin"
+        ],
+        "voice": [
+          "grandma",
+          "grandpa"
+        ],
+        "lang": "en-US"
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "看图，找出表示「奶奶或姥姥」的英文。",
+        "answer": "grandma",
+        "choices": [
+          "grandma",
+          "grandpa",
+          "aunt",
+          "uncle",
+          "cousin"
+        ],
+        "picture": "👵"
+      },
+      {
+        "prompt": "广播说的是哪个词？",
+        "answer": "grandpa",
+        "choices": [
+          "grandpa",
+          "grandma",
+          "aunt",
+          "uncle",
+          "cousin"
+        ],
+        "voice": "grandpa",
+        "lang": "en-US"
+      },
+      {
+        "prompt": "给「姨妈或姑妈」选英文标签。",
+        "answer": "aunt",
+        "choices": [
+          "aunt",
+          "grandma",
+          "grandpa",
+          "uncle",
+          "cousin"
+        ]
+      }
+    ],
+    "icons": {
+      "grandma": "👵",
+      "grandpa": "👴",
+      "aunt": "👩",
+      "uncle": "👨",
+      "cousin": "🧒"
+    }
+  },
+  {
+    "id": "TR-064",
+    "title": "工具收纳·听音报到",
+    "skill": "open / close / push",
+    "method": "listening",
+    "scene": "scene_11",
+    "requires": "TR-063",
+    "reuse": "TR-065",
+    "stages": [
+      {
+        "prompt": "听英语，点和声音相配的卡片。",
+        "order": [
+          "open",
+          "close"
+        ],
+        "choices": [
+          "open",
+          "close",
+          "push",
+          "pull",
+          "carry"
+        ],
+        "voice": [
+          "open",
+          "close"
+        ],
+        "lang": "en-US"
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "看图，找出表示「打开」的英文。",
+        "answer": "open",
+        "choices": [
+          "open",
+          "close",
+          "push",
+          "pull",
+          "carry"
+        ],
+        "picture": "📖"
+      },
+      {
+        "prompt": "广播说的是哪个词？",
+        "answer": "close",
+        "choices": [
+          "close",
+          "open",
+          "push",
+          "pull",
+          "carry"
+        ],
+        "voice": "close",
+        "lang": "en-US"
+      },
+      {
+        "prompt": "给「推」选英文标签。",
+        "answer": "push",
+        "choices": [
+          "push",
+          "open",
+          "close",
+          "pull",
+          "carry"
+        ]
+      }
+    ],
+    "icons": {
+      "open": "📖",
+      "close": "📕",
+      "push": "🛒",
+      "pull": "🪢",
+      "carry": "📦"
+    }
+  },
+  {
+    "id": "TR-065",
+    "title": "雨天出门·听音报到",
+    "skill": "coat / boots / hat",
+    "method": "listening",
+    "scene": "scene_17",
+    "requires": "TR-064",
+    "reuse": "TR-066",
+    "stages": [
+      {
+        "prompt": "听英语，点和声音相配的卡片。",
+        "order": [
+          "coat",
+          "boots"
+        ],
+        "choices": [
+          "coat",
+          "boots",
+          "hat",
+          "scarf",
+          "umbrella"
+        ],
+        "voice": [
+          "coat",
+          "boots"
+        ],
+        "lang": "en-US"
+      },
+      {
+        "prompt": "把词卡送到相应的生活图牌。",
+        "sockets": {
+          "🧥 外套": "coat",
+          "🎩 帽子": "hat"
+        },
+        "choices": [
+          "coat",
+          "boots",
+          "hat",
+          "scarf",
+          "umbrella"
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "看图，找出表示「外套」的英文。",
+        "answer": "coat",
+        "choices": [
+          "coat",
+          "boots",
+          "hat",
+          "scarf",
+          "umbrella"
+        ],
+        "picture": "🧥"
+      },
+      {
+        "prompt": "广播说的是哪个词？",
+        "answer": "boots",
+        "choices": [
+          "boots",
+          "coat",
+          "hat",
+          "scarf",
+          "umbrella"
+        ],
+        "voice": "boots",
+        "lang": "en-US"
+      },
+      {
+        "prompt": "给「帽子」选英文标签。",
+        "answer": "hat",
+        "choices": [
+          "hat",
+          "coat",
+          "boots",
+          "scarf",
+          "umbrella"
+        ]
+      }
+    ],
+    "icons": {
+      "coat": "🧥",
+      "boots": "🥾",
+      "hat": "🎩",
+      "scarf": "🧣",
+      "umbrella": "☂️"
+    }
+  },
+  {
+    "id": "TR-066",
+    "title": "动作指令·听音报到",
+    "skill": "stand / turn / kick",
+    "method": "listening",
+    "scene": "scene_04",
+    "requires": "TR-065",
+    "reuse": "TR-067",
+    "stages": [
+      {
+        "prompt": "听英语，点和声音相配的卡片。",
+        "order": [
+          "stand",
+          "turn"
+        ],
+        "choices": [
+          "stand",
+          "turn",
+          "kick",
+          "throw",
+          "catch"
+        ],
+        "voice": [
+          "stand",
+          "turn"
+        ],
+        "lang": "en-US"
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "看图，找出表示「站」的英文。",
+        "answer": "stand",
+        "choices": [
+          "stand",
+          "turn",
+          "kick",
+          "throw",
+          "catch"
+        ],
+        "picture": "🧍"
+      },
+      {
+        "prompt": "广播说的是哪个词？",
+        "answer": "turn",
+        "choices": [
+          "turn",
+          "stand",
+          "kick",
+          "throw",
+          "catch"
+        ],
+        "voice": "turn",
+        "lang": "en-US"
+      },
+      {
+        "prompt": "给「踢」选英文标签。",
+        "answer": "kick",
+        "choices": [
+          "kick",
+          "stand",
+          "turn",
+          "throw",
+          "catch"
+        ]
+      }
+    ],
+    "icons": {
+      "stand": "🧍",
+      "turn": "🔄",
+      "kick": "⚽",
+      "throw": "🥎",
+      "catch": "🧤"
+    }
+  },
+  {
+    "id": "TR-067",
+    "title": "四季温度·听音报到",
+    "skill": "warm / cool / wet",
+    "method": "listening",
+    "scene": "scene_09",
+    "requires": "TR-066",
+    "reuse": "TR-068",
+    "stages": [
+      {
+        "prompt": "听英语，点和声音相配的卡片。",
+        "order": [
+          "warm",
+          "cool"
+        ],
+        "choices": [
+          "warm",
+          "cool",
+          "wet",
+          "dry",
+          "clean"
+        ],
+        "voice": [
+          "warm",
+          "cool"
+        ],
+        "lang": "en-US"
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "看图，找出表示「暖和」的英文。",
+        "answer": "warm",
+        "choices": [
+          "warm",
+          "cool",
+          "wet",
+          "dry",
+          "clean"
+        ],
+        "picture": "🌤️"
+      },
+      {
+        "prompt": "广播说的是哪个词？",
+        "answer": "cool",
+        "choices": [
+          "cool",
+          "warm",
+          "wet",
+          "dry",
+          "clean"
+        ],
+        "voice": "cool",
+        "lang": "en-US"
+      },
+      {
+        "prompt": "给「湿」选英文标签。",
+        "answer": "wet",
+        "choices": [
+          "wet",
+          "warm",
+          "cool",
+          "dry",
+          "clean"
+        ]
+      }
+    ],
+    "icons": {
+      "warm": "🌤️",
+      "cool": "🍃",
+      "wet": "💧",
+      "dry": "🌵",
+      "clean": "✨"
+    }
+  },
+  {
+    "id": "TR-068",
+    "title": "交通接力·听音报到",
+    "skill": "fast / slow / heavy",
+    "method": "listening",
+    "scene": "scene_14",
+    "requires": "TR-067",
+    "reuse": "TR-069",
+    "stages": [
+      {
+        "prompt": "听英语，点和声音相配的卡片。",
+        "order": [
+          "fast",
+          "slow"
+        ],
+        "choices": [
+          "fast",
+          "slow",
+          "heavy",
+          "light",
+          "quiet"
+        ],
+        "voice": [
+          "fast",
+          "slow"
+        ],
+        "lang": "en-US"
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "看图，找出表示「快」的英文。",
+        "answer": "fast",
+        "choices": [
+          "fast",
+          "slow",
+          "heavy",
+          "light",
+          "quiet"
+        ],
+        "picture": "🚄"
+      },
+      {
+        "prompt": "广播说的是哪个词？",
+        "answer": "slow",
+        "choices": [
+          "slow",
+          "fast",
+          "heavy",
+          "light",
+          "quiet"
+        ],
+        "voice": "slow",
+        "lang": "en-US"
+      },
+      {
+        "prompt": "给「重」选英文标签。",
+        "answer": "heavy",
+        "choices": [
+          "heavy",
+          "fast",
+          "slow",
+          "light",
+          "quiet"
+        ]
+      }
+    ],
+    "icons": {
+      "fast": "🚄",
+      "slow": "🐌",
+      "heavy": "🏋️",
+      "light": "🪶",
+      "quiet": "🤫"
+    }
+  },
+  {
+    "id": "TR-069",
+    "title": "操场集合·图卡交换",
+    "skill": "jump / swim / dance",
+    "method": "listening",
+    "scene": "scene_10",
+    "requires": "TR-068",
+    "reuse": "TR-070",
+    "stages": [
+      {
+        "prompt": "听英语，点和声音相配的卡片。",
+        "order": [
+          "jump",
+          "swim"
+        ],
+        "choices": [
+          "run",
+          "walk",
+          "jump",
+          "swim",
+          "dance"
+        ],
+        "voice": [
+          "jump",
+          "swim"
+        ],
+        "lang": "en-US"
+      },
+      {
+        "prompt": "把词卡送到相应的生活图牌。",
+        "sockets": {
+          "🦘 跳": "jump",
+          "💃 跳舞": "dance"
+        },
+        "choices": [
+          "run",
+          "walk",
+          "jump",
+          "swim",
+          "dance"
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "看图，找出表示「跳」的英文。",
+        "answer": "jump",
+        "choices": [
+          "jump",
+          "run",
+          "walk",
+          "swim",
+          "dance"
+        ],
+        "picture": "🦘"
+      },
+      {
+        "prompt": "广播说的是哪个词？",
+        "answer": "swim",
+        "choices": [
+          "swim",
+          "run",
+          "walk",
+          "jump",
+          "dance"
+        ],
+        "voice": "swim",
+        "lang": "en-US"
+      },
+      {
+        "prompt": "给「跳舞」选英文标签。",
+        "answer": "dance",
+        "choices": [
+          "dance",
+          "run",
+          "walk",
+          "jump",
+          "swim"
+        ]
+      }
+    ],
+    "icons": {
+      "run": "🏃",
+      "walk": "🚶",
+      "jump": "🦘",
+      "swim": "🏊",
+      "dance": "💃"
+    }
+  },
+  {
+    "id": "TR-070",
+    "title": "律动教室·图卡交换",
+    "skill": "listen / look / sit",
+    "method": "listening",
+    "scene": "scene_16",
+    "requires": "TR-069",
+    "reuse": "TR-071",
+    "stages": [
+      {
+        "prompt": "听英语，点和声音相配的卡片。",
+        "order": [
+          "listen",
+          "look"
+        ],
+        "choices": [
+          "clap",
+          "sing",
+          "listen",
+          "look",
+          "sit"
+        ],
+        "voice": [
+          "listen",
+          "look"
+        ],
+        "lang": "en-US"
+      },
+      {
+        "prompt": "把词卡送到相应的生活图牌。",
+        "sockets": {
+          "👂 倾听": "listen",
+          "🪑 坐": "sit"
+        },
+        "choices": [
+          "clap",
+          "sing",
+          "listen",
+          "look",
+          "sit"
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "看图，找出表示「倾听」的英文。",
+        "answer": "listen",
+        "choices": [
+          "listen",
+          "clap",
+          "sing",
+          "look",
+          "sit"
+        ],
+        "picture": "👂"
+      },
+      {
+        "prompt": "广播说的是哪个词？",
+        "answer": "look",
+        "choices": [
+          "look",
+          "clap",
+          "sing",
+          "listen",
+          "sit"
+        ],
+        "voice": "look",
+        "lang": "en-US"
+      },
+      {
+        "prompt": "给「坐」选英文标签。",
+        "answer": "sit",
+        "choices": [
+          "sit",
+          "clap",
+          "sing",
+          "listen",
+          "look"
+        ]
+      }
+    ],
+    "icons": {
+      "clap": "👏",
+      "sing": "🎤",
+      "listen": "👂",
+      "look": "👀",
+      "sit": "🪑"
+    }
+  },
+  {
+    "id": "TR-071",
+    "title": "天空观察·图卡交换",
+    "skill": "windy / snowy / cloudy",
+    "method": "listening",
+    "scene": "scene_01",
+    "requires": "TR-070",
+    "reuse": "TR-072",
+    "stages": [
+      {
+        "prompt": "听英语，点和声音相配的卡片。",
+        "order": [
+          "windy",
+          "snowy"
+        ],
+        "choices": [
+          "sunny",
+          "rainy",
+          "windy",
+          "snowy",
+          "cloudy"
+        ],
+        "voice": [
+          "windy",
+          "snowy"
+        ],
+        "lang": "en-US"
+      },
+      {
+        "prompt": "把词卡送到相应的生活图牌。",
+        "sockets": {
+          "🌬️ 刮风": "windy",
+          "☁️ 多云": "cloudy"
+        },
+        "choices": [
+          "sunny",
+          "rainy",
+          "windy",
+          "snowy",
+          "cloudy"
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "看图，找出表示「刮风」的英文。",
+        "answer": "windy",
+        "choices": [
+          "windy",
+          "sunny",
+          "rainy",
+          "snowy",
+          "cloudy"
+        ],
+        "picture": "🌬️"
+      },
+      {
+        "prompt": "广播说的是哪个词？",
+        "answer": "snowy",
+        "choices": [
+          "snowy",
+          "sunny",
+          "rainy",
+          "windy",
+          "cloudy"
+        ],
+        "voice": "snowy",
+        "lang": "en-US"
+      },
+      {
+        "prompt": "给「多云」选英文标签。",
+        "answer": "cloudy",
+        "choices": [
+          "cloudy",
+          "sunny",
+          "rainy",
+          "windy",
+          "snowy"
+        ]
+      }
+    ],
+    "icons": {
+      "sunny": "☀️",
+      "rainy": "🌧️",
+      "windy": "🌬️",
+      "snowy": "🌨️",
+      "cloudy": "☁️"
+    }
+  },
+  {
+    "id": "TR-072",
+    "title": "五官镜子·图卡交换",
+    "skill": "nose / mouth / tooth",
+    "method": "listening",
+    "scene": "scene_16",
+    "requires": "TR-071",
+    "reuse": "TR-073",
+    "stages": [
+      {
+        "prompt": "听英语，点和声音相配的卡片。",
+        "order": [
+          "nose",
+          "mouth"
+        ],
+        "choices": [
+          "eye",
+          "ear",
+          "nose",
+          "mouth",
+          "tooth"
+        ],
+        "voice": [
+          "nose",
+          "mouth"
+        ],
+        "lang": "en-US"
+      },
+      {
+        "prompt": "把词卡送到相应的生活图牌。",
+        "sockets": {
+          "👃 鼻子": "nose",
+          "🦷 牙齿": "tooth"
+        },
+        "choices": [
+          "eye",
+          "ear",
+          "nose",
+          "mouth",
+          "tooth"
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "看图，找出表示「鼻子」的英文。",
+        "answer": "nose",
+        "choices": [
+          "nose",
+          "eye",
+          "ear",
+          "mouth",
+          "tooth"
+        ],
+        "picture": "👃"
+      },
+      {
+        "prompt": "广播说的是哪个词？",
+        "answer": "mouth",
+        "choices": [
+          "mouth",
+          "eye",
+          "ear",
+          "nose",
+          "tooth"
+        ],
+        "voice": "mouth",
+        "lang": "en-US"
+      },
+      {
+        "prompt": "给「牙齿」选英文标签。",
+        "answer": "tooth",
+        "choices": [
+          "tooth",
+          "eye",
+          "ear",
+          "nose",
+          "mouth"
+        ]
+      }
+    ],
+    "icons": {
+      "eye": "👁️",
+      "ear": "👂",
+      "nose": "👃",
+      "mouth": "👄",
+      "tooth": "🦷"
+    }
+  },
+  {
+    "id": "TR-073",
+    "title": "运动体检·图卡交换",
+    "skill": "leg / arm / head",
+    "method": "listening",
+    "scene": "scene_06",
+    "requires": "TR-072",
+    "reuse": "TR-074",
+    "stages": [
+      {
+        "prompt": "听英语，点和声音相配的卡片。",
+        "order": [
+          "leg",
+          "arm"
+        ],
+        "choices": [
+          "hand",
+          "foot",
+          "leg",
+          "arm",
+          "head"
+        ],
+        "voice": [
+          "leg",
+          "arm"
+        ],
+        "lang": "en-US"
+      },
+      {
+        "prompt": "把词卡送到相应的生活图牌。",
+        "sockets": {
+          "🦵 腿": "leg",
+          "🙂 头": "head"
+        },
+        "choices": [
+          "hand",
+          "foot",
+          "leg",
+          "arm",
+          "head"
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "看图，找出表示「腿」的英文。",
+        "answer": "leg",
+        "choices": [
+          "leg",
+          "hand",
+          "foot",
+          "arm",
+          "head"
+        ],
+        "picture": "🦵"
+      },
+      {
+        "prompt": "广播说的是哪个词？",
+        "answer": "arm",
+        "choices": [
+          "arm",
+          "hand",
+          "foot",
+          "leg",
+          "head"
+        ],
+        "voice": "arm",
+        "lang": "en-US"
+      },
+      {
+        "prompt": "给「头」选英文标签。",
+        "answer": "head",
+        "choices": [
+          "head",
+          "hand",
+          "foot",
+          "leg",
+          "arm"
+        ]
+      }
+    ],
+    "icons": {
+      "hand": "✋",
+      "foot": "🦶",
+      "leg": "🦵",
+      "arm": "💪",
+      "head": "🙂"
+    }
+  },
+  {
+    "id": "TR-074",
+    "title": "家庭相册·图卡交换",
+    "skill": "sister / brother / baby",
+    "method": "listening",
+    "scene": "scene_11",
+    "requires": "TR-073",
+    "reuse": "TR-075",
+    "stages": [
+      {
+        "prompt": "听英语，点和声音相配的卡片。",
+        "order": [
+          "sister",
+          "brother"
+        ],
+        "choices": [
+          "mother",
+          "father",
+          "sister",
+          "brother",
+          "baby"
+        ],
+        "voice": [
+          "sister",
+          "brother"
+        ],
+        "lang": "en-US"
+      },
+      {
+        "prompt": "把词卡送到相应的生活图牌。",
+        "sockets": {
+          "👧 姐妹": "sister",
+          "👶 婴儿": "baby"
+        },
+        "choices": [
+          "mother",
+          "father",
+          "sister",
+          "brother",
+          "baby"
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "看图，找出表示「姐妹」的英文。",
+        "answer": "sister",
+        "choices": [
+          "sister",
+          "mother",
+          "father",
+          "brother",
+          "baby"
+        ],
+        "picture": "👧"
+      },
+      {
+        "prompt": "广播说的是哪个词？",
+        "answer": "brother",
+        "choices": [
+          "brother",
+          "mother",
+          "father",
+          "sister",
+          "baby"
+        ],
+        "voice": "brother",
+        "lang": "en-US"
+      },
+      {
+        "prompt": "给「婴儿」选英文标签。",
+        "answer": "baby",
+        "choices": [
+          "baby",
+          "mother",
+          "father",
+          "sister",
+          "brother"
+        ]
+      }
+    ],
+    "icons": {
+      "mother": "👩",
+      "father": "👨",
+      "sister": "👧",
+      "brother": "👦",
+      "baby": "👶"
+    }
+  },
+  {
+    "id": "TR-075",
+    "title": "生活动作·图卡交换",
+    "skill": "read / write / sleep",
+    "method": "listening",
+    "scene": "scene_17",
+    "requires": "TR-074",
+    "reuse": "TR-076",
+    "stages": [
+      {
+        "prompt": "听英语，点和声音相配的卡片。",
+        "order": [
+          "read",
+          "write"
+        ],
+        "choices": [
+          "eat",
+          "drink",
+          "read",
+          "write",
+          "sleep"
+        ],
+        "voice": [
+          "read",
+          "write"
+        ],
+        "lang": "en-US"
+      },
+      {
+        "prompt": "把词卡送到相应的生活图牌。",
+        "sockets": {
+          "📖 阅读": "read",
+          "😴 睡觉": "sleep"
+        },
+        "choices": [
+          "eat",
+          "drink",
+          "read",
+          "write",
+          "sleep"
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "看图，找出表示「阅读」的英文。",
+        "answer": "read",
+        "choices": [
+          "read",
+          "eat",
+          "drink",
+          "write",
+          "sleep"
+        ],
+        "picture": "📖"
+      },
+      {
+        "prompt": "广播说的是哪个词？",
+        "answer": "write",
+        "choices": [
+          "write",
+          "eat",
+          "drink",
+          "read",
+          "sleep"
+        ],
+        "voice": "write",
+        "lang": "en-US"
+      },
+      {
+        "prompt": "给「睡觉」选英文标签。",
+        "answer": "sleep",
+        "choices": [
+          "sleep",
+          "eat",
+          "drink",
+          "read",
+          "write"
+        ]
+      }
+    ],
+    "icons": {
+      "eat": "🍽️",
+      "drink": "🥤",
+      "read": "📖",
+      "write": "✍️",
+      "sleep": "😴"
+    }
+  },
+  {
+    "id": "TR-076",
+    "title": "气象播报·图卡交换",
+    "skill": "rainbow / fog / snow",
+    "method": "listening",
+    "scene": "scene_04",
+    "requires": "TR-075",
+    "reuse": "TR-077",
+    "stages": [
+      {
+        "prompt": "听英语，点和声音相配的卡片。",
+        "order": [
+          "rainbow",
+          "fog"
+        ],
+        "choices": [
+          "storm",
+          "thunder",
+          "rainbow",
+          "fog",
+          "snow"
+        ],
+        "voice": [
+          "rainbow",
+          "fog"
+        ],
+        "lang": "en-US"
+      },
+      {
+        "prompt": "把词卡送到相应的生活图牌。",
+        "sockets": {
+          "🌈 彩虹": "rainbow",
+          "❄️ 雪": "snow"
+        },
+        "choices": [
+          "storm",
+          "thunder",
+          "rainbow",
+          "fog",
+          "snow"
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "看图，找出表示「彩虹」的英文。",
+        "answer": "rainbow",
+        "choices": [
+          "rainbow",
+          "storm",
+          "thunder",
+          "fog",
+          "snow"
+        ],
+        "picture": "🌈"
+      },
+      {
+        "prompt": "广播说的是哪个词？",
+        "answer": "fog",
+        "choices": [
+          "fog",
+          "storm",
+          "thunder",
+          "rainbow",
+          "snow"
+        ],
+        "voice": "fog",
+        "lang": "en-US"
+      },
+      {
+        "prompt": "给「雪」选英文标签。",
+        "answer": "snow",
+        "choices": [
+          "snow",
+          "storm",
+          "thunder",
+          "rainbow",
+          "fog"
+        ]
+      }
+    ],
+    "icons": {
+      "storm": "⛈️",
+      "thunder": "🌩️",
+      "rainbow": "🌈",
+      "fog": "🌫️",
+      "snow": "❄️"
+    }
+  },
+  {
+    "id": "TR-077",
+    "title": "大小展台·图卡交换",
+    "skill": "tall / short / long",
+    "method": "listening",
+    "scene": "scene_09",
+    "requires": "TR-076",
+    "reuse": "TR-078",
+    "stages": [
+      {
+        "prompt": "听英语，点和声音相配的卡片。",
+        "order": [
+          "tall",
+          "short"
+        ],
+        "choices": [
+          "big",
+          "small",
+          "tall",
+          "short",
+          "long"
+        ],
+        "voice": [
+          "tall",
+          "short"
+        ],
+        "lang": "en-US"
+      },
+      {
+        "prompt": "把词卡送到相应的生活图牌。",
+        "sockets": {
+          "🦒 高": "tall",
+          "📏 长": "long"
+        },
+        "choices": [
+          "big",
+          "small",
+          "tall",
+          "short",
+          "long"
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "看图，找出表示「高」的英文。",
+        "answer": "tall",
+        "choices": [
+          "tall",
+          "big",
+          "small",
+          "short",
+          "long"
+        ],
+        "picture": "🦒"
+      },
+      {
+        "prompt": "广播说的是哪个词？",
+        "answer": "short",
+        "choices": [
+          "short",
+          "big",
+          "small",
+          "tall",
+          "long"
+        ],
+        "voice": "short",
+        "lang": "en-US"
+      },
+      {
+        "prompt": "给「长」选英文标签。",
+        "answer": "long",
+        "choices": [
+          "long",
+          "big",
+          "small",
+          "tall",
+          "short"
+        ]
+      }
+    ],
+    "icons": {
+      "big": "🐘",
+      "small": "🐜",
+      "tall": "🦒",
+      "short": "🐭",
+      "long": "📏"
+    }
+  },
+  {
+    "id": "TR-078",
+    "title": "感官小屋·图卡交换",
+    "skill": "soft / hard / sweet",
+    "method": "listening",
+    "scene": "scene_14",
+    "requires": "TR-077",
+    "reuse": "TR-079",
+    "stages": [
+      {
+        "prompt": "听英语，点和声音相配的卡片。",
+        "order": [
+          "soft",
+          "hard"
+        ],
+        "choices": [
+          "hot",
+          "cold",
+          "soft",
+          "hard",
+          "sweet"
+        ],
+        "voice": [
+          "soft",
+          "hard"
+        ],
+        "lang": "en-US"
+      },
+      {
+        "prompt": "把词卡送到相应的生活图牌。",
+        "sockets": {
+          "🧸 软": "soft",
+          "🍬 甜": "sweet"
+        },
+        "choices": [
+          "hot",
+          "cold",
+          "soft",
+          "hard",
+          "sweet"
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "看图，找出表示「软」的英文。",
+        "answer": "soft",
+        "choices": [
+          "soft",
+          "hot",
+          "cold",
+          "hard",
+          "sweet"
+        ],
+        "picture": "🧸"
+      },
+      {
+        "prompt": "广播说的是哪个词？",
+        "answer": "hard",
+        "choices": [
+          "hard",
+          "hot",
+          "cold",
+          "soft",
+          "sweet"
+        ],
+        "voice": "hard",
+        "lang": "en-US"
+      },
+      {
+        "prompt": "给「甜」选英文标签。",
+        "answer": "sweet",
+        "choices": [
+          "sweet",
+          "hot",
+          "cold",
+          "soft",
+          "hard"
+        ]
+      }
+    ],
+    "icons": {
+      "hot": "🔥",
+      "cold": "🧊",
+      "soft": "🧸",
+      "hard": "🪨",
+      "sweet": "🍬"
+    }
+  },
+  {
+    "id": "TR-079",
+    "title": "心情气球·图卡交换",
+    "skill": "angry / tired / scared",
+    "method": "listening",
+    "scene": "scene_10",
+    "requires": "TR-078",
+    "reuse": "TR-080",
+    "stages": [
+      {
+        "prompt": "听英语，点和声音相配的卡片。",
+        "order": [
+          "angry",
+          "tired"
+        ],
+        "choices": [
+          "happy",
+          "sad",
+          "angry",
+          "tired",
+          "scared"
+        ],
+        "voice": [
+          "angry",
+          "tired"
+        ],
+        "lang": "en-US"
+      },
+      {
+        "prompt": "把词卡送到相应的生活图牌。",
+        "sockets": {
+          "😠 生气": "angry",
+          "😨 害怕": "scared"
+        },
+        "choices": [
+          "happy",
+          "sad",
+          "angry",
+          "tired",
+          "scared"
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "看图，找出表示「生气」的英文。",
+        "answer": "angry",
+        "choices": [
+          "angry",
+          "happy",
+          "sad",
+          "tired",
+          "scared"
+        ],
+        "picture": "😠"
+      },
+      {
+        "prompt": "广播说的是哪个词？",
+        "answer": "tired",
+        "choices": [
+          "tired",
+          "happy",
+          "sad",
+          "angry",
+          "scared"
+        ],
+        "voice": "tired",
+        "lang": "en-US"
+      },
+      {
+        "prompt": "给「害怕」选英文标签。",
+        "answer": "scared",
+        "choices": [
+          "scared",
+          "happy",
+          "sad",
+          "angry",
+          "tired"
+        ]
+      }
+    ],
+    "icons": {
+      "happy": "😄",
+      "sad": "😢",
+      "angry": "😠",
+      "tired": "🥱",
+      "scared": "😨"
+    }
+  },
+  {
+    "id": "TR-080",
+    "title": "厨房任务·图卡交换",
+    "skill": "mix / pour / cook",
+    "method": "listening",
+    "scene": "scene_16",
+    "requires": "TR-079",
+    "reuse": "TR-081",
+    "stages": [
+      {
+        "prompt": "听英语，点和声音相配的卡片。",
+        "order": [
+          "mix",
+          "pour"
+        ],
+        "choices": [
+          "wash",
+          "cut",
+          "mix",
+          "pour",
+          "cook"
+        ],
+        "voice": [
+          "mix",
+          "pour"
+        ],
+        "lang": "en-US"
+      },
+      {
+        "prompt": "把词卡送到相应的生活图牌。",
+        "sockets": {
+          "🥣 搅拌": "mix",
+          "🍳 烹饪": "cook"
+        },
+        "choices": [
+          "wash",
+          "cut",
+          "mix",
+          "pour",
+          "cook"
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "看图，找出表示「搅拌」的英文。",
+        "answer": "mix",
+        "choices": [
+          "mix",
+          "wash",
+          "cut",
+          "pour",
+          "cook"
+        ],
+        "picture": "🥣"
+      },
+      {
+        "prompt": "广播说的是哪个词？",
+        "answer": "pour",
+        "choices": [
+          "pour",
+          "wash",
+          "cut",
+          "mix",
+          "cook"
+        ],
+        "voice": "pour",
+        "lang": "en-US"
+      },
+      {
+        "prompt": "给「烹饪」选英文标签。",
+        "answer": "cook",
+        "choices": [
+          "cook",
+          "wash",
+          "cut",
+          "mix",
+          "pour"
+        ]
+      }
+    ],
+    "icons": {
+      "wash": "🫧",
+      "cut": "🔪",
+      "mix": "🥣",
+      "pour": "🫗",
+      "cook": "🍳"
+    }
+  }
+]
