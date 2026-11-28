@@ -1,87 +1,5 @@
-export function shuffled(objects) {
-  const result = [...objects];
-  for (let i = result.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [result[i], result[j]] = [result[j], result[i]];
-  }
-  return result;
-}
-
-export function face(object) {
-  if (object.icon) return { icon: object.icon, word: object.label || '' };
-  const text = object.label || '';
-  const index = text.search(/[\p{L}\p{N}]/u);
-  return {
-    icon: index > 0 ? text.slice(0, index) : '',
-    word: index < 0 ? text : text.slice(index),
-  };
-}
-
-// Adapt each source success condition to a concrete interaction. No default answer path.
-export function mission(level, tier) {
-  const c = level.success_condition;
-  const objects = level.scene_objects;
-  const mode = level.gameplay_mode;
-  if (mode === 'boss_memory_match') {
-    const pairs =
-      level.subject === 'english'
-        ? objects.filter((o) => ['Apple', 'Bird', 'Sun'].includes(face(o).word))
-        : objects.slice(0, c.matched_pairs || 3);
-    return {
-      kind: 'memory',
-      goal: pairs.length,
-      objects: shuffled(
-        pairs.flatMap((o) =>
-          ['icon', 'word'].map((side) => ({
-            id: `${o.id}_${side}`,
-            pair: o.id,
-            value: face(o)[side],
-          })),
-        ),
-      ),
-    };
-  }
-  if (c.counted_exact) return { kind: 'count', goal: c.counted_exact, objects };
-  if (c.container_count_equals)
-    return {
-      kind: 'load',
-      goal: c.container_count_equals,
-      objects: objects.filter((o) => o.draggable),
-    };
-  if (c.all_shapes_matched)
-    return {
-      kind: 'shape',
-      goal: objects.filter((o) => o.draggable).length,
-      objects: shuffled(objects.filter((o) => o.draggable)),
-      slots: objects.find((o) => o.slots).slots,
-    };
-  if (c.shield_counts_match)
-    return {
-      kind: 'shield',
-      needs: c.shield_counts_match,
-      objects: objects.filter((o) => o.draggable),
-    };
-  if (c.target_match?.includes('/'))
-    return {
-      kind: 'sequence',
-      targets: c.target_match.split('/'),
-      objects: shuffled(objects),
-    };
-  const key = c.placed_object_id || c.selected_id || c.selected_group;
-  const target = objects.find((o) =>
-    key ? o.id === key : o.label === (c.selected_label || c.target_match),
-  );
-  if (!target) throw new Error(`缺少关卡判定 ${level.level_id}`);
-  const options = { S: 4, A: 3, B: 2 }[tier];
-  const others = shuffled(
-    objects.filter((o) => o !== target && (o.label || o.items)),
-  ).slice(0, options - 1);
-  return {
-    kind: mode.startsWith('drag_') ? 'place' : 'pick',
-    target,
-    objects: shuffled([target, ...others]),
-  };
-}
+import { mission } from './tasks.js';
+import { battleRounds, strike } from './battle.js';
 
 export function startSession(level, tier = 'A') {
   return {
@@ -106,6 +24,12 @@ export function startSession(level, tier = 'A') {
   };
 }
 
+export function nextHintDelay(s) {
+  if (s.phase !== 'act' || s.hint >= 3) return null;
+  const delays = Object.values(s.level.hint_ladder).map(h => h.delay_sec_by_tier[s.tier]);
+  return 1000 * (delays[s.hint] - (s.hint ? delays[s.hint - 1] : 0));
+}
+
 export function resultFor(s) {
   const { blocks } = s.battle;
   return {
@@ -116,4 +40,167 @@ export function resultFor(s) {
         ? 'prompted'
         : 'independent',
   };
+}
+
+function beginFight(s) {
+  s.battle = {
+    rounds: battleRounds(s.level, s.task, s.tier),
+    charge: 0,
+    blocks: 0,
+    combo: 0,
+    effect: '',
+  };
+  s.phase = 'fight';
+  s.selected = null;
+  s.message = '';
+}
+
+function success(s, complete) {
+  s.message = '做到了，继续！';
+  if (complete) beginFight(s);
+}
+function retry(s, message = '护盾接住了，再试一次吧。') {
+  s.errors++;
+  s.message = message;
+  return message;
+}
+function familyReady(s) {
+  if (s.coopMode === 'family' && !s.shieldReady) {
+    s.message = '请家长先点亮护盾，再由小英雄接力。';
+    return false;
+  }
+  return true;
+}
+function drop(s, slot, objectId = s.selected) {
+  const task = s.task;
+  if (!familyReady(s)) return;
+  const o = task.objects.find((obj) => obj.id === objectId);
+  if (!o) {
+    s.message = '先选一个物品。';
+    return;
+  }
+  s.selected = null;
+  switch (task.kind) {
+    case 'place':
+      if (o === task.target) success(s, true);
+      else return retry(s);
+      break;
+    case 'sequence':
+      if (o.label === task.targets[s.step]) {
+        s.used.add(o.id);
+        s.step++;
+        success(s, s.step === task.targets.length);
+      } else return retry(s);
+      break;
+    case 'shape':
+      if (o.shape === slot) {
+        s.used.add(o.id);
+        success(s, s.used.size === task.goal);
+      } else return retry(s, '看看窗片和窗口的形状。');
+      break;
+    case 'load':
+      s.used.add(o.id);
+      break;
+  }
+}
+function chooseObject(s, id) {
+  const t = s.task;
+  const o = t.objects.find((obj) => obj.id === id);
+  if (!o || !familyReady(s) || (s.used.has(id) && t.kind !== 'load')) return;
+  switch (t.kind) {
+    case 'pick':
+      if (o === t.target) success(s, true);
+      else return retry(s);
+      break;
+    case 'count':
+      s.used.add(id);
+      success(s, s.used.size === t.goal);
+      return String(s.used.size);
+    case 'load':
+      if (s.used.has(id)) s.used.delete(id);
+      else s.used.add(id);
+      break;
+    case 'shield':
+      s.counts[id] = Math.min(o.count_available, (s.counts[id] || 0) + 1);
+      break;
+    case 'memory': {
+      if (s.open.length === 2) s.open = [];
+      if (s.open.includes(id)) return;
+      s.open.push(id);
+      if (s.open.length === 2) {
+        const first = t.objects.find((obj) => obj.id === s.open[0]);
+        if (first.pair === o.pair) {
+          s.open.forEach((card) => s.used.add(card));
+          s.open = [];
+          success(s, s.used.size === 2 * t.goal);
+        } else return retry(s, '这两张还没有配成对，翻下一张再试。');
+      }
+      break;
+    }
+    default:
+      s.selected = id;
+      s.message = '现在点一下要放的位置。';
+  }
+}
+// A command changes only this session. Optional feedback is spoken by the host.
+export function respond(s, name, value, objectId) {
+  if (name === 'trace' && ['teach', 'trace'].includes(s.phase)) {
+    s.phase = 'trace';
+    return;
+  }
+  if (name === 'begin' && ['teach', 'trace'].includes(s.phase)) {
+    s.phase = s.battle ? 'fight' : 'act';
+    return;
+  }
+  if (name === 'fight' && s.phase === 'model') return beginFight(s);
+  if (name === 'finish' && s.phase === 'ready') {
+    s.result = resultFor(s);
+    s.phase = 'result';
+    return;
+  }
+  if (s.phase === 'fight') {
+    if (name === 'review') {
+      s.highestHint = Math.max(1, s.highestHint);
+      s.phase = 'teach';
+    } else if (name === 'support') s.shieldReady = true;
+    else if (name === 'answer' && familyReady(s)) strike(s, value);
+    return;
+  }
+  if (s.phase !== 'act') return;
+  if (name !== 'listen') s.message = '';
+  switch (name) {
+    case 'listen':
+      s.highestHint = Math.max(1, s.highestHint);
+      break;
+    case 'hint':
+      s.hint = Math.min(3, s.hint + 1);
+      s.highestHint = Math.max(s.highestHint, s.hint);
+      s.message = value;
+      break;
+    case 'object': return chooseObject(s, value);
+    case 'drop': return drop(s, value, objectId);
+    case 'check': {
+      if (!['load', 'shield'].includes(s.task.kind)) return;
+      const okay = s.task.kind === 'load'
+        ? s.used.size === s.task.goal
+        : s.task.objects.every(o => s.counts[o.id] === s.task.needs[o.shape]);
+      if (okay) success(s, true);
+      else return retry(s, '再数一数，可以调整后再检查。');
+      break;
+    }
+    case 'remove':
+      s.counts[value] = Math.max(0, (s.counts[value] || 0) - 1);
+      break;
+    case 'coop':
+      s.coopMode = s.coopMode === 'family' ? 'partner' : 'family';
+      s.shieldReady = false;
+      break;
+    case 'support': s.shieldReady = true; break;
+    case 'assist':
+      if (s.hint === 3) {
+        s.assisted = true;
+        s.phase = 'model';
+      }
+      break;
+  }
 }

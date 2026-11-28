@@ -2,7 +2,8 @@ import { playable, rewards } from './catalog.js';
 import { forest, setting } from './themes.js';
 import { battleForm, currentRound } from './battle.js';
 import { beamFX } from './beam.js';
-import { face } from './session.js';
+import { face, shapeNames } from './tasks.js';
+import { learned } from './progress.js';
 
 const paths = {
   book: '<path d="M3 4c4-1 7 0 9 2 2-2 5-3 9-2v14c-4-1-7 0-9 2-2-2-5-3-9-2zM12 6v14"/>',
@@ -47,11 +48,6 @@ const masteryLabel = {
   independent: '独立完成',
   transfer: '换情境完成',
 };
-export const learned = (records) =>
-  Object.values(records).filter((r) =>
-    ['independent', 'transfer'].includes(r.best),
-  ).length;
-
 const mapScenes = {
   chinese: ['./art/map/bgTiga.jpg', '超古代金字塔'],
   math: ['./art/map/bgZero.jpg', '等离子火花塔'],
@@ -186,7 +182,6 @@ export function shortcutsView(catalog, trackId, kind) {
   return `<section class="sheet"><div class="section-head"><h1>${title}</h1>${button('map', '返回地图')}</div><div class="mission-grid shortcuts-list">${tracks.flatMap(([, t]) => t.levels.filter((l) => playable(l) && (isPartner ? l.gameplay_mode.startsWith('coop_') : l.rhythm_type === 'tokusatsu_climax')).map((l) => `<article class="mission-entry"><img alt="" src="${sceneForLevel(catalog, l)}"><div><small>${t.name} · ${l.level_id}</small><h2>${esc(setting(catalog, l.title))}</h2>${button('play', title, l.level_id, 'launch')}</div></article>`)).join('')}</div></section>`;
 }
 
-const shapeNames = { circle: '圆形', square: '方形', triangle: '三角形' };
 const shapeIcons = { circle: '🔵', square: '🟦', triangle: '🔺' };
 function targetText(task) {
   if (task.target)

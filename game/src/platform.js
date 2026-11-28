@@ -1,3 +1,5 @@
+import { newProgress } from './progress.js';
+
 // The LAN preview uses browser services. The packaged entry supplies the same
 // interface with native preferences, lifecycle events and Android's back key.
 const key = 'bay-guardian.v1';
@@ -16,7 +18,7 @@ export async function loadProgress() {
   } catch {
     /* A new profile starts on the first map. */
   }
-  return { version: 1, sound: true, track: 'chinese', records: {} };
+  return newProgress();
 }
 export function saveProgress(data) {
   const value = JSON.stringify(data);

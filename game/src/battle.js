@@ -1,4 +1,4 @@
-import { face, shuffled } from './session.js';
+import { choiceLimit, face, shapeNames, shuffled } from './tasks.js';
 
 // Each entry follows the demo's picture, recognition and transfer rounds.
 // Keys absent from a round use the target of the level's hands-on activity.
@@ -113,7 +113,6 @@ const roundWords = {
   'Z-004': ['圆形', '方形', '三角形'],
 };
 const dice = ['⚀', '⚁', '⚂', '⚃', '⚄', '⚅'];
-const shapeWords = { circle: '圆形', square: '方形', triangle: '三角形' };
 
 export function battleRounds(level, task, tier) {
   const id = level.level_id;
@@ -147,7 +146,7 @@ export function battleRounds(level, task, tier) {
   } else if (task.kind === 'shape') {
     options = task.objects.map((o) => ({
       icon: o.icon,
-      word: shapeWords[o.shape],
+      word: shapeNames[o.shape],
     }));
   } else if (!words) {
     words = Array(3).fill(face(task.target).word);
@@ -158,7 +157,7 @@ export function battleRounds(level, task, tier) {
       id === 'Z-003'
         ? options.filter((o) => o.word === (i === 2 ? '2' : '3'))
         : options.filter((o) => o !== answer);
-    const others = shuffled(pool).slice(0, { S: 3, A: 2, B: 1 }[tier]);
+    const others = shuffled(pool).slice(0, choiceLimit[tier] - 1);
     return {
       prompt,
       picture: pictures[i] || '',

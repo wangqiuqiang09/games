@@ -36,3 +36,60 @@ for (const { subject_id, levels } of subjects) {
     }
   });
 }
+
+import { respond, nextHintDelay } from '../game/src/session.js';
+import { enterLevel, learned, recordResult } from '../game/src/progress.js';
+
+test('20 关从真实练习进入战斗、复习再结算，旧最佳记录永久保留', () => {
+  for (const { levels } of subjects) for (const level of levels.filter(playable)) {
+    const records = { [level.level_id]: { best: 'transfer', cleared: true } };
+    const s = startSession(level, enterLevel(records, levels, level));
+    const act = (name, value, objectId) => respond(s, name, value, objectId);
+    const t = s.task;
+    act('begin');
+    assert.ok(nextHintDelay(s) > 0);
+    switch (t.kind) {
+      case 'pick': act('object', t.target.id); break;
+      case 'place': act('object', t.target.id); act('drop', 'goal'); break;
+      case 'sequence': for (const label of t.targets) act('drop', 'goal', t.objects.find(o => o.label === label).id); break;
+      case 'shape': for (const o of t.objects) act('drop', o.shape, o.id); break;
+      case 'count': case 'load':
+        for (const o of t.objects.slice(0, t.goal)) act('object', o.id);
+        if (t.kind === 'load') act('check');
+        break;
+      case 'shield':
+        for (const o of t.objects) for (let n = 0; n < t.needs[o.shape]; n++) act('object', o.id);
+        act('check'); break;
+      case 'memory':
+        for (const pair of new Set(t.objects.map(o => o.pair))) for (const o of t.objects.filter(o => o.pair === pair)) act('object', o.id);
+        break;
+      default: assert.fail(t.kind);
+    }
+    assert.equal(s.phase, 'fight', level.level_id);
+    act('review'); act('begin');
+    for (const r of s.battle.rounds) act('answer', r.answer);
+    act('finish'); recordResult(records, s);
+    assert.equal(s.phase, 'result');
+    assert.equal(s.result.mastery, 'prompted');
+    assert.equal(records[level.level_id].best, 'transfer');
+    assert.equal(learned(records), 1);
+  }
+});
+
+test('亲子护盾、三级提示和示范可推进剧情并保留援助记录', () => {
+  const s = startSession(subjects[0].levels[2]);
+  respond(s, 'begin'); respond(s, 'coop'); respond(s, 'object', s.task.target.id);
+  assert.equal(s.phase, 'act');
+  for (let i = 0; i < 3; i++) respond(s, 'hint', '提示');
+  assert.equal(nextHintDelay(s), null);
+  respond(s, 'assist'); respond(s, 'fight');
+  const round = currentRound(s);
+  respond(s, 'answer', round.answer);
+  assert.equal(s.battle.charge, 0);
+  respond(s, 'support');
+  const wrong = round.options.find(o => o.word !== round.answer).word;
+  respond(s, 'answer', wrong); respond(s, 'answer', wrong);
+  for (const r of s.battle.rounds) respond(s, 'answer', r.answer);
+  respond(s, 'finish');
+  assert.deepEqual(s.result, { tier: 'B', mastery: 'seen_demo' });
+});

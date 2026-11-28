@@ -8,8 +8,9 @@ import {
   combatTone,
 } from './platform.js';
 import { activateTheme, setting } from './themes.js';
-import { startSession, resultFor } from './session.js';
-import { battleRounds, currentRound, strike } from './battle.js';
+import { startSession, respond, nextHintDelay } from './session.js';
+import { enterLevel, recordResult } from './progress.js';
+import { currentRound } from './battle.js';
 import {
   mapView,
   levelsView,
@@ -25,7 +26,7 @@ import {
 const app = document.querySelector('#app');
 const dialog = document.querySelector('dialog');
 const progress = await loadProgress();
-const masteryRank = ['seen_demo', 'prompted', 'independent', 'transfer'];
+let lockedUntil = 0;
 let catalog, track, selected, session, gateAnswer;
 let arenaOwner, arenaHost, arena;
 function syncArena() {
@@ -132,11 +133,10 @@ function openLevel(id) {
   track = subject;
   selected = level;
   chapter = level.chapter;
-  const previous = track.levels[track.levels.indexOf(level) - 1];
-  const tier = progress.records[previous?.level_id]?.lastTier || 'A';
+  const tier = enterLevel(progress.records, track.levels, level);
+  lockedUntil = 0;
   session = startSession(level, tier);
   navigate('play');
-  progress.records[id] ||= { best: 'seen_demo', cleared: false };
   persist();
   speak(level.task_prompt);
 }
@@ -146,65 +146,38 @@ function listen() {
     speak(currentRound(s).prompt);
     return;
   }
-  if (s.phase === 'act') s.highestHint = Math.max(1, s.highestHint);
+  if (s.phase === 'act') respond(s, 'listen');
   const term = spokenTarget(s.task);
   if (s.level.subject === 'english' && s.task.target) speak(term, 'en-US');
   else if (s.phase === 'teach' && s.task.target)
     speak(`${s.level.task_prompt} ${term}`);
   else speak(s.level.task_prompt);
 }
-function setHint(step) {
+function setHint() {
   const s = session;
-  s.hint = Math.min(3, step);
-  s.highestHint = Math.max(s.highestHint, s.hint);
-  s.message =
-    s.hint === 1
+  const text =
+    s.hint === 0
       ? setting(catalog, s.level.task_prompt)
-      : s.hint === 2
+      : s.hint === 1
         ? `一起找一找：${spokenTarget(s.task)}`
         : '可以和伙伴一起完成，也可以自己再试试。';
-  speak(s.message);
+  respond(s, 'hint', text);
+  speak(text);
   render();
 }
 function scheduleHint() {
   clearTimeout(hintTimer);
   const s = session;
-  if (
-    page !== 'play' ||
-    s.phase !== 'act' ||
-    s.hint >= 3 ||
-    dialog.open ||
-    !isActive
-  )
-    return;
-  const delays = Object.values(s.level.hint_ladder).map(
-    (h) => h.delay_sec_by_tier[s.tier],
-  );
-  const gap = delays[s.hint] - (s.hint ? delays[s.hint - 1] : 0);
+  if (page !== 'play' || dialog.open || !isActive) return;
+  const delay = nextHintDelay(s);
+  if (delay === null) return;
   hintTimer = setTimeout(() => {
-    setHint(s.hint + 1);
+    setHint();
     scheduleHint();
-  }, gap * 1000);
-}
-function beginFight() {
-  clearTimeout(hintTimer);
-  const s = session;
-  s.battle = {
-    rounds: battleRounds(s.level, s.task, s.tier),
-    charge: 0,
-    blocks: 0,
-    combo: 0,
-    effect: '',
-    lockedUntil: 0,
-  };
-  s.phase = 'fight';
-  s.selected = null;
-  s.message = '';
-  if (progress.sound) combatTone('transform');
-  speak(currentRound(s).prompt);
+  }, delay);
 }
 function showAttack(duration) {
-  session.battle.lockedUntil = performance.now() + duration;
+  lockedUntil = performance.now() + duration;
   render();
   const buttons = app.querySelectorAll('.battle-controls button');
   buttons.forEach((button) => (button.disabled = true));
@@ -213,108 +186,9 @@ function showAttack(duration) {
     duration,
   );
 }
-function success(complete) {
-  session.message = '做到了，继续！';
-  if (complete) beginFight();
-}
-function retry(message = '护盾接住了，再试一次吧。') {
-  session.errors++;
-  session.message = message;
-  speak(message);
-}
-function familyReady() {
-  if (session.coopMode === 'family' && !session.shieldReady) {
-    session.message = '请家长先点亮护盾，再由小英雄接力。';
-    return false;
-  }
-  return true;
-}
-function drop(slot) {
-  const s = session,
-    task = s.task;
-  if (!familyReady()) return;
-  const o = task.objects.find((obj) => obj.id === s.selected);
-  if (!o) {
-    s.message = '先选一个物品。';
-    return;
-  }
-  s.selected = null;
-  switch (task.kind) {
-    case 'place':
-      if (o === task.target) success(true);
-      else retry();
-      break;
-    case 'sequence':
-      if (o.label === task.targets[s.step]) {
-        s.used.add(o.id);
-        s.step++;
-        success(s.step === task.targets.length);
-      } else retry();
-      break;
-    case 'shape':
-      if (o.shape === slot) {
-        s.used.add(o.id);
-        success(s.used.size === task.goal);
-      } else retry('看看窗片和窗口的形状。');
-      break;
-    case 'load':
-      s.used.add(o.id);
-      break;
-  }
-}
-function chooseObject(id) {
-  const s = session,
-    t = s.task;
-  const o = t.objects.find((obj) => obj.id === id);
-  if (!o || !familyReady() || (s.used.has(id) && t.kind !== 'load')) return;
-  switch (t.kind) {
-    case 'pick':
-      if (o === t.target) success(true);
-      else retry();
-      break;
-    case 'count':
-      s.used.add(id);
-      speak(String(s.used.size));
-      success(s.used.size === t.goal);
-      break;
-    case 'load':
-      if (s.used.has(id)) s.used.delete(id);
-      else s.used.add(id);
-      break;
-    case 'shield':
-      s.counts[id] = Math.min(o.count_available, (s.counts[id] || 0) + 1);
-      break;
-    case 'memory': {
-      if (s.open.length === 2) s.open = [];
-      if (s.open.includes(id)) return;
-      s.open.push(id);
-      if (s.open.length === 2) {
-        const first = t.objects.find((obj) => obj.id === s.open[0]);
-        if (first.pair === o.pair) {
-          s.open.forEach((card) => s.used.add(card));
-          s.open = [];
-          success(s.used.size === 2 * t.goal);
-        } else retry('这两张还没有配成对，翻下一张再试。');
-      }
-      break;
-    }
-    default:
-      s.selected = id;
-      s.message = '现在点一下要放的位置。';
-  }
-}
 function finish() {
-  const s = session,
-    r = progress.records[s.level.level_id],
-    outcome = resultFor(s);
-  s.result = outcome;
-  r.cleared = true;
-  r.lastTier = outcome.tier;
-  r.lastMastery = outcome.mastery;
-  r.lastBlocks = s.battle.blocks;
-  if (masteryRank.indexOf(outcome.mastery) > masteryRank.indexOf(r.best))
-    r.best = outcome.mastery;
-  s.phase = 'result';
+  const s = session;
+  recordResult(progress.records, s);
   const next = track.levels[track.levels.indexOf(s.level) + 1];
   s.next = next && playable(next) ? next : null;
   selected = s.next || s.level;
@@ -376,7 +250,7 @@ function back() {
 }
 connectControls({ back, activeChanged: setActive });
 
-function action(name, value) {
+function action(name, value, objectId) {
   switch (name) {
     case 'leave':
       dialog.close();
@@ -449,104 +323,46 @@ function action(name, value) {
   }
   const s = session;
   if (!s || page !== 'play' || !isActive || dialog.open) return;
-  if (s.battle && performance.now() < s.battle.lockedUntil) return;
+  if (performance.now() < lockedUntil) return;
   if (name === 'listen') {
     listen();
     scheduleHint();
     return;
   }
-  if (name === 'trace' && ['teach', 'trace'].includes(s.phase)) {
-    s.phase = 'trace';
-    render();
-    return;
-  }
-  if (name === 'begin' && ['teach', 'trace'].includes(s.phase)) {
-    if (s.battle) {
-      s.phase = 'fight';
-      render();
-      listen();
-      return;
-    }
-    s.phase = 'act';
-    render();
-    listenTaskCue();
+  if (name === 'hint' && s.phase === 'act') {
+    setHint();
     scheduleHint();
     return;
   }
-  if (name === 'fight' && s.phase === 'model') {
-    beginFight();
-    render();
-    return;
-  }
-  if (name === 'finish' && s.phase === 'ready') {
+  const previousPhase = s.phase;
+  const previousCharge = s.battle?.charge;
+  const previousBlocks = s.battle?.blocks;
+  const feedback = respond(s, name, value, objectId);
+  if (feedback) speak(feedback);
+  if (s.phase === 'result' && previousPhase === 'ready') {
     finish();
     showAttack(1400);
     return;
   }
-  if (s.phase === 'fight') {
-    if (name === 'review') {
-      s.highestHint = Math.max(1, s.highestHint);
-      s.phase = 'teach';
-      render();
-      listen();
-    } else if (name === 'answer' && familyReady()) {
-      strike(s, value);
-      const blocked = s.battle.effect === 'shield';
-      if (progress.sound) combatTone(blocked ? 'shield' : 'beam');
-      if (blocked)
-        speak(`光盾挡住了，试试发光的「${currentRound(s).answer}」。`);
-      else if (s.phase === 'ready')
-        speak('三层护盾全破了！点一下，释放必杀技！');
-      else speak(currentRound(s).prompt);
-      showAttack(850);
-    } else if (name === 'support') {
-      s.shieldReady = true;
-      render();
-    }
+  if (previousPhase === 'fight' &&
+      (s.battle.charge !== previousCharge || s.battle.blocks !== previousBlocks)) {
+    const blocked = s.battle.effect === 'shield';
+    if (progress.sound) combatTone(blocked ? 'shield' : 'beam');
+    if (blocked) speak(`光盾挡住了，试试发光的「${currentRound(s).answer}」。`);
+    else if (s.phase === 'ready') speak('三层护盾全破了！点一下，释放必杀技！');
+    else speak(currentRound(s).prompt);
+    showAttack(850);
     return;
   }
-  if (s.phase !== 'act') return;
-  s.message = '';
-  switch (name) {
-    case 'object':
-      chooseObject(value);
-      break;
-    case 'drop':
-      drop(value);
-      break;
-    case 'check': {
-      const okay =
-        s.task.kind === 'load'
-          ? s.used.size === s.task.goal
-          : s.task.objects.every(
-              (o) => s.counts[o.id] === s.task.needs[o.shape],
-            );
-      if (okay) success(true);
-      else retry('再数一数，可以调整后再检查。');
-      break;
-    }
-    case 'remove':
-      s.counts[value] = Math.max(0, (s.counts[value] || 0) - 1);
-      break;
-    case 'coop':
-      s.coopMode = s.coopMode === 'family' ? 'partner' : 'family';
-      s.shieldReady = false;
-      break;
-    case 'support':
-      s.shieldReady = true;
-      break;
-    case 'hint':
-      setHint(s.hint + 1);
-      scheduleHint();
-      return;
-    case 'assist':
-      if (s.hint === 3) {
-        s.assisted = true;
-        s.phase = 'model';
-      }
-      break;
-  }
   render();
+  if (previousPhase !== s.phase) {
+    if (s.phase === 'act') listenTaskCue();
+    if (s.phase === 'teach') listen();
+    if (s.phase === 'fight') {
+      if (progress.sound && ['act', 'model'].includes(previousPhase)) combatTone('transform');
+      speak(currentRound(s).prompt);
+    }
+  }
   scheduleHint();
 }
 function listenTaskCue() {
@@ -657,8 +473,7 @@ document.addEventListener('pointerup', (e) => {
   const activeSession = session;
   const applyDrop = () => {
     if (session !== activeSession || session?.phase !== 'act') return;
-    session.selected = el.dataset.value;
-    action('drop', slot.dataset.slot);
+    action('drop', slot.dataset.slot, el.dataset.value);
   };
   // Let the browser deliver touchend to the captured button before replacing the board.
   if (e.pointerType === 'touch') requestAnimationFrame(applyDrop);
