@@ -40,8 +40,8 @@ export async function verifyLevels(page, button, tap, subjectId, range) {
         case 'practice':
           for (const stage of task.stages) {
             if (stage.order) {
-              for (const word of stage.order) {
-                if (stage.voice && stage.lang === 'en-US') assert.equal(await page.evaluate(() => window.spoken.at(-1)), stage.voice[stage.order.indexOf(word)]);
+              for (const [index, word] of stage.order.entries()) {
+                if (stage.voice && stage.lang === 'en-US') assert.equal(await page.evaluate(() => window.spoken.at(-1)), stage.voice[index]);
                 if (stage.motion === 'tone' && ['G-011', 'G-012', 'G-013', 'G-014'].includes(level.level_id)) await swipeTone(page, word);
                 else await tap('object', word);
               }
@@ -69,6 +69,10 @@ export async function verifyLevels(page, button, tap, subjectId, range) {
         default: assert.fail(task.kind);
       }
       for (const round of battleRounds(level, task, 'A')) {
+        if (round.voice) {
+          await tap('listen');
+          assert.equal(await page.evaluate(() => window.spoken.at(-1)), round.voice);
+        }
         await tap('answer', round.answer);
         await page.clock.fastForward(data.battle.attack_ms + 50);
       }

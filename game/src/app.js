@@ -159,10 +159,14 @@ function openLevel(id) {
   persist();
   speak(levelIntro(catalog, level));
 }
+function listenRound(s) {
+  const round = currentRound(s);
+  speak(round.voice ?? catalog.text(round.prompt), round.lang ?? 'zh-CN');
+}
 function listen() {
   const s = session;
   if (s.phase === 'fight') {
-    speak(catalog.text(currentRound(s).prompt));
+    listenRound(s);
     return;
   }
   if (s.phase === 'act') {
@@ -382,7 +386,7 @@ function action(name, value, objectId) {
     if (progress.sound) combatTone(blocked ? 'shield' : 'beam');
     if (blocked) speak(`光盾挡住了，试试发光的「${currentRound(s).answer}」。`);
     else if (s.phase === 'ready') speak(catalog.text(s.rules.ready_voice));
-    else speak(catalog.text(currentRound(s).prompt));
+    else listenRound(s);
     showAttack(s.rules.attack_ms);
     return;
   }
@@ -394,7 +398,7 @@ function action(name, value, objectId) {
     if (s.phase === 'fight') {
       if (progress.sound && ['act', 'model'].includes(previousPhase))
         combatTone('transform');
-      speak(catalog.text(currentRound(s).prompt));
+      listenRound(s);
     }
   }
   scheduleHint();

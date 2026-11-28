@@ -1,0 +1,1642 @@
+[
+  {
+    "id": "TR-021",
+    "title": "见面问好·听音报到",
+    "skill": "hello / goodbye / smile",
+    "method": "listening",
+    "scene": "scene_01",
+    "requires": "TR-020",
+    "reuse": "TR-022",
+    "stages": [
+      {
+        "prompt": "听英语，点和声音相配的卡片。",
+        "order": [
+          "hello",
+          "goodbye"
+        ],
+        "choices": [
+          "hello",
+          "goodbye",
+          "smile",
+          "welcome",
+          "wave"
+        ],
+        "voice": [
+          "hello",
+          "goodbye"
+        ],
+        "lang": "en-US"
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "看图，找出表示「你好」的英文。",
+        "answer": "hello",
+        "choices": [
+          "hello",
+          "goodbye",
+          "smile",
+          "welcome",
+          "wave"
+        ],
+        "picture": "👋"
+      },
+      {
+        "prompt": "广播说的是哪个词？",
+        "answer": "goodbye",
+        "choices": [
+          "goodbye",
+          "hello",
+          "smile",
+          "welcome",
+          "wave"
+        ],
+        "voice": "goodbye",
+        "lang": "en-US"
+      },
+      {
+        "prompt": "给「微笑」选英文标签。",
+        "answer": "smile",
+        "choices": [
+          "smile",
+          "hello",
+          "goodbye",
+          "welcome",
+          "wave"
+        ]
+      }
+    ],
+    "icons": {
+      "hello": "👋",
+      "goodbye": "🚪",
+      "smile": "🙂",
+      "welcome": "🤗",
+      "wave": "🖐️"
+    }
+  },
+  {
+    "id": "TR-022",
+    "title": "彩虹画架·听音报到",
+    "skill": "red / blue / green",
+    "method": "listening",
+    "scene": "scene_16",
+    "requires": "TR-021",
+    "reuse": "TR-023",
+    "stages": [
+      {
+        "prompt": "听英语，点和声音相配的卡片。",
+        "order": [
+          "red",
+          "blue"
+        ],
+        "choices": [
+          "red",
+          "blue",
+          "green",
+          "yellow",
+          "purple"
+        ],
+        "voice": [
+          "red",
+          "blue"
+        ],
+        "lang": "en-US"
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "看图，找出表示「红色」的英文。",
+        "answer": "red",
+        "choices": [
+          "red",
+          "blue",
+          "green",
+          "yellow",
+          "purple"
+        ],
+        "picture": "🔴"
+      },
+      {
+        "prompt": "广播说的是哪个词？",
+        "answer": "blue",
+        "choices": [
+          "blue",
+          "red",
+          "green",
+          "yellow",
+          "purple"
+        ],
+        "voice": "blue",
+        "lang": "en-US"
+      },
+      {
+        "prompt": "给「绿色」选英文标签。",
+        "answer": "green",
+        "choices": [
+          "green",
+          "red",
+          "blue",
+          "yellow",
+          "purple"
+        ]
+      }
+    ],
+    "icons": {
+      "red": "🔴",
+      "blue": "🔵",
+      "green": "🟢",
+      "yellow": "🟡",
+      "purple": "🟣"
+    }
+  },
+  {
+    "id": "TR-023",
+    "title": "农场之声·听音报到",
+    "skill": "cow / sheep / pig",
+    "method": "listening",
+    "scene": "scene_06",
+    "requires": "TR-022",
+    "reuse": "TR-024",
+    "stages": [
+      {
+        "prompt": "听英语，点和声音相配的卡片。",
+        "order": [
+          "cow",
+          "sheep"
+        ],
+        "choices": [
+          "cow",
+          "sheep",
+          "pig",
+          "duck",
+          "horse"
+        ],
+        "voice": [
+          "cow",
+          "sheep"
+        ],
+        "lang": "en-US"
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "看图，找出表示「奶牛」的英文。",
+        "answer": "cow",
+        "choices": [
+          "cow",
+          "sheep",
+          "pig",
+          "duck",
+          "horse"
+        ],
+        "picture": "🐄"
+      },
+      {
+        "prompt": "广播说的是哪个词？",
+        "answer": "sheep",
+        "choices": [
+          "sheep",
+          "cow",
+          "pig",
+          "duck",
+          "horse"
+        ],
+        "voice": "sheep",
+        "lang": "en-US"
+      },
+      {
+        "prompt": "给「猪」选英文标签。",
+        "answer": "pig",
+        "choices": [
+          "pig",
+          "cow",
+          "sheep",
+          "duck",
+          "horse"
+        ]
+      }
+    ],
+    "icons": {
+      "cow": "🐄",
+      "sheep": "🐑",
+      "pig": "🐖",
+      "duck": "🦆",
+      "horse": "🐴"
+    }
+  },
+  {
+    "id": "TR-024",
+    "title": "水果摊·听音报到",
+    "skill": "apple / banana / orange",
+    "method": "listening",
+    "scene": "scene_11",
+    "requires": "TR-023",
+    "reuse": "TR-025",
+    "stages": [
+      {
+        "prompt": "听英语，点和声音相配的卡片。",
+        "order": [
+          "apple",
+          "banana"
+        ],
+        "choices": [
+          "apple",
+          "banana",
+          "orange",
+          "pear",
+          "peach"
+        ],
+        "voice": [
+          "apple",
+          "banana"
+        ],
+        "lang": "en-US"
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "看图，找出表示「苹果」的英文。",
+        "answer": "apple",
+        "choices": [
+          "apple",
+          "banana",
+          "orange",
+          "pear",
+          "peach"
+        ],
+        "picture": "🍎"
+      },
+      {
+        "prompt": "广播说的是哪个词？",
+        "answer": "banana",
+        "choices": [
+          "banana",
+          "apple",
+          "orange",
+          "pear",
+          "peach"
+        ],
+        "voice": "banana",
+        "lang": "en-US"
+      },
+      {
+        "prompt": "给「橙子」选英文标签。",
+        "answer": "orange",
+        "choices": [
+          "orange",
+          "apple",
+          "banana",
+          "pear",
+          "peach"
+        ]
+      }
+    ],
+    "icons": {
+      "apple": "🍎",
+      "banana": "🍌",
+      "orange": "🍊",
+      "pear": "🍐",
+      "peach": "🍑"
+    }
+  },
+  {
+    "id": "TR-025",
+    "title": "第一排星灯·听音报到",
+    "skill": "one / two / three",
+    "method": "listening",
+    "scene": "scene_17",
+    "requires": "TR-024",
+    "reuse": "TR-026",
+    "stages": [
+      {
+        "prompt": "听英语，点和声音相配的卡片。",
+        "order": [
+          "one",
+          "two"
+        ],
+        "choices": [
+          "one",
+          "two",
+          "three",
+          "four",
+          "five"
+        ],
+        "voice": [
+          "one",
+          "two"
+        ],
+        "lang": "en-US"
+      },
+      {
+        "prompt": "把词卡送到相应的生活图牌。",
+        "sockets": {
+          "1️⃣ 一": "one",
+          "3️⃣ 三": "three"
+        },
+        "choices": [
+          "one",
+          "two",
+          "three",
+          "four",
+          "five"
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "看图，找出表示「一」的英文。",
+        "answer": "one",
+        "choices": [
+          "one",
+          "two",
+          "three",
+          "four",
+          "five"
+        ],
+        "picture": "1️⃣"
+      },
+      {
+        "prompt": "广播说的是哪个词？",
+        "answer": "two",
+        "choices": [
+          "two",
+          "one",
+          "three",
+          "four",
+          "five"
+        ],
+        "voice": "two",
+        "lang": "en-US"
+      },
+      {
+        "prompt": "给「三」选英文标签。",
+        "answer": "three",
+        "choices": [
+          "three",
+          "one",
+          "two",
+          "four",
+          "five"
+        ]
+      }
+    ],
+    "icons": {
+      "one": "1️⃣",
+      "two": "2️⃣",
+      "three": "3️⃣",
+      "four": "4️⃣",
+      "five": "5️⃣"
+    }
+  },
+  {
+    "id": "TR-026",
+    "title": "第二排星灯·听音报到",
+    "skill": "six / seven / eight",
+    "method": "listening",
+    "scene": "scene_04",
+    "requires": "TR-025",
+    "reuse": "TR-027",
+    "stages": [
+      {
+        "prompt": "听英语，点和声音相配的卡片。",
+        "order": [
+          "six",
+          "seven"
+        ],
+        "choices": [
+          "six",
+          "seven",
+          "eight",
+          "nine",
+          "ten"
+        ],
+        "voice": [
+          "six",
+          "seven"
+        ],
+        "lang": "en-US"
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "看图，找出表示「六」的英文。",
+        "answer": "six",
+        "choices": [
+          "six",
+          "seven",
+          "eight",
+          "nine",
+          "ten"
+        ],
+        "picture": "6️⃣"
+      },
+      {
+        "prompt": "广播说的是哪个词？",
+        "answer": "seven",
+        "choices": [
+          "seven",
+          "six",
+          "eight",
+          "nine",
+          "ten"
+        ],
+        "voice": "seven",
+        "lang": "en-US"
+      },
+      {
+        "prompt": "给「八」选英文标签。",
+        "answer": "eight",
+        "choices": [
+          "eight",
+          "six",
+          "seven",
+          "nine",
+          "ten"
+        ]
+      }
+    ],
+    "icons": {
+      "six": "6️⃣",
+      "seven": "7️⃣",
+      "eight": "8️⃣",
+      "nine": "9️⃣",
+      "ten": "🔟"
+    }
+  },
+  {
+    "id": "TR-027",
+    "title": "林间脚印·听音报到",
+    "skill": "fox / bear / deer",
+    "method": "listening",
+    "scene": "scene_09",
+    "requires": "TR-026",
+    "reuse": "TR-028",
+    "stages": [
+      {
+        "prompt": "听英语，点和声音相配的卡片。",
+        "order": [
+          "fox",
+          "bear"
+        ],
+        "choices": [
+          "fox",
+          "bear",
+          "deer",
+          "wolf",
+          "rabbit"
+        ],
+        "voice": [
+          "fox",
+          "bear"
+        ],
+        "lang": "en-US"
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "看图，找出表示「狐狸」的英文。",
+        "answer": "fox",
+        "choices": [
+          "fox",
+          "bear",
+          "deer",
+          "wolf",
+          "rabbit"
+        ],
+        "picture": "🦊"
+      },
+      {
+        "prompt": "广播说的是哪个词？",
+        "answer": "bear",
+        "choices": [
+          "bear",
+          "fox",
+          "deer",
+          "wolf",
+          "rabbit"
+        ],
+        "voice": "bear",
+        "lang": "en-US"
+      },
+      {
+        "prompt": "给「鹿」选英文标签。",
+        "answer": "deer",
+        "choices": [
+          "deer",
+          "fox",
+          "bear",
+          "wolf",
+          "rabbit"
+        ]
+      }
+    ],
+    "icons": {
+      "fox": "🦊",
+      "bear": "🐻",
+      "deer": "🦌",
+      "wolf": "🐺",
+      "rabbit": "🐇"
+    }
+  },
+  {
+    "id": "TR-028",
+    "title": "颜料工坊·听音报到",
+    "skill": "black / white / pink",
+    "method": "listening",
+    "scene": "scene_14",
+    "requires": "TR-027",
+    "reuse": "TR-029",
+    "stages": [
+      {
+        "prompt": "听英语，点和声音相配的卡片。",
+        "order": [
+          "black",
+          "white"
+        ],
+        "choices": [
+          "black",
+          "white",
+          "pink",
+          "brown",
+          "gray"
+        ],
+        "voice": [
+          "black",
+          "white"
+        ],
+        "lang": "en-US"
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "看图，找出表示「黑色」的英文。",
+        "answer": "black",
+        "choices": [
+          "black",
+          "white",
+          "pink",
+          "brown",
+          "gray"
+        ],
+        "picture": "⚫"
+      },
+      {
+        "prompt": "广播说的是哪个词？",
+        "answer": "white",
+        "choices": [
+          "white",
+          "black",
+          "pink",
+          "brown",
+          "gray"
+        ],
+        "voice": "white",
+        "lang": "en-US"
+      },
+      {
+        "prompt": "给「粉色」选英文标签。",
+        "answer": "pink",
+        "choices": [
+          "pink",
+          "black",
+          "white",
+          "brown",
+          "gray"
+        ]
+      }
+    ],
+    "icons": {
+      "black": "⚫",
+      "white": "⚪",
+      "pink": "🌸",
+      "brown": "🟤",
+      "gray": "🩶"
+    }
+  },
+  {
+    "id": "TR-029",
+    "title": "海湾朋友·听音报到",
+    "skill": "whale / fish / crab",
+    "method": "listening",
+    "scene": "scene_10",
+    "requires": "TR-028",
+    "reuse": "TR-030",
+    "stages": [
+      {
+        "prompt": "听英语，点和声音相配的卡片。",
+        "order": [
+          "whale",
+          "fish"
+        ],
+        "choices": [
+          "whale",
+          "fish",
+          "crab",
+          "seal",
+          "shark"
+        ],
+        "voice": [
+          "whale",
+          "fish"
+        ],
+        "lang": "en-US"
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "看图，找出表示「鲸」的英文。",
+        "answer": "whale",
+        "choices": [
+          "whale",
+          "fish",
+          "crab",
+          "seal",
+          "shark"
+        ],
+        "picture": "🐳"
+      },
+      {
+        "prompt": "广播说的是哪个词？",
+        "answer": "fish",
+        "choices": [
+          "fish",
+          "whale",
+          "crab",
+          "seal",
+          "shark"
+        ],
+        "voice": "fish",
+        "lang": "en-US"
+      },
+      {
+        "prompt": "给「螃蟹」选英文标签。",
+        "answer": "crab",
+        "choices": [
+          "crab",
+          "whale",
+          "fish",
+          "seal",
+          "shark"
+        ]
+      }
+    ],
+    "icons": {
+      "whale": "🐳",
+      "fish": "🐟",
+      "crab": "🦀",
+      "seal": "🦭",
+      "shark": "🦈"
+    }
+  },
+  {
+    "id": "TR-030",
+    "title": "果园分享·听音报到",
+    "skill": "grape / lemon / cherry",
+    "method": "listening",
+    "scene": "scene_16",
+    "requires": "TR-029",
+    "reuse": "TR-031",
+    "stages": [
+      {
+        "prompt": "听英语，点和声音相配的卡片。",
+        "order": [
+          "grape",
+          "lemon"
+        ],
+        "choices": [
+          "grape",
+          "lemon",
+          "cherry",
+          "mango",
+          "melon"
+        ],
+        "voice": [
+          "grape",
+          "lemon"
+        ],
+        "lang": "en-US"
+      },
+      {
+        "prompt": "把词卡送到相应的生活图牌。",
+        "sockets": {
+          "🍇 葡萄": "grape",
+          "🍒 樱桃": "cherry"
+        },
+        "choices": [
+          "grape",
+          "lemon",
+          "cherry",
+          "mango",
+          "melon"
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "看图，找出表示「葡萄」的英文。",
+        "answer": "grape",
+        "choices": [
+          "grape",
+          "lemon",
+          "cherry",
+          "mango",
+          "melon"
+        ],
+        "picture": "🍇"
+      },
+      {
+        "prompt": "广播说的是哪个词？",
+        "answer": "lemon",
+        "choices": [
+          "lemon",
+          "grape",
+          "cherry",
+          "mango",
+          "melon"
+        ],
+        "voice": "lemon",
+        "lang": "en-US"
+      },
+      {
+        "prompt": "给「樱桃」选英文标签。",
+        "answer": "cherry",
+        "choices": [
+          "cherry",
+          "grape",
+          "lemon",
+          "mango",
+          "melon"
+        ]
+      }
+    ],
+    "icons": {
+      "grape": "🍇",
+      "lemon": "🍋",
+      "cherry": "🍒",
+      "mango": "🥭",
+      "melon": "🍈"
+    }
+  },
+  {
+    "id": "TR-031",
+    "title": "家里的朋友·听音报到",
+    "skill": "cat / dog / bird",
+    "method": "listening",
+    "scene": "scene_01",
+    "requires": "TR-030",
+    "reuse": "TR-032",
+    "stages": [
+      {
+        "prompt": "听英语，点和声音相配的卡片。",
+        "order": [
+          "cat",
+          "dog"
+        ],
+        "choices": [
+          "cat",
+          "dog",
+          "bird",
+          "hamster",
+          "turtle"
+        ],
+        "voice": [
+          "cat",
+          "dog"
+        ],
+        "lang": "en-US"
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "看图，找出表示「猫」的英文。",
+        "answer": "cat",
+        "choices": [
+          "cat",
+          "dog",
+          "bird",
+          "hamster",
+          "turtle"
+        ],
+        "picture": "🐈"
+      },
+      {
+        "prompt": "广播说的是哪个词？",
+        "answer": "dog",
+        "choices": [
+          "dog",
+          "cat",
+          "bird",
+          "hamster",
+          "turtle"
+        ],
+        "voice": "dog",
+        "lang": "en-US"
+      },
+      {
+        "prompt": "给「鸟」选英文标签。",
+        "answer": "bird",
+        "choices": [
+          "bird",
+          "cat",
+          "dog",
+          "hamster",
+          "turtle"
+        ]
+      }
+    ],
+    "icons": {
+      "cat": "🐈",
+      "dog": "🐕",
+      "bird": "🐦",
+      "hamster": "🐹",
+      "turtle": "🐢"
+    }
+  },
+  {
+    "id": "TR-032",
+    "title": "晨间餐桌·听音报到",
+    "skill": "milk / bread / egg",
+    "method": "listening",
+    "scene": "scene_16",
+    "requires": "TR-031",
+    "reuse": "TR-033",
+    "stages": [
+      {
+        "prompt": "听英语，点和声音相配的卡片。",
+        "order": [
+          "milk",
+          "bread"
+        ],
+        "choices": [
+          "milk",
+          "bread",
+          "egg",
+          "juice",
+          "water"
+        ],
+        "voice": [
+          "milk",
+          "bread"
+        ],
+        "lang": "en-US"
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "看图，找出表示「牛奶」的英文。",
+        "answer": "milk",
+        "choices": [
+          "milk",
+          "bread",
+          "egg",
+          "juice",
+          "water"
+        ],
+        "picture": "🥛"
+      },
+      {
+        "prompt": "广播说的是哪个词？",
+        "answer": "bread",
+        "choices": [
+          "bread",
+          "milk",
+          "egg",
+          "juice",
+          "water"
+        ],
+        "voice": "bread",
+        "lang": "en-US"
+      },
+      {
+        "prompt": "给「鸡蛋」选英文标签。",
+        "answer": "egg",
+        "choices": [
+          "egg",
+          "milk",
+          "bread",
+          "juice",
+          "water"
+        ]
+      }
+    ],
+    "icons": {
+      "milk": "🥛",
+      "bread": "🍞",
+      "egg": "🥚",
+      "juice": "🧃",
+      "water": "💧"
+    }
+  },
+  {
+    "id": "TR-033",
+    "title": "见面问好·图卡交换",
+    "skill": "smile / welcome / wave",
+    "method": "listening",
+    "scene": "scene_06",
+    "requires": "TR-032",
+    "reuse": "TR-034",
+    "stages": [
+      {
+        "prompt": "听英语，点和声音相配的卡片。",
+        "order": [
+          "smile",
+          "welcome"
+        ],
+        "choices": [
+          "hello",
+          "goodbye",
+          "smile",
+          "welcome",
+          "wave"
+        ],
+        "voice": [
+          "smile",
+          "welcome"
+        ],
+        "lang": "en-US"
+      },
+      {
+        "prompt": "把词卡送到相应的生活图牌。",
+        "sockets": {
+          "🙂 微笑": "smile",
+          "🖐️ 挥手": "wave"
+        },
+        "choices": [
+          "hello",
+          "goodbye",
+          "smile",
+          "welcome",
+          "wave"
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "看图，找出表示「微笑」的英文。",
+        "answer": "smile",
+        "choices": [
+          "smile",
+          "hello",
+          "goodbye",
+          "welcome",
+          "wave"
+        ],
+        "picture": "🙂"
+      },
+      {
+        "prompt": "广播说的是哪个词？",
+        "answer": "welcome",
+        "choices": [
+          "welcome",
+          "hello",
+          "goodbye",
+          "smile",
+          "wave"
+        ],
+        "voice": "welcome",
+        "lang": "en-US"
+      },
+      {
+        "prompt": "给「挥手」选英文标签。",
+        "answer": "wave",
+        "choices": [
+          "wave",
+          "hello",
+          "goodbye",
+          "smile",
+          "welcome"
+        ]
+      }
+    ],
+    "icons": {
+      "hello": "👋",
+      "goodbye": "🚪",
+      "smile": "🙂",
+      "welcome": "🤗",
+      "wave": "🖐️"
+    }
+  },
+  {
+    "id": "TR-034",
+    "title": "彩虹画架·图卡交换",
+    "skill": "green / yellow / purple",
+    "method": "listening",
+    "scene": "scene_11",
+    "requires": "TR-033",
+    "reuse": "TR-035",
+    "stages": [
+      {
+        "prompt": "听英语，点和声音相配的卡片。",
+        "order": [
+          "green",
+          "yellow"
+        ],
+        "choices": [
+          "red",
+          "blue",
+          "green",
+          "yellow",
+          "purple"
+        ],
+        "voice": [
+          "green",
+          "yellow"
+        ],
+        "lang": "en-US"
+      },
+      {
+        "prompt": "把词卡送到相应的生活图牌。",
+        "sockets": {
+          "🟢 绿色": "green",
+          "🟣 紫色": "purple"
+        },
+        "choices": [
+          "red",
+          "blue",
+          "green",
+          "yellow",
+          "purple"
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "看图，找出表示「绿色」的英文。",
+        "answer": "green",
+        "choices": [
+          "green",
+          "red",
+          "blue",
+          "yellow",
+          "purple"
+        ],
+        "picture": "🟢"
+      },
+      {
+        "prompt": "广播说的是哪个词？",
+        "answer": "yellow",
+        "choices": [
+          "yellow",
+          "red",
+          "blue",
+          "green",
+          "purple"
+        ],
+        "voice": "yellow",
+        "lang": "en-US"
+      },
+      {
+        "prompt": "给「紫色」选英文标签。",
+        "answer": "purple",
+        "choices": [
+          "purple",
+          "red",
+          "blue",
+          "green",
+          "yellow"
+        ]
+      }
+    ],
+    "icons": {
+      "red": "🔴",
+      "blue": "🔵",
+      "green": "🟢",
+      "yellow": "🟡",
+      "purple": "🟣"
+    }
+  },
+  {
+    "id": "TR-035",
+    "title": "农场之声·图卡交换",
+    "skill": "pig / duck / horse",
+    "method": "listening",
+    "scene": "scene_17",
+    "requires": "TR-034",
+    "reuse": "TR-036",
+    "stages": [
+      {
+        "prompt": "听英语，点和声音相配的卡片。",
+        "order": [
+          "pig",
+          "duck"
+        ],
+        "choices": [
+          "cow",
+          "sheep",
+          "pig",
+          "duck",
+          "horse"
+        ],
+        "voice": [
+          "pig",
+          "duck"
+        ],
+        "lang": "en-US"
+      },
+      {
+        "prompt": "把词卡送到相应的生活图牌。",
+        "sockets": {
+          "🐖 猪": "pig",
+          "🐴 马": "horse"
+        },
+        "choices": [
+          "cow",
+          "sheep",
+          "pig",
+          "duck",
+          "horse"
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "看图，找出表示「猪」的英文。",
+        "answer": "pig",
+        "choices": [
+          "pig",
+          "cow",
+          "sheep",
+          "duck",
+          "horse"
+        ],
+        "picture": "🐖"
+      },
+      {
+        "prompt": "广播说的是哪个词？",
+        "answer": "duck",
+        "choices": [
+          "duck",
+          "cow",
+          "sheep",
+          "pig",
+          "horse"
+        ],
+        "voice": "duck",
+        "lang": "en-US"
+      },
+      {
+        "prompt": "给「马」选英文标签。",
+        "answer": "horse",
+        "choices": [
+          "horse",
+          "cow",
+          "sheep",
+          "pig",
+          "duck"
+        ]
+      }
+    ],
+    "icons": {
+      "cow": "🐄",
+      "sheep": "🐑",
+      "pig": "🐖",
+      "duck": "🦆",
+      "horse": "🐴"
+    }
+  },
+  {
+    "id": "TR-036",
+    "title": "水果摊·图卡交换",
+    "skill": "orange / pear / peach",
+    "method": "listening",
+    "scene": "scene_04",
+    "requires": "TR-035",
+    "reuse": "TR-037",
+    "stages": [
+      {
+        "prompt": "听英语，点和声音相配的卡片。",
+        "order": [
+          "orange",
+          "pear"
+        ],
+        "choices": [
+          "apple",
+          "banana",
+          "orange",
+          "pear",
+          "peach"
+        ],
+        "voice": [
+          "orange",
+          "pear"
+        ],
+        "lang": "en-US"
+      },
+      {
+        "prompt": "把词卡送到相应的生活图牌。",
+        "sockets": {
+          "🍊 橙子": "orange",
+          "🍑 桃": "peach"
+        },
+        "choices": [
+          "apple",
+          "banana",
+          "orange",
+          "pear",
+          "peach"
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "看图，找出表示「橙子」的英文。",
+        "answer": "orange",
+        "choices": [
+          "orange",
+          "apple",
+          "banana",
+          "pear",
+          "peach"
+        ],
+        "picture": "🍊"
+      },
+      {
+        "prompt": "广播说的是哪个词？",
+        "answer": "pear",
+        "choices": [
+          "pear",
+          "apple",
+          "banana",
+          "orange",
+          "peach"
+        ],
+        "voice": "pear",
+        "lang": "en-US"
+      },
+      {
+        "prompt": "给「桃」选英文标签。",
+        "answer": "peach",
+        "choices": [
+          "peach",
+          "apple",
+          "banana",
+          "orange",
+          "pear"
+        ]
+      }
+    ],
+    "icons": {
+      "apple": "🍎",
+      "banana": "🍌",
+      "orange": "🍊",
+      "pear": "🍐",
+      "peach": "🍑"
+    }
+  },
+  {
+    "id": "TR-037",
+    "title": "第一排星灯·图卡交换",
+    "skill": "three / four / five",
+    "method": "listening",
+    "scene": "scene_09",
+    "requires": "TR-036",
+    "reuse": "TR-038",
+    "stages": [
+      {
+        "prompt": "听英语，点和声音相配的卡片。",
+        "order": [
+          "three",
+          "four"
+        ],
+        "choices": [
+          "one",
+          "two",
+          "three",
+          "four",
+          "five"
+        ],
+        "voice": [
+          "three",
+          "four"
+        ],
+        "lang": "en-US"
+      },
+      {
+        "prompt": "把词卡送到相应的生活图牌。",
+        "sockets": {
+          "3️⃣ 三": "three",
+          "5️⃣ 五": "five"
+        },
+        "choices": [
+          "one",
+          "two",
+          "three",
+          "four",
+          "five"
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "看图，找出表示「三」的英文。",
+        "answer": "three",
+        "choices": [
+          "three",
+          "one",
+          "two",
+          "four",
+          "five"
+        ],
+        "picture": "3️⃣"
+      },
+      {
+        "prompt": "广播说的是哪个词？",
+        "answer": "four",
+        "choices": [
+          "four",
+          "one",
+          "two",
+          "three",
+          "five"
+        ],
+        "voice": "four",
+        "lang": "en-US"
+      },
+      {
+        "prompt": "给「五」选英文标签。",
+        "answer": "five",
+        "choices": [
+          "five",
+          "one",
+          "two",
+          "three",
+          "four"
+        ]
+      }
+    ],
+    "icons": {
+      "one": "1️⃣",
+      "two": "2️⃣",
+      "three": "3️⃣",
+      "four": "4️⃣",
+      "five": "5️⃣"
+    }
+  },
+  {
+    "id": "TR-038",
+    "title": "第二排星灯·图卡交换",
+    "skill": "eight / nine / ten",
+    "method": "listening",
+    "scene": "scene_14",
+    "requires": "TR-037",
+    "reuse": "TR-039",
+    "stages": [
+      {
+        "prompt": "听英语，点和声音相配的卡片。",
+        "order": [
+          "eight",
+          "nine"
+        ],
+        "choices": [
+          "six",
+          "seven",
+          "eight",
+          "nine",
+          "ten"
+        ],
+        "voice": [
+          "eight",
+          "nine"
+        ],
+        "lang": "en-US"
+      },
+      {
+        "prompt": "把词卡送到相应的生活图牌。",
+        "sockets": {
+          "8️⃣ 八": "eight",
+          "🔟 十": "ten"
+        },
+        "choices": [
+          "six",
+          "seven",
+          "eight",
+          "nine",
+          "ten"
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "看图，找出表示「八」的英文。",
+        "answer": "eight",
+        "choices": [
+          "eight",
+          "six",
+          "seven",
+          "nine",
+          "ten"
+        ],
+        "picture": "8️⃣"
+      },
+      {
+        "prompt": "广播说的是哪个词？",
+        "answer": "nine",
+        "choices": [
+          "nine",
+          "six",
+          "seven",
+          "eight",
+          "ten"
+        ],
+        "voice": "nine",
+        "lang": "en-US"
+      },
+      {
+        "prompt": "给「十」选英文标签。",
+        "answer": "ten",
+        "choices": [
+          "ten",
+          "six",
+          "seven",
+          "eight",
+          "nine"
+        ]
+      }
+    ],
+    "icons": {
+      "six": "6️⃣",
+      "seven": "7️⃣",
+      "eight": "8️⃣",
+      "nine": "9️⃣",
+      "ten": "🔟"
+    }
+  },
+  {
+    "id": "TR-039",
+    "title": "林间脚印·图卡交换",
+    "skill": "deer / wolf / rabbit",
+    "method": "listening",
+    "scene": "scene_10",
+    "requires": "TR-038",
+    "reuse": "TR-040",
+    "stages": [
+      {
+        "prompt": "听英语，点和声音相配的卡片。",
+        "order": [
+          "deer",
+          "wolf"
+        ],
+        "choices": [
+          "fox",
+          "bear",
+          "deer",
+          "wolf",
+          "rabbit"
+        ],
+        "voice": [
+          "deer",
+          "wolf"
+        ],
+        "lang": "en-US"
+      },
+      {
+        "prompt": "把词卡送到相应的生活图牌。",
+        "sockets": {
+          "🦌 鹿": "deer",
+          "🐇 兔子": "rabbit"
+        },
+        "choices": [
+          "fox",
+          "bear",
+          "deer",
+          "wolf",
+          "rabbit"
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "看图，找出表示「鹿」的英文。",
+        "answer": "deer",
+        "choices": [
+          "deer",
+          "fox",
+          "bear",
+          "wolf",
+          "rabbit"
+        ],
+        "picture": "🦌"
+      },
+      {
+        "prompt": "广播说的是哪个词？",
+        "answer": "wolf",
+        "choices": [
+          "wolf",
+          "fox",
+          "bear",
+          "deer",
+          "rabbit"
+        ],
+        "voice": "wolf",
+        "lang": "en-US"
+      },
+      {
+        "prompt": "给「兔子」选英文标签。",
+        "answer": "rabbit",
+        "choices": [
+          "rabbit",
+          "fox",
+          "bear",
+          "deer",
+          "wolf"
+        ]
+      }
+    ],
+    "icons": {
+      "fox": "🦊",
+      "bear": "🐻",
+      "deer": "🦌",
+      "wolf": "🐺",
+      "rabbit": "🐇"
+    }
+  },
+  {
+    "id": "TR-040",
+    "title": "颜料工坊·图卡交换",
+    "skill": "pink / brown / gray",
+    "method": "listening",
+    "scene": "scene_16",
+    "requires": "TR-039",
+    "reuse": "TR-041",
+    "stages": [
+      {
+        "prompt": "听英语，点和声音相配的卡片。",
+        "order": [
+          "pink",
+          "brown"
+        ],
+        "choices": [
+          "black",
+          "white",
+          "pink",
+          "brown",
+          "gray"
+        ],
+        "voice": [
+          "pink",
+          "brown"
+        ],
+        "lang": "en-US"
+      },
+      {
+        "prompt": "把词卡送到相应的生活图牌。",
+        "sockets": {
+          "🌸 粉色": "pink",
+          "🩶 灰色": "gray"
+        },
+        "choices": [
+          "black",
+          "white",
+          "pink",
+          "brown",
+          "gray"
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "看图，找出表示「粉色」的英文。",
+        "answer": "pink",
+        "choices": [
+          "pink",
+          "black",
+          "white",
+          "brown",
+          "gray"
+        ],
+        "picture": "🌸"
+      },
+      {
+        "prompt": "广播说的是哪个词？",
+        "answer": "brown",
+        "choices": [
+          "brown",
+          "black",
+          "white",
+          "pink",
+          "gray"
+        ],
+        "voice": "brown",
+        "lang": "en-US"
+      },
+      {
+        "prompt": "给「灰色」选英文标签。",
+        "answer": "gray",
+        "choices": [
+          "gray",
+          "black",
+          "white",
+          "pink",
+          "brown"
+        ]
+      }
+    ],
+    "icons": {
+      "black": "⚫",
+      "white": "⚪",
+      "pink": "🌸",
+      "brown": "🟤",
+      "gray": "🩶"
+    }
+  }
+]

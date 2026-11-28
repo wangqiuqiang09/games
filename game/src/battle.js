@@ -39,7 +39,7 @@ export function battleRounds(level, task, tier) {
     words = Array(level.battle_lesson.length).fill(face(task.target).word);
   }
   return level.battle_lesson.map(
-    ({ prompt, answer: authored, distractors, choices, picture }, i) => {
+    ({ prompt, answer: authored, distractors, choices, picture, voice, lang }, i) => {
       const word = authored ?? words[i];
       const cards = choices ? choices.map((word) => options.find((o) => o.word === word) ?? { word }) : options;
       const answer = cards.find((o) => o.word === word);
@@ -50,7 +50,7 @@ export function battleRounds(level, task, tier) {
       );
       const others = shuffled(pool).slice(0, choiceLimit[tier] - 1);
       return {
-        prompt,
+        prompt, voice, lang,
         picture: picture ?? pictures[i] ?? '',
         answer: answer.word,
         options: shuffled([answer, ...others]),
