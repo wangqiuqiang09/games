@@ -4261,10 +4261,10 @@
           "subject": "english",
           "chapter": 1,
           "scene_slot": "scene_19_mars",
-          "title": "用 Hello 敲敲门",
+          "title": "火星遗迹微笑苏醒",
           "rhythm_type": "daily_action",
           "prerequisite_skill": "无前置要求",
-          "target_skill": "听辨并参与跟读 Hello / Smile",
+          "target_skill": "Hello/Smile",
           "next_reuse_level": "TR-005",
           "teach_mode": "audio_pic_listen_speak",
           "tracing_policy": {
@@ -4276,16 +4276,24 @@
           "task_prompt": "听到 Hello 时点亮微笑大门，并试着大声说 Hello！",
           "scene_objects": [
             {
-              "id": "opt_0",
-              "label": "👋Hello"
+              "id": "card_0",
+              "label": "Hello",
+              "icon": "👋"
             },
             {
-              "id": "opt_1",
-              "label": "👋Bye"
+              "id": "card_1",
+              "label": "Bye",
+              "icon": "👋"
             },
             {
-              "id": "opt_2",
-              "label": "😴Sleep"
+              "id": "card_2",
+              "label": "No",
+              "icon": "🙅"
+            },
+            {
+              "id": "card_3",
+              "label": "Sleep",
+              "icon": "😴"
             }
           ],
           "allowed_actions": [
@@ -4294,7 +4302,7 @@
             "voice_repeat_optional"
           ],
           "success_condition": {
-            "selected_label": "👋Hello",
+            "selected_label": "Hello",
             "voice_fallback_allowed": true
           },
           "hint_ladder": {
@@ -4350,35 +4358,39 @@
           "subject": "english",
           "chapter": 1,
           "scene_slot": "scene_27_sun",
-          "title": "听！树梢有只 Bird",
+          "title": "胜利超越之匙召唤",
           "rhythm_type": "daily_action",
           "prerequisite_skill": "TR-001 Hello",
-          "target_skill": "听辨动物词 Bird / Dog / Cat",
+          "target_skill": "Bird/Dog/Cat",
           "next_reuse_level": "TR-005",
           "teach_mode": "audio_pic_listen_speak",
           "tracing_policy": {
-            "mode": "none",
-            "target_glyph": null,
+            "mode": "guided_stroke",
+            "target_glyph": "B",
             "reason": "3–6 岁英语启蒙以听辨和开口跟读为主，不强行描字母"
           },
           "gameplay_mode": "coop_ai_action",
           "task_prompt": "听英文找朋友：点出飞在树冠上的 Bird！",
           "scene_objects": [
             {
-              "id": "opt_0",
-              "label": "🐦Bird"
+              "id": "card_0",
+              "label": "Bird",
+              "icon": "🐦"
             },
             {
-              "id": "opt_1",
-              "label": "🐶Dog"
+              "id": "card_1",
+              "label": "Dog",
+              "icon": "🐶"
             },
             {
-              "id": "opt_2",
-              "label": "🐱Cat"
+              "id": "card_2",
+              "label": "Cat",
+              "icon": "🐱"
             },
             {
-              "id": "opt_3",
-              "label": "🐟Fish"
+              "id": "card_3",
+              "label": "Fish",
+              "icon": "🐟"
             }
           ],
           "allowed_actions": [
@@ -4387,7 +4399,7 @@
             "voice_repeat_optional"
           ],
           "success_condition": {
-            "selected_label": "🐦Bird",
+            "selected_label": "Bird",
             "voice_fallback_allowed": true
           },
           "hint_ladder": {
@@ -4435,7 +4447,7 @@
             "shuffled_layout": true,
             "start_without_hint": true
           },
-          "skill_slot": "coop_slot_01",
+          "skill_slot": "ult_slot_02",
           "vo_pack_id": "VO_TR002"
         },
         {
@@ -4443,35 +4455,39 @@
           "subject": "english",
           "chapter": 1,
           "scene_slot": "scene_02_sunset",
-          "title": "给光盾一抹蓝",
+          "title": "复合型光盾颜色",
           "rhythm_type": "daily_action",
           "prerequisite_skill": "TR-002 听音点图",
-          "target_skill": "听辨基础颜色 Blue / Red / Yellow",
+          "target_skill": "Blue/Red/Yellow",
           "next_reuse_level": "TR-005",
           "teach_mode": "audio_pic_listen_speak",
           "tracing_policy": {
-            "mode": "none",
-            "target_glyph": null,
+            "mode": "outline_free",
+            "target_glyph": "B",
             "reason": "3–6 岁英语启蒙以听辨和开口跟读为主，不强行描字母"
           },
           "gameplay_mode": "drag_color_shield",
           "task_prompt": "把 Blue 颜色晶石装到舰桥护盾上！",
           "scene_objects": [
             {
-              "id": "opt_0",
-              "label": "🔵Blue"
+              "id": "card_0",
+              "label": "Blue",
+              "icon": "🔵"
             },
             {
-              "id": "opt_1",
-              "label": "🔴Red"
+              "id": "card_1",
+              "label": "Red",
+              "icon": "🔴"
             },
             {
-              "id": "opt_2",
-              "label": "🟡Yellow"
+              "id": "card_2",
+              "label": "Yellow",
+              "icon": "🟡"
             },
             {
-              "id": "opt_3",
-              "label": "🟢Green"
+              "id": "card_3",
+              "label": "Green",
+              "icon": "🟢"
             }
           ],
           "allowed_actions": [
@@ -4480,7 +4496,7 @@
             "voice_repeat_optional"
           ],
           "success_condition": {
-            "selected_label": "🔵Blue",
+            "selected_label": "Blue",
             "voice_fallback_allowed": true
           },
           "hint_ladder": {
@@ -4528,7 +4544,7 @@
             "shuffled_layout": true,
             "start_without_hint": true
           },
-          "skill_slot": "ult_slot_01",
+          "skill_slot": "coop_slot_01",
           "vo_pack_id": "VO_TR003"
         },
         {
@@ -4536,35 +4552,39 @@
           "subject": "english",
           "chapter": 1,
           "scene_slot": "scene_19_gold",
-          "title": "把太阳请进花房",
+          "title": "永恒核心点亮太阳",
           "rhythm_type": "daily_action",
           "prerequisite_skill": "TR-003 颜色词",
-          "target_skill": "听辨自然词 Sun / Moon / Star",
+          "target_skill": "Sun/Moon/Star",
           "next_reuse_level": "TR-005",
           "teach_mode": "audio_pic_listen_speak",
           "tracing_policy": {
-            "mode": "none",
-            "target_glyph": null,
+            "mode": "guided_stroke",
+            "target_glyph": "S",
             "reason": "3–6 岁英语启蒙以听辨和开口跟读为主，不强行描字母"
           },
           "gameplay_mode": "drag_match_and_light",
           "task_prompt": "把 Sun 放到天空窗格里，给花房带来阳光！",
           "scene_objects": [
             {
-              "id": "opt_0",
-              "label": "☀️Sun"
+              "id": "card_0",
+              "label": "Sun",
+              "icon": "☀️"
             },
             {
-              "id": "opt_1",
-              "label": "🌙Moon"
+              "id": "card_1",
+              "label": "Moon",
+              "icon": "🌙"
             },
             {
-              "id": "opt_2",
-              "label": "⭐Star"
+              "id": "card_2",
+              "label": "Star",
+              "icon": "⭐"
             },
             {
-              "id": "opt_3",
-              "label": "☁️Cloud"
+              "id": "card_3",
+              "label": "Cloud",
+              "icon": "☁️"
             }
           ],
           "allowed_actions": [
@@ -4573,7 +4593,7 @@
             "voice_repeat_optional"
           ],
           "success_condition": {
-            "selected_label": "☀️Sun",
+            "selected_label": "Sun",
             "voice_fallback_allowed": true
           },
           "hint_ladder": {
@@ -4621,7 +4641,7 @@
             "shuffled_layout": true,
             "start_without_hint": true
           },
-          "skill_slot": "ult_slot_02",
+          "skill_slot": "ult_slot_01",
           "vo_pack_id": "VO_TR004"
         },
         {
@@ -4629,44 +4649,83 @@
           "subject": "english",
           "chapter": 1,
           "scene_slot": "scene_11_sunny",
-          "title": "果园里的翻牌会",
+          "title": "纳斯迪斯号分享果",
           "rhythm_type": "tokusatsu_climax",
           "prerequisite_skill": "TR-001~TR-004",
-          "target_skill": "听辨 Apple/Banana 并复习 Hello/Bird/Blue/Sun",
+          "target_skill": "Apple/Banana",
           "next_reuse_level": "TR-010",
           "teach_mode": "audio_pic_listen_speak",
           "tracing_policy": {
-            "mode": "none",
-            "target_glyph": null,
+            "mode": "guided_stroke",
+            "target_glyph": "A",
             "reason": "3–6 岁英语启蒙以听辨和开口跟读为主，不强行描字母"
           },
-          "gameplay_mode": "boss_memory_match",
-          "task_prompt": "听英文把 Apple、Bird、Sun 配对成功，安抚调皮小怪兽！",
+          "gameplay_mode": "orchard_share",
+          "task_prompt": "听词挑出水果，把果子分给两位伙伴。",
           "scene_objects": [
             {
-              "id": "opt_0",
-              "label": "🍎Apple"
+              "id": "card_0",
+              "label": "Apple",
+              "icon": "🍎"
             },
             {
-              "id": "opt_1",
-              "label": "🍌Banana"
+              "id": "card_1",
+              "label": "Banana",
+              "icon": "🍌"
             },
             {
-              "id": "opt_2",
-              "label": "🐦Bird"
+              "id": "card_2",
+              "label": "Grape",
+              "icon": "🍇"
             },
             {
-              "id": "opt_3",
-              "label": "☀️Sun"
+              "id": "card_3",
+              "label": "Pear",
+              "icon": "🍐"
             }
           ],
           "allowed_actions": [
             "tap_listen",
             "tap_choice",
-            "voice_repeat_optional"
+            "drag_to_slot",
+            "trace_optional"
           ],
           "success_condition": {
-            "selected_label": "🍎Apple",
+            "stages": [
+              {
+                "prompt": "听词挑出水果，把果子分给两位伙伴。",
+                "choices": [
+                  "Apple",
+                  "Banana",
+                  "Grape",
+                  "Pear"
+                ],
+                "order": [
+                  "Apple",
+                  "Banana"
+                ],
+                "voice": [
+                  "Apple",
+                  "Banana"
+                ],
+                "lang": "en-US",
+                "cues": [
+                  "听一听，找到 Apple。",
+                  "听一听，找到 Banana。"
+                ]
+              },
+              {
+                "prompt": "把苹果和香蕉送到对应的果盘。",
+                "choices": [
+                  "Apple",
+                  "Banana"
+                ],
+                "sockets": {
+                  "苹果盘": "Apple",
+                  "香蕉盘": "Banana"
+                }
+              }
+            ],
             "voice_fallback_allowed": true
           },
           "hint_ladder": {
@@ -4714,7 +4773,7 @@
             "shuffled_layout": true,
             "start_without_hint": true
           },
-          "skill_slot": "ult_slot_02",
+          "skill_slot": "coop_slot_01",
           "vo_pack_id": "VO_TR005"
         },
         {
@@ -4722,36 +4781,71 @@
           "subject": "english",
           "chapter": 1,
           "scene_slot": "scene_30_noon",
-          "title": "峡谷里的大石头",
+          "title": "强力型破石挑战",
           "rhythm_type": "daily_action",
           "prerequisite_skill": "TR-005 水果词",
-          "target_skill": "听辨形容词 Big / Small",
+          "target_skill": "Big/Small",
           "next_reuse_level": "TR-010",
           "teach_mode": "audio_pic_listen_speak",
           "tracing_policy": {
-            "mode": "none",
-            "target_glyph": null,
+            "mode": "outline_free",
+            "target_glyph": "B",
             "reason": "3–6 岁英语启蒙以听辨和开口跟读为主，不强行描字母"
           },
           "gameplay_mode": "compare_audio_pick",
-          "task_prompt": "听声音选出 Big 的那块能量石，修好峡谷路！",
+          "task_prompt": "听音比较石块，找到大的，再找到小的。",
           "scene_objects": [
             {
-              "id": "opt_0",
-              "label": "🐘Big"
+              "id": "card_0",
+              "label": "Big",
+              "icon": "🐘"
             },
             {
-              "id": "opt_1",
-              "label": "🐜Small"
+              "id": "card_1",
+              "label": "Small",
+              "icon": "🐜"
+            },
+            {
+              "id": "card_2",
+              "label": "Short",
+              "icon": "📏"
+            },
+            {
+              "id": "card_3",
+              "label": "Thin",
+              "icon": "🥢"
             }
           ],
           "allowed_actions": [
             "tap_listen",
             "tap_choice",
-            "voice_repeat_optional"
+            "trace_optional"
           ],
           "success_condition": {
-            "selected_label": "🐘Big",
+            "stages": [
+              {
+                "prompt": "听音比较石块，找到大的，再找到小的。",
+                "choices": [
+                  "Big",
+                  "Small",
+                  "Short",
+                  "Thin"
+                ],
+                "order": [
+                  "Big",
+                  "Small"
+                ],
+                "voice": [
+                  "Big",
+                  "Small"
+                ],
+                "lang": "en-US",
+                "cues": [
+                  "听一听，找到 Big。",
+                  "听一听，找到 Small。"
+                ]
+              }
+            ],
             "voice_fallback_allowed": true
           },
           "hint_ladder": {
@@ -4799,7 +4893,7 @@
             "shuffled_layout": true,
             "start_without_hint": true
           },
-          "skill_slot": "ult_slot_01",
+          "skill_slot": "ult_slot_02",
           "vo_pack_id": "VO_TR006"
         },
         {
@@ -4807,40 +4901,77 @@
           "subject": "english",
           "chapter": 1,
           "scene_slot": "scene_29_cloud",
-          "title": "和云朵跳一跳",
+          "title": "空中型云端跳跃",
           "rhythm_type": "daily_action",
           "prerequisite_skill": "TR-006 Big/Small",
-          "target_skill": "听辨动作词 Jump / Run / Clap 并跟做",
+          "target_skill": "Jump/Run/Clap",
           "next_reuse_level": "TR-010",
           "teach_mode": "audio_pic_listen_speak",
           "tracing_policy": {
-            "mode": "none",
-            "target_glyph": null,
+            "mode": "outline_free",
+            "target_glyph": "J",
             "reason": "3–6 岁英语启蒙以听辨和开口跟读为主，不强行描字母"
           },
           "gameplay_mode": "rhythm_tap",
-          "task_prompt": "听到 Jump 就点亮云朵跳板，跟着节奏跳一跳！",
+          "task_prompt": "听口令一起跳、跑、拍手。",
           "scene_objects": [
             {
-              "id": "opt_0",
-              "label": "🦘Jump"
+              "id": "card_0",
+              "label": "Jump",
+              "icon": "🦘"
             },
             {
-              "id": "opt_1",
-              "label": "😴Sleep"
+              "id": "card_1",
+              "label": "Sleep",
+              "icon": "😴"
             },
             {
-              "id": "opt_2",
-              "label": "🪑Sit"
+              "id": "card_2",
+              "label": "Sit",
+              "icon": "🪑"
+            },
+            {
+              "id": "card_3",
+              "label": "Eat",
+              "icon": "🍽️"
             }
           ],
           "allowed_actions": [
             "tap_listen",
             "tap_choice",
-            "voice_repeat_optional"
+            "trace_optional"
           ],
           "success_condition": {
-            "selected_label": "🦘Jump",
+            "stages": [
+              {
+                "prompt": "听口令一起跳、跑、拍手。",
+                "choices": [
+                  "Jump",
+                  "Run",
+                  "Clap",
+                  "Sleep",
+                  "Sit",
+                  "Eat"
+                ],
+                "order": [
+                  "Jump",
+                  "Run",
+                  "Clap"
+                ],
+                "voice": [
+                  "Jump",
+                  "Run",
+                  "Clap"
+                ],
+                "lang": "en-US",
+                "cues": [
+                  "听一听，找到 Jump。",
+                  "听一听，找到 Run。",
+                  "听一听，找到 Clap。"
+                ],
+                "motion": "beat"
+              }
+            ],
             "voice_fallback_allowed": true
           },
           "hint_ladder": {
@@ -4888,7 +5019,7 @@
             "shuffled_layout": true,
             "start_without_hint": true
           },
-          "skill_slot": "ult_slot_02",
+          "skill_slot": "ult_slot_01",
           "vo_pack_id": "VO_TR007"
         },
         {
@@ -4896,40 +5027,87 @@
           "subject": "english",
           "chapter": 1,
           "scene_slot": "scene_15_mist",
-          "title": "蘑菇坐在盒子上",
+          "title": "遗迹寻宝找伙伴",
           "rhythm_type": "daily_action",
           "prerequisite_skill": "TR-007 动作词",
-          "target_skill": "听辨方位词 On / In / Under",
+          "target_skill": "On/In/Under",
           "next_reuse_level": "TR-010",
           "teach_mode": "audio_pic_listen_speak",
           "tracing_policy": {
-            "mode": "none",
-            "target_glyph": null,
+            "mode": "guided_stroke",
+            "target_glyph": "O",
             "reason": "3–6 岁英语启蒙以听辨和开口跟读为主，不强行描字母"
           },
           "gameplay_mode": "drag_spatial_audio",
-          "task_prompt": "听英文指令，把发光蘑菇放到盒子上面（On）！",
+          "task_prompt": "听指令沿蘑菇迷宫寻找伙伴。",
           "scene_objects": [
             {
-              "id": "opt_0",
-              "label": "⬆️📦On"
+              "id": "card_0",
+              "label": "On",
+              "icon": "⬆️📦"
             },
             {
-              "id": "opt_1",
-              "label": "📥In"
+              "id": "card_1",
+              "label": "In",
+              "icon": "📥"
             },
             {
-              "id": "opt_2",
-              "label": "⬇️📦Under"
+              "id": "card_2",
+              "label": "Under",
+              "icon": "⬇️📦"
+            },
+            {
+              "id": "card_3",
+              "label": "Near",
+              "icon": "📍"
             }
           ],
           "allowed_actions": [
             "tap_listen",
             "tap_choice",
-            "voice_repeat_optional"
+            "drag_to_slot",
+            "trace_optional"
           ],
           "success_condition": {
-            "selected_label": "⬆️📦On",
+            "stages": [
+              {
+                "prompt": "听指令沿蘑菇迷宫寻找伙伴。",
+                "choices": [
+                  "On",
+                  "In",
+                  "Under",
+                  "Near"
+                ],
+                "order": [
+                  "On",
+                  "In",
+                  "Under"
+                ],
+                "voice": [
+                  "On",
+                  "In",
+                  "Under"
+                ],
+                "lang": "en-US",
+                "cues": [
+                  "听一听，找到 On。",
+                  "听一听，找到 In。",
+                  "听一听，找到 Under。"
+                ],
+                "motion": "path"
+              },
+              {
+                "prompt": "蘑菇躲在盒子上面。把方位词放进对应位置。",
+                "choices": [
+                  "On",
+                  "In",
+                  "Under"
+                ],
+                "sockets": {
+                  "盒子上面": "On"
+                }
+              }
+            ],
             "voice_fallback_allowed": true
           },
           "hint_ladder": {
@@ -4977,7 +5155,7 @@
             "shuffled_layout": true,
             "start_without_hint": true
           },
-          "skill_slot": "ult_slot_01",
+          "skill_slot": "coop_slot_01",
           "vo_pack_id": "VO_TR008"
         },
         {
@@ -4985,40 +5163,73 @@
           "subject": "english",
           "chapter": 1,
           "scene_slot": "scene_08_party",
-          "title": "好朋友点亮摩天轮",
+          "title": "精英胜利队携手",
           "rhythm_type": "daily_action",
           "prerequisite_skill": "TR-008 方位词",
-          "target_skill": "听辨并参与跟读 Friend / Happy",
+          "target_skill": "Friend/Happy",
           "next_reuse_level": "TR-010",
           "teach_mode": "audio_pic_listen_speak",
           "tracing_policy": {
-            "mode": "none",
-            "target_glyph": null,
+            "mode": "guided_stroke",
+            "target_glyph": "F",
             "reason": "3–6 岁英语启蒙以听辨和开口跟读为主，不强行描字母"
           },
           "gameplay_mode": "coop_parent_relay",
-          "task_prompt": "和爸爸妈妈击掌，大声说出 Friend 点亮摩天轮！",
+          "task_prompt": "大手点亮护盾，小手找朋友，再送一个开心的笑脸。",
           "scene_objects": [
             {
-              "id": "opt_0",
-              "label": "🤝Friend"
+              "id": "card_0",
+              "label": "Friend",
+              "icon": "🤝"
             },
             {
-              "id": "opt_1",
-              "label": "😠Angry"
+              "id": "card_1",
+              "label": "Angry",
+              "icon": "😠"
             },
             {
-              "id": "opt_2",
-              "label": "❄️Cold"
+              "id": "card_2",
+              "label": "Cold",
+              "icon": "❄️"
+            },
+            {
+              "id": "card_3",
+              "label": "Dark",
+              "icon": "🌑"
             }
           ],
           "allowed_actions": [
             "tap_listen",
             "tap_choice",
-            "voice_repeat_optional"
+            "parent_hold",
+            "trace_optional"
           ],
           "success_condition": {
-            "selected_label": "🤝Friend",
+            "stages": [
+              {
+                "prompt": "大手点亮护盾，小手找朋友，再送一个开心的笑脸。",
+                "choices": [
+                  "Friend",
+                  "Happy",
+                  "Angry",
+                  "Cold",
+                  "Dark"
+                ],
+                "order": [
+                  "Friend",
+                  "Happy"
+                ],
+                "voice": [
+                  "Friend",
+                  "Happy"
+                ],
+                "lang": "en-US",
+                "cues": [
+                  "听一听，找到 Friend。",
+                  "听一听，找到 Happy。"
+                ]
+              }
+            ],
             "voice_fallback_allowed": true
           },
           "hint_ladder": {
@@ -5074,44 +5285,85 @@
           "subject": "english",
           "chapter": 1,
           "scene_slot": "scene_19_star",
-          "title": "遗迹里的三束光",
+          "title": "闪耀永恒大决战",
           "rhythm_type": "tokusatsu_climax",
           "prerequisite_skill": "TR-001~TR-009",
-          "target_skill": "综合听辨首章 9 组高频词",
+          "target_skill": "综合词汇复习",
           "next_reuse_level": "TR-020",
           "teach_mode": "audio_pic_listen_speak",
           "tracing_policy": {
-            "mode": "none",
-            "target_glyph": null,
+            "mode": "guided_stroke",
+            "target_glyph": "H",
             "reason": "3–6 岁英语启蒙以听辨和开口跟读为主，不强行描字母"
           },
           "gameplay_mode": "boss_sandbox_repair",
-          "task_prompt": "听英文把 Sun、Apple、Blue 晶石装回遗迹，释放必杀技！",
+          "task_prompt": "听音找回微笑与问候，再用太阳和蓝色修好遗迹。",
           "scene_objects": [
             {
-              "id": "opt_0",
-              "label": "☀️Sun"
+              "id": "card_0",
+              "label": "Happy",
+              "icon": "😊"
             },
             {
-              "id": "opt_1",
-              "label": "🍎Apple"
+              "id": "card_1",
+              "label": "Hello",
+              "icon": "👋"
             },
             {
-              "id": "opt_2",
-              "label": "🐦Bird"
+              "id": "card_2",
+              "label": "Sun",
+              "icon": "☀️"
             },
             {
-              "id": "opt_3",
-              "label": "🔵Blue"
+              "id": "card_3",
+              "label": "Blue",
+              "icon": "🔵"
             }
           ],
           "allowed_actions": [
             "tap_listen",
             "tap_choice",
-            "voice_repeat_optional"
+            "drag_to_slot",
+            "trace_optional"
           ],
           "success_condition": {
-            "selected_label": "☀️Sun",
+            "stages": [
+              {
+                "prompt": "听音找回微笑与问候，再用太阳和蓝色修好遗迹。",
+                "choices": [
+                  "Happy",
+                  "Hello",
+                  "Sun",
+                  "Blue"
+                ],
+                "order": [
+                  "Happy",
+                  "Hello"
+                ],
+                "voice": [
+                  "Happy",
+                  "Hello"
+                ],
+                "lang": "en-US",
+                "cues": [
+                  "听一听，找到 Happy。",
+                  "听一听，找到 Hello。"
+                ]
+              },
+              {
+                "prompt": "给太阳和天空装上正确的词片。",
+                "choices": [
+                  "Happy",
+                  "Hello",
+                  "Sun",
+                  "Blue"
+                ],
+                "sockets": {
+                  "太阳": "Sun",
+                  "蓝色": "Blue"
+                }
+              }
+            ],
             "voice_fallback_allowed": true
           },
           "hint_ladder": {
@@ -5543,7 +5795,7 @@
             "reason": "3–6 岁英语启蒙以听辨和开口跟读为主，不强行描字母"
           },
           "gameplay_mode": "boss_rhythm_wave",
-          "task_prompt": "随音乐节奏听音点亮 Hand、Fish、Flower，安抚音波小怪兽！",
+          "task_prompt": "随着光环听词拍手，让音波小怪兽安静下来。",
           "scene_objects": [
             {
               "id": "opt_0",
@@ -5564,11 +5816,37 @@
           ],
           "allowed_actions": [
             "tap_listen",
-            "tap_choice",
-            "voice_repeat_optional"
+            "tap_choice"
           ],
           "success_condition": {
-            "selected_label": "✋Hand",
+            "stages": [
+              {
+                "prompt": "随着光环听词拍手，让音波小怪兽安静下来。",
+                "choices": [
+                  "Hand",
+                  "Fish",
+                  "Flower",
+                  "Rain"
+                ],
+                "order": [
+                  "Hand",
+                  "Fish",
+                  "Flower"
+                ],
+                "voice": [
+                  "Hand",
+                  "Fish",
+                  "Flower"
+                ],
+                "lang": "en-US",
+                "cues": [
+                  "听一听，找到 Hand。",
+                  "听一听，找到 Fish。",
+                  "听一听，找到 Flower。"
+                ],
+                "motion": "beat"
+              }
+            ],
             "voice_fallback_allowed": true
           },
           "hint_ladder": {
@@ -5636,7 +5914,7 @@
             "reason": "3–6 岁英语启蒙以听辨和开口跟读为主，不强行描字母"
           },
           "gameplay_mode": "tap_and_speak",
-          "task_prompt": "听英文点亮全家福里的 Mom 和 Dad，送出爱心贴纸！",
+          "task_prompt": "听称呼，给妈妈和爸爸分别送爱心。",
           "scene_objects": [
             {
               "id": "opt_0",
@@ -5653,11 +5931,32 @@
           ],
           "allowed_actions": [
             "tap_listen",
-            "tap_choice",
-            "voice_repeat_optional"
+            "tap_choice"
           ],
           "success_condition": {
-            "selected_label": "👩Mom",
+            "stages": [
+              {
+                "prompt": "听称呼，给妈妈和爸爸分别送爱心。",
+                "choices": [
+                  "Mom",
+                  "Dad",
+                  "Friend"
+                ],
+                "order": [
+                  "Mom",
+                  "Dad"
+                ],
+                "voice": [
+                  "Mom",
+                  "Dad"
+                ],
+                "lang": "en-US",
+                "cues": [
+                  "听一听，找到 Mom。",
+                  "听一听，找到 Dad。"
+                ]
+              }
+            ],
             "voice_fallback_allowed": true
           },
           "hint_ladder": {
@@ -5992,7 +6291,7 @@
             "reason": "3–6 岁英语启蒙以听辨和开口跟读为主，不强行描字母"
           },
           "gameplay_mode": "boss_assemble_shield",
-          "task_prompt": "听英文依次装入 Fish、Flower、Car、Water 能量片，释放必杀技！",
+          "task_prompt": "收集船舱里的词片，合起护盾。",
           "scene_objects": [
             {
               "id": "opt_0",
@@ -6014,10 +6313,46 @@
           "allowed_actions": [
             "tap_listen",
             "tap_choice",
-            "voice_repeat_optional"
+            "drag_to_slot"
           ],
           "success_condition": {
-            "selected_label": "🚗Car",
+            "stages": [
+              {
+                "prompt": "收集船舱里的词片，合起护盾。",
+                "choices": [
+                  "Fish",
+                  "Flower",
+                  "Car",
+                  "Water"
+                ],
+                "order": [
+                  "Fish",
+                  "Flower"
+                ],
+                "voice": [
+                  "Fish",
+                  "Flower"
+                ],
+                "lang": "en-US",
+                "cues": [
+                  "听一听，找到 Fish。",
+                  "听一听，找到 Flower。"
+                ]
+              },
+              {
+                "prompt": "把最后两张词片装进护盾。",
+                "choices": [
+                  "Fish",
+                  "Flower",
+                  "Car",
+                  "Water"
+                ],
+                "sockets": {
+                  "汽车": "Car",
+                  "水滴": "Water"
+                }
+              }
+            ],
             "voice_fallback_allowed": true
           },
           "hint_ladder": {

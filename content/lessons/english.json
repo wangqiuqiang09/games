@@ -45,16 +45,496 @@
   ],
   "TR-005": [
     {
-      "prompt": "苹果是哪张卡？",
-      "answer": "Apple"
+      "prompt": "🍎 这个水果叫什么？",
+      "answer": "Apple",
+      "choices": [
+        "Apple",
+        "Banana",
+        "Grape",
+        "Pear"
+      ]
     },
     {
-      "prompt": "小鸟的英文怎么拼？",
-      "answer": "Bird"
+      "prompt": "猴子拿着弯弯的香蕉，英语怎么说？",
+      "answer": "Banana",
+      "choices": [
+        "Apple",
+        "Banana",
+        "Grape",
+        "Pear"
+      ]
     },
     {
-      "prompt": "太阳出来了！给天气牌选个英文词。",
-      "answer": "Sun"
+      "prompt": "要苹果派，应该拿哪种水果？",
+      "answer": "Apple",
+      "choices": [
+        "Apple",
+        "Banana",
+        "Grape",
+        "Pear"
+      ]
+    }
+  ],
+  "TR-006": [
+    {
+      "prompt": "🐘 对比蚂蚁，大象怎么样？",
+      "answer": "Big",
+      "choices": [
+        "Big",
+        "Small",
+        "Short",
+        "Thin"
+      ]
+    },
+    {
+      "prompt": "Tiny 的小积木可以用哪个词形容？",
+      "answer": "Small",
+      "choices": [
+        "Big",
+        "Small",
+        "Short",
+        "Thin"
+      ]
+    },
+    {
+      "prompt": "给大箱子贴英文标签，选哪个？",
+      "answer": "Big",
+      "choices": [
+        "Big",
+        "Small",
+        "Short",
+        "Thin"
+      ]
+    }
+  ],
+  "TR-007": [
+    {
+      "prompt": "🦘 像袋鼠一样跳，对应哪个词？",
+      "answer": "Jump",
+      "choices": [
+        "Jump",
+        "Run",
+        "Clap",
+        "Sit"
+      ]
+    },
+    {
+      "prompt": "拍拍手，哪个口令对？",
+      "answer": "Clap",
+      "choices": [
+        "Jump",
+        "Run",
+        "Clap",
+        "Sit"
+      ]
+    },
+    {
+      "prompt": "追赶小伙伴，要跑起来，听哪个口令？",
+      "answer": "Run",
+      "choices": [
+        "Jump",
+        "Run",
+        "Clap",
+        "Sit"
+      ]
+    }
+  ],
+  "TR-008": [
+    {
+      "prompt": "玩具装在盒子里面，用哪个词？",
+      "answer": "In",
+      "choices": [
+        "On",
+        "In",
+        "Under",
+        "Near"
+      ]
+    },
+    {
+      "prompt": "球在桌子下面，用哪个词？",
+      "answer": "Under",
+      "choices": [
+        "On",
+        "In",
+        "Under",
+        "Near"
+      ]
+    },
+    {
+      "prompt": "把书放到桌面上，选哪个词？",
+      "answer": "On",
+      "choices": [
+        "On",
+        "In",
+        "Under",
+        "Near"
+      ]
+    }
+  ],
+  "TR-009": [
+    {
+      "prompt": "🤝 一起玩的朋友叫什么？",
+      "answer": "Friend",
+      "choices": [
+        "Friend",
+        "Happy",
+        "Angry",
+        "Cold"
+      ]
+    },
+    {
+      "prompt": "开心地笑了，用哪个词？",
+      "answer": "Happy",
+      "choices": [
+        "Friend",
+        "Happy",
+        "Angry",
+        "Cold"
+      ]
+    },
+    {
+      "prompt": "介绍朋友时，说 This is my …？",
+      "answer": "Friend",
+      "choices": [
+        "Friend",
+        "Happy",
+        "Angry",
+        "Cold"
+      ]
+    }
+  ],
+  "TR-010": [
+    {
+      "prompt": "👋 见面时说什么？",
+      "answer": "Hello",
+      "choices": [
+        "Happy",
+        "Hello",
+        "Sun",
+        "Blue"
+      ]
+    },
+    {
+      "prompt": "晴天给天空选哪个颜色？",
+      "answer": "Blue",
+      "choices": [
+        "Happy",
+        "Hello",
+        "Sun",
+        "Blue"
+      ]
+    },
+    {
+      "prompt": "看到伙伴开心地笑了，是什么心情？",
+      "answer": "Happy",
+      "choices": [
+        "Happy",
+        "Hello",
+        "Sun",
+        "Blue"
+      ]
+    }
+  ],
+  "TR-011": [
+    {
+      "prompt": "🐟 玻璃窗外游过什么？",
+      "answer": "Fish",
+      "choices": [
+        "Fish",
+        "Duck",
+        "Bird",
+        "Cat"
+      ]
+    },
+    {
+      "prompt": "嘎嘎叫的水鸟是哪一个？",
+      "answer": "Duck",
+      "choices": [
+        "Fish",
+        "Duck",
+        "Bird",
+        "Cat"
+      ]
+    },
+    {
+      "prompt": "水里摆动鱼鳍的动物叫什么？",
+      "answer": "Fish",
+      "choices": [
+        "Fish",
+        "Duck",
+        "Bird",
+        "Cat"
+      ]
+    }
+  ],
+  "TR-012": [
+    {
+      "prompt": "🌸 这是什么？",
+      "answer": "Flower",
+      "choices": [
+        "Flower",
+        "Tree",
+        "Sun",
+        "Cloud"
+      ]
+    },
+    {
+      "prompt": "树干很高，有许多枝叶，叫什么？",
+      "answer": "Tree",
+      "choices": [
+        "Flower",
+        "Tree",
+        "Sun",
+        "Cloud"
+      ]
+    },
+    {
+      "prompt": "把花插进花瓶，拿哪样东西？",
+      "answer": "Flower",
+      "choices": [
+        "Flower",
+        "Tree",
+        "Sun",
+        "Cloud"
+      ]
+    }
+  ],
+  "TR-013": [
+    {
+      "prompt": "🌧️ 哪个词表示雨？",
+      "answer": "Rain",
+      "choices": [
+        "Rain",
+        "Wind",
+        "Sun",
+        "Cloud"
+      ]
+    },
+    {
+      "prompt": "吹动风车的是什么？",
+      "answer": "Wind",
+      "choices": [
+        "Rain",
+        "Wind",
+        "Sun",
+        "Cloud"
+      ]
+    },
+    {
+      "prompt": "出门要带伞，天空正落下什么？",
+      "answer": "Rain",
+      "choices": [
+        "Rain",
+        "Wind",
+        "Sun",
+        "Cloud"
+      ]
+    }
+  ],
+  "TR-014": [
+    {
+      "prompt": "🔥 火炉边是什么感觉？",
+      "answer": "Hot",
+      "choices": [
+        "Hot",
+        "Cold"
+      ]
+    },
+    {
+      "prompt": "摸到冰块是什么感觉？",
+      "answer": "Cold",
+      "choices": [
+        "Hot",
+        "Cold"
+      ]
+    },
+    {
+      "prompt": "刚出锅的汤要吹一吹，因为它怎样？",
+      "answer": "Hot",
+      "choices": [
+        "Hot",
+        "Cold"
+      ]
+    }
+  ],
+  "TR-015": [
+    {
+      "prompt": "✋ 举起来的部位叫什么？",
+      "answer": "Hand",
+      "choices": [
+        "Hand",
+        "Fish",
+        "Flower",
+        "Rain"
+      ]
+    },
+    {
+      "prompt": "水里游的是哪个？",
+      "answer": "Fish",
+      "choices": [
+        "Hand",
+        "Fish",
+        "Flower",
+        "Rain"
+      ]
+    },
+    {
+      "prompt": "送给伙伴一朵花，该选哪个词？",
+      "answer": "Flower",
+      "choices": [
+        "Hand",
+        "Fish",
+        "Flower",
+        "Rain"
+      ]
+    }
+  ],
+  "TR-016": [
+    {
+      "prompt": "👩 听到“妈妈”，选哪个词？",
+      "answer": "Mom",
+      "choices": [
+        "Mom",
+        "Dad",
+        "Friend"
+      ]
+    },
+    {
+      "prompt": "爸爸叫什么？",
+      "answer": "Dad",
+      "choices": [
+        "Mom",
+        "Dad",
+        "Friend"
+      ]
+    },
+    {
+      "prompt": "向好朋友介绍妈妈，说 This is my …？",
+      "answer": "Mom",
+      "choices": [
+        "Mom",
+        "Dad",
+        "Friend"
+      ]
+    }
+  ],
+  "TR-017": [
+    {
+      "prompt": "🚗 小汽车叫什么？",
+      "answer": "Car",
+      "choices": [
+        "Car",
+        "Bus",
+        "Plane"
+      ]
+    },
+    {
+      "prompt": "在天上飞的交通工具是哪个？",
+      "answer": "Plane",
+      "choices": [
+        "Car",
+        "Bus",
+        "Plane"
+      ]
+    },
+    {
+      "prompt": "到公交站等的车叫什么？",
+      "answer": "Bus",
+      "choices": [
+        "Car",
+        "Bus",
+        "Plane"
+      ]
+    }
+  ],
+  "TR-018": [
+    {
+      "prompt": "💧 水的英文是哪个？",
+      "answer": "Water",
+      "choices": [
+        "Water",
+        "Milk",
+        "Apple"
+      ]
+    },
+    {
+      "prompt": "白色牛奶叫什么？",
+      "answer": "Milk",
+      "choices": [
+        "Water",
+        "Milk",
+        "Apple"
+      ]
+    },
+    {
+      "prompt": "巡逻后口渴，想喝清水，要哪杯？",
+      "answer": "Water",
+      "choices": [
+        "Water",
+        "Milk",
+        "Apple"
+      ]
+    }
+  ],
+  "TR-019": [
+    {
+      "prompt": "🌙 睡前应该说什么？",
+      "answer": "Good night",
+      "choices": [
+        "Good night",
+        "Hello",
+        "Sun"
+      ]
+    },
+    {
+      "prompt": "第一次见面说什么？",
+      "answer": "Hello",
+      "choices": [
+        "Good night",
+        "Hello",
+        "Sun"
+      ]
+    },
+    {
+      "prompt": "盖好被子，给爸爸妈妈道晚安。",
+      "answer": "Good night",
+      "choices": [
+        "Good night",
+        "Hello",
+        "Sun"
+      ]
+    }
+  ],
+  "TR-020": [
+    {
+      "prompt": "🐟 哪个词会在水里游？",
+      "answer": "Fish",
+      "choices": [
+        "Fish",
+        "Flower",
+        "Car",
+        "Water"
+      ]
+    },
+    {
+      "prompt": "什么东西能开进停车位？",
+      "answer": "Car",
+      "choices": [
+        "Fish",
+        "Flower",
+        "Car",
+        "Water"
+      ]
+    },
+    {
+      "prompt": "给花浇水时需要什么？",
+      "answer": "Water",
+      "choices": [
+        "Fish",
+        "Flower",
+        "Car",
+        "Water"
+      ]
     }
   ]
 }

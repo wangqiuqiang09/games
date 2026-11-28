@@ -9,11 +9,11 @@ const data = JSON.parse(
   await readFile(new URL('../game/assets/levels.json', import.meta.url)),
 );
 const subjects = Object.values(data.subjects);
-const released = { chinese: 20, math: 20, english: 5, pinyin: 5 };
+const released = { chinese: 20, math: 20, english: 20, pinyin: 5 };
 const answers = {
   chinese: ['山', '火', '飞', '光', '大/小/大'],
   math: ['3', '4', '5/5/4', '圆形/方形/三角形', '蓝星/红星/黄圆'],
-  english: ['Hello', 'Bird', 'Blue', 'Sun', 'Apple/Bird/Sun'],
+  english: ['Hello', 'Bird', 'Blue', 'Sun', 'Apple/Banana/Apple'],
   pinyin: ['a', 'o', 'e', 'a/o/e', 'a/o/e'],
 };
 for (const { subject_id, levels } of subjects) {
