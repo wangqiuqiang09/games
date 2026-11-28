@@ -1,0 +1,44 @@
+"""Expand authored twenty-level curriculum packs into the shared game contract."""
+import json
+from pathlib import Path
+
+
+def extend_subject(subject, content, round_count):
+    levels = subject['levels']
+    bank = content / 'curriculum' / subject['subject_id']
+    for file in sorted(bank.glob('*.json')):
+        rows = json.loads(file.read_bytes())
+        first = len(levels) + 1
+        if file.stem != f'{first:03}-{first+19:03}' or len(rows) != 20:
+            raise ValueError(f'{file}: expected 20 consecutive levels starting at {first}')
+        for number, row in enumerate(rows, first):
+            prefix = levels[0]['level_id'].split('-')[0]
+            key = f'{prefix}-{number:03}'
+            if row['id'] != key:
+                raise ValueError(f'{file}: expected {key}')
+            stages, rounds = row['stages'], row['rounds']
+            if not stages or len(rounds) != round_count:
+                raise ValueError(f'{key}: incomplete practice or battle')
+            for stage in stages:
+                options = stage['choices']
+                if not stage['prompt'] or len(options) != len(set(options)):
+                    raise ValueError(f'{key}: ambiguous practice')
+                targets = stage.get('order') or list(stage.get('sockets', {}).values())
+                if not (targets or stage.get('bins')) or not set(targets) <= set(options):
+                    raise ValueError(f'{key}: unreachable practice')
+            for round_ in rounds:
+                options = round_['choices']
+                if not round_['prompt'] or len(set(options)) != len(options) or len(options) < 2 or round_['answer'] not in options:
+                    raise ValueError(f'{key}: invalid battle question')
+            slot = number % 10
+            mode = {0: 'boss_assemble_shield', 5: 'coop_ai_action', 9: 'coop_parent_relay'}.get(slot, 'guided_practice')
+            glyph = row.get('trace')
+            levels.append(dict(level_id=key, subject=subject['subject_id'], chapter=(number-1)//10+1,
+                title=row['title'], target_skill=row['skill'], prerequisite_skill=row['requires'],
+                next_reuse_level=row.get('reuse'), scene_slot=row['scene'], teach_mode=row['method'],
+                rhythm_type='tokusatsu_climax' if slot in (0, 2, 5) else 'daily_action', gameplay_mode=mode,
+                skill_slot={0:'boss_ult_slot', 5:'coop_slot_01', 9:'coop_slot_01', 2:'ult_slot_02'}.get(slot, 'ult_slot_01'),
+                task_prompt=row.get('intro', stages[0]['prompt']), hint_ladder=levels[0]['hint_ladder'],
+                vo_pack_id='VO_' + key.replace('-', ''), tracing_policy={'mode':'free_outline' if glyph else 'none', 'target_glyph':glyph},
+                scene_objects=[dict(id=f'card_{i}', label=word, icon=icon) for i, (word, icon) in enumerate(row.get('icons', {}).items())],
+                success_condition={'stages': stages}, battle_lesson=rounds))

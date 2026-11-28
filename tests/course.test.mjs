@@ -9,7 +9,7 @@ const data = JSON.parse(
   await readFile(new URL('../game/assets/levels.json', import.meta.url)),
 );
 const subjects = Object.values(data.subjects);
-const released = { chinese: 20, math: 20, english: 20, pinyin: 20 };
+
 const answers = {
   chinese: ['山', '火', '飞', '光', '大/小/大'],
   math: ['3', '4', '5/5/4', '圆形/方形/三角形', '蓝星/红星/黄圆'],
@@ -18,9 +18,13 @@ const answers = {
 };
 for (const { subject_id, levels } of subjects) {
   test(`${subject_id} 的开放范围、三档难度和三击答案`, () => {
-    assert.equal(levels.length, 20);
+    assert.ok(levels.length >= 20 && levels.length <= 200 && levels.length % 20 === 0);
+    levels.forEach((level, i) => {
+      assert.equal(Number(level.level_id.split('-')[1]), i + 1);
+      assert.equal(level.chapter, Math.floor(i / 10) + 1);
+    });
     const open = levels.filter(playable);
-    assert.deepEqual(open, levels.slice(0, released[subject_id]));
+    assert.deepEqual(open, levels);
     for (const [i, l] of open.entries())
       for (const tier of ['S', 'A', 'B']) {
         const s = startSession(l, data.battle, tier);

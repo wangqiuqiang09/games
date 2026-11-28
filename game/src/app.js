@@ -97,6 +97,10 @@ function render() {
     );
   if (page === 'levels')
     app.innerHTML = levelsView(catalog, progress, progress.track, chapter);
+  if (page === 'map' || page === 'levels') {
+    const active = app.querySelector('[data-action=chap][aria-pressed=true]');
+    active?.scrollIntoView({block: 'nearest', inline: 'center'});
+  }
   if (page === 'branches')
     app.innerHTML = branchesView(catalog, track, progress.records);
   if (page === 'battle' || page === 'partners')

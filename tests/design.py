@@ -24,7 +24,7 @@ for table in document.findall('.//w:tbl', ns):
         assert (level['tracing_policy']['mode'], level['tracing_policy']['target_glyph']) == (trace.split()[0], glyph), key
         checked.add(key)
 assert checked == {level['level_id'] for level in levels.values() if level['chapter'] == 1}
-assert len(checked) == 40 and len(levels) == 80
+assert len(checked) == 40 and len(levels) == course['delivery_scope']['playable_prototype_levels']
 assert all(len(level['battle_lesson']) == 3 for level in levels.values())
 assert all(level['tracing_policy']['target_glyph'] in course['strokes'] for level in levels.values() if level['tracing_policy']['mode'] == 'guided_stroke')
 print('Word 附录 A.2 的 40 关编号、名称、知识点、场景、描画、技能槽与语音编号均与发行数据一致')

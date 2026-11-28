@@ -75,7 +75,7 @@ try {
   const course = process.argv.indexOf('--course');
   if (course !== -1) {
     const { verifyLevels } = await import('./levels.mjs');
-    await verifyLevels(page, button, tap, process.argv[course + 1]);
+    await verifyLevels(page, button, tap, process.argv[course + 1], process.argv[course + 2]);
     assert.deepEqual(errors, []);
   } else if (fixture) {
     assert.equal(await page.title(), '星图 <出发>');

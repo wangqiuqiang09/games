@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Compile one offline game from its release profile, lessons and selected IP packs."""
+from curriculum import extend_subject
 import argparse
 from contextlib import ExitStack
 import html
@@ -131,6 +132,12 @@ def prepare_course(release):
                 level['battle_lesson'] = rounds
         if lessons:
             raise ValueError(f'{file.name}: unknown level IDs {sorted(lessons)}')
+        extend_subject(subject, content, len(labels))
+    if scope := data.get('delivery_scope'):
+        count = sum(len(s['levels']) for s in data['subjects'].values())
+        playable = sum(bool(l.get('battle_lesson')) for s in data['subjects'].values() for l in s['levels'])
+        scope.update(configured_levels_in_file=count, playable_prototype_levels=playable,
+                     remaining_levels_to_author=scope['planned_total_levels']-playable)
     return data
 
 

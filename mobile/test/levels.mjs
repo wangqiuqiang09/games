@@ -19,12 +19,15 @@ async function swipeTone(page, word) {
 }
 
 // Drive only public touch controls. Compute the test inputs from the shipped curriculum.
-export async function verifyLevels(page, button, tap, subjectId) {
+export async function verifyLevels(page, button, tap, subjectId, range) {
   const data = JSON.parse(await readFile(new URL('../dist/assets/levels.json', import.meta.url)));
   const subject = Object.values(data.subjects).find((s) => s.subject_id === subjectId);
+  const bounds = range?.split('-').map(Number);
+  if (bounds) assert.ok(bounds.length === 2 && bounds[0] >= 1 && bounds[0] <= bounds[1] && bounds[1] <= subject.levels.length);
+  const levels = bounds ? subject.levels.slice(bounds[0]-1, bounds[1]) : subject.levels;
   await tap('track', subjectId);
   await page.clock.install();
-  for (const level of subject.levels) {
+  for (const level of levels) {
     try {
       await tap('chap', level.chapter);
       await tap('select', level.level_id);
@@ -38,7 +41,7 @@ export async function verifyLevels(page, button, tap, subjectId) {
           for (const stage of task.stages) {
             if (stage.order) {
               for (const word of stage.order) {
-                if (stage.voice && stage.lang === 'en-US') assert.equal(await page.evaluate(() => window.spoken.at(-1)), word);
+                if (stage.voice && stage.lang === 'en-US') assert.equal(await page.evaluate(() => window.spoken.at(-1)), stage.voice[stage.order.indexOf(word)]);
                 if (stage.motion === 'tone' && ['G-011', 'G-012', 'G-013', 'G-014'].includes(level.level_id)) await swipeTone(page, word);
                 else await tap('object', word);
               }
@@ -78,6 +81,6 @@ export async function verifyLevels(page, button, tap, subjectId) {
   await page.reload();
   await button('menu').waitFor();
   const records = await page.evaluate(() => JSON.parse(localStorage.getItem('bay-guardian.v1')).records);
-  for (const level of subject.levels) assert.ok(records[level.level_id]?.cleared, level.level_id);
-  console.log(`${subjectId} 的 ${subject.levels.length} 关均由离线包触屏通关并重载存档`);
+  for (const level of levels) assert.ok(records[level.level_id]?.cleared, level.level_id);
+  console.log(`${subjectId} 的 ${levels.length} 关均由离线包触屏通关并重载存档`);
 }
