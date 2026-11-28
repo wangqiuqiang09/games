@@ -1,0 +1,1610 @@
+[
+  {
+    "id": "TR-141",
+    "title": "星舰寻物·U",
+    "skill": "u /ʌ/ · up, umbrella / on",
+    "method": "letter_sounds",
+    "scene": "scene_01",
+    "requires": "TR-140",
+    "reuse": "TR-142",
+    "stages": [
+      {
+        "prompt": "听英语，找出共同的开头拼写。",
+        "order": [
+          "u"
+        ],
+        "choices": [
+          "u",
+          "v",
+          "y",
+          "b"
+        ],
+        "cues": [
+          "up、umbrella 的开头音是 /ʌ/。"
+        ],
+        "voice": [
+          "up, umbrella"
+        ],
+        "lang": "en-US"
+      },
+      {
+        "prompt": "把小球的位置配到英文指令。",
+        "sockets": {
+          "在盒子上面": "on"
+        },
+        "choices": [
+          "in",
+          "on",
+          "under"
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "听 up，开头的 /ʌ/ 用哪个字母组合或字母表示？",
+        "answer": "u",
+        "choices": [
+          "u",
+          "v",
+          "y",
+          "b"
+        ],
+        "voice": "up",
+        "lang": "en-US"
+      },
+      {
+        "prompt": "哪个词的开头和 up 一样，都有 /ʌ/ 音？",
+        "answer": "umbrella",
+        "choices": [
+          "umbrella",
+          "box",
+          "dog"
+        ]
+      },
+      {
+        "prompt": "球在盒子上面。The ball is □ the box.",
+        "answer": "on",
+        "choices": [
+          "on",
+          "in",
+          "under"
+        ]
+      }
+    ],
+    "trace": "u"
+  },
+  {
+    "id": "TR-142",
+    "title": "星舰寻物·Z",
+    "skill": "z /z/ · zip, zoo / under",
+    "method": "letter_sounds",
+    "scene": "scene_16",
+    "requires": "TR-141",
+    "reuse": "TR-143",
+    "stages": [
+      {
+        "prompt": "听英语，找出共同的开头拼写。",
+        "order": [
+          "z"
+        ],
+        "choices": [
+          "z",
+          "a",
+          "d",
+          "g"
+        ],
+        "cues": [
+          "zip、zoo 的开头音是 /z/。"
+        ],
+        "voice": [
+          "zip, zoo"
+        ],
+        "lang": "en-US"
+      },
+      {
+        "prompt": "把小球的位置配到英文指令。",
+        "sockets": {
+          "在盒子下面": "under"
+        },
+        "choices": [
+          "in",
+          "on",
+          "under"
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "听 zip，开头的 /z/ 用哪个字母组合或字母表示？",
+        "answer": "z",
+        "choices": [
+          "z",
+          "a",
+          "d",
+          "g"
+        ],
+        "voice": "zip",
+        "lang": "en-US"
+      },
+      {
+        "prompt": "哪个词的开头和 zip 一样，都有 /z/ 音？",
+        "answer": "zoo",
+        "choices": [
+          "zoo",
+          "cat",
+          "ink"
+        ]
+      },
+      {
+        "prompt": "球在盒子下面。The ball is □ the box.",
+        "answer": "under",
+        "choices": [
+          "under",
+          "in",
+          "on"
+        ]
+      }
+    ],
+    "trace": "z"
+  },
+  {
+    "id": "TR-143",
+    "title": "星舰寻物·E",
+    "skill": "e /ɛ/ · egg, elf / in",
+    "method": "letter_sounds",
+    "scene": "scene_06",
+    "requires": "TR-142",
+    "reuse": "TR-144",
+    "stages": [
+      {
+        "prompt": "听英语，找出共同的开头拼写。",
+        "order": [
+          "e"
+        ],
+        "choices": [
+          "e",
+          "f",
+          "i",
+          "l"
+        ],
+        "cues": [
+          "egg、elf 的开头音是 /ɛ/。"
+        ],
+        "voice": [
+          "egg, elf"
+        ],
+        "lang": "en-US"
+      },
+      {
+        "prompt": "把小球的位置配到英文指令。",
+        "sockets": {
+          "在盒子里面": "in"
+        },
+        "choices": [
+          "in",
+          "on",
+          "under"
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "听 egg，开头的 /ɛ/ 用哪个字母组合或字母表示？",
+        "answer": "e",
+        "choices": [
+          "e",
+          "f",
+          "i",
+          "l"
+        ],
+        "voice": "egg",
+        "lang": "en-US"
+      },
+      {
+        "prompt": "哪个词的开头和 egg 一样，都有 /ɛ/ 音？",
+        "answer": "elf",
+        "choices": [
+          "elf",
+          "hat",
+          "net"
+        ]
+      },
+      {
+        "prompt": "球在盒子里面。The ball is □ the box.",
+        "answer": "in",
+        "choices": [
+          "in",
+          "on",
+          "under"
+        ]
+      }
+    ],
+    "trace": "e"
+  },
+  {
+    "id": "TR-144",
+    "title": "星舰寻物·J",
+    "skill": "j /dʒ/ · jam, jet / on",
+    "method": "letter_sounds",
+    "scene": "scene_11",
+    "requires": "TR-143",
+    "reuse": "TR-145",
+    "stages": [
+      {
+        "prompt": "听英语，找出共同的开头拼写。",
+        "order": [
+          "j"
+        ],
+        "choices": [
+          "j",
+          "k",
+          "n",
+          "q"
+        ],
+        "cues": [
+          "jam、jet 的开头音是 /dʒ/。"
+        ],
+        "voice": [
+          "jam, jet"
+        ],
+        "lang": "en-US"
+      },
+      {
+        "prompt": "把小球的位置配到英文指令。",
+        "sockets": {
+          "在盒子上面": "on"
+        },
+        "choices": [
+          "in",
+          "on",
+          "under"
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "听 jam，开头的 /dʒ/ 用哪个字母组合或字母表示？",
+        "answer": "j",
+        "choices": [
+          "j",
+          "k",
+          "n",
+          "q"
+        ],
+        "voice": "jam",
+        "lang": "en-US"
+      },
+      {
+        "prompt": "哪个词的开头和 jam 一样，都有 /dʒ/ 音？",
+        "answer": "jet",
+        "choices": [
+          "jet",
+          "moon",
+          "sun"
+        ]
+      },
+      {
+        "prompt": "球在盒子上面。The ball is □ the box.",
+        "answer": "on",
+        "choices": [
+          "on",
+          "in",
+          "under"
+        ]
+      }
+    ],
+    "trace": "j"
+  },
+  {
+    "id": "TR-145",
+    "title": "星舰寻物·O",
+    "skill": "o /ɑ/ · ox, otter / under",
+    "method": "letter_sounds",
+    "scene": "scene_17",
+    "requires": "TR-144",
+    "reuse": "TR-146",
+    "stages": [
+      {
+        "prompt": "听英语，找出共同的开头拼写。",
+        "order": [
+          "o"
+        ],
+        "choices": [
+          "o",
+          "p",
+          "s",
+          "v"
+        ],
+        "cues": [
+          "ox、otter 的开头音是 /ɑ/。"
+        ],
+        "voice": [
+          "ox, otter"
+        ],
+        "lang": "en-US"
+      },
+      {
+        "prompt": "把小球的位置配到英文指令。",
+        "sockets": {
+          "在盒子下面": "under"
+        },
+        "choices": [
+          "in",
+          "on",
+          "under"
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "听 ox，开头的 /ɑ/ 用哪个字母组合或字母表示？",
+        "answer": "o",
+        "choices": [
+          "o",
+          "p",
+          "s",
+          "v"
+        ],
+        "voice": "ox",
+        "lang": "en-US"
+      },
+      {
+        "prompt": "哪个词的开头和 ox 一样，都有 /ɑ/ 音？",
+        "answer": "otter",
+        "choices": [
+          "otter",
+          "red",
+          "box"
+        ]
+      },
+      {
+        "prompt": "球在盒子下面。The ball is □ the box.",
+        "answer": "under",
+        "choices": [
+          "under",
+          "in",
+          "on"
+        ]
+      }
+    ],
+    "trace": "o"
+  },
+  {
+    "id": "TR-146",
+    "title": "星舰寻物·T",
+    "skill": "t /t/ · top, tap / in",
+    "method": "letter_sounds",
+    "scene": "scene_04",
+    "requires": "TR-145",
+    "reuse": "TR-147",
+    "stages": [
+      {
+        "prompt": "听英语，找出共同的开头拼写。",
+        "order": [
+          "t"
+        ],
+        "choices": [
+          "t",
+          "u",
+          "x",
+          "a"
+        ],
+        "cues": [
+          "top、tap 的开头音是 /t/。"
+        ],
+        "voice": [
+          "top, tap"
+        ],
+        "lang": "en-US"
+      },
+      {
+        "prompt": "把小球的位置配到英文指令。",
+        "sockets": {
+          "在盒子里面": "in"
+        },
+        "choices": [
+          "in",
+          "on",
+          "under"
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "听 top，开头的 /t/ 用哪个字母组合或字母表示？",
+        "answer": "t",
+        "choices": [
+          "t",
+          "u",
+          "x",
+          "a"
+        ],
+        "voice": "top",
+        "lang": "en-US"
+      },
+      {
+        "prompt": "哪个词的开头和 top 一样，都有 /t/ 音？",
+        "answer": "tap",
+        "choices": [
+          "tap",
+          "web",
+          "cat"
+        ]
+      },
+      {
+        "prompt": "球在盒子里面。The ball is □ the box.",
+        "answer": "in",
+        "choices": [
+          "in",
+          "on",
+          "under"
+        ]
+      }
+    ],
+    "trace": "t"
+  },
+  {
+    "id": "TR-147",
+    "title": "星舰寻物·Y",
+    "skill": "y /j/ · yes, yak / on",
+    "method": "letter_sounds",
+    "scene": "scene_09",
+    "requires": "TR-146",
+    "reuse": "TR-148",
+    "stages": [
+      {
+        "prompt": "听英语，找出共同的开头拼写。",
+        "order": [
+          "y"
+        ],
+        "choices": [
+          "y",
+          "z",
+          "c",
+          "f"
+        ],
+        "cues": [
+          "yes、yak 的开头音是 /j/。"
+        ],
+        "voice": [
+          "yes, yak"
+        ],
+        "lang": "en-US"
+      },
+      {
+        "prompt": "把小球的位置配到英文指令。",
+        "sockets": {
+          "在盒子上面": "on"
+        },
+        "choices": [
+          "in",
+          "on",
+          "under"
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "听 yes，开头的 /j/ 用哪个字母组合或字母表示？",
+        "answer": "y",
+        "choices": [
+          "y",
+          "z",
+          "c",
+          "f"
+        ],
+        "voice": "yes",
+        "lang": "en-US"
+      },
+      {
+        "prompt": "哪个词的开头和 yes 一样，都有 /j/ 音？",
+        "answer": "yak",
+        "choices": [
+          "yak",
+          "bat",
+          "hat"
+        ]
+      },
+      {
+        "prompt": "球在盒子上面。The ball is □ the box.",
+        "answer": "on",
+        "choices": [
+          "on",
+          "in",
+          "under"
+        ]
+      }
+    ],
+    "trace": "y"
+  },
+  {
+    "id": "TR-148",
+    "title": "星舰寻物·D",
+    "skill": "d /d/ · dog, duck / under",
+    "method": "letter_sounds",
+    "scene": "scene_14",
+    "requires": "TR-147",
+    "reuse": "TR-149",
+    "stages": [
+      {
+        "prompt": "听英语，找出共同的开头拼写。",
+        "order": [
+          "d"
+        ],
+        "choices": [
+          "d",
+          "e",
+          "h",
+          "k"
+        ],
+        "cues": [
+          "dog、duck 的开头音是 /d/。"
+        ],
+        "voice": [
+          "dog, duck"
+        ],
+        "lang": "en-US"
+      },
+      {
+        "prompt": "把小球的位置配到英文指令。",
+        "sockets": {
+          "在盒子下面": "under"
+        },
+        "choices": [
+          "in",
+          "on",
+          "under"
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "听 dog，开头的 /d/ 用哪个字母组合或字母表示？",
+        "answer": "d",
+        "choices": [
+          "d",
+          "e",
+          "h",
+          "k"
+        ],
+        "voice": "dog",
+        "lang": "en-US"
+      },
+      {
+        "prompt": "哪个词的开头和 dog 一样，都有 /d/ 音？",
+        "answer": "duck",
+        "choices": [
+          "duck",
+          "goat",
+          "moon"
+        ]
+      },
+      {
+        "prompt": "球在盒子下面。The ball is □ the box.",
+        "answer": "under",
+        "choices": [
+          "under",
+          "in",
+          "on"
+        ]
+      }
+    ],
+    "trace": "d"
+  },
+  {
+    "id": "TR-149",
+    "title": "星舰寻物·I",
+    "skill": "i /ɪ/ · ink, ill / in",
+    "method": "letter_sounds",
+    "scene": "scene_10",
+    "requires": "TR-148",
+    "reuse": "TR-150",
+    "stages": [
+      {
+        "prompt": "听英语，找出共同的开头拼写。",
+        "order": [
+          "i"
+        ],
+        "choices": [
+          "i",
+          "j",
+          "m",
+          "p"
+        ],
+        "cues": [
+          "ink、ill 的开头音是 /ɪ/。"
+        ],
+        "voice": [
+          "ink, ill"
+        ],
+        "lang": "en-US"
+      },
+      {
+        "prompt": "把小球的位置配到英文指令。",
+        "sockets": {
+          "在盒子里面": "in"
+        },
+        "choices": [
+          "in",
+          "on",
+          "under"
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "听 ink，开头的 /ɪ/ 用哪个字母组合或字母表示？",
+        "answer": "i",
+        "choices": [
+          "i",
+          "j",
+          "m",
+          "p"
+        ],
+        "voice": "ink",
+        "lang": "en-US"
+      },
+      {
+        "prompt": "哪个词的开头和 ink 一样，都有 /ɪ/ 音？",
+        "answer": "ill",
+        "choices": [
+          "ill",
+          "leg",
+          "red"
+        ]
+      },
+      {
+        "prompt": "球在盒子里面。The ball is □ the box.",
+        "answer": "in",
+        "choices": [
+          "in",
+          "on",
+          "under"
+        ]
+      }
+    ],
+    "trace": "i"
+  },
+  {
+    "id": "TR-150",
+    "title": "星舰寻物·N",
+    "skill": "n /n/ · net, nut / on",
+    "method": "letter_sounds",
+    "scene": "scene_16",
+    "requires": "TR-149",
+    "reuse": "TR-151",
+    "stages": [
+      {
+        "prompt": "听英语，找出共同的开头拼写。",
+        "order": [
+          "n"
+        ],
+        "choices": [
+          "n",
+          "o",
+          "r",
+          "u"
+        ],
+        "cues": [
+          "net、nut 的开头音是 /n/。"
+        ],
+        "voice": [
+          "net, nut"
+        ],
+        "lang": "en-US"
+      },
+      {
+        "prompt": "把小球的位置配到英文指令。",
+        "sockets": {
+          "在盒子上面": "on"
+        },
+        "choices": [
+          "in",
+          "on",
+          "under"
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "听 net，开头的 /n/ 用哪个字母组合或字母表示？",
+        "answer": "n",
+        "choices": [
+          "n",
+          "o",
+          "r",
+          "u"
+        ],
+        "voice": "net",
+        "lang": "en-US"
+      },
+      {
+        "prompt": "哪个词的开头和 net 一样，都有 /n/ 音？",
+        "answer": "nut",
+        "choices": [
+          "nut",
+          "queen",
+          "web"
+        ]
+      },
+      {
+        "prompt": "球在盒子上面。The ball is □ the box.",
+        "answer": "on",
+        "choices": [
+          "on",
+          "in",
+          "under"
+        ]
+      }
+    ],
+    "trace": "n"
+  },
+  {
+    "id": "TR-151",
+    "title": "早餐·cat小剧场",
+    "skill": "cat · 早餐",
+    "method": "blend_and_dialogue",
+    "scene": "scene_01",
+    "requires": "TR-150",
+    "reuse": "TR-152",
+    "stages": [
+      {
+        "prompt": "听单词，按从左到右的顺序把三个字母合起来。",
+        "order": [
+          "c",
+          "a",
+          "t"
+        ],
+        "choices": [
+          "c",
+          "a",
+          "t",
+          "e",
+          "p"
+        ],
+        "voice": [
+          "cat",
+          "cat",
+          "cat"
+        ],
+        "lang": "en-US"
+      },
+      {
+        "prompt": "在「早餐」的场景听对方说话，点一句合适的回答。",
+        "order": [
+          "Milk, please."
+        ],
+        "choices": [
+          "Milk, please.",
+          "It is my turn.",
+          "Hi!"
+        ],
+        "cues": [
+          "What would you like to drink?"
+        ],
+        "voice": [
+          "What would you like to drink?"
+        ],
+        "lang": "en-US"
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "听一听，选出刚才拼出的词。",
+        "answer": "cat",
+        "choices": [
+          "cat",
+          "bat",
+          "mat",
+          "sat",
+          "rat"
+        ],
+        "voice": "cat",
+        "lang": "en-US"
+      },
+      {
+        "prompt": "哪个字母在单词 cat 的中间？",
+        "answer": "a",
+        "choices": [
+          "a",
+          "e",
+          "i",
+          "o",
+          "u"
+        ]
+      },
+      {
+        "prompt": "What would you like to drink?",
+        "answer": "Milk, please.",
+        "choices": [
+          "Milk, please.",
+          "Here you are.",
+          "A cow."
+        ],
+        "voice": "What would you like to drink?",
+        "lang": "en-US"
+      }
+    ]
+  },
+  {
+    "id": "TR-152",
+    "title": "相识·sat小剧场",
+    "skill": "sat · 相识",
+    "method": "blend_and_dialogue",
+    "scene": "scene_16",
+    "requires": "TR-151",
+    "reuse": "TR-153",
+    "stages": [
+      {
+        "prompt": "听单词，按从左到右的顺序把三个字母合起来。",
+        "order": [
+          "s",
+          "a",
+          "t"
+        ],
+        "choices": [
+          "s",
+          "a",
+          "t",
+          "e",
+          "p"
+        ],
+        "voice": [
+          "sat",
+          "sat",
+          "sat"
+        ],
+        "lang": "en-US"
+      },
+      {
+        "prompt": "在「相识」的场景听对方说话，点一句合适的回答。",
+        "order": [
+          "My name is Sam."
+        ],
+        "choices": [
+          "My name is Sam.",
+          "Under the chair.",
+          "Thank you!"
+        ],
+        "cues": [
+          "What is your name?"
+        ],
+        "voice": [
+          "What is your name?"
+        ],
+        "lang": "en-US"
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "听一听，选出刚才拼出的词。",
+        "answer": "sat",
+        "choices": [
+          "sat",
+          "cat",
+          "bat",
+          "mat",
+          "rat"
+        ],
+        "voice": "sat",
+        "lang": "en-US"
+      },
+      {
+        "prompt": "哪个字母在单词 sat 的中间？",
+        "answer": "a",
+        "choices": [
+          "a",
+          "e",
+          "i",
+          "o",
+          "u"
+        ]
+      },
+      {
+        "prompt": "What is your name?",
+        "answer": "My name is Sam.",
+        "choices": [
+          "My name is Sam.",
+          "You are welcome.",
+          "Yes, a dog."
+        ],
+        "voice": "What is your name?",
+        "lang": "en-US"
+      }
+    ]
+  },
+  {
+    "id": "TR-153",
+    "title": "早安·pat小剧场",
+    "skill": "pat · 早安",
+    "method": "blend_and_dialogue",
+    "scene": "scene_06",
+    "requires": "TR-152",
+    "reuse": "TR-154",
+    "stages": [
+      {
+        "prompt": "听单词，按从左到右的顺序把三个字母合起来。",
+        "order": [
+          "p",
+          "a",
+          "t"
+        ],
+        "choices": [
+          "p",
+          "a",
+          "t",
+          "e"
+        ],
+        "voice": [
+          "pat",
+          "pat",
+          "pat"
+        ],
+        "lang": "en-US"
+      },
+      {
+        "prompt": "在「早安」的场景听对方说话，点一句合适的回答。",
+        "order": [
+          "Good morning!"
+        ],
+        "choices": [
+          "Good morning!",
+          "Yes, come in.",
+          "Yes, please."
+        ],
+        "cues": [
+          "Good morning!"
+        ],
+        "voice": [
+          "Good morning!"
+        ],
+        "lang": "en-US"
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "听一听，选出刚才拼出的词。",
+        "answer": "pat",
+        "choices": [
+          "pat",
+          "cat",
+          "bat",
+          "mat",
+          "sat"
+        ],
+        "voice": "pat",
+        "lang": "en-US"
+      },
+      {
+        "prompt": "哪个字母在单词 pat 的中间？",
+        "answer": "a",
+        "choices": [
+          "a",
+          "e",
+          "i",
+          "o",
+          "u"
+        ]
+      },
+      {
+        "prompt": "Good morning!",
+        "answer": "Good morning!",
+        "choices": [
+          "Good morning!",
+          "That is okay.",
+          "Yes, I can."
+        ],
+        "voice": "Good morning!",
+        "lang": "en-US"
+      }
+    ]
+  },
+  {
+    "id": "TR-154",
+    "title": "问候·map小剧场",
+    "skill": "map · 问候",
+    "method": "blend_and_dialogue",
+    "scene": "scene_11",
+    "requires": "TR-153",
+    "reuse": "TR-155",
+    "stages": [
+      {
+        "prompt": "听单词，按从左到右的顺序把三个字母合起来。",
+        "order": [
+          "m",
+          "a",
+          "p"
+        ],
+        "choices": [
+          "m",
+          "a",
+          "p",
+          "e",
+          "t"
+        ],
+        "voice": [
+          "map",
+          "map",
+          "map"
+        ],
+        "lang": "en-US"
+      },
+      {
+        "prompt": "在「问候」的场景听对方说话，点一句合适的回答。",
+        "order": [
+          "I am fine, thank you."
+        ],
+        "choices": [
+          "I am fine, thank you.",
+          "Yes, I want some rice.",
+          "No, thank you."
+        ],
+        "cues": [
+          "How are you?"
+        ],
+        "voice": [
+          "How are you?"
+        ],
+        "lang": "en-US"
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "听一听，选出刚才拼出的词。",
+        "answer": "map",
+        "choices": [
+          "map",
+          "mat",
+          "cap",
+          "tap",
+          "lap"
+        ],
+        "voice": "map",
+        "lang": "en-US"
+      },
+      {
+        "prompt": "哪个字母在单词 map 的中间？",
+        "answer": "a",
+        "choices": [
+          "a",
+          "e",
+          "i",
+          "o",
+          "u"
+        ]
+      },
+      {
+        "prompt": "How are you?",
+        "answer": "I am fine, thank you.",
+        "choices": [
+          "I am fine, thank you.",
+          "It is my turn.",
+          "I can dance."
+        ],
+        "voice": "How are you?",
+        "lang": "en-US"
+      }
+    ]
+  },
+  {
+    "id": "TR-155",
+    "title": "再见·nap小剧场",
+    "skill": "nap · 再见",
+    "method": "blend_and_dialogue",
+    "scene": "scene_17",
+    "requires": "TR-154",
+    "reuse": "TR-156",
+    "stages": [
+      {
+        "prompt": "听单词，按从左到右的顺序把三个字母合起来。",
+        "order": [
+          "n",
+          "a",
+          "p"
+        ],
+        "choices": [
+          "n",
+          "a",
+          "p",
+          "e",
+          "t"
+        ],
+        "voice": [
+          "nap",
+          "nap",
+          "nap"
+        ],
+        "lang": "en-US"
+      },
+      {
+        "prompt": "在「再见」的场景听对方说话，点一句合适的回答。",
+        "order": [
+          "See you tomorrow!"
+        ],
+        "choices": [
+          "See you tomorrow!",
+          "Yes, some water, please.",
+          "A cow."
+        ],
+        "cues": [
+          "See you tomorrow!"
+        ],
+        "voice": [
+          "See you tomorrow!"
+        ],
+        "lang": "en-US"
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "听一听，选出刚才拼出的词。",
+        "answer": "nap",
+        "choices": [
+          "nap",
+          "cap",
+          "map",
+          "tap",
+          "lap"
+        ],
+        "voice": "nap",
+        "lang": "en-US"
+      },
+      {
+        "prompt": "哪个字母在单词 nap 的中间？",
+        "answer": "a",
+        "choices": [
+          "a",
+          "e",
+          "i",
+          "o",
+          "u"
+        ]
+      },
+      {
+        "prompt": "See you tomorrow!",
+        "answer": "See you tomorrow!",
+        "choices": [
+          "See you tomorrow!",
+          "Under the chair.",
+          "A little house."
+        ],
+        "voice": "See you tomorrow!",
+        "lang": "en-US"
+      }
+    ]
+  },
+  {
+    "id": "TR-156",
+    "title": "年龄·rag小剧场",
+    "skill": "rag · 年龄",
+    "method": "blend_and_dialogue",
+    "scene": "scene_04",
+    "requires": "TR-155",
+    "reuse": "TR-157",
+    "stages": [
+      {
+        "prompt": "听单词，按从左到右的顺序把三个字母合起来。",
+        "order": [
+          "r",
+          "a",
+          "g"
+        ],
+        "choices": [
+          "r",
+          "a",
+          "g",
+          "e",
+          "t",
+          "p"
+        ],
+        "voice": [
+          "rag",
+          "rag",
+          "rag"
+        ],
+        "lang": "en-US"
+      },
+      {
+        "prompt": "在「年龄」的场景听对方说话，点一句合适的回答。",
+        "order": [
+          "I am five."
+        ],
+        "choices": [
+          "I am five.",
+          "We wash our hands.",
+          "Yes, a dog."
+        ],
+        "cues": [
+          "How old are you?"
+        ],
+        "voice": [
+          "How old are you?"
+        ],
+        "lang": "en-US"
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "听一听，选出刚才拼出的词。",
+        "answer": "rag",
+        "choices": [
+          "rag",
+          "rat",
+          "bag",
+          "tag",
+          "wag"
+        ],
+        "voice": "rag",
+        "lang": "en-US"
+      },
+      {
+        "prompt": "哪个字母在单词 rag 的中间？",
+        "answer": "a",
+        "choices": [
+          "a",
+          "e",
+          "i",
+          "o",
+          "u"
+        ]
+      },
+      {
+        "prompt": "How old are you?",
+        "answer": "I am five.",
+        "choices": [
+          "I am five.",
+          "Yes, come in.",
+          "A brave rabbit."
+        ],
+        "voice": "How old are you?",
+        "lang": "en-US"
+      }
+    ]
+  },
+  {
+    "id": "TR-157",
+    "title": "数蜡笔·bed小剧场",
+    "skill": "bed · 数蜡笔",
+    "method": "blend_and_dialogue",
+    "scene": "scene_09",
+    "requires": "TR-156",
+    "reuse": "TR-158",
+    "stages": [
+      {
+        "prompt": "听单词，按从左到右的顺序把三个字母合起来。",
+        "order": [
+          "b",
+          "e",
+          "d"
+        ],
+        "choices": [
+          "b",
+          "e",
+          "d",
+          "t",
+          "p"
+        ],
+        "voice": [
+          "bed",
+          "bed",
+          "bed"
+        ],
+        "lang": "en-US"
+      },
+      {
+        "prompt": "在「数蜡笔」的场景听对方说话，点一句合适的回答。",
+        "order": [
+          "I have three."
+        ],
+        "choices": [
+          "I have three.",
+          "It is sunny.",
+          "Yes, I can."
+        ],
+        "cues": [
+          "How many crayons do you have?"
+        ],
+        "voice": [
+          "How many crayons do you have?"
+        ],
+        "lang": "en-US"
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "听一听，选出刚才拼出的词。",
+        "answer": "bed",
+        "choices": [
+          "bed",
+          "bat",
+          "bag",
+          "red",
+          "fed"
+        ],
+        "voice": "bed",
+        "lang": "en-US"
+      },
+      {
+        "prompt": "哪个字母在单词 bed 的中间？",
+        "answer": "e",
+        "choices": [
+          "e",
+          "a",
+          "i",
+          "o",
+          "u"
+        ]
+      },
+      {
+        "prompt": "How many crayons do you have?",
+        "answer": "I have three.",
+        "choices": [
+          "I have three.",
+          "Yes, I want some rice.",
+          "Sure, I can help."
+        ],
+        "voice": "How many crayons do you have?",
+        "lang": "en-US"
+      }
+    ]
+  },
+  {
+    "id": "TR-158",
+    "title": "颜色·led小剧场",
+    "skill": "led · 颜色",
+    "method": "blend_and_dialogue",
+    "scene": "scene_14",
+    "requires": "TR-157",
+    "reuse": "TR-159",
+    "stages": [
+      {
+        "prompt": "听单词，按从左到右的顺序把三个字母合起来。",
+        "order": [
+          "l",
+          "e",
+          "d"
+        ],
+        "choices": [
+          "l",
+          "e",
+          "d",
+          "t",
+          "p"
+        ],
+        "voice": [
+          "led",
+          "led",
+          "led"
+        ],
+        "lang": "en-US"
+      },
+      {
+        "prompt": "在「颜色」的场景听对方说话，点一句合适的回答。",
+        "order": [
+          "It is blue."
+        ],
+        "choices": [
+          "It is blue.",
+          "An umbrella.",
+          "I can dance."
+        ],
+        "cues": [
+          "What color is your hat?"
+        ],
+        "voice": [
+          "What color is your hat?"
+        ],
+        "lang": "en-US"
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "听一听，选出刚才拼出的词。",
+        "answer": "led",
+        "choices": [
+          "led",
+          "lap",
+          "bed",
+          "red",
+          "fed"
+        ],
+        "voice": "led",
+        "lang": "en-US"
+      },
+      {
+        "prompt": "哪个字母在单词 led 的中间？",
+        "answer": "e",
+        "choices": [
+          "e",
+          "a",
+          "i",
+          "o",
+          "u"
+        ]
+      },
+      {
+        "prompt": "What color is your hat?",
+        "answer": "It is blue.",
+        "choices": [
+          "It is blue.",
+          "Yes, some water, please.",
+          "By the door."
+        ],
+        "voice": "What color is your hat?",
+        "lang": "en-US"
+      }
+    ]
+  },
+  {
+    "id": "TR-159",
+    "title": "借笔·ten小剧场",
+    "skill": "ten · 借笔",
+    "method": "blend_and_dialogue",
+    "scene": "scene_10",
+    "requires": "TR-158",
+    "reuse": "TR-160",
+    "stages": [
+      {
+        "prompt": "听单词，按从左到右的顺序把三个字母合起来。",
+        "order": [
+          "t",
+          "e",
+          "n"
+        ],
+        "choices": [
+          "t",
+          "e",
+          "n",
+          "p"
+        ],
+        "voice": [
+          "ten",
+          "ten",
+          "ten"
+        ],
+        "lang": "en-US"
+      },
+      {
+        "prompt": "在「借笔」的场景听对方说话，点一句合适的回答。",
+        "order": [
+          "Here you are."
+        ],
+        "choices": [
+          "Here you are.",
+          "Hi!",
+          "A little house."
+        ],
+        "cues": [
+          "Can I borrow a pencil?"
+        ],
+        "voice": [
+          "Can I borrow a pencil?"
+        ],
+        "lang": "en-US"
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "听一听，选出刚才拼出的词。",
+        "answer": "ten",
+        "choices": [
+          "ten",
+          "tap",
+          "tag",
+          "hen",
+          "pen"
+        ],
+        "voice": "ten",
+        "lang": "en-US"
+      },
+      {
+        "prompt": "哪个字母在单词 ten 的中间？",
+        "answer": "e",
+        "choices": [
+          "e",
+          "a",
+          "i",
+          "o",
+          "u"
+        ]
+      },
+      {
+        "prompt": "Can I borrow a pencil?",
+        "answer": "Here you are.",
+        "choices": [
+          "Here you are.",
+          "We wash our hands.",
+          "She is my sister."
+        ],
+        "voice": "Can I borrow a pencil?",
+        "lang": "en-US"
+      }
+    ]
+  },
+  {
+    "id": "TR-160",
+    "title": "道谢·peg小剧场",
+    "skill": "peg · 道谢",
+    "method": "blend_and_dialogue",
+    "scene": "scene_16",
+    "requires": "TR-159",
+    "reuse": "TR-161",
+    "stages": [
+      {
+        "prompt": "听单词，按从左到右的顺序把三个字母合起来。",
+        "order": [
+          "p",
+          "e",
+          "g"
+        ],
+        "choices": [
+          "p",
+          "e",
+          "g",
+          "t"
+        ],
+        "voice": [
+          "peg",
+          "peg",
+          "peg"
+        ],
+        "lang": "en-US"
+      },
+      {
+        "prompt": "在「道谢」的场景听对方说话，点一句合适的回答。",
+        "order": [
+          "You are welcome."
+        ],
+        "choices": [
+          "You are welcome.",
+          "Thank you!",
+          "A brave rabbit."
+        ],
+        "cues": [
+          "Thank you!"
+        ],
+        "voice": [
+          "Thank you!"
+        ],
+        "lang": "en-US"
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "听一听，选出刚才拼出的词。",
+        "answer": "peg",
+        "choices": [
+          "peg",
+          "pat",
+          "pen",
+          "leg",
+          "pet"
+        ],
+        "voice": "peg",
+        "lang": "en-US"
+      },
+      {
+        "prompt": "哪个字母在单词 peg 的中间？",
+        "answer": "e",
+        "choices": [
+          "e",
+          "a",
+          "i",
+          "o",
+          "u"
+        ]
+      },
+      {
+        "prompt": "Thank you!",
+        "answer": "You are welcome.",
+        "choices": [
+          "You are welcome.",
+          "It is sunny.",
+          "He is my dad."
+        ],
+        "voice": "Thank you!",
+        "lang": "en-US"
+      }
+    ]
+  }
+]
