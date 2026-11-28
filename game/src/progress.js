@@ -25,3 +25,9 @@ export const learned = (records) =>
   Object.values(records).filter((r) =>
     ['independent', 'transfer'].includes(r.best),
   ).length;
+
+export const outcomes = {
+  S: ['闪耀之光', '连续击破三层敌盾，全程零次格挡。'],
+  A: ['守护成功', '光盾格挡一次，继续充能完成守护。'],
+  B: ['伙伴援手', '格挡两次或更多，跟随金光提示完成守护。'],
+};

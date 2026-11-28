@@ -1,0 +1,34 @@
+const paths = {
+  book: '<path d="M3 4c4-1 7 0 9 2 2-2 5-3 9-2v14c-4-1-7 0-9 2-2-2-5-3-9-2zM12 6v14"/>',
+  bolt: '<path d="m14 2-10 12h7l-1 8 10-13h-7z"/>',
+  team: '<circle cx="9" cy="8" r="3"/><path d="M2 20v-2a7 7 0 0 1 14 0v2M16 5a3 3 0 0 1 0 6m2 3a5 5 0 0 1 4 5"/>',
+  branch:
+    '<circle cx="6" cy="5" r="2"/><circle cx="18" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><path d="M6 7v10m12-10c0 6-6 7-12 7"/>',
+
+  map: '<path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15"/>',
+  lock: '<rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/>',
+  sound:
+    '<path d="M3 9h4l5-4v14l-5-4H3zM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/>',
+  play: '<path d="m8 4 12 8-12 8z" fill="currentColor" stroke-linejoin="round"/>',
+  pin: '<path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0z"/><circle cx="12" cy="10" r="2"/>',
+};
+export const icon = (name) =>
+  `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">${paths[name]}</svg>`;
+export const esc = (value) =>
+  String(value)
+    .replaceAll('&', '&amp;')
+    .replaceAll('"', '&quot;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;');
+export const attr = (action, value = '') =>
+  `data-action="${action}" data-value="${esc(value)}"`;
+export const button = (action, text, value = '', css = 'secondary') =>
+  `<button type="button" class="${css}" ${attr(action, value)}>${text}</button>`;
+export function illustration({ symbol, image }, cls = '', symbolClass = '') {
+  return symbol
+    ? `<span aria-hidden="true" class="${symbolClass} ${cls}">${esc(symbol)}</span>`
+    : `<img alt="" class="${cls}" src="${esc(image)}">`;
+}
+export function heroImg(track, cls = '') {
+  return illustration(track.actor, cls, 'actor-symbol');
+}

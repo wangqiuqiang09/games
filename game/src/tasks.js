@@ -85,3 +85,21 @@ export function mission(level, tier) {
     objects: shuffled([target, ...others]),
   };
 }
+
+export function targetText(task) {
+  if (task.target)
+    return task.target.items
+      ? `${task.target.items} 个苹果`
+      : face(task.target).word;
+  if (task.kind === 'sequence') return task.targets.join('、');
+  if (task.kind === 'memory') return '把图和字配成对';
+  if (task.kind === 'shape') return '圆形、方形、三角形';
+  if (task.kind === 'shield')
+    return Object.entries(task.needs)
+      .map(([shape, n]) => `${n} 个${shapeNames[shape]}`)
+      .join('和');
+  return `${task.goal}`;
+}
+
+export const spokenTarget = (task) =>
+  targetText(task).replace(/[^\p{L}\p{N} 、]/gu, '');

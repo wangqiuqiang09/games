@@ -11,23 +11,18 @@ import { selectTheme, levelIntro, clearLine, sceneForLevel } from './themes.js';
 import { startSession, respond, nextHintDelay } from './session.js';
 import { enterLevel, recordResult } from './progress.js';
 import { currentRound } from './battle.js';
-import {
-  mapView,
-  levelsView,
-  branchesView,
-  shortcutsView,
-  playView,
-  parentView,
-  collectionView,
-  button,
-  spokenTarget,
-} from './views.js';
+import { mapView, levelsView, shortcutsView } from './map-view.js';
+import { branchesView, parentView, collectionView } from './reports-view.js';
+import { playView } from './play-view.js';
+import { button } from './ui.js';
+import { spokenTarget } from './tasks.js';
+import { connectInput } from './input.js';
 
 const app = document.querySelector('#app');
 const dialog = document.querySelector('dialog');
 const progress = await loadProgress();
 let lockedUntil = 0;
-let source, catalog, track, selected, session, gateAnswer;
+let source, catalog, selected, session, gateAnswer;
 let arenaOwner, arenaHost, arena;
 function syncArena() {
   const slot = app.querySelector('.arena-world');
@@ -46,6 +41,7 @@ function syncArena() {
   import('./arena.js')
     .then(({ createArena }) => {
       if (arenaOwner !== owner) return;
+      const track = catalog.subjects[owner.level.subject];
       arena = createArena(slot, { actor: track.actor, enemy: track.enemy, backdrop: sceneForLevel(catalog, owner.level) });
       arena.update(owner);
       arena.setActive(isActive && !dialog.open);
@@ -57,8 +53,8 @@ function syncArena() {
 let chapter = 1,
   page = 'map',
   hintTimer,
-  noticeTimer,
-  dragging;
+  noticeTimer;
+const clearDrag = connectInput({ action, pauseHints: () => clearTimeout(hintTimer), resumeHints: scheduleHint });
 
 function notice(text) {
   const el = document.querySelector('#notice');
@@ -78,6 +74,7 @@ function speak(text, lang = 'zh-CN') {
     notice('此设备暂时无法朗读，可看图继续。');
 }
 function render() {
+  const track = catalog.subjects[progress.track];
   document.body.dataset.page = page;
   if (page === 'map')
     app.innerHTML = mapView(
@@ -108,13 +105,14 @@ function render() {
 function navigate(to) {
   clearTimeout(hintTimer);
   silence();
-  dragging = null;
+  clearDrag();
   page = to;
   if (to !== 'play') session = null;
   render();
   app.scrollTop = 0;
 }
 function chooseChapter(number) {
+  const track = catalog.subjects[progress.track];
   chapter = number;
   const list = track.levels.filter((l) => l.chapter === chapter);
   selected =
@@ -130,10 +128,9 @@ function openLevel(id) {
   const level = subject.levels.find((l) => l.level_id === id);
   if (!playable(level)) return;
   progress.track = trackId;
-  track = subject;
   selected = level;
   chapter = level.chapter;
-  const tier = enterLevel(progress.records, track.levels, level);
+  const tier = enterLevel(progress.records, subject.levels, level);
   lockedUntil = 0;
   session = startSession(level, tier);
   navigate('play');
@@ -189,7 +186,8 @@ function showAttack(duration) {
 function finish() {
   const s = session;
   recordResult(progress.records, s);
-  const next = track.levels[track.levels.indexOf(s.level) + 1];
+  const levels = catalog.subjects[s.level.subject].levels;
+  const next = levels[levels.indexOf(s.level) + 1];
   s.next = next && playable(next) ? next : null;
   selected = s.next || s.level;
   persist();
@@ -249,6 +247,7 @@ function back() {
 connectControls({ back, activeChanged: setActive });
 
 function action(name, value, objectId) {
+  if (!catalog) return;
   switch (name) {
     case 'leave':
       dialog.close();
@@ -291,14 +290,12 @@ function action(name, value, objectId) {
     case 'theme':
       if (page !== 'parent') return;
       catalog = selectTheme(source, value);
-      track = catalog.subjects[progress.track];
       progress.theme = catalog.id;
       persist();
       render();
       return;
     case 'track':
       progress.track = value;
-      track = catalog.subjects[value];
       chooseChapter(1);
       persist();
       render();
@@ -308,11 +305,11 @@ function action(name, value, objectId) {
       render();
       return;
     case 'locate':
-      selected = track.levels.find((l) => l.level_id === value);
+      selected = catalog.subjects[progress.track].levels.find((l) => l.level_id === value);
       navigate('map');
       return;
     case 'select':
-      selected = track.levels.find((l) => l.level_id === value);
+      selected = catalog.subjects[progress.track].levels.find((l) => l.level_id === value);
       render();
       app.querySelector('.node.current')?.focus({ preventScroll: true });
       return;
@@ -368,126 +365,13 @@ function listenTaskCue() {
   const s = session;
   if (s.level.subject === 'english' && s.task.target)
     speak(spokenTarget(s.task), 'en-US');
-  else speak(s.phase === 'teach' ? levelIntro(catalog, s.level) : catalog.text(s.level.task_prompt));
+  else speak(catalog.text(s.level.task_prompt));
 }
-let handledTouch = false;
-document.addEventListener('click', (e) => {
-  if (
-    handledTouch &&
-    (e.pointerType === 'touch' || e.sourceCapabilities?.firesTouchEvents)
-  ) {
-    handledTouch = false;
-    e.preventDefault();
-    return;
-  }
-  const el = e.target.closest('button[data-action]');
-  if (!el || el.disabled || !catalog) return;
-  e.preventDefault();
-  action(el.dataset.action, el.dataset.value);
-});
-// Pointer events cover touch, pen and mouse. Click selection also works with a keyboard.
-document.addEventListener('pointerdown', (e) => {
-  if (e.isPrimary) handledTouch = false;
-  if (!e.isPrimary || e.button !== 0) return;
-  const el = e.target.closest(
-    '[data-movable]:not(:disabled), .trace-pad canvas',
-  );
-  if (!el) return;
-  el.setPointerCapture(e.pointerId);
-  dragging = { el, id: e.pointerId, x: e.clientX, y: e.clientY, moved: false };
-  if (el.tagName === 'CANVAS') {
-    const ctx = el.getContext('2d'),
-      pos = canvasPoint(e, el);
-    ctx.beginPath();
-    ctx.moveTo(...pos);
-    ctx.strokeStyle = '#e76547';
-    ctx.lineWidth = 9;
-    ctx.lineCap = 'round';
-    ctx.lineJoin = 'round';
-  }
-});
-function canvasPoint(e, el) {
-  const r = el.getBoundingClientRect();
-  return [
-    ((e.clientX - r.left) * el.width) / r.width,
-    ((e.clientY - r.top) * el.height) / r.height,
-  ];
-}
-document.addEventListener('pointermove', (e) => {
-  if (dragging?.id !== e.pointerId) return;
-  const { el, x, y } = dragging;
-  if (el.tagName === 'CANVAS') {
-    const ctx = el.getContext('2d');
-    ctx.lineTo(...canvasPoint(e, el));
-    ctx.stroke();
-    return;
-  }
-  if (Math.hypot(e.clientX - x, e.clientY - y) > 8) {
-    dragging.moved = true;
-    clearTimeout(hintTimer);
-    el.classList.add('moving');
-    el.style.transform = `translate(${e.clientX - x}px,${e.clientY - y}px)`;
-  }
-});
-function clearDrag() {
-  if (dragging) {
-    dragging.el.style.transform = '';
-    dragging.el.classList.remove('moving');
-    dragging = null;
-  }
-}
-document.addEventListener('pointerup', (e) => {
-  // After a drag, some WebViews skip the first synthesized click. Resolve the
-  // attack on touch release and consume its compatibility click.
-  if (
-    e.pointerType === 'touch' &&
-    e.isPrimary &&
-    ['fight', 'ready'].includes(session?.phase)
-  ) {
-    const attackButton = e.target.closest(
-      '[data-action="finish"]:enabled, [data-action="answer"]:enabled',
-    );
-    if (
-      attackButton &&
-      attackButton.contains(document.elementFromPoint(e.clientX, e.clientY))
-    ) {
-      e.preventDefault();
-      handledTouch = true;
-      action(attackButton.dataset.action, attackButton.dataset.value);
-      return;
-    }
-  }
-  if (dragging?.id !== e.pointerId) return;
-  const { el, moved } = dragging;
-  const slot = document
-    .elementFromPoint(e.clientX, e.clientY)
-    ?.closest('[data-slot]');
-  clearDrag();
-  if (!moved) return;
-  if (!slot) {
-    scheduleHint();
-    return;
-  }
-  if (e.pointerType === 'touch') handledTouch = true;
-  const activeSession = session;
-  const applyDrop = () => {
-    if (session !== activeSession || session?.phase !== 'act') return;
-    action('drop', slot.dataset.slot, el.dataset.value);
-  };
-  // Let the browser deliver touchend to the captured button before replacing the board.
-  if (e.pointerType === 'touch') requestAnimationFrame(applyDrop);
-  else applyDrop();
-});
-document.addEventListener('pointercancel', () => {
-  clearDrag();
-  scheduleHint();
-});
 
 try {
   source = await loadCatalog();
   catalog = selectTheme(source, progress.theme);
   if (!catalog.subjects[progress.track]) progress.track = 'chinese';
-  track = catalog.subjects[progress.track];
   chooseChapter(1);
   render();
 } catch (error) {
