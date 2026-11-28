@@ -1,0 +1,1745 @@
+[
+  {
+    "id": "TR-161",
+    "title": "道歉·jet小剧场",
+    "skill": "jet · 道歉",
+    "method": "blend_and_dialogue",
+    "scene": "scene_01",
+    "requires": "TR-160",
+    "reuse": "TR-162",
+    "stages": [
+      {
+        "prompt": "听单词，按从左到右的顺序把三个字母合起来。",
+        "order": [
+          "j",
+          "e",
+          "t"
+        ],
+        "choices": [
+          "j",
+          "e",
+          "t",
+          "p"
+        ],
+        "voice": [
+          "jet",
+          "jet",
+          "jet"
+        ],
+        "lang": "en-US"
+      },
+      {
+        "prompt": "在「道歉」的场景听对方说话，点一句合适的回答。",
+        "order": [
+          "That is okay."
+        ],
+        "choices": [
+          "That is okay.",
+          "Yes, please.",
+          "Sure, I can help."
+        ],
+        "cues": [
+          "I am sorry."
+        ],
+        "voice": [
+          "I am sorry."
+        ],
+        "lang": "en-US"
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "听一听，选出刚才拼出的词。",
+        "answer": "jet",
+        "choices": [
+          "jet",
+          "net",
+          "pet",
+          "wet",
+          "jog"
+        ],
+        "voice": "jet",
+        "lang": "en-US"
+      },
+      {
+        "prompt": "哪个字母在单词 jet 的中间？",
+        "answer": "e",
+        "choices": [
+          "e",
+          "a",
+          "i",
+          "o",
+          "u"
+        ]
+      },
+      {
+        "prompt": "I am sorry.",
+        "answer": "That is okay.",
+        "choices": [
+          "That is okay.",
+          "An umbrella.",
+          "Socks and shoes."
+        ],
+        "voice": "I am sorry.",
+        "lang": "en-US"
+      }
+    ]
+  },
+  {
+    "id": "TR-162",
+    "title": "排队·fit小剧场",
+    "skill": "fit · 排队",
+    "method": "blend_and_dialogue",
+    "scene": "scene_16",
+    "requires": "TR-161",
+    "reuse": "TR-163",
+    "stages": [
+      {
+        "prompt": "听单词，按从左到右的顺序把三个字母合起来。",
+        "order": [
+          "f",
+          "i",
+          "t"
+        ],
+        "choices": [
+          "f",
+          "i",
+          "t",
+          "e",
+          "p"
+        ],
+        "voice": [
+          "fit",
+          "fit",
+          "fit"
+        ],
+        "lang": "en-US"
+      },
+      {
+        "prompt": "在「排队」的场景听对方说话，点一句合适的回答。",
+        "order": [
+          "It is my turn."
+        ],
+        "choices": [
+          "It is my turn.",
+          "No, thank you.",
+          "By the door."
+        ],
+        "cues": [
+          "Whose turn is it?"
+        ],
+        "voice": [
+          "Whose turn is it?"
+        ],
+        "lang": "en-US"
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "听一听，选出刚才拼出的词。",
+        "answer": "fit",
+        "choices": [
+          "fit",
+          "fat",
+          "fed",
+          "sit",
+          "hit"
+        ],
+        "voice": "fit",
+        "lang": "en-US"
+      },
+      {
+        "prompt": "哪个字母在单词 fit 的中间？",
+        "answer": "i",
+        "choices": [
+          "i",
+          "a",
+          "e",
+          "o",
+          "u"
+        ]
+      },
+      {
+        "prompt": "Whose turn is it?",
+        "answer": "It is my turn.",
+        "choices": [
+          "It is my turn.",
+          "Hi!",
+          "My knee hurts."
+        ],
+        "voice": "Whose turn is it?",
+        "lang": "en-US"
+      }
+    ]
+  },
+  {
+    "id": "TR-163",
+    "title": "询问方位·bit小剧场",
+    "skill": "bit · 询问方位",
+    "method": "blend_and_dialogue",
+    "scene": "scene_06",
+    "requires": "TR-162",
+    "reuse": "TR-164",
+    "stages": [
+      {
+        "prompt": "听单词，按从左到右的顺序把三个字母合起来。",
+        "order": [
+          "b",
+          "i",
+          "t"
+        ],
+        "choices": [
+          "b",
+          "i",
+          "t",
+          "e",
+          "p"
+        ],
+        "voice": [
+          "bit",
+          "bit",
+          "bit"
+        ],
+        "lang": "en-US"
+      },
+      {
+        "prompt": "在「询问方位」的场景听对方说话，点一句合适的回答。",
+        "order": [
+          "Under the chair."
+        ],
+        "choices": [
+          "Under the chair.",
+          "A cow.",
+          "She is my sister."
+        ],
+        "cues": [
+          "Where is the cat?"
+        ],
+        "voice": [
+          "Where is the cat?"
+        ],
+        "lang": "en-US"
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "听一听，选出刚才拼出的词。",
+        "answer": "bit",
+        "choices": [
+          "bit",
+          "bat",
+          "bag",
+          "bed",
+          "sit"
+        ],
+        "voice": "bit",
+        "lang": "en-US"
+      },
+      {
+        "prompt": "哪个字母在单词 bit 的中间？",
+        "answer": "i",
+        "choices": [
+          "i",
+          "a",
+          "e",
+          "o",
+          "u"
+        ]
+      },
+      {
+        "prompt": "Where is the cat?",
+        "answer": "Under the chair.",
+        "choices": [
+          "Under the chair.",
+          "Thank you!",
+          "I feel happy."
+        ],
+        "voice": "Where is the cat?",
+        "lang": "en-US"
+      }
+    ]
+  },
+  {
+    "id": "TR-164",
+    "title": "门口·dip小剧场",
+    "skill": "dip · 门口",
+    "method": "blend_and_dialogue",
+    "scene": "scene_11",
+    "requires": "TR-163",
+    "reuse": "TR-165",
+    "stages": [
+      {
+        "prompt": "听单词，按从左到右的顺序把三个字母合起来。",
+        "order": [
+          "d",
+          "i",
+          "p"
+        ],
+        "choices": [
+          "d",
+          "i",
+          "p",
+          "e",
+          "t"
+        ],
+        "voice": [
+          "dip",
+          "dip",
+          "dip"
+        ],
+        "lang": "en-US"
+      },
+      {
+        "prompt": "在「门口」的场景听对方说话，点一句合适的回答。",
+        "order": [
+          "Yes, come in."
+        ],
+        "choices": [
+          "Yes, come in.",
+          "Yes, a dog.",
+          "He is my dad."
+        ],
+        "cues": [
+          "May I come in?"
+        ],
+        "voice": [
+          "May I come in?"
+        ],
+        "lang": "en-US"
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "听一听，选出刚才拼出的词。",
+        "answer": "dip",
+        "choices": [
+          "dip",
+          "lip",
+          "tip",
+          "sip",
+          "dig"
+        ],
+        "voice": "dip",
+        "lang": "en-US"
+      },
+      {
+        "prompt": "哪个字母在单词 dip 的中间？",
+        "answer": "i",
+        "choices": [
+          "i",
+          "a",
+          "e",
+          "o",
+          "u"
+        ]
+      },
+      {
+        "prompt": "May I come in?",
+        "answer": "Yes, come in.",
+        "choices": [
+          "Yes, come in.",
+          "Yes, please.",
+          "Yes, I need a rest."
+        ],
+        "voice": "May I come in?",
+        "lang": "en-US"
+      }
+    ]
+  },
+  {
+    "id": "TR-165",
+    "title": "用餐·pin小剧场",
+    "skill": "pin · 用餐",
+    "method": "blend_and_dialogue",
+    "scene": "scene_17",
+    "requires": "TR-164",
+    "reuse": "TR-166",
+    "stages": [
+      {
+        "prompt": "听单词，按从左到右的顺序把三个字母合起来。",
+        "order": [
+          "p",
+          "i",
+          "n"
+        ],
+        "choices": [
+          "p",
+          "i",
+          "n",
+          "e",
+          "t"
+        ],
+        "voice": [
+          "pin",
+          "pin",
+          "pin"
+        ],
+        "lang": "en-US"
+      },
+      {
+        "prompt": "在「用餐」的场景听对方说话，点一句合适的回答。",
+        "order": [
+          "Yes, I want some rice."
+        ],
+        "choices": [
+          "Yes, I want some rice.",
+          "Yes, I can.",
+          "Socks and shoes."
+        ],
+        "cues": [
+          "Are you hungry?"
+        ],
+        "voice": [
+          "Are you hungry?"
+        ],
+        "lang": "en-US"
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "听一听，选出刚才拼出的词。",
+        "answer": "pin",
+        "choices": [
+          "pin",
+          "pat",
+          "pen",
+          "peg",
+          "pet"
+        ],
+        "voice": "pin",
+        "lang": "en-US"
+      },
+      {
+        "prompt": "哪个字母在单词 pin 的中间？",
+        "answer": "i",
+        "choices": [
+          "i",
+          "a",
+          "e",
+          "o",
+          "u"
+        ]
+      },
+      {
+        "prompt": "Are you hungry?",
+        "answer": "Yes, I want some rice.",
+        "choices": [
+          "Yes, I want some rice.",
+          "No, thank you.",
+          "A red apple."
+        ],
+        "voice": "Are you hungry?",
+        "lang": "en-US"
+      }
+    ]
+  },
+  {
+    "id": "TR-166",
+    "title": "喝水·win小剧场",
+    "skill": "win · 喝水",
+    "method": "blend_and_dialogue",
+    "scene": "scene_04",
+    "requires": "TR-165",
+    "reuse": "TR-167",
+    "stages": [
+      {
+        "prompt": "听单词，按从左到右的顺序把三个字母合起来。",
+        "order": [
+          "w",
+          "i",
+          "n"
+        ],
+        "choices": [
+          "w",
+          "i",
+          "n",
+          "e",
+          "t",
+          "p"
+        ],
+        "voice": [
+          "win",
+          "win",
+          "win"
+        ],
+        "lang": "en-US"
+      },
+      {
+        "prompt": "在「喝水」的场景听对方说话，点一句合适的回答。",
+        "order": [
+          "Yes, some water, please."
+        ],
+        "choices": [
+          "Yes, some water, please.",
+          "I can dance.",
+          "My knee hurts."
+        ],
+        "cues": [
+          "Are you thirsty?"
+        ],
+        "voice": [
+          "Are you thirsty?"
+        ],
+        "lang": "en-US"
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "听一听，选出刚才拼出的词。",
+        "answer": "win",
+        "choices": [
+          "win",
+          "wag",
+          "wet",
+          "pin",
+          "tin"
+        ],
+        "voice": "win",
+        "lang": "en-US"
+      },
+      {
+        "prompt": "哪个字母在单词 win 的中间？",
+        "answer": "i",
+        "choices": [
+          "i",
+          "a",
+          "e",
+          "o",
+          "u"
+        ]
+      },
+      {
+        "prompt": "Are you thirsty?",
+        "answer": "Yes, some water, please.",
+        "choices": [
+          "Yes, some water, please.",
+          "A cow.",
+          "Two coins."
+        ],
+        "voice": "Are you thirsty?",
+        "lang": "en-US"
+      }
+    ]
+  },
+  {
+    "id": "TR-167",
+    "title": "洗手·wig小剧场",
+    "skill": "wig · 洗手",
+    "method": "blend_and_dialogue",
+    "scene": "scene_09",
+    "requires": "TR-166",
+    "reuse": "TR-168",
+    "stages": [
+      {
+        "prompt": "听单词，按从左到右的顺序把三个字母合起来。",
+        "order": [
+          "w",
+          "i",
+          "g"
+        ],
+        "choices": [
+          "w",
+          "i",
+          "g",
+          "e",
+          "t",
+          "p"
+        ],
+        "voice": [
+          "wig",
+          "wig",
+          "wig"
+        ],
+        "lang": "en-US"
+      },
+      {
+        "prompt": "在「洗手」的场景听对方说话，点一句合适的回答。",
+        "order": [
+          "We wash our hands."
+        ],
+        "choices": [
+          "We wash our hands.",
+          "A little house.",
+          "I feel happy."
+        ],
+        "cues": [
+          "What do we do before lunch?"
+        ],
+        "voice": [
+          "What do we do before lunch?"
+        ],
+        "lang": "en-US"
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "听一听，选出刚才拼出的词。",
+        "answer": "wig",
+        "choices": [
+          "wig",
+          "wag",
+          "wet",
+          "win",
+          "pig"
+        ],
+        "voice": "wig",
+        "lang": "en-US"
+      },
+      {
+        "prompt": "哪个字母在单词 wig 的中间？",
+        "answer": "i",
+        "choices": [
+          "i",
+          "a",
+          "e",
+          "o",
+          "u"
+        ]
+      },
+      {
+        "prompt": "What do we do before lunch?",
+        "answer": "We wash our hands.",
+        "choices": [
+          "We wash our hands.",
+          "Yes, a dog.",
+          "Yes, please help me carry this."
+        ],
+        "voice": "What do we do before lunch?",
+        "lang": "en-US"
+      }
+    ]
+  },
+  {
+    "id": "TR-168",
+    "title": "天气·dog小剧场",
+    "skill": "dog · 天气",
+    "method": "blend_and_dialogue",
+    "scene": "scene_14",
+    "requires": "TR-167",
+    "reuse": "TR-169",
+    "stages": [
+      {
+        "prompt": "听单词，按从左到右的顺序把三个字母合起来。",
+        "order": [
+          "d",
+          "o",
+          "g"
+        ],
+        "choices": [
+          "d",
+          "o",
+          "g",
+          "e",
+          "t",
+          "p"
+        ],
+        "voice": [
+          "dog",
+          "dog",
+          "dog"
+        ],
+        "lang": "en-US"
+      },
+      {
+        "prompt": "在「天气」的场景听对方说话，点一句合适的回答。",
+        "order": [
+          "It is sunny."
+        ],
+        "choices": [
+          "It is sunny.",
+          "A brave rabbit.",
+          "Yes, I need a rest."
+        ],
+        "cues": [
+          "How is the weather?"
+        ],
+        "voice": [
+          "How is the weather?"
+        ],
+        "lang": "en-US"
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "听一听，选出刚才拼出的词。",
+        "answer": "dog",
+        "choices": [
+          "dog",
+          "dip",
+          "dig",
+          "log",
+          "fog"
+        ],
+        "voice": "dog",
+        "lang": "en-US"
+      },
+      {
+        "prompt": "哪个字母在单词 dog 的中间？",
+        "answer": "o",
+        "choices": [
+          "o",
+          "a",
+          "e",
+          "i",
+          "u"
+        ]
+      },
+      {
+        "prompt": "How is the weather?",
+        "answer": "It is sunny.",
+        "choices": [
+          "It is sunny.",
+          "Yes, I can.",
+          "To the park."
+        ],
+        "voice": "How is the weather?",
+        "lang": "en-US"
+      }
+    ]
+  },
+  {
+    "id": "TR-169",
+    "title": "下雨·hop小剧场",
+    "skill": "hop · 下雨",
+    "method": "blend_and_dialogue",
+    "scene": "scene_10",
+    "requires": "TR-168",
+    "reuse": "TR-170",
+    "stages": [
+      {
+        "prompt": "听单词，按从左到右的顺序把三个字母合起来。",
+        "order": [
+          "h",
+          "o",
+          "p"
+        ],
+        "choices": [
+          "h",
+          "o",
+          "p",
+          "e",
+          "t"
+        ],
+        "voice": [
+          "hop",
+          "hop",
+          "hop"
+        ],
+        "lang": "en-US"
+      },
+      {
+        "prompt": "在「下雨」的场景听对方说话，点一句合适的回答。",
+        "order": [
+          "An umbrella."
+        ],
+        "choices": [
+          "An umbrella.",
+          "Sure, I can help.",
+          "A red apple."
+        ],
+        "cues": [
+          "What do we need in the rain?"
+        ],
+        "voice": [
+          "What do we need in the rain?"
+        ],
+        "lang": "en-US"
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "听一听，选出刚才拼出的词。",
+        "answer": "hop",
+        "choices": [
+          "hop",
+          "hat",
+          "hen",
+          "hit",
+          "mop"
+        ],
+        "voice": "hop",
+        "lang": "en-US"
+      },
+      {
+        "prompt": "哪个字母在单词 hop 的中间？",
+        "answer": "o",
+        "choices": [
+          "o",
+          "a",
+          "e",
+          "i",
+          "u"
+        ]
+      },
+      {
+        "prompt": "What do we need in the rain?",
+        "answer": "An umbrella.",
+        "choices": [
+          "An umbrella.",
+          "I can dance.",
+          "When the light is green."
+        ],
+        "voice": "What do we need in the rain?",
+        "lang": "en-US"
+      }
+    ]
+  },
+  {
+    "id": "TR-170",
+    "title": "打招呼·pot小剧场",
+    "skill": "pot · 打招呼",
+    "method": "blend_and_dialogue",
+    "scene": "scene_16",
+    "requires": "TR-169",
+    "reuse": "TR-171",
+    "stages": [
+      {
+        "prompt": "听单词，按从左到右的顺序把三个字母合起来。",
+        "order": [
+          "p",
+          "o",
+          "t"
+        ],
+        "choices": [
+          "p",
+          "o",
+          "t",
+          "e"
+        ],
+        "voice": [
+          "pot",
+          "pot",
+          "pot"
+        ],
+        "lang": "en-US"
+      },
+      {
+        "prompt": "在「打招呼」的场景听对方说话，点一句合适的回答。",
+        "order": [
+          "Hi!"
+        ],
+        "choices": [
+          "Hi!",
+          "By the door.",
+          "Two coins."
+        ],
+        "cues": [
+          "Hello there!"
+        ],
+        "voice": [
+          "Hello there!"
+        ],
+        "lang": "en-US"
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "听一听，选出刚才拼出的词。",
+        "answer": "pot",
+        "choices": [
+          "pot",
+          "pat",
+          "pen",
+          "peg",
+          "pet"
+        ],
+        "voice": "pot",
+        "lang": "en-US"
+      },
+      {
+        "prompt": "哪个字母在单词 pot 的中间？",
+        "answer": "o",
+        "choices": [
+          "o",
+          "a",
+          "e",
+          "i",
+          "u"
+        ]
+      },
+      {
+        "prompt": "Hello there!",
+        "answer": "Hi!",
+        "choices": [
+          "Hi!",
+          "A little house.",
+          "By bus."
+        ],
+        "voice": "Hello there!",
+        "lang": "en-US"
+      }
+    ]
+  },
+  {
+    "id": "TR-171",
+    "title": "生日·dot小剧场",
+    "skill": "dot · 生日",
+    "method": "blend_and_dialogue",
+    "scene": "scene_01",
+    "requires": "TR-170",
+    "reuse": "TR-172",
+    "stages": [
+      {
+        "prompt": "听单词，按从左到右的顺序把三个字母合起来。",
+        "order": [
+          "d",
+          "o",
+          "t"
+        ],
+        "choices": [
+          "d",
+          "o",
+          "t",
+          "e",
+          "p"
+        ],
+        "voice": [
+          "dot",
+          "dot",
+          "dot"
+        ],
+        "lang": "en-US"
+      },
+      {
+        "prompt": "在「生日」的场景听对方说话，点一句合适的回答。",
+        "order": [
+          "Thank you!"
+        ],
+        "choices": [
+          "Thank you!",
+          "She is my sister.",
+          "Yes, please help me carry this."
+        ],
+        "cues": [
+          "Happy birthday!"
+        ],
+        "voice": [
+          "Happy birthday!"
+        ],
+        "lang": "en-US"
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "听一听，选出刚才拼出的词。",
+        "answer": "dot",
+        "choices": [
+          "dot",
+          "dip",
+          "dig",
+          "dog",
+          "pot"
+        ],
+        "voice": "dot",
+        "lang": "en-US"
+      },
+      {
+        "prompt": "哪个字母在单词 dot 的中间？",
+        "answer": "o",
+        "choices": [
+          "o",
+          "a",
+          "e",
+          "i",
+          "u"
+        ]
+      },
+      {
+        "prompt": "Happy birthday!",
+        "answer": "Thank you!",
+        "choices": [
+          "Thank you!",
+          "A brave rabbit.",
+          "Yes, let us play."
+        ],
+        "voice": "Happy birthday!",
+        "lang": "en-US"
+      }
+    ]
+  },
+  {
+    "id": "TR-172",
+    "title": "分享·fun小剧场",
+    "skill": "fun · 分享",
+    "method": "blend_and_dialogue",
+    "scene": "scene_16",
+    "requires": "TR-171",
+    "reuse": "TR-173",
+    "stages": [
+      {
+        "prompt": "听单词，按从左到右的顺序把三个字母合起来。",
+        "order": [
+          "f",
+          "u",
+          "n"
+        ],
+        "choices": [
+          "f",
+          "u",
+          "n",
+          "e",
+          "t",
+          "p"
+        ],
+        "voice": [
+          "fun",
+          "fun",
+          "fun"
+        ],
+        "lang": "en-US"
+      },
+      {
+        "prompt": "在「分享」的场景听对方说话，点一句合适的回答。",
+        "order": [
+          "Yes, please."
+        ],
+        "choices": [
+          "Yes, please.",
+          "He is my dad.",
+          "To the park."
+        ],
+        "cues": [
+          "Would you like a pear?"
+        ],
+        "voice": [
+          "Would you like a pear?"
+        ],
+        "lang": "en-US"
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "听一听，选出刚才拼出的词。",
+        "answer": "fun",
+        "choices": [
+          "fun",
+          "fat",
+          "fed",
+          "fit",
+          "fin"
+        ],
+        "voice": "fun",
+        "lang": "en-US"
+      },
+      {
+        "prompt": "哪个字母在单词 fun 的中间？",
+        "answer": "u",
+        "choices": [
+          "u",
+          "a",
+          "e",
+          "i",
+          "o"
+        ]
+      },
+      {
+        "prompt": "Would you like a pear?",
+        "answer": "Yes, please.",
+        "choices": [
+          "Yes, please.",
+          "Sure, I can help.",
+          "My friend Lily."
+        ],
+        "voice": "Would you like a pear?",
+        "lang": "en-US"
+      }
+    ]
+  },
+  {
+    "id": "TR-173",
+    "title": "婉拒·cup小剧场",
+    "skill": "cup · 婉拒",
+    "method": "blend_and_dialogue",
+    "scene": "scene_06",
+    "requires": "TR-172",
+    "reuse": "TR-174",
+    "stages": [
+      {
+        "prompt": "听单词，按从左到右的顺序把三个字母合起来。",
+        "order": [
+          "c",
+          "u",
+          "p"
+        ],
+        "choices": [
+          "c",
+          "u",
+          "p",
+          "e",
+          "t"
+        ],
+        "voice": [
+          "cup",
+          "cup",
+          "cup"
+        ],
+        "lang": "en-US"
+      },
+      {
+        "prompt": "在「婉拒」的场景听对方说话，点一句合适的回答。",
+        "order": [
+          "No, thank you."
+        ],
+        "choices": [
+          "No, thank you.",
+          "Socks and shoes.",
+          "When the light is green."
+        ],
+        "cues": [
+          "Would you like more soup?"
+        ],
+        "voice": [
+          "Would you like more soup?"
+        ],
+        "lang": "en-US"
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "听一听，选出刚才拼出的词。",
+        "answer": "cup",
+        "choices": [
+          "cup",
+          "cat",
+          "cap",
+          "cot",
+          "pup"
+        ],
+        "voice": "cup",
+        "lang": "en-US"
+      },
+      {
+        "prompt": "哪个字母在单词 cup 的中间？",
+        "answer": "u",
+        "choices": [
+          "u",
+          "a",
+          "e",
+          "i",
+          "o"
+        ]
+      },
+      {
+        "prompt": "Would you like more soup?",
+        "answer": "No, thank you.",
+        "choices": [
+          "No, thank you.",
+          "By the door.",
+          "Under that tree."
+        ],
+        "voice": "Would you like more soup?",
+        "lang": "en-US"
+      }
+    ]
+  },
+  {
+    "id": "TR-174",
+    "title": "动物·bud小剧场",
+    "skill": "bud · 动物",
+    "method": "blend_and_dialogue",
+    "scene": "scene_11",
+    "requires": "TR-173",
+    "reuse": "TR-175",
+    "stages": [
+      {
+        "prompt": "听单词，按从左到右的顺序把三个字母合起来。",
+        "order": [
+          "b",
+          "u",
+          "d"
+        ],
+        "choices": [
+          "b",
+          "u",
+          "d",
+          "e",
+          "t",
+          "p"
+        ],
+        "voice": [
+          "bud",
+          "bud",
+          "bud"
+        ],
+        "lang": "en-US"
+      },
+      {
+        "prompt": "在「动物」的场景听对方说话，点一句合适的回答。",
+        "order": [
+          "A cow."
+        ],
+        "choices": [
+          "A cow.",
+          "My knee hurts.",
+          "By bus."
+        ],
+        "cues": [
+          "What animal says moo?"
+        ],
+        "voice": [
+          "What animal says moo?"
+        ],
+        "lang": "en-US"
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "听一听，选出刚才拼出的词。",
+        "answer": "bud",
+        "choices": [
+          "bud",
+          "bat",
+          "bag",
+          "bed",
+          "bit"
+        ],
+        "voice": "bud",
+        "lang": "en-US"
+      },
+      {
+        "prompt": "哪个字母在单词 bud 的中间？",
+        "answer": "u",
+        "choices": [
+          "u",
+          "a",
+          "e",
+          "i",
+          "o"
+        ]
+      },
+      {
+        "prompt": "What animal says moo?",
+        "answer": "A cow.",
+        "choices": [
+          "A cow.",
+          "She is my sister.",
+          "An egg and some bread."
+        ],
+        "voice": "What animal says moo?",
+        "lang": "en-US"
+      }
+    ]
+  },
+  {
+    "id": "TR-175",
+    "title": "宠物·hug小剧场",
+    "skill": "hug · 宠物",
+    "method": "blend_and_dialogue",
+    "scene": "scene_17",
+    "requires": "TR-174",
+    "reuse": "TR-176",
+    "stages": [
+      {
+        "prompt": "听单词，按从左到右的顺序把三个字母合起来。",
+        "order": [
+          "h",
+          "u",
+          "g"
+        ],
+        "choices": [
+          "h",
+          "u",
+          "g",
+          "e",
+          "t",
+          "p"
+        ],
+        "voice": [
+          "hug",
+          "hug",
+          "hug"
+        ],
+        "lang": "en-US"
+      },
+      {
+        "prompt": "在「宠物」的场景听对方说话，点一句合适的回答。",
+        "order": [
+          "Yes, a dog."
+        ],
+        "choices": [
+          "Yes, a dog.",
+          "I feel happy.",
+          "Yes, let us play."
+        ],
+        "cues": [
+          "Do you have a pet?"
+        ],
+        "voice": [
+          "Do you have a pet?"
+        ],
+        "lang": "en-US"
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "听一听，选出刚才拼出的词。",
+        "answer": "hug",
+        "choices": [
+          "hug",
+          "hat",
+          "hen",
+          "hit",
+          "hop"
+        ],
+        "voice": "hug",
+        "lang": "en-US"
+      },
+      {
+        "prompt": "哪个字母在单词 hug 的中间？",
+        "answer": "u",
+        "choices": [
+          "u",
+          "a",
+          "e",
+          "i",
+          "o"
+        ]
+      },
+      {
+        "prompt": "Do you have a pet?",
+        "answer": "Yes, a dog.",
+        "choices": [
+          "Yes, a dog.",
+          "He is my dad.",
+          "It tastes sour."
+        ],
+        "voice": "Do you have a pet?",
+        "lang": "en-US"
+      }
+    ]
+  },
+  {
+    "id": "TR-176",
+    "title": "体育·cut小剧场",
+    "skill": "cut · 体育",
+    "method": "blend_and_dialogue",
+    "scene": "scene_04",
+    "requires": "TR-175",
+    "reuse": "TR-177",
+    "stages": [
+      {
+        "prompt": "听单词，按从左到右的顺序把三个字母合起来。",
+        "order": [
+          "c",
+          "u",
+          "t"
+        ],
+        "choices": [
+          "c",
+          "u",
+          "t",
+          "e",
+          "p"
+        ],
+        "voice": [
+          "cut",
+          "cut",
+          "cut"
+        ],
+        "lang": "en-US"
+      },
+      {
+        "prompt": "在「体育」的场景听对方说话，点一句合适的回答。",
+        "order": [
+          "Yes, I can."
+        ],
+        "choices": [
+          "Yes, I can.",
+          "Yes, I need a rest.",
+          "My friend Lily."
+        ],
+        "cues": [
+          "Can you swim?"
+        ],
+        "voice": [
+          "Can you swim?"
+        ],
+        "lang": "en-US"
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "听一听，选出刚才拼出的词。",
+        "answer": "cut",
+        "choices": [
+          "cut",
+          "cat",
+          "cap",
+          "cot",
+          "cup"
+        ],
+        "voice": "cut",
+        "lang": "en-US"
+      },
+      {
+        "prompt": "哪个字母在单词 cut 的中间？",
+        "answer": "u",
+        "choices": [
+          "u",
+          "a",
+          "e",
+          "i",
+          "o"
+        ]
+      },
+      {
+        "prompt": "Can you swim?",
+        "answer": "Yes, I can.",
+        "choices": [
+          "Yes, I can.",
+          "Socks and shoes.",
+          "Yes, I am ready."
+        ],
+        "voice": "Can you swim?",
+        "lang": "en-US"
+      }
+    ]
+  },
+  {
+    "id": "TR-177",
+    "title": "舞会·cat小剧场",
+    "skill": "cat · 舞会",
+    "method": "blend_and_dialogue",
+    "scene": "scene_09",
+    "requires": "TR-176",
+    "reuse": "TR-178",
+    "stages": [
+      {
+        "prompt": "听单词，按从左到右的顺序把三个字母合起来。",
+        "order": [
+          "c",
+          "a",
+          "t"
+        ],
+        "choices": [
+          "c",
+          "a",
+          "t",
+          "e",
+          "p"
+        ],
+        "voice": [
+          "cat",
+          "cat",
+          "cat"
+        ],
+        "lang": "en-US"
+      },
+      {
+        "prompt": "在「舞会」的场景听对方说话，点一句合适的回答。",
+        "order": [
+          "I can dance."
+        ],
+        "choices": [
+          "I can dance.",
+          "A red apple.",
+          "Under that tree."
+        ],
+        "cues": [
+          "What can you do?"
+        ],
+        "voice": [
+          "What can you do?"
+        ],
+        "lang": "en-US"
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "听一听，选出刚才拼出的词。",
+        "answer": "cat",
+        "choices": [
+          "cat",
+          "bat",
+          "mat",
+          "sat",
+          "rat"
+        ],
+        "voice": "cat",
+        "lang": "en-US"
+      },
+      {
+        "prompt": "哪个字母在单词 cat 的中间？",
+        "answer": "a",
+        "choices": [
+          "a",
+          "e",
+          "i",
+          "o",
+          "u"
+        ]
+      },
+      {
+        "prompt": "What can you do?",
+        "answer": "I can dance.",
+        "choices": [
+          "I can dance.",
+          "My knee hurts.",
+          "Try again. I will help."
+        ],
+        "voice": "What can you do?",
+        "lang": "en-US"
+      }
+    ]
+  },
+  {
+    "id": "TR-178",
+    "title": "画画·sat小剧场",
+    "skill": "sat · 画画",
+    "method": "blend_and_dialogue",
+    "scene": "scene_14",
+    "requires": "TR-177",
+    "reuse": "TR-179",
+    "stages": [
+      {
+        "prompt": "听单词，按从左到右的顺序把三个字母合起来。",
+        "order": [
+          "s",
+          "a",
+          "t"
+        ],
+        "choices": [
+          "s",
+          "a",
+          "t",
+          "e",
+          "p"
+        ],
+        "voice": [
+          "sat",
+          "sat",
+          "sat"
+        ],
+        "lang": "en-US"
+      },
+      {
+        "prompt": "在「画画」的场景听对方说话，点一句合适的回答。",
+        "order": [
+          "A little house."
+        ],
+        "choices": [
+          "A little house.",
+          "Two coins.",
+          "An egg and some bread."
+        ],
+        "cues": [
+          "What are you drawing?"
+        ],
+        "voice": [
+          "What are you drawing?"
+        ],
+        "lang": "en-US"
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "听一听，选出刚才拼出的词。",
+        "answer": "sat",
+        "choices": [
+          "sat",
+          "cat",
+          "bat",
+          "mat",
+          "rat"
+        ],
+        "voice": "sat",
+        "lang": "en-US"
+      },
+      {
+        "prompt": "哪个字母在单词 sat 的中间？",
+        "answer": "a",
+        "choices": [
+          "a",
+          "e",
+          "i",
+          "o",
+          "u"
+        ]
+      },
+      {
+        "prompt": "What are you drawing?",
+        "answer": "A little house.",
+        "choices": [
+          "A little house.",
+          "I feel happy.",
+          "Yes, let us sing!"
+        ],
+        "voice": "What are you drawing?",
+        "lang": "en-US"
+      }
+    ]
+  },
+  {
+    "id": "TR-179",
+    "title": "读书·pat小剧场",
+    "skill": "pat · 读书",
+    "method": "blend_and_dialogue",
+    "scene": "scene_10",
+    "requires": "TR-178",
+    "reuse": "TR-180",
+    "stages": [
+      {
+        "prompt": "听单词，按从左到右的顺序把三个字母合起来。",
+        "order": [
+          "p",
+          "a",
+          "t"
+        ],
+        "choices": [
+          "p",
+          "a",
+          "t",
+          "e"
+        ],
+        "voice": [
+          "pat",
+          "pat",
+          "pat"
+        ],
+        "lang": "en-US"
+      },
+      {
+        "prompt": "在「读书」的场景听对方说话，点一句合适的回答。",
+        "order": [
+          "A brave rabbit."
+        ],
+        "choices": [
+          "A brave rabbit.",
+          "Yes, please help me carry this.",
+          "It tastes sour."
+        ],
+        "cues": [
+          "What is your favorite book about?"
+        ],
+        "voice": [
+          "What is your favorite book about?"
+        ],
+        "lang": "en-US"
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "听一听，选出刚才拼出的词。",
+        "answer": "pat",
+        "choices": [
+          "pat",
+          "cat",
+          "bat",
+          "mat",
+          "sat"
+        ],
+        "voice": "pat",
+        "lang": "en-US"
+      },
+      {
+        "prompt": "哪个字母在单词 pat 的中间？",
+        "answer": "a",
+        "choices": [
+          "a",
+          "e",
+          "i",
+          "o",
+          "u"
+        ]
+      },
+      {
+        "prompt": "What is your favorite book about?",
+        "answer": "A brave rabbit.",
+        "choices": [
+          "A brave rabbit.",
+          "Yes, I need a rest.",
+          "I play the drum."
+        ],
+        "voice": "What is your favorite book about?",
+        "lang": "en-US"
+      }
+    ]
+  },
+  {
+    "id": "TR-180",
+    "title": "开门·map小剧场",
+    "skill": "map · 开门",
+    "method": "blend_and_dialogue",
+    "scene": "scene_16",
+    "requires": "TR-179",
+    "reuse": "TR-181",
+    "stages": [
+      {
+        "prompt": "听单词，按从左到右的顺序把三个字母合起来。",
+        "order": [
+          "m",
+          "a",
+          "p"
+        ],
+        "choices": [
+          "m",
+          "a",
+          "p",
+          "e",
+          "t"
+        ],
+        "voice": [
+          "map",
+          "map",
+          "map"
+        ],
+        "lang": "en-US"
+      },
+      {
+        "prompt": "在「开门」的场景听对方说话，点一句合适的回答。",
+        "order": [
+          "Sure, I can help."
+        ],
+        "choices": [
+          "Sure, I can help.",
+          "To the park.",
+          "Yes, I am ready."
+        ],
+        "cues": [
+          "Could you open the door?"
+        ],
+        "voice": [
+          "Could you open the door?"
+        ],
+        "lang": "en-US"
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "听一听，选出刚才拼出的词。",
+        "answer": "map",
+        "choices": [
+          "map",
+          "mat",
+          "cap",
+          "tap",
+          "lap"
+        ],
+        "voice": "map",
+        "lang": "en-US"
+      },
+      {
+        "prompt": "哪个字母在单词 map 的中间？",
+        "answer": "a",
+        "choices": [
+          "a",
+          "e",
+          "i",
+          "o",
+          "u"
+        ]
+      },
+      {
+        "prompt": "Could you open the door?",
+        "answer": "Sure, I can help.",
+        "choices": [
+          "Sure, I can help.",
+          "A red apple.",
+          "A bird singing."
+        ],
+        "voice": "Could you open the door?",
+        "lang": "en-US"
+      }
+    ]
+  }
+]
