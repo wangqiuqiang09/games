@@ -73,6 +73,7 @@ export async function verifyLevels(page, button, tap, subjectId, range) {
         if (round.voice) {
           await tap('listen');
           assert.equal(await page.evaluate(() => window.spoken.at(-1)), round.voice);
+          assert.equal(await page.evaluate(() => window.spokenLanguages.at(-1)), round.lang ?? 'zh-CN');
         }
         await tap('answer', round.answer);
         await page.clock.fastForward(data.battle.attack_ms + 50);
@@ -81,7 +82,10 @@ export async function verifyLevels(page, button, tap, subjectId, range) {
       await page.clock.fastForward(data.battle.finish_ms + 50);
       await page.getByText('S 级 · 格挡 0 次').waitFor();
       await tap('map');
-    } catch (cause) { throw new Error(`触屏关卡 ${level.level_id}`, { cause }); }
+    } catch (cause) {
+      const screen = await page.locator('#app').innerText();
+      throw new Error(`触屏关卡 ${level.level_id}\n${screen}`, { cause });
+    }
   }
   await page.reload();
   await button('menu').waitFor();

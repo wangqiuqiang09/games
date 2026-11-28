@@ -43,11 +43,13 @@ try {
   });
   await page.addInitScript(() => {
     window.spoken = [];
+    window.spokenLanguages = [];
     Object.defineProperty(window, 'speechSynthesis', {
       value: {
         cancel() {},
         speak(utterance) {
           window.spoken.push(utterance.text);
+          window.spokenLanguages.push(utterance.lang);
         },
       },
     });

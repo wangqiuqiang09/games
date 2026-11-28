@@ -47,7 +47,8 @@ export function connectInput({ action, pauseHints, resumeHints }) {
     if (dragging?.id !== e.pointerId) return;
     const { el, x, y } = dragging;
     if (dragging.points) {
-      dragging.points.push(tonePoint(e, el));
+      const samples = e.getCoalescedEvents?.() ?? [];
+      dragging.points.push(...samples.map((sample) => tonePoint(sample, el)), tonePoint(e, el));
       return;
     }
     if (Math.hypot(e.clientX - x, e.clientY - y) > 8) {
@@ -66,18 +67,19 @@ export function connectInput({ action, pauseHints, resumeHints }) {
   }
   document.addEventListener('pointerup', (e) => {
     // After a drag, some WebViews skip the first synthesized click. Resolve the
-    // attack on touch release and consume its compatibility click.
-    if (e.pointerType === 'touch' && e.isPrimary) {
-      const attackButton = e.target.closest(
-        '[data-action="finish"]:enabled, [data-action="answer"]:enabled',
+    // tap on touch release and consume its compatibility click.
+    if (e.pointerType === 'touch' && e.isPrimary && !dragging?.moved && !dragging?.points) {
+      const touchButton = e.target.closest(
+        'button:is([data-action="object"], [data-action="drop"], [data-action="answer"], [data-action="finish"]):enabled',
       );
       if (
-        attackButton &&
-        attackButton.contains(document.elementFromPoint(e.clientX, e.clientY))
+        touchButton &&
+        touchButton.contains(document.elementFromPoint(e.clientX, e.clientY))
       ) {
         e.preventDefault();
         handledTouch = true;
-        action(attackButton.dataset.action, attackButton.dataset.value);
+        clearDrag();
+        action(touchButton.dataset.action, touchButton.dataset.value);
         return;
       }
     }
@@ -86,6 +88,7 @@ export function connectInput({ action, pauseHints, resumeHints }) {
     if (dragging.points) {
       const tone = swipedTone([...dragging.points, tonePoint(e, el)]);
       clearDrag();
+      handledTouch = e.pointerType === 'touch';
       if (tone) action('tone', tone);
       else resumeHints();
       return;

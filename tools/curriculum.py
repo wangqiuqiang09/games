@@ -4,6 +4,7 @@ import json
 
 def extend_subject(subject, content, round_count):
     levels = subject['levels']
+    original_size = len(levels)
     bank = content / 'curriculum' / subject['subject_id']
     for file in sorted(bank.glob('*.json')):
         rows = json.loads(file.read_bytes())
@@ -41,3 +42,32 @@ def extend_subject(subject, content, round_count):
                 vo_pack_id='VO_' + key.replace('-', ''), tracing_policy={'mode':'free_outline' if glyph else 'none', 'target_glyph':glyph},
                 scene_objects=[dict(id=f'card_{i}', label=word, icon=icon) for i, (word, icon) in enumerate(row.get('icons', {}).items())],
                 success_condition={'stages': stages}, battle_lesson=rounds))
+    add_review_stages(levels[original_size:])
+
+
+def add_review_stages(levels):
+    """Use authored reuse links and revisit earlier skills at chapter checkpoints."""
+    by_id = {level['level_id']: level for level in levels}
+    sources = {key: [] for key in by_id}
+    for level in levels:
+        target = level['next_reuse_level']
+        if target in by_id:
+            sources[target].append(level)
+    for i, level in enumerate(levels):
+        key = level['level_id']
+        number = int(key.split('-')[1])
+        reviews = list(sources[key])
+        if number % 5 == 0:
+            reviews.extend(levels[max(0, i-4):i-2])
+        if number % 50 == 0:
+            reviews.extend(levels[max(0, i-20):i-19])
+        stages = []
+        for source in reviews:
+            question = source['battle_lesson'][number % len(source['battle_lesson'])]
+            cue = ' '.join(filter(None, [question.get('picture'), question['prompt']]))
+            stage = dict(prompt=cue, order=[question['answer']], choices=question['choices'],
+                         review_of=source['level_id'])
+            if question.get('voice'):
+                stage.update(voice=[question['voice']], lang=question.get('lang', 'zh-CN'))
+            stages.append(stage)
+        level['success_condition']['stages'][0:0] = stages

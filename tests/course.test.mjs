@@ -158,3 +158,19 @@ test('分装允许不同分法，空仓和提前检查不能过关，取回后�
     assert.equal(s.phase, 'fight');
   }
 });
+
+test('扩展课程的复用目标包含实际练习，篇章验收回顾多个前置关卡', () => {
+  for (const { levels } of subjects) {
+    const byId = new Map(levels.map((level) => [level.level_id, level]));
+    for (const level of levels.slice(20)) {
+      if (level.next_reuse_level) {
+        const target = byId.get(level.next_reuse_level);
+        assert.ok(target.success_condition.stages.some((stage) => stage.review_of === level.level_id), level.level_id);
+      }
+      if (Number(level.level_id.split('-')[1]) % 50 === 0) {
+        const reviews = level.success_condition.stages.map((stage) => stage.review_of).filter(Boolean);
+        assert.ok(new Set(reviews).size >= 3, level.level_id);
+      }
+    }
+  }
+});
