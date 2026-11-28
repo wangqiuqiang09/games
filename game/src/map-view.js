@@ -5,7 +5,9 @@ import { icon, esc, attr, button, illustration, heroImg } from './ui.js';
 const pad = (number) => String(number).padStart(2, '0');
 const chapterName = (chapter) => (chapter === 1 ? '第一章' : '第二章');
 function mapPortrait(track) {
-  return track.actor.portrait ? illustration({ image: track.actor.portrait }) : heroImg(track);
+  return track.actor.portrait
+    ? illustration({ image: track.actor.portrait })
+    : heroImg(track);
 }
 function trackBar(catalog, trackId) {
   return `<div class="track-switch" aria-label="选择剧集">${Object.entries(

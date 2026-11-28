@@ -1,5 +1,11 @@
 import { nextPlayable } from './course.js';
-import { levelIntro, clearLine, sceneForLevel, poseImage, battleForm } from './themes.js';
+import {
+  levelIntro,
+  clearLine,
+  sceneForLevel,
+  poseImage,
+  battleForm,
+} from './themes.js';
 import { currentRound } from './battle.js';
 import { beamFX } from './beam.js';
 import { face, shapeNames, targetText } from './tasks.js';
@@ -107,11 +113,22 @@ function board(s, catalog) {
 
 function monster(track, pose) {
   const enemy = track.enemy;
-  return [illustration({ ...enemy, image: pose ? poseImage(enemy, pose) : enemy.image }, '', 'enemy-symbol'), enemy.name];
+  return [
+    illustration(
+      { ...enemy, image: pose ? poseImage(enemy, pose) : enemy.image },
+      '',
+      'enemy-symbol',
+    ),
+    enemy.name,
+  ];
 }
 const arenaWorld = '<div class="arena-world" aria-hidden="true"></div>';
 function combatPortrait(track, pose) {
-  return illustration({ ...track.actor, image: poseImage(track.actor, pose) }, '', 'actor-symbol');
+  return illustration(
+    { ...track.actor, image: poseImage(track.actor, pose) },
+    '',
+    'actor-symbol',
+  );
 }
 const roundLabels = ['看图出招', '独立辨认', '情境运用'];
 function combatView(catalog, track, s) {
@@ -192,8 +209,7 @@ export function playView(catalog, track, s) {
   const beginText = s.battle ? '回到战斗' : '动手练习';
   let content = '';
   if (s.phase === 'teach') {
-    const intro =
-      levelIntro(catalog, l);
+    const intro = levelIntro(catalog, l);
     content = `<h2>${esc(catalog.text(l.title))}</h2><p>${esc(intro)}</p><div class="teach-target">${esc(s.task.kind === 'load' ? catalog.style.cargo.icon.repeat(s.task.goal) : teachingExample(s.task))}</div><div class="actions">
       ${button('listen', icon('sound') + '听一听')}${l.tracing_policy.target_glyph ? button('trace', '描一描') : ''}${button('begin', beginText, '', 'primary')}</div>`;
   } else if (s.phase === 'trace') {

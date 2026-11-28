@@ -6,14 +6,6 @@ import { battleForm, poseImage } from './themes.js';
 const TAU = Math.PI * 2;
 const clamp = (x) => Math.max(0, Math.min(1, x));
 const sine = (x) => Math.sin(Math.PI * clamp(x));
-const palettes = {
-  plasma: ['#89edff', '#ba94ff'],
-  blades: ['#51ffcf', '#92eaff'],
-  rings: ['#ffe082', '#c38bff'],
-  cross: ['#ff6683', '#70ccff'],
-  rainbow: ['#9dffc3', '#ffcb73'],
-};
-
 function paintedTexture(draw, size = 256) {
   const canvas = document.createElement('canvas');
   canvas.width = canvas.height = size;
@@ -88,7 +80,7 @@ export function createArena(host, config) {
   const { actor, enemy: opponent } = config;
   const effectStyle = actor.effect;
   const symbolActor = !!actor.symbol;
-  const [color, trim] = palettes[effectStyle];
+  const [color, trim] = actor.colors;
   const simple = (color, props = {}) =>
     new T.MeshBasicMaterial({ color, ...props });
   const solid = (color) =>
@@ -536,8 +528,8 @@ export function createArena(host, config) {
     );
     end.set(enemy.root.position.x - 0.7, 1.68, enemy.root.position.z + 0.22);
     const flight = clamp((p - 0.22) / 0.32);
-    const isBlade = !symbolActor && effectStyle === 'blades' && charge <= 2 && !ult;
-    const isBolt = !symbolActor && charge === 1 && !ult && effectStyle !== 'blades';
+    const isBlade = effectStyle === 'blades' && charge <= 2 && !ult;
+    const isBolt = charge === 1 && !ult && !['blades', 'rainbow'].includes(effectStyle);
     muzzle.visible = casting && p < 0.86;
     muzzle.position.copy(start);
     if (isBolt && p > 0.24) muzzle.position.lerp(end, flight);
@@ -549,7 +541,7 @@ export function createArena(host, config) {
       direction.subVectors(end, start);
       beam.scale.set(wide, direction.length() * Math.max(0.01, flight), wide);
       beam.quaternion.setFromUnitVectors(up, direction.normalize());
-      outer.color.set(ult && effectStyle === 'plasma' && !symbolActor ? '#ffc843' : color);
+      outer.color.set(ult && effectStyle === 'plasma' ? '#ffc843' : color);
     }
     hoops.forEach((o, i) => {
       o.visible = beam.visible;
@@ -563,7 +555,7 @@ export function createArena(host, config) {
       o.position.y += sine(flight) * (0.45 + i * 0.25);
       o.rotation.z = p * TAU * (i ? -2 : 2);
     });
-    cross.visible = effectStyle === 'cross' && !symbolActor && flying && !isBolt;
+    cross.visible = effectStyle === 'cross' && flying && !isBolt;
     cross.position.lerpVectors(start, end, flight);
     cross.scale.setScalar(wide);
     impact.visible = casting && p > 0.5 && p < 0.98;

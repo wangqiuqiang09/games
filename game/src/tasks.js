@@ -1,5 +1,9 @@
 export const choiceLimit = { S: 4, A: 3, B: 2 };
-export const shapeNames = { circle: '圆形', square: '方形', triangle: '三角形' };
+export const shapeNames = {
+  circle: '圆形',
+  square: '方形',
+  triangle: '三角形',
+};
 
 export function shuffled(objects) {
   const result = [...objects];
@@ -26,10 +30,11 @@ export function mission(level, tier) {
   const objects = level.scene_objects;
   const mode = level.gameplay_mode;
   if (mode === 'boss_memory_match') {
-    const pairs =
-      c.matched_pairs
-        ? objects.slice(0, c.matched_pairs)
-        : objects.filter(o => level.battle_lesson.some(round => round.answer === face(o).word));
+    const pairs = c.matched_pairs
+      ? objects.slice(0, c.matched_pairs)
+      : objects.filter((o) =>
+          level.battle_lesson.some((round) => round.answer === face(o).word),
+        );
     return {
       kind: 'memory',
       goal: pairs.length,

@@ -43,7 +43,11 @@ function syncArena() {
     .then(({ createArena }) => {
       if (arenaOwner !== owner) return;
       const track = catalog.subjects[owner.level.subject];
-      arena = createArena(slot, { actor: track.actor, enemy: track.enemy, backdrop: sceneForLevel(catalog, owner.level) });
+      arena = createArena(slot, {
+        actor: track.actor,
+        enemy: track.enemy,
+        backdrop: sceneForLevel(catalog, owner.level),
+      });
       arena.update(owner);
       arena.setActive(isActive && !dialog.open);
     })
@@ -55,7 +59,11 @@ let chapter = 1,
   page = 'map',
   hintTimer,
   noticeTimer;
-const clearDrag = connectInput({ action, pauseHints: () => clearTimeout(hintTimer), resumeHints: scheduleHint });
+const clearDrag = connectInput({
+  action,
+  pauseHints: () => clearTimeout(hintTimer),
+  resumeHints: scheduleHint,
+});
 
 function notice(text) {
   const el = document.querySelector('#notice');
@@ -71,8 +79,7 @@ async function persist() {
 }
 function speak(text, lang = 'zh-CN') {
   if (!progress.sound || !text) return;
-  if (!narrate(text, lang))
-    notice('此设备暂时无法朗读，可看图继续。');
+  if (!narrate(text, lang)) notice('此设备暂时无法朗读，可看图继续。');
 }
 function render() {
   const track = catalog.subjects[progress.track];
@@ -149,7 +156,12 @@ function listen() {
   if (s.level.subject === 'english' && s.task.target) speak(term, 'en-US');
   else if (s.phase === 'teach' && s.task.target)
     speak(`${levelIntro(catalog, s.level)} ${term}`);
-  else speak(s.phase === 'teach' ? levelIntro(catalog, s.level) : catalog.text(s.level.task_prompt));
+  else
+    speak(
+      s.phase === 'teach'
+        ? levelIntro(catalog, s.level)
+        : catalog.text(s.level.task_prompt),
+    );
 }
 function setHint() {
   const s = session;
@@ -304,11 +316,15 @@ function action(name, value, objectId) {
       render();
       return;
     case 'locate':
-      selected = catalog.subjects[progress.track].levels.find((l) => l.level_id === value);
+      selected = catalog.subjects[progress.track].levels.find(
+        (l) => l.level_id === value,
+      );
       navigate('map');
       return;
     case 'select':
-      selected = catalog.subjects[progress.track].levels.find((l) => l.level_id === value);
+      selected = catalog.subjects[progress.track].levels.find(
+        (l) => l.level_id === value,
+      );
       render();
       app.querySelector('.node.current')?.focus({ preventScroll: true });
       return;
@@ -339,8 +355,10 @@ function action(name, value, objectId) {
     showAttack(1400);
     return;
   }
-  if (previousPhase === 'fight' &&
-      (s.battle.charge !== previousCharge || s.battle.blocks !== previousBlocks)) {
+  if (
+    previousPhase === 'fight' &&
+    (s.battle.charge !== previousCharge || s.battle.blocks !== previousBlocks)
+  ) {
     const blocked = s.battle.effect === 'shield';
     if (progress.sound) combatTone(blocked ? 'shield' : 'beam');
     if (blocked) speak(`光盾挡住了，试试发光的「${currentRound(s).answer}」。`);
@@ -354,7 +372,8 @@ function action(name, value, objectId) {
     if (s.phase === 'act') listenTaskCue();
     if (s.phase === 'teach') listen();
     if (s.phase === 'fight') {
-      if (progress.sound && ['act', 'model'].includes(previousPhase)) combatTone('transform');
+      if (progress.sound && ['act', 'model'].includes(previousPhase))
+        combatTone('transform');
       speak(catalog.text(currentRound(s).prompt));
     }
   }

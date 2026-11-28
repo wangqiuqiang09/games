@@ -24,7 +24,13 @@ export function connectInput({ action, pauseHints, resumeHints }) {
     );
     if (!el) return;
     el.setPointerCapture(e.pointerId);
-    dragging = { el, id: e.pointerId, x: e.clientX, y: e.clientY, moved: false };
+    dragging = {
+      el,
+      id: e.pointerId,
+      x: e.clientX,
+      y: e.clientY,
+      moved: false,
+    };
     if (el.tagName === 'CANVAS') {
       const ctx = el.getContext('2d'),
         pos = canvasPoint(e, el);
@@ -69,10 +75,7 @@ export function connectInput({ action, pauseHints, resumeHints }) {
   document.addEventListener('pointerup', (e) => {
     // After a drag, some WebViews skip the first synthesized click. Resolve the
     // attack on touch release and consume its compatibility click.
-    if (
-      e.pointerType === 'touch' &&
-      e.isPrimary
-    ) {
+    if (e.pointerType === 'touch' && e.isPrimary) {
       const attackButton = e.target.closest(
         '[data-action="finish"]:enabled, [data-action="answer"]:enabled',
       );

@@ -1,4 +1,4 @@
-import { newProgress } from './progress.js';
+import { newProgress, restoreProgress } from './progress.js';
 
 // The LAN preview uses browser services. The packaged entry supplies the same
 // interface with native preferences, lifecycle events and Android's back key.
@@ -12,9 +12,7 @@ export async function loadProgress() {
   try {
     const local = () => localStorage.getItem(key);
     const value = host.read ? ((await host.read(key)) ?? local()) : local();
-    const data = JSON.parse(value);
-    if (data?.version === 1 && data.records && typeof data.records === 'object')
-      return data;
+    return restoreProgress(JSON.parse(value));
   } catch {
     /* A new profile starts on the first map. */
   }

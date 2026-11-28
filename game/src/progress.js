@@ -4,6 +4,24 @@ export function newProgress() {
   return { version: 1, sound: true, track: 'chinese', records: {} };
 }
 
+export function restoreProgress(data) {
+  const defaults = newProgress();
+  if (
+    data?.version !== defaults.version ||
+    !data.records ||
+    typeof data.records !== 'object' ||
+    Array.isArray(data.records)
+  )
+    return defaults;
+  // Keep legacy fields and valid sibling records if one entry was damaged.
+  const records = Object.fromEntries(
+    Object.entries(data.records).filter(
+      ([, r]) => r && typeof r === 'object' && !Array.isArray(r),
+    ),
+  );
+  return { ...defaults, ...data, records };
+}
+
 export function enterLevel(records, levels, level) {
   const previous = levels[levels.indexOf(level) - 1];
   records[level.level_id] ||= { best: 'seen_demo', cleared: false };

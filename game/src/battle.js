@@ -38,19 +38,24 @@ export function battleRounds(level, task, tier) {
   } else if (task.target) {
     words = Array(3).fill(face(task.target).word);
   }
-  return level.battle_lesson.map(({ prompt, answer: authored, distractors }, i) => {
-    const word = authored ?? words[i];
-    const answer = options.find(o => o.word === word);
-    if (!answer) throw new Error(`${level.level_id} 第 ${i + 1} 击缺少选项 ${word}`);
-    const pool = options.filter(o => o !== answer && (!distractors || distractors.includes(o.word)));
-    const others = shuffled(pool).slice(0, choiceLimit[tier] - 1);
-    return {
-      prompt,
-      picture: pictures[i] || '',
-      answer: answer.word,
-      options: shuffled([answer, ...others]),
-    };
-  });
+  return level.battle_lesson.map(
+    ({ prompt, answer: authored, distractors }, i) => {
+      const word = authored ?? words[i];
+      const answer = options.find((o) => o.word === word);
+      if (!answer)
+        throw new Error(`${level.level_id} 第 ${i + 1} 击缺少选项 ${word}`);
+      const pool = options.filter(
+        (o) => o !== answer && (!distractors || distractors.includes(o.word)),
+      );
+      const others = shuffled(pool).slice(0, choiceLimit[tier] - 1);
+      return {
+        prompt,
+        picture: pictures[i] || '',
+        answer: answer.word,
+        options: shuffled([answer, ...others]),
+      };
+    },
+  );
 }
 
 export function currentRound(s) {

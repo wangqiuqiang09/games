@@ -26,7 +26,9 @@ export function startSession(level, tier = 'A') {
 
 export function nextHintDelay(s) {
   if (s.phase !== 'act' || s.hint >= 3) return null;
-  const delays = Object.values(s.level.hint_ladder).map(h => h.delay_sec_by_tier[s.tier]);
+  const delays = Object.values(s.level.hint_ladder).map(
+    (h) => h.delay_sec_by_tier[s.tier],
+  );
   return 1000 * (delays[s.hint] - (s.hint ? delays[s.hint - 1] : 0));
 }
 
@@ -177,13 +179,18 @@ export function respond(s, name, value, objectId) {
       s.highestHint = Math.max(s.highestHint, s.hint);
       s.message = value;
       break;
-    case 'object': return chooseObject(s, value);
-    case 'drop': return drop(s, value, objectId);
+    case 'object':
+      return chooseObject(s, value);
+    case 'drop':
+      return drop(s, value, objectId);
     case 'check': {
       if (!['load', 'shield'].includes(s.task.kind)) return;
-      const okay = s.task.kind === 'load'
-        ? s.used.size === s.task.goal
-        : s.task.objects.every(o => s.counts[o.id] === s.task.needs[o.shape]);
+      const okay =
+        s.task.kind === 'load'
+          ? s.used.size === s.task.goal
+          : s.task.objects.every(
+              (o) => s.counts[o.id] === s.task.needs[o.shape],
+            );
       if (okay) success(s, true);
       else return retry(s, '再数一数，可以调整后再检查。');
       break;
@@ -195,7 +202,9 @@ export function respond(s, name, value, objectId) {
       s.coopMode = s.coopMode === 'family' ? 'partner' : 'family';
       s.shieldReady = false;
       break;
-    case 'support': s.shieldReady = true; break;
+    case 'support':
+      s.shieldReady = true;
+      break;
     case 'assist':
       if (s.hint === 3) {
         s.assisted = true;
