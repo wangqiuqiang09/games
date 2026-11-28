@@ -56,7 +56,11 @@ node mobile/test/smoke.mjs --packed --course math 141-160
 
 地图右上角的「绘本」打开书架。每页可点道具、听朗读、切换中英文。书签按故事保存，切换主题后可以接着读。首次上线三本原创故事，共十五页。
 
-`content/books/<故事>.json` 定义分镜、两种语言的正文、动作以及说话的角色。`cast` 把书中角色对应到剧情包里的学科主角，`actor.reading_image` 可指定阅读立绘。编辑正文后可用 `tools/synthesize_voice.py <故事文件> --book` 和上面的两个 `--model` 参数重新生成朗读。打包时按正文校验录音文件，同时收集各页插画。
+`content/books/<故事>.json` 定义分镜、两种语言的正文、动作以及说话的角色。`cast` 把书中角色对应到剧情包里的学科主角，`actor.reading_image` 可指定阅读立绘。游戏静音时，点「听中文」或「听英文」可以单独播放当前页。
+
+绘本使用两位女声。普通话采用 Kokoro v1.1-zh 的 `zf_001`，由 Misaki 按上下文处理多音字和变调。美式英语采用 Kokoro v1.0 的 Heart。游戏包自带逐页 MP3，录音更新后发布地址自动变化。
+
+重制旁白需要 FFmpeg。在 Python 虚拟环境中安装 `pip install 'misaki[zh]==0.9.4' onnxruntime numpy sherpa-onnx`。从 sherpa-onnx 的 `tts-models` 发行版下载 `kokoro-multi-lang-v1_1.tar.bz2` 和 `kokoro-multi-lang-v1_0.tar.bz2`，解压到同一目录后运行 `python3 tools/synthesize_books.py --model-root /path/to/models content/books/*.json`。
 
 ## 更换剧情 IP
 

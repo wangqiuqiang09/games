@@ -99,7 +99,7 @@ function render() {
       selected,
     );
   if (page === 'books') app.innerHTML = shelfView(catalog, progress.bookmarks);
-  if (page === 'reader') app.innerHTML = readerView(catalog, book, bookIndex, bookLang, progress.sound);
+  if (page === 'reader') app.innerHTML = readerView(catalog, book, bookIndex, bookLang);
   if (page === 'levels')
     app.innerHTML = levelsView(catalog, progress, progress.track, chapter);
   if (page === 'branches')
@@ -286,8 +286,11 @@ function back() {
 }
 connectControls({ back, activeChanged: setActive });
 
-function readAloud() {
-  if (!progress.sound || !isActive) return;
+function readAloud({ replay = false } = {}) {
+  if (!isActive || (!progress.sound && !replay)) {
+    silence();
+    return;
+  }
   const spread = book.pages[bookIndex];
   narrate(spread.text[bookLang], bookLang, spread.audio[bookLang],
     () => notice('本页暂时无法朗读。'));
@@ -327,7 +330,7 @@ function action(name, value, objectId) {
       readAloud();
       return;
     case 'book-listen':
-      readAloud();
+      readAloud({ replay: true });
       return;
     case 'animate-book':
       app.querySelector('.book-spread')?.classList.toggle('explored');

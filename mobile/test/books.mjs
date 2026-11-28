@@ -9,9 +9,11 @@ export async function verifyPictureBooks(browser, url) {
     await page.addInitScript(() => {
       Object.defineProperty(window, 'speechSynthesis', { value: undefined });
       window.heard = [];
+      window.finished = [];
       window.Audio = class extends Audio {
         constructor(...args) {
           super(...args);
+          this.addEventListener('ended', () => window.finished.push(new URL(this.currentSrc).pathname));
           this.addEventListener('playing', () => window.heard.push(new URL(this.currentSrc).pathname));
         }
       };
@@ -28,6 +30,13 @@ export async function verifyPictureBooks(browser, url) {
         await tap('book-lang');
         await heard(spread.audio['en-US']);
         await page.getByText(spread.text['en-US'], {exact:true}).waitFor();
+        if (book === books[0] && index === 0) {
+          const path = spread.audio['en-US'].slice(1);
+          await page.waitForFunction(p => window.finished.at(-1)?.endsWith(p), path);
+          const before = await page.evaluate(() => window.heard.length);
+          await page.getByRole('button', {name: '听英文'}).tap();
+          await page.waitForFunction(([p, n]) => window.heard.length > n && window.heard.at(-1).endsWith(p), [path, before]);
+        }
         await tap('book-lang');
         await tap('animate-book');
         await page.locator('.book-spread.explored').waitFor();
@@ -43,6 +52,20 @@ export async function verifyPictureBooks(browser, url) {
     }
     await tap('map');
     await tap('menu');
+    await tap('sound');
+    await tap('cancel');
+    await tap('books');
+    const mutedCount = await page.evaluate(() => window.heard.length);
+    await tap('read-book', books[0].id);
+    await tap('book-lang');
+    assert.equal(await page.evaluate(() => window.heard.length), mutedCount);
+    await page.getByRole('button', {name: '听英文'}).tap();
+    await heard(books[0].pages[0].audio['en-US']);
+    await tap('book-lang');
+    await tap('books');
+    await tap('map');
+    await tap('menu');
+    await tap('sound');
     await tap('parent');
     const [a,b] = (await page.locator('dialog label').innerText()).match(/\d+/g).map(Number);
     await page.locator('dialog input').fill(String(a*b));

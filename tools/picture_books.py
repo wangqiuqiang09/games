@@ -22,7 +22,10 @@ def prepare_books(content, output, write):
             page['audio'] = {}
             for lang in ('zh-CN', 'en-US'):
                 name = recording_name(lang, page['text'][lang])
-                write(output / 'books' / key / name, (path.with_suffix('') / name).read_bytes())
-                page['audio'][lang] = f'./assets/books/{key}/{name}'
+                audio = (path.with_suffix('') / name).read_bytes()
+                # A new performance of unchanged words needs its own playback URL.
+                published = f'{lang}-{hashlib.sha256(audio).hexdigest()[:16]}.mp3'
+                write(output / 'books' / key / published, audio)
+                page['audio'][lang] = f'./assets/books/{key}/{published}'
         books.append(book)
     return sorted(books, key=lambda book: book['order'])

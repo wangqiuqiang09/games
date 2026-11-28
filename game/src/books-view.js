@@ -16,7 +16,7 @@ export function shelfView(catalog, bookmarks) {
   });
   return `<section class="book-shelf"><header>${button('map', icon('map') + '地图', '', 'book-back')}<h1>绘本馆</h1></header><div class="book-rack">${cards.join('')}</div></section>`;
 }
-export function readerView(catalog, book, index, lang, sound) {
+export function readerView(catalog, book, index, lang) {
   const page = book.pages[index];
   const speaker = character(catalog, book, page.speaker);
   const last = index + 1 === book.pages.length;
@@ -27,5 +27,5 @@ export function readerView(catalog, book, index, lang, sound) {
   return `<section class="book-reader"><header>${button('books', icon('book') + '书架', '', 'book-back')}<h1>${esc(lang === 'en-US' ? book.english : book.title)}</h1>${button('book-lang', lang === 'en-US' ? '中文' : 'English', '', 'book-lang')}</header>
     <div class="book-spread" data-motion="${esc(page.motion)}" style="--scene:url('${esc(page.scene)}');--x:${page.position[0]}%;--y:${page.position[1]}%"><div class="book-landscape"></div>${figures}
     <button class="book-prop" ${attr('animate-book')} aria-label="${esc(book.touch)}"><img src="${esc(page.prop)}" alt=""><span aria-hidden="true">${esc(book.touch)}</span></button></div>
-    <div class="book-paper"><div class="book-script"><div class="book-byline"><strong>${esc(speaker.shortName)}</strong><button class="book-listen" ${attr('book-listen')} ${sound ? '' : 'disabled'}>${icon('sound')}${sound ? '听本页' : '声音已关'}</button></div><p lang="${lang}">${esc(page.text[lang])}</p>${last ? `<small>聊一聊 · ${esc(book.talk)}</small>` : ''}</div><nav aria-label="绘本翻页"><button class="book-prev" ${attr('turn-book', '-1')} ${index ? '' : 'disabled'} aria-label="上一页">‹</button><span>${index + 1} / ${book.pages.length}</span>${button(last ? 'finish-book' : 'turn-book', last ? '读完 ✓' : '下一页 ›', '1', 'book-next')}</nav></div></section>`;
+    <div class="book-paper"><div class="book-script"><div class="book-byline"><strong>${esc(speaker.shortName)}</strong><button class="book-listen" ${attr('book-listen')}>${icon('sound')}${lang === 'en-US' ? '听英文' : '听中文'}</button></div><p lang="${lang}">${esc(page.text[lang])}</p>${last ? `<small>聊一聊 · ${esc(book.talk)}</small>` : ''}</div><nav aria-label="绘本翻页"><button class="book-prev" ${attr('turn-book', '-1')} ${index ? '' : 'disabled'} aria-label="上一页">‹</button><span>${index + 1} / ${book.pages.length}</span>${button(last ? 'finish-book' : 'turn-book', last ? '读完 ✓' : '下一页 ›', '1', 'book-next')}</nav></div></section>`;
 }
