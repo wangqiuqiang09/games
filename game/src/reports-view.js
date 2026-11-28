@@ -1,4 +1,4 @@
-import { learned, outcomes } from './progress.js';
+import { learned } from './progress.js';
 import { button, esc, illustration } from './ui.js';
 
 const masteryLabel = {
@@ -8,22 +8,20 @@ const masteryLabel = {
   transfer: '换情境完成',
 };
 export function branchesView(catalog, track, records) {
-  return `<section class="sheet"><div class="section-head"><h1>分支图鉴</h1>${button('map', '返回地图')}</div><p>${esc(track.name)} · 每一条故事路线都能继续前进。</p><div class="branch-list">${Object.entries(
-    outcomes,
-  )
-    .map(([tier, [title, desc]]) => {
+  return `<section class="sheet"><div class="section-head"><h1>分支图鉴</h1>${button('map', '返回地图')}</div><p>${esc(track.name)} · 每一条故事路线都能继续前进。</p><div class="branch-list">${catalog.battle.grades
+    .map(({ tier, title, description }) => {
       const matches = track.levels.filter(
         (l) =>
           records[l.level_id]?.cleared && records[l.level_id].lastTier === tier,
       );
-      return `<article><b>${tier}</b><div><h2>${title}</h2><p>${desc}</p><small>${matches.length ? '本路线的通关记录：' + matches.map((l) => esc(catalog.text(l.title))).join('、') : '尚无此结局记录'}</small></div></article>`;
+      return `<article><b>${tier}</b><div><h2>${esc(catalog.text(title))}</h2><p>${esc(catalog.text(description))}</p><small>${matches.length ? '本路线的通关记录：' + matches.map((l) => esc(catalog.text(l.title))).join('、') : '尚无此结局记录'}</small></div></article>`;
     })
     .join('')}</div></section>`;
 }
 export function collectionView(catalog, records) {
   const count = learned(records);
   const { rewards } = catalog;
-  return `<section class="sheet"><div class="section-head"><h1>光之收藏柜</h1>${button('map', '返回地图')}</div><p>已独立完成 ${count} 个关卡，收集了 ${rewards.filter((r) => count >= r.need).length} / ${rewards.length} 件藏品。</p><div class="rewards">${rewards.map((r) => `<article class="reward ${count >= r.need ? '' : 'locked'}">${illustration(r, '', 'reward-symbol')}<h2>${esc(r.name)}</h2><span>${count >= r.need ? '已收藏' : `独立完成 ${r.need} 关解锁`}</span></article>`).join('')}</div></section>`;
+  return `<section class="sheet"><div class="section-head"><h1>${esc(catalog.brand.collection)}</h1>${button('map', '返回地图')}</div><p>已独立完成 ${count} 个关卡，收集了 ${rewards.filter((r) => count >= r.need).length} / ${rewards.length} 件藏品。</p><div class="rewards">${rewards.map((r) => `<article class="reward ${count >= r.need ? '' : 'locked'}">${illustration(r, '', 'reward-symbol')}<h2>${esc(r.name)}</h2><span>${count >= r.need ? '已收藏' : `独立完成 ${r.need} 关解锁`}</span></article>`).join('')}</div></section>`;
 }
 export function parentView(catalog, records) {
   const all = Object.values(catalog.subjects).flatMap((t) => t.levels);

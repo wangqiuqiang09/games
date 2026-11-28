@@ -1,9 +1,39 @@
 {
-  "default_theme": "ultraman_bay_v1",
   "reward_thresholds": [
     3,
     5,
     10,
     20
-  ]
+  ],
+  "battle": {
+    "round_labels": [
+      "看图出招",
+      "独立辨认",
+      "情境运用"
+    ],
+    "ready": "三层护盾全破了！",
+    "ready_voice": "三层护盾全破了！点一下，释放必杀技！",
+    "attack_ms": 850,
+    "finish_ms": 1400,
+    "grades": [
+      {
+        "tier": "S",
+        "max_blocks": 0,
+        "title": "闪耀之光",
+        "description": "连续击破三层敌盾，全程零次格挡。"
+      },
+      {
+        "tier": "A",
+        "max_blocks": 1,
+        "title": "守护成功",
+        "description": "光盾格挡一次，继续充能完成守护。"
+      },
+      {
+        "tier": "B",
+        "max_blocks": null,
+        "title": "伙伴援手",
+        "description": "格挡两次或更多，跟随金光提示完成守护。"
+      }
+    ]
+  }
 }

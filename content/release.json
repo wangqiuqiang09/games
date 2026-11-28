@@ -1,0 +1,59 @@
+{
+  "application": {
+    "appId": "com.bayguardian.demo",
+    "appName": "光之启蒙"
+  },
+  "brand": {
+    "title": "光之启蒙 · 海湾守护日",
+    "loading": "正在打开海湾地图…",
+    "base": "守护基地",
+    "collection": "光之收藏柜"
+  },
+  "default_theme": "ultraman_bay_v1",
+  "enabled_themes": null,
+  "course_file": "ultraman_ch1_ch2_80levels_v3_1.json",
+  "art_sources": [
+    {
+      "prefix": "assets/themes/ultraman_bay_v1",
+      "archives": [
+        "ultraman_32_scenes_art_pack.zip",
+        "ultraman_4heroes_12sprites_512_transparent.zip",
+        "ultraman_8monsters_10collectibles_512_transparent.zip"
+      ],
+      "indexes": [
+        {
+          "file": "scenes/manifest.json",
+          "group": "scenes",
+          "key": [
+            "scene_id"
+          ]
+        },
+        {
+          "file": "characters/manifest.json",
+          "group": "heroes",
+          "key": [
+            "hero_id",
+            "pose"
+          ]
+        },
+        {
+          "file": "monsters_collectibles_manifest.json",
+          "list": "monsters",
+          "group": "items",
+          "key": [
+            "id"
+          ]
+        },
+        {
+          "file": "monsters_collectibles_manifest.json",
+          "list": "collectibles",
+          "group": "items",
+          "key": [
+            "id"
+          ]
+        }
+      ]
+    }
+  ],
+  "content_dir": "content"
+}

@@ -31,15 +31,14 @@ try {
     'python3',
     [
       resolve(root, '../tools/prepare_assets.py'),
-      '--output',
-      resolve(out, 'assets'),
+      '--package',
+      out,
     ],
     { stdio: 'inherit' },
   );
-  const html = await readFile(resolve(game, 'index.html'), 'utf8');
+  const html = await readFile(resolve(out, 'index.html'), 'utf8');
   for (const [, file] of html.matchAll(/href="\.\/([^"?]+\.css)"/g))
     await cp(resolve(game, file), resolve(out, file));
-  await cp(resolve(game, 'art'), resolve(out, 'art'), { recursive: true });
   await cp(
     resolve(game, 'vendor/three-LICENSE.txt'),
     resolve(out, 'three-LICENSE.txt'),
@@ -72,8 +71,8 @@ try {
 }
 if (platform) {
   const cli = resolve(root, 'node_modules/@capacitor/cli/bin/capacitor');
-  const command = existsSync(resolve(root, platform)) ? 'sync' : 'add';
-  execFileSync(process.execPath, [cli, command, platform], {
+  execFileSync('python3', [resolve(root, '../tools/prepare_native.py'), platform], { stdio: 'inherit' });
+  execFileSync(process.execPath, [cli, 'sync', platform], {
     cwd: root,
     stdio: 'inherit',
   });

@@ -8,7 +8,10 @@
     "cargo": {
       "container": "飞船货舱",
       "unit": "块",
-      "icon": "💎"
+      "icon": "💎",
+      "check": "检查货舱",
+      "prompt": "点能量石装入或取出，装好后检查货舱。",
+      "item": "能量石"
     },
     "vocabulary": {},
     "tracks": {
@@ -22,10 +25,12 @@
             {
               "slot": "ult_slot_02",
               "charge": 3,
-              "name": "强力型"
+              "name": "强力型",
+              "tint": "#ff4b55"
             }
           ],
-          "short_name": "迪迦"
+          "short_name": "迪迦",
+          "chest_light": true
         },
         "map": {
           "image": "./art/map/bgTiga.jpg",
@@ -43,7 +48,8 @@
           "combat": "./art/combat/zero",
           "effect": "blades",
           "portrait": "./art/map/zero.jpg",
-          "short_name": "赛罗"
+          "short_name": "赛罗",
+          "chest_light": true
         },
         "map": {
           "image": "./art/map/bgZero.jpg",
@@ -63,14 +69,17 @@
           "forms": [
             {
               "charge": 1,
-              "name": "强力型"
+              "name": "强力型",
+              "tint": "#ff4b55"
             },
             {
               "charge": 2,
-              "name": "空中型"
+              "name": "空中型",
+              "tint": "#9089ff"
             }
           ],
-          "short_name": "特利迦"
+          "short_name": "特利迦",
+          "chest_light": true
         },
         "map": {
           "image": "scene_19",
@@ -87,7 +96,8 @@
           "idle": "geed_idle",
           "combat": "./art/combat/geed",
           "effect": "cross",
-          "short_name": "捷德"
+          "short_name": "捷德",
+          "chest_light": true
         },
         "map": {
           "image": "scene_03",

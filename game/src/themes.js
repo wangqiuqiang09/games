@@ -1,11 +1,3 @@
-const palettes = {
-  plasma: ['#89edff', '#ba94ff'],
-  blades: ['#51ffcf', '#92eaff'],
-  rings: ['#ffe082', '#c38bff'],
-  cross: ['#ff6683', '#70ccff'],
-  rainbow: ['#9dffc3', '#ffcb73'],
-};
-
 // Selecting a pack builds a new presentation. All packs share the same levels.
 export function selectTheme(source, requested) {
   const { data, art } = source;
@@ -15,6 +7,7 @@ export function selectTheme(source, requested) {
   const theme = data.theme_packs[id];
   const style = theme.presentation;
   const subjects = {};
+  const image = (group, key, fallback) => art[group][key] ?? (key?.startsWith('./') ? key : fallback);
   const subjectNames = {
     chinese: '语文',
     math: '数学',
@@ -25,7 +18,7 @@ export function selectTheme(source, requested) {
     const key = subject.subject_id;
     const appearance = style.tracks[key];
     const actor = appearance.actor;
-    if (!Object.hasOwn(palettes, actor.effect))
+    if (!Object.hasOwn(data.effects, actor.effect))
       throw new Error(`${id}/${key} 未知招式 ${actor.effect}`);
     const enemy = appearance.enemy ?? style.enemy;
     const map = appearance.map ?? style.map;
@@ -38,19 +31,19 @@ export function selectTheme(source, requested) {
       scene: appearance.scene,
       actor: {
         ...actor,
-        colors: palettes[actor.effect],
-        image: art.heroes[actor.idle] ?? actor.image,
+        effect: data.effects[actor.effect],
+        image: image('heroes', actor.idle, actor.image),
       },
-      enemy: { ...enemy, image: art.items[enemy.item] ?? enemy.image },
+      enemy: { ...enemy, image: image('items', enemy.item, enemy.image) },
       map: { ...map, image: art.scenes[map.image] ?? map.image },
     };
   }
   const rewards = style.rewards.map((r, i) => ({
     ...r,
-    image: art.items[r.item] ?? r.image,
+    image: image('items', r.item, r.image),
     need: data.reward_thresholds[i],
   }));
-  const words = style.vocabulary;
+  const words = style.vocabulary ?? {};
   const keys = Object.keys(words);
   const pattern = keys.length
     ? new RegExp(keys.map(escapePattern).join('|'), 'gu')
@@ -59,7 +52,18 @@ export function selectTheme(source, requested) {
     id,
     theme,
     subjects,
-    style,
+    style: {
+      ...style,
+      boss: { ...style.boss, image: image('items', style.boss.item, style.boss.image) },
+      cargo: {
+        item: words['能量石'] ?? '能量石',
+        check: `检查${style.cargo.container}`,
+        prompt: `点物品装入或取出，装好后检查${style.cargo.container}。`,
+        ...style.cargo,
+      },
+    },
+    brand: { ...data.brand, ...style.brand },
+    battle: data.battle,
     rewards,
     scenes: art.scenes,
     text: (value) =>
@@ -92,7 +96,7 @@ export function clearLine(catalog, level) {
 export function sceneForLevel(catalog, level) {
   const scene =
     catalog.subjects[level.subject].scene ??
-    level.scene_slot.match(/^scene_\d+/)[0];
+    level.scene_slot;
   return catalog.scenes[scene] ?? scene;
 }
 
@@ -101,11 +105,8 @@ export function poseImage(actor, pose) {
 }
 
 export function battleForm(actor, session) {
-  return (
-    actor.forms?.find(
-      (form) =>
-        form.charge === (session.battle?.charge ?? 0) &&
-        (!form.slot || form.slot === session.level.skill_slot),
-    )?.name ?? ''
+  return actor.forms?.find(
+    (form) => form.charge === (session.battle?.charge ?? 0) &&
+      (!form.slot || form.slot === session.level.skill_slot),
   );
 }

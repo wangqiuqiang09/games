@@ -1,10 +1,12 @@
 apply plugin: 'com.android.application'
 
+def releaseConfig = new groovy.json.JsonSlurper().parse(file('src/main/assets/capacitor.config.json'))
+
 android {
     namespace = "com.bayguardian.demo"
     compileSdk = rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId "com.bayguardian.demo"
+        applicationId = releaseConfig.appId
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1

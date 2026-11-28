@@ -9,7 +9,6 @@ import {
 import { currentRound } from './battle.js';
 import { beamFX } from './beam.js';
 import { face, shapeNames, targetText } from './tasks.js';
-import { outcomes } from './progress.js';
 import { icon, esc, attr, button, illustration, heroImg } from './ui.js';
 
 const shapeIcons = { circle: '🔵', square: '🟦', triangle: '🔺' };
@@ -68,8 +67,8 @@ function board(s, catalog) {
       'goal',
       `${esc(catalog.style.cargo.container)} · ${s.used.size} ${esc(catalog.style.cargo.unit)}`,
     );
-    extra = button('check', '检查货舱', '', 'primary small');
-    prompt = '点能量石装入或取出，装好后检查货舱。';
+    extra = button('check', esc(catalog.style.cargo.check), '', 'primary small');
+    prompt = catalog.style.cargo.prompt;
   }
   if (t.kind === 'shield') {
     prompt = '点晶石装入护盾，可以取出再试。';
@@ -92,7 +91,7 @@ function board(s, catalog) {
       if (t.kind === 'count')
         content = `<em>${used ? '🌟' : '⭐'}</em>${used ? '已点亮' : ''}`;
       if (t.kind === 'load')
-        content = `<em>${esc(catalog.style.cargo.icon)}</em>${used ? '已装入' : catalog.text('能量石')}`;
+        content = `<em>${esc(catalog.style.cargo.icon)}</em>${used ? '已装入' : esc(catalog.style.cargo.item)}`;
       if (t.kind === 'shield')
         content = `<em>${shapeIcons[o.shape]}</em>${shapeNames[o.shape]} × ${s.counts[o.id] || 0}`;
       if (t.kind === 'memory')
@@ -130,7 +129,6 @@ function combatPortrait(track, pose) {
     'actor-symbol',
   );
 }
-const roundLabels = ['看图出招', '独立辨认', '情境运用'];
 function combatView(catalog, track, s) {
   const b = s.battle,
     l = s.level,
@@ -147,15 +145,15 @@ function combatView(catalog, track, s) {
   const form = battleForm(track.actor, s);
   const showRay = b.effect === 'beam';
   const meter = (filled) =>
-    `<span class="segments" aria-hidden="true">${[1, 2, 3].map((i) => `<i class="${i <= filled ? 'lit' : ''}"></i>`).join('')}</span>`;
+    `<span class="segments" aria-hidden="true">${b.rounds.map((_, i) => `<i class="${i < filled ? 'lit' : ''}"></i>`).join('')}</span>`;
   let controls;
   if (won) {
     const next = nextPlayable(track.levels, l);
     controls = `<div class="stage-label ribbon dark">${s.result.tier} 级 · 格挡 ${b.blocks} 次</div>
-      <h2>${outcomes[s.result.tier][0]}</h2><p>${esc(catalog.text(l.title))} · 已通关</p><p>${esc(clearLine(catalog, l))}</p>
+      <h2>${esc(catalog.text(s.rules.grades.find((g) => g.tier === s.result.tier).title))}</h2><p>${esc(catalog.text(l.title))} · 已通关</p><p>${esc(clearLine(catalog, l))}</p>
       <div class="actions">${button('map', '回到地图')}${next ? button('play', '进入下一关', next.level_id, 'primary') : button('collection', '打开收藏柜', '', 'primary')}</div>`;
   } else if (ready) {
-    controls = `<div class="stage-label">必杀时刻</div><h2>三层护盾全破了！</h2>
+    controls = `<div class="stage-label">必杀时刻</div><h2>${esc(catalog.text(s.rules.ready))}</h2>
       ${button('finish', `释放必杀技<strong>${esc(skill)}</strong>`, '', 'ultimate')}`;
   } else {
     const hint = s.tier === 'B' || blocked;
@@ -174,7 +172,7 @@ function combatView(catalog, track, s) {
         );
       })
       .join('');
-    controls = `<div class="round-line"><span class="stage-label">第 ${b.charge + 1} 击 · ${roundLabels[b.charge]}</span>${button('listen', icon('sound') + '听题', '', 'battle-tool')}</div>
+    controls = `<div class="round-line"><span class="stage-label">第 ${b.charge + 1} 击 · ${esc(catalog.text(s.rules.round_labels[b.charge]))}</span>${button('listen', icon('sound') + '听题', '', 'battle-tool')}</div>
       <h2>${esc(catalog.text(round.prompt))}</h2>${round.picture ? `<div class="question-picture">${esc(s.task.kind === 'load' ? round.picture.replaceAll(s.task.objects[0].icon, catalog.style.cargo.icon) : round.picture)}</div>` : ''}
       ${s.coopMode === 'family' && !s.shieldReady ? button('support', '请家长点亮护盾', '', 'primary') : `<div class="attack-grid" data-count="${round.options.length}" style="--choices:${round.options.length}">${choices}</div>`}
       ${button('review', icon('book') + '回去学一学', '', 'battle-tool')}`;
@@ -182,14 +180,14 @@ function combatView(catalog, track, s) {
   let feedback = b.combo > 0 ? `${b.combo} 连击` : '';
   if (blocked) feedback = '光盾格挡 · 试试发光的答案';
   if (won) feedback = skill;
-  return `<section class="stage fight-screen" data-effect="${won ? 'ultimate' : b.effect}" style="--scene:url('${sceneForLevel(catalog, l)}')">
+  return `<section class="stage fight-screen" data-effect="${won ? 'ultimate' : b.effect}" style="--scene:url('${sceneForLevel(catalog, l)}');--attack-time:${s.rules.attack_ms}ms;--finish-time:${s.rules.finish_ms}ms">
     ${arenaWorld}<div class="stage-top">${button(won ? 'map' : 'back', icon('map') + '地图', '', 'arena-back')}<strong>${esc(catalog.text(l.title))}</strong></div>
     <div class="arena">
-      <div class="battle-hud"><div class="hero-meter"><span>${esc(hero)}${form ? ` · ${form}` : ''}</span><b><i class="timer-lamp"></i>能量 ${b.charge}/3</b>${meter(b.charge)}</div><div class="enemy-meter"><span>${esc(enemyName)}</span><b>敌盾 ${3 - b.charge}/3</b>${meter(3 - b.charge)}</div></div>
-      <div class="duel"><figure class="fighter player">${combatPortrait(track, blocked ? 'guard' : showRay ? 'cast' : 'ready')}<figcaption>${esc(hero)}</figcaption></figure>
+      <div class="battle-hud"><div class="hero-meter"><span>${esc(hero)}${form ? ` · ${esc(form.name)}` : ''}</span><b><i class="timer-lamp"></i>能量 ${b.charge}/${b.rounds.length}</b>${meter(b.charge)}</div><div class="enemy-meter"><span>${esc(enemyName)}</span><b>敌盾 ${b.rounds.length - b.charge}/${b.rounds.length}</b>${meter(b.rounds.length - b.charge)}</div></div>
+      <div class="duel"><figure class="fighter player${form?.tint ? ' tinted' : ''}"${form?.tint ? ` style="--form-tint:${form.tint}"` : ''}>${combatPortrait(track, blocked ? 'guard' : showRay ? 'cast' : 'ready')}<figcaption>${esc(hero)}</figcaption></figure>
         ${showRay ? `<div class="ray-path">${beamFX(track.actor.effect, b.charge, won)}</div>` : ''}
         <figure class="fighter enemy">${enemyArt}<figcaption>${esc(enemyName)}</figcaption></figure></div>
-      <div class="impact-caption" role="status">${esc(feedback)}</div>
+      <div class="impact-caption" role="status">${esc(catalog.text(feedback))}</div>
     </div>
     <div class="stage-panel battle-controls">${controls}</div></section>`;
 }
@@ -220,7 +218,7 @@ export function playView(catalog, track, s) {
     const partner = coop
       ? `<div class="coop"><strong>${esc(track.partner)} · 携手合作</strong>${button('coop', s.coopMode === 'partner' ? '切换亲子接力' : '切换伙伴协作')}${s.coopMode === 'family' && !s.shieldReady ? button('support', '家长点亮护盾') : '<span>护盾已就绪 ✓</span>'}</div>`
       : '';
-    content = `<h2>${esc(catalog.text(l.task_prompt))}</h2>${partner}${board(s, catalog)}<p class="feedback" role="status">${esc(s.message)}</p><div class="actions">${button('listen', icon('sound') + '再听一次')}${button('hint', '伙伴提示')}${s.hint >= 3 ? button('assist', '和伙伴一起完成') : ''}</div>`;
+    content = `<h2>${esc(catalog.text(l.task_prompt))}</h2>${partner}${board(s, catalog)}<p class="feedback" role="status">${esc(catalog.text(s.message))}</p><div class="actions">${button('listen', icon('sound') + '再听一次')}${button('hint', '伙伴提示')}${s.hint >= 3 ? button('assist', '和伙伴一起完成') : ''}</div>`;
   }
   const [enemyArt, enemyName] = monster(track);
   return `<section class="stage" style="--scene:url('${scene}')">${arenaWorld}<div class="stage-top">${button('back', icon('map') + '返回地图')}<span>${l.level_id} · ${track.subjectName}</span></div>

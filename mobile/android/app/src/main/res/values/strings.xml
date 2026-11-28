@@ -1,7 +1,0 @@
-<?xml version='1.0' encoding='utf-8'?>
-<resources>
-    <string name="app_name">光之启蒙</string>
-    <string name="title_activity_main">光之启蒙</string>
-    <string name="package_name">com.bayguardian.demo</string>
-    <string name="custom_url_scheme">com.bayguardian.demo</string>
-</resources>

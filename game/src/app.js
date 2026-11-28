@@ -15,7 +15,7 @@ import { currentRound } from './battle.js';
 import { mapView, levelsView, shortcutsView } from './map-view.js';
 import { branchesView, parentView, collectionView } from './reports-view.js';
 import { playView } from './play-view.js';
-import { button } from './ui.js';
+import { button, esc } from './ui.js';
 import { spokenTarget } from './tasks.js';
 import { connectInput } from './input.js';
 
@@ -45,6 +45,7 @@ function syncArena() {
       const track = catalog.subjects[owner.level.subject];
       arena = createArena(slot, {
         actor: track.actor,
+        battle: owner.rules,
         enemy: track.enemy,
         backdrop: sceneForLevel(catalog, owner.level),
       });
@@ -140,7 +141,7 @@ function openLevel(id) {
   chapter = level.chapter;
   const tier = enterLevel(progress.records, subject.levels, level);
   lockedUntil = 0;
-  session = startSession(level, tier);
+  session = startSession(level, catalog.battle, tier);
   navigate('play');
   persist();
   speak(levelIntro(catalog, level));
@@ -268,7 +269,7 @@ function action(name, value, objectId) {
       back();
       return;
     case 'menu':
-      dialog.innerHTML = `<h2>守护基地</h2><div class="base-menu">${button('levels', '关卡手册')}${button('collection', '光之收藏柜')}${button('branches', '分支图鉴')}${button('parent', '家长中心')}${button('sound', progress.sound ? '关闭声音' : '开启声音')}${button('cancel', '回到冒险')}</div>`;
+      dialog.innerHTML = `<h2>${esc(catalog.brand.base)}</h2><div class="base-menu">${button('levels', '关卡手册')}${button('collection', esc(catalog.brand.collection))}${button('branches', '分支图鉴')}${button('parent', '家长中心')}${button('sound', progress.sound ? '关闭声音' : '开启声音')}${button('cancel', '回到冒险')}</div>`;
       dialog.showModal();
       return;
     case 'cancel':
@@ -349,10 +350,10 @@ function action(name, value, objectId) {
   const previousCharge = s.battle?.charge;
   const previousBlocks = s.battle?.blocks;
   const feedback = respond(s, name, value, objectId);
-  if (feedback) speak(feedback);
+  if (feedback) speak(catalog.text(feedback));
   if (s.phase === 'result' && previousPhase === 'ready') {
     finish();
-    showAttack(1400);
+    showAttack(s.rules.finish_ms);
     return;
   }
   if (
@@ -362,9 +363,9 @@ function action(name, value, objectId) {
     const blocked = s.battle.effect === 'shield';
     if (progress.sound) combatTone(blocked ? 'shield' : 'beam');
     if (blocked) speak(`光盾挡住了，试试发光的「${currentRound(s).answer}」。`);
-    else if (s.phase === 'ready') speak('三层护盾全破了！点一下，释放必杀技！');
+    else if (s.phase === 'ready') speak(catalog.text(s.rules.ready_voice));
     else speak(catalog.text(currentRound(s).prompt));
-    showAttack(850);
+    showAttack(s.rules.attack_ms);
     return;
   }
   render();
@@ -389,7 +390,7 @@ function listenTaskCue() {
 try {
   source = await loadCatalog();
   catalog = selectTheme(source, progress.theme);
-  if (!catalog.subjects[progress.track]) progress.track = 'chinese';
+  if (!catalog.subjects[progress.track]) progress.track = Object.keys(catalog.subjects)[0];
   chooseChapter(1);
   render();
 } catch (error) {

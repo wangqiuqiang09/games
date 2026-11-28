@@ -22,7 +22,7 @@ for (const { subject_id, levels } of subjects) {
     assert.deepEqual(open, levels.slice(0, 5));
     for (const [i, l] of open.entries())
       for (const tier of ['S', 'A', 'B']) {
-        const s = startSession(l, tier);
+        const s = startSession(l, data.battle, tier);
         const rounds = battleRounds(l, s.task, tier);
         const expected = answers[subject_id][i].split('/');
         assert.deepEqual(
@@ -53,7 +53,7 @@ test('20 关从真实练习进入战斗、复习再结算，旧最佳记录永�
   for (const { levels } of subjects)
     for (const level of levels.filter(playable)) {
       const records = { [level.level_id]: { best: 'transfer', cleared: true } };
-      const s = startSession(level, enterLevel(records, levels, level));
+      const s = startSession(level, data.battle, enterLevel(records, levels, level));
       const act = (name, value, objectId) => respond(s, name, value, objectId);
       const t = s.task;
       act('begin');
@@ -105,7 +105,7 @@ test('20 关从真实练习进入战斗、复习再结算，旧最佳记录永�
 });
 
 test('亲子护盾、三级提示和示范可推进剧情并保留援助记录', () => {
-  const s = startSession(subjects[0].levels[2]);
+  const s = startSession(subjects[0].levels[2], data.battle);
   respond(s, 'begin');
   respond(s, 'coop');
   respond(s, 'object', s.task.target.id);

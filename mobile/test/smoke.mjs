@@ -6,7 +6,9 @@ import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright-core';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
-const packed = process.argv.includes('--packed');
+const fixture = process.argv.includes('--release-fixture');
+const packed = fixture || process.argv.includes('--packed');
+const lightweight = fixture ? process.argv.includes('--lightweight') : packed;
 const server = spawn(
   'python3',
   [
@@ -55,7 +57,7 @@ try {
       }
     };
   });
-  if (packed)
+  if (lightweight)
     await page.addInitScript(() => {
       const get = HTMLCanvasElement.prototype.getContext;
       HTMLCanvasElement.prototype.getContext = function (type, ...args) {
@@ -70,69 +72,101 @@ try {
       )
       .first();
   const tap = (action, value) => button(action, value).tap();
-  await tap('play', 'T-001');
-  if (!packed) await page.locator('.arena-world.live').waitFor();
-  await tap('trace');
-  await tap('begin');
-  if (packed) {
+  if (fixture) {
+    assert.equal(await page.title(), '星图 <出发>');
+    await page.getByRole('button', { name: '航天员汉字' }).waitFor();
+    await tap('menu');
+    await page.getByRole('heading', { name: '空间站' }).waitFor();
+    await tap('collection');
+    await page.getByRole('heading', { name: '航行日志' }).waitFor();
+    await tap('map');
+    await tap('play', 'T-001');
+    if (!lightweight) await page.locator('.arena-world.live').waitFor();
+    await tap('begin');
     await tap('object', 'stone_shan');
     await tap('drop');
+    await page.getByText('敌盾 2/2').waitFor();
+    await page.locator('[data-action="answer"]:not([data-value="山"])').first().tap();
+    await tap('answer', '山');
+    await page.getByText('第 2 击 · 着陆').waitFor();
+    await page.getByText('航天员 · 轨道形态').waitFor();
+    assert.equal(await page.locator('[data-fx="battle-rings-1"] stop').first().getAttribute('stop-color'), '#123456');
+    await tap('answer', '山');
+    await page.getByRole('heading', { name: '抵达轨道' }).waitFor();
+    assert.equal(await page.evaluate(() => window.spoken.at(-1)), '准备着陆');
+    await tap('finish');
+    await page.getByText('S 级 · 格挡 1 次').waitFor();
+    await page.getByRole('heading', { name: '任务达成' }).waitFor();
+    await page.reload();
+    const records = await page.evaluate(() => JSON.parse(localStorage.getItem('bay-guardian.v1')).records);
+    assert.equal(records['T-001'].lastTier, 'S');
+    assert.deepEqual(errors, []);
+    console.log(`独立 IP 离线包 ${lightweight ? '轻量' : 'WebGL'} 两击、变身、评级和重载通过`);
   } else {
-    const cdp = await page.context().newCDPSession(page);
-    const center = async (el) => {
-      const r = await el.boundingBox();
-      return { x: r.x + r.width / 2, y: r.y + r.height / 2 };
-    };
-    const start = await center(button('object', 'stone_shan'));
-    const end = await center(button('drop'));
-    for (const [type, points] of [
-      ['touchStart', [start]],
-      ['touchMove', [end]],
-      ['touchEnd', []],
-    ])
-      await cdp.send('Input.dispatchTouchEvent', { type, touchPoints: points });
-    await cdp.detach();
+    await tap('play', 'T-001');
+    if (!packed) await page.locator('.arena-world.live').waitFor();
+    await tap('trace');
+    await tap('begin');
+    if (packed) {
+      await tap('object', 'stone_shan');
+      await tap('drop');
+    } else {
+      const cdp = await page.context().newCDPSession(page);
+      const center = async (el) => {
+        const r = await el.boundingBox();
+        return { x: r.x + r.width / 2, y: r.y + r.height / 2 };
+      };
+      const start = await center(button('object', 'stone_shan'));
+      const end = await center(button('drop'));
+      for (const [type, points] of [
+        ['touchStart', [start]],
+        ['touchMove', [end]],
+        ['touchEnd', []],
+      ])
+        await cdp.send('Input.dispatchTouchEvent', { type, touchPoints: points });
+      await cdp.detach();
+    }
+    const wrong = page
+      .locator('[data-action="answer"]:not([data-value="山"])')
+      .first();
+    await wrong.tap();
+    await tap('review');
+    await tap('begin');
+    for (let i = 0; i < 3; i++) await tap('answer', '山');
+    await tap('finish');
+    await page.getByText('A 级 · 格挡 1 次').waitFor();
+    await tap('map');
+    await tap('menu');
+    await tap('parent');
+    const label = await page.locator('dialog label').innerText();
+    const [a, b] = label.match(/\d+/g).map(Number);
+    const input = page.locator('dialog input');
+    await input.fill('0');
+    await input.press('Enter');
+    await page.getByText('请再算一次。').waitFor();
+    await input.fill(String(a * b));
+    await input.press('Enter');
+    await tap('theme', 'forest_squad_v1');
+    await page.reload();
+    await page.getByRole('button', { name: '小狐狸阿橘汉字' }).waitFor();
+    const progress = await page.evaluate(() =>
+      JSON.parse(localStorage.getItem('bay-guardian.v1')),
+    );
+    assert.equal(progress.records['T-001'].lastTier, 'A');
+    assert.equal(progress.records['T-001'].best, 'prompted');
+    assert.equal(progress.theme, 'forest_squad_v1');
+    await tap('track', 'math');
+    await tap('select', 'Z-002');
+    await tap('play', 'Z-002');
+    const intro = '小松鼠跳跳：热气球要起飞了，请帮我装上四颗发光橡果！';
+    await page.getByText(intro, { exact: true }).waitFor();
+    assert.equal(await page.evaluate(() => window.spoken.at(-1)), intro);
+    if (!packed) await page.locator('.arena-world.live').waitFor();
+    assert.deepEqual(errors, []);
+    console.log(
+      `${packed ? '离线包轻量战场' : '源码 WebGL 战场'} 触屏通关、复习、家长门禁和重载通过`,
+    );
   }
-  const wrong = page
-    .locator('[data-action="answer"]:not([data-value="山"])')
-    .first();
-  await wrong.tap();
-  await tap('review');
-  await tap('begin');
-  for (let i = 0; i < 3; i++) await tap('answer', '山');
-  await tap('finish');
-  await page.getByText('A 级 · 格挡 1 次').waitFor();
-  await tap('map');
-  await tap('menu');
-  await tap('parent');
-  const label = await page.locator('dialog label').innerText();
-  const [a, b] = label.match(/\d+/g).map(Number);
-  const input = page.locator('dialog input');
-  await input.fill('0');
-  await input.press('Enter');
-  await page.getByText('请再算一次。').waitFor();
-  await input.fill(String(a * b));
-  await input.press('Enter');
-  await tap('theme', 'forest_squad_v1');
-  await page.reload();
-  await page.getByRole('button', { name: '小狐狸阿橘汉字' }).waitFor();
-  const progress = await page.evaluate(() =>
-    JSON.parse(localStorage.getItem('bay-guardian.v1')),
-  );
-  assert.equal(progress.records['T-001'].lastTier, 'A');
-  assert.equal(progress.records['T-001'].best, 'prompted');
-  assert.equal(progress.theme, 'forest_squad_v1');
-  await tap('track', 'math');
-  await tap('select', 'Z-002');
-  await tap('play', 'Z-002');
-  const intro = '小松鼠跳跳：热气球要起飞了，请帮我装上四颗发光橡果！';
-  await page.getByText(intro, { exact: true }).waitFor();
-  assert.equal(await page.evaluate(() => window.spoken.at(-1)), intro);
-  if (!packed) await page.locator('.arena-world.live').waitFor();
-  assert.deepEqual(errors, []);
-  console.log(
-    `${packed ? '离线包轻量战场' : '源码 WebGL 战场'} 触屏通关、复习、家长门禁和重载通过`,
-  );
 } finally {
   await browser?.close();
   server.kill();

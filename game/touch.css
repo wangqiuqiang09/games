@@ -494,6 +494,9 @@ dialog button,
   font-size: 1.125rem;
   line-height: 1.3;
 }
+.fighter.tinted > :first-child {
+  filter: drop-shadow(0 7px 5px #101e3780) drop-shadow(0 0 0.35em var(--form-tint));
+}
 .timer-lamp {
   background: #70edff;
   border-radius: 50%;
@@ -572,11 +575,11 @@ dialog button,
   width: 100%;
   overflow: visible;
   filter: drop-shadow(0 0 6px #91efff);
-  animation: fire-ray 0.65s ease-out both;
+  animation: fire-ray calc(var(--attack-time) * 0.765) ease-out both;
   transform-origin: left center;
 }
 [data-effect='ultimate'] .battle-ray {
-  animation-duration: 1.05s;
+  animation-duration: calc(var(--finish-time) * 0.75);
 }
 [data-effect='shield'] .player:after {
   content: '';
@@ -590,10 +593,10 @@ dialog button,
     0 0 20px #70f6ff;
 }
 [data-effect='beam'] .enemy img {
-  animation: recoil 0.44s ease-out;
+  animation: recoil calc(var(--attack-time) * 0.52) ease-out;
 }
 [data-effect='ultimate'] .enemy {
-  animation: retreat 1.15s ease-in forwards;
+  animation: retreat calc(var(--finish-time) * 0.82) ease-in forwards;
 }
 .impact-caption {
   place-self: end center;

@@ -1,4 +1,4 @@
-// A released level has an authored and validated three-round lesson.
+// A released level has an authored and validated battle lesson.
 export function playable(level) {
   return Boolean(level.battle_lesson);
 }

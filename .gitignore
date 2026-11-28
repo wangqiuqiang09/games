@@ -24,3 +24,10 @@ venv/
 
 # Extracted from the tracked art packs by tools/prepare_assets.py
 /game/assets/
+
+# Generated from the selected release profile
+/game/index.html
+/mobile/capacitor.config.json
+/mobile/ios/App/Brand.xcconfig
+/mobile/ios/App/App/Info.plist
+/mobile/android/app/src/main/res/values/strings.xml

@@ -15,7 +15,7 @@
 
 ## 局域网试玩
 
-在仓库根目录运行 `python3 tools/play.py`，用同一台电脑的浏览器打开 `http://127.0.0.1:8080/`。脚本从仓库内的三个 ZIP 解出素材，合并 v3.1 课程与分科三击、剧情包配置，然后启动静态服务。运行时的图片、数据和代码都来自本机。语音由浏览器和设备上可用的语音提供。
+在仓库根目录运行 `python3 tools/play.py`，用同一台电脑的浏览器打开 `http://127.0.0.1:8080/`。脚本按发行配置读取素材和课程，然后启动静态服务。运行时的图片、数据和代码都来自本机。语音由浏览器和设备上可用的语音提供。
 
 ## 本轮范围
 
@@ -35,6 +35,24 @@
 家长中心通过算术题进入，可查看学习记录并切换故事主题。默认使用奥特曼原画。用于验证主题切换的森林探险队采用配置中的角色与台词、现有森林场景和动物图标。两套主题共用同一个关卡 ID 和同一份进度。
 
 本地存档键为 `bay-guardian.v1`。每关记录剧情通关、最近评级、最近一次表现和历史最佳掌握情况。独立完成关卡数驱动收藏柜，重复通关同一关只计一次。使用伙伴示范可以推进故事，家长记录保留“看过伙伴示范”。当前可观察的学习状态包括看过示范、提示后完成和独立完成。迁移掌握需要后续接入独立的换情境任务。
+
+## 更换剧情 IP
+
+| 要换的内容 | 默认配置入口 | 填写方式 |
+| --- | --- | --- |
+| App 名、包标识、标题、加载语、基地与收藏柜 | `content/release.json` | `application` 用于 Android 和 iOS，`brand` 用于游戏入口与菜单 |
+| 默认剧情、随包发布的 IP、课表与素材来源 | `content/release.json` | `default_theme` 指定默认剧情。`enabled_themes` 填 ID 数组，`null` 自动发现全部剧情。`course_file` 与 `content_dir` 相对仓库根目录 |
+| 角色、伙伴、敌人、地图、招式名、变身、台词与收藏 | `content/themes/<id>.json` | 新包可独立提供 `heroes`、`skill_slots`、`level_dialogue_overrides` 与 `presentation`。已有两包从 v3.1 原件继承部分字段。`forms` 可按蓄力和技能槽指定名称与 `tint` |
+| 战斗颜色和形状 | `content/effects.json` | 自定义招式 ID，填写 `geometry` 与两个六位十六进制 `colors`，角色的 `effect` 引用该 ID。支持 `plasma`、`blades`、`rings`、`cross`、`rainbow`，现有配置给出了轻量光束细节与必杀色示例 |
+| 回合、评级、每关题目 | `content/course.json`、`content/lessons/<subject>.json` | `battle.round_labels` 每项代表一击。每个开放关卡提供相同数量的题。可调整准备提示、出招与必杀时长、S/A 格挡上限和各档结局。B 接收其余结果 |
+
+发行一个独立 IP 时，可复制 `content/release.json`，把 `enabled_themes` 设为仅含新 ID，并让 `default_theme` 指向它。自有图片放进 `game/art/`，在 JSON 中写 `./art/...`。全部使用这些图片或符号时可将 `art_sources` 设为 `[]`。要替换原课表里的剧情题面，可以提供独立 `course_file` 及 `content_dir`。运行时切换故事且沿用同一课程时，共用稳定的关卡 ID 和学习记录。改变原生包标识会创建独立的 App 存储空间。
+
+```sh
+GAME_RELEASE=content/my-release.json python3 tools/play.py
+GAME_RELEASE=content/my-release.json npm --prefix mobile run android:prepare
+GAME_RELEASE=content/my-release.json npm --prefix mobile run ios:prepare
+```
 
 ## 开发与验证
 

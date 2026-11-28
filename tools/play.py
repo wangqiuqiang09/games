@@ -4,11 +4,12 @@ from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-from prepare_assets import prepare_assets
+from prepare_assets import prepare_assets, release_profile
 
 
 def main():
-    parser = argparse.ArgumentParser(description="启动光之启蒙本地试玩")
+    name = release_profile()['application']['appName']
+    parser = argparse.ArgumentParser(description=f'启动{name}本地试玩')
     parser.add_argument('--host', default='127.0.0.1')
     parser.add_argument('--port', type=int, default=8080)
     args = parser.parse_args()
@@ -16,7 +17,7 @@ def main():
     directory = Path(__file__).resolve().parents[1] / 'game'
     handler = partial(SimpleHTTPRequestHandler, directory=str(directory))
     with ThreadingHTTPServer((args.host, args.port), handler) as server:
-        print(f'光之启蒙 http://{args.host}:{server.server_port}/', flush=True)
+        print(f'{name} http://{args.host}:{server.server_port}/', flush=True)
         try:
             server.serve_forever()
         except KeyboardInterrupt:

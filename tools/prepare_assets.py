@@ -1,22 +1,32 @@
 #!/usr/bin/env python3
-"""Extract the bundled Ultraman artwork with `python3 tools/prepare_assets.py`."""
-
+"""Compile one offline game from its release profile, lessons and selected IP packs."""
 import argparse
+from contextlib import ExitStack
+import html
 import json
 import os
-import tempfile
 from pathlib import Path, PurePosixPath
+import re
+import tempfile
 from zipfile import ZipFile
 
-
 ROOT = Path(__file__).resolve().parents[1]
-OUTPUT = ROOT / "game" / "assets"
-PACK_PREFIX = PurePosixPath("assets/themes/ultraman_bay_v1")
-PACKS = (
-    "ultraman_32_scenes_art_pack.zip",
-    "ultraman_4heroes_12sprites_512_transparent.zip",
-    "ultraman_8monsters_10collectibles_512_transparent.zip",
-)
+OUTPUT = ROOT / 'game/assets'
+
+
+def release_profile():
+    release = read_json(ROOT / os.environ.get('GAME_RELEASE', 'content/release.json'))
+    app = release['application']
+    if not re.fullmatch(r'[a-zA-Z][a-zA-Z0-9]*(?:\.[a-zA-Z][a-zA-Z0-9]*)+', app['appId']):
+        raise ValueError('application.appId must be a shared Android/iOS reverse-domain ID')
+    for text in [app['appName'], *(release['brand'][k] for k in ('title', 'loading', 'base', 'collection'))]:
+        if not isinstance(text, str) or not text.strip() or any(ord(c) < 32 for c in text):
+            raise ValueError('Missing or invalid application or brand text')
+    return release
+
+
+def read_json(path):
+    return json.loads(path.read_bytes())
 
 
 def write_if_changed(target, data):
@@ -27,83 +37,200 @@ def write_if_changed(target, data):
         temp = Path(output.name)
         try:
             output.write(data)
-            output.flush()
-            os.chmod(temp, 0o644)
             output.close()
+            os.chmod(temp, 0o644)
             temp.replace(target)
         finally:
             temp.unlink(missing_ok=True)
 
 
-def extract_art(output):
-    count = 0
-    for filename in PACKS:
-        with ZipFile(ROOT / filename) as archive:
-            for entry in archive.infolist():
-                if entry.is_dir():
-                    continue
-                relative = PurePosixPath(entry.filename).relative_to(PACK_PREFIX)
-                if ".." in relative.parts:
-                    raise ValueError(f"Invalid path in {filename}: {entry.filename}")
-                write_if_changed(output / relative, archive.read(entry))
-                count += 1
-    return count
+def relative_path(value):
+    path = PurePosixPath(value)
+    if path.is_absolute() or '..' in path.parts or not path.parts or '\\' in value:
+        raise ValueError(f'Invalid asset path: {value}')
+    return path
 
 
-def art_index(output):
-    def entries(name):
-        return json.loads((output / name).read_text(encoding="utf-8"))
-
-    def url(entry):
-        relative = PurePosixPath(entry["path"]).relative_to(PACK_PREFIX)
-        if ".." in relative.parts or not (output / relative).is_file():
-            raise ValueError(f"Missing art: {entry['path']}")
-        return f"./assets/{relative}"
-
-    objects = entries("monsters_collectibles_manifest.json")
-    return {
-        "scenes": {e["scene_id"]: url(e) for e in entries("scenes/manifest.json")},
-        "heroes": {f"{e['hero_id']}_{e['pose']}": url(e) for e in entries("characters/manifest.json")},
-        "items": {e["id"]: url(e) for e in objects["monsters"] + objects["collectibles"]},
-    }
+def validate_effect(effect):
+    if effect['geometry'] not in ('plasma', 'blades', 'cross', 'rings', 'rainbow'):
+        raise ValueError(f"Unknown beam geometry: {effect['geometry']}")
+    colors = effect['colors']
+    if not isinstance(colors, list) or len(colors) != 2:
+        raise ValueError('An effect needs a primary and a secondary color')
+    beam = effect.get('beam', {})
+    for value in [*colors, effect.get('ultimate_color', colors[0]),
+                  *(v for k, v in beam.items() if k not in ('mark', 'ultimate_mark'))]:
+        validate_color(value)
 
 
-def prepare_course():
-    level_file = ROOT / "ultraman_ch1_ch2_80levels_v3_1.json"
-    data = json.loads(level_file.read_bytes())
-    content = ROOT / "content"
-    data.update(json.loads((content / "course.json").read_bytes()))
-    for file in sorted((content / "themes").glob("*.json")):
-        theme = data["theme_packs"].setdefault(file.stem, {})
-        supplement = json.loads(file.read_bytes())
-        overlap = theme.keys() & supplement.keys()
-        if overlap:
-            raise ValueError(f"Duplicate theme fields in {file.name}: {sorted(overlap)}")
-        theme.update(supplement)
-    for subject in data["subjects"].values():
-        file = content / "lessons" / f"{subject['subject_id']}.json"
-        lessons = json.loads(file.read_bytes())
-        for level in subject["levels"]:
-            key = level["level_id"]
+def validate_color(value):
+    if not isinstance(value, str) or not re.fullmatch(r'#[0-9a-fA-F]{6}', value):
+        raise ValueError(f'Expected a six-digit hex color, got {value!r}')
+
+
+def prepare_course(release):
+    data = read_json(ROOT / relative_path(release['course_file']))
+    content = ROOT / relative_path(release['content_dir'])
+    data.update(read_json(content / 'course.json'))
+    data['brand'] = release['brand']
+    data['default_theme'] = release['default_theme']
+    effects = read_json(content / 'effects.json')
+    original = data.get('theme_packs', {})
+    files = {p.stem: p for p in sorted((content / 'themes').glob('*.json'))}
+    ids = release['enabled_themes']
+    if ids is None:
+        ids = list(dict.fromkeys([*original, *files]))
+    if not isinstance(ids, list) or len(set(ids)) != len(ids) or data['default_theme'] not in ids:
+        raise ValueError('enabled_themes must contain the default_theme exactly once')
+    packs = {}
+    for key in ids:
+        theme = original.get(key, {}).copy()
+        extra = read_json(files[key]) if key in files else {}
+        if theme.keys() & extra.keys():
+            raise ValueError(f'Duplicate fields in theme {key}')
+        theme.update(extra)
+        if 'presentation' not in theme:
+            raise ValueError(f'Missing presentation for {key}')
+        packs[key] = theme
+    data['theme_packs'] = packs
+    data['effects'] = {}
+    for key, theme in packs.items():
+        for track in theme['presentation']['tracks'].values():
+            effect = track['actor']['effect']
+            if effect not in effects:
+                raise ValueError(f'{key}: unknown effect {effect}')
+            if effect not in data['effects']:
+                validate_effect(effects[effect])
+                data['effects'][effect] = effects[effect]
+            for form in track['actor'].get('forms', []):
+                if 'tint' in form:
+                    validate_color(form['tint'])
+    rules = data['battle']
+    labels = rules['round_labels']
+    if not isinstance(labels, list) or not labels or not all(isinstance(s, str) and s for s in labels):
+        raise ValueError('battle.round_labels must name each round')
+    grades = rules['grades']
+    if [g['tier'] for g in grades] != ['S', 'A', 'B'] or grades[-1]['max_blocks'] is not None:
+        raise ValueError('battle.grades requires S, A and a final B fallback')
+    limits = [g['max_blocks'] for g in grades[:-1]]
+    if not all(type(n) is int and n >= 0 for n in limits) or sorted(set(limits)) != limits:
+        raise ValueError('battle.grades requires increasing block limits')
+    if not all(type(rules[k]) is int and rules[k] >= 0 for k in ['attack_ms', 'finish_ms']):
+        raise ValueError('Invalid battle duration')
+    for subject in data['subjects'].values():
+        file = content / 'lessons' / f"{subject['subject_id']}.json"
+        lessons = read_json(file)
+        for level in subject['levels']:
+            key = level['level_id']
             if key in lessons:
                 rounds = lessons.pop(key)
-                if len(rounds) != 3 or not all(r.get("prompt") for r in rounds):
-                    raise ValueError(f"{file.name}: expected three prompts for {key}")
-                level["battle_lesson"] = rounds
+                if len(rounds) != len(labels) or not all(r.get('prompt') for r in rounds):
+                    raise ValueError(f'{file.name}: expected {len(labels)} prompts for {key}')
+                level['battle_lesson'] = rounds
         if lessons:
-            raise ValueError(f"{file.name}: unknown level IDs {sorted(lessons)}")
+            raise ValueError(f'{file.name}: unknown level IDs {sorted(lessons)}')
     return data
 
 
-def prepare_assets(output=OUTPUT):
-    course = prepare_course()
-    count = extract_art(output)
-    for name, data in [("art-index.json", art_index(output)), ("levels.json", course)]:
+def art_references(course):
+    """Enumerate exactly what the two renderers may request, including preview levels."""
+    for pack in course['theme_packs'].values():
+        style = pack['presentation']
+        for entry in [style['boss'], *style['rewards']]:
+            if entry.get('item'):
+                yield 'items', entry['item']
+            elif entry.get('image'):
+                yield 'direct', entry['image']
+        for subject in course['subjects'].values():
+            track = style['tracks'][subject['subject_id']]
+            yield 'scenes', (track.get('map') or style['map'])['image']
+            if track.get('scene'):
+                yield 'scenes', track['scene']
+            else:
+                for level in subject['levels']:
+                    yield 'scenes', level['scene_slot']
+            actor = track['actor']
+            enemy = track.get('enemy') or style['enemy']
+            for figure, moves in [(actor, ('ready', 'guard', 'cast')), (enemy, ('ready', 'recoil', 'counter'))]:
+                for field, group in [('image','direct'), ('portrait','direct'), ('idle','heroes'), ('item','items')]:
+                    if figure.get(field):
+                        yield group, figure[field]
+                if figure.get('combat'):
+                    for move in moves:
+                        yield 'direct', f"{figure['combat']}-{move}.webp"
+
+
+def prepare_art(release, course, output, package):
+    index = {'scenes': {}, 'heroes': {}, 'items': {}}
+    sources = {}
+    aliases = {}
+    with ExitStack() as stack:
+        for source in release['art_sources']:
+            prefix = PurePosixPath(source.get('prefix', ''))
+            members = {}
+            for filename in source['archives']:
+                archive = stack.enter_context(ZipFile(ROOT / relative_path(filename)))
+                for entry in archive.infolist():
+                    if entry.is_dir():
+                        continue
+                    rel = relative_path(str(PurePosixPath(entry.filename).relative_to(prefix)))
+                    if rel in members:
+                        raise ValueError(f'Duplicate archive member {rel}')
+                    members[rel] = (archive, entry)
+            for spec in source['indexes']:
+                archive, member = members[relative_path(spec['file'])]
+                rows = json.loads(archive.read(member))
+                for row in rows[spec['list']] if 'list' in spec else rows:
+                    rel = relative_path(str(PurePosixPath(row['path']).relative_to(prefix)))
+                    url = f'./assets/{rel}'
+                    alias = (spec['group'], '_'.join(row[k] for k in spec['key']))
+                    if alias in aliases or (url in sources and sources[url] != members[rel]):
+                        raise ValueError(f'Conflicting art source: {alias}, {url}')
+                    aliases[alias] = url
+                    sources[url] = members[rel]
+        for group, key in sorted(set(art_references(course))):
+            url = key if key.startswith('./') else aliases.get((group, key))
+            if not url and group == 'scenes':
+                # The v3.1 course decorates scene IDs with a weather suffix.
+                legacy = re.fullmatch(r'(scene_\d+)_\w+', key)
+                if legacy:
+                    url = aliases.get((group, legacy[1]))
+            if not url:
+                raise ValueError(f'Missing {group} art: {key}')
+            if group != 'direct' and not key.startswith('./'):
+                index[group][key] = url
+            if url in sources:
+                archive, entry = sources[url]
+                write_if_changed(output / relative_path(url.removeprefix('./assets/')), archive.read(entry))
+            elif url.startswith('./art/'):
+                path = relative_path(url.removeprefix('./art/'))
+                src = ROOT / 'game/art' / path
+                if not src.is_file():
+                    raise ValueError(f'Missing art file: {url}')
+                if package:
+                    write_if_changed(package / 'art' / path, src.read_bytes())
+            else:
+                raise ValueError(f'Unsupported or missing art file: {url}')
+    return index
+
+
+def prepare_assets(output=OUTPUT, *, package=None):
+    release = release_profile()
+    course = prepare_course(release)
+    index = prepare_art(release, course, output, package)
+    for name, data in [('art-index.json', index), ('levels.json', course)]:
         write_if_changed(output / name, json.dumps(data, ensure_ascii=False).encode())
-    print(f"已准备 {count} 个素材和索引文件及关卡配置，目录为 {output}")
+    if package or output == OUTPUT:
+        template = (ROOT / 'game/index.template.html').read_text(encoding='utf-8')
+        page = re.sub(r'{{(title|loading)}}', lambda m: html.escape(release['brand'][m[1]]), template)
+        write_if_changed((package or OUTPUT.parent) / 'index.html', page.encode())
+    print(f"已准备 {release['application']['appName']}，包含 {len(course['theme_packs'])} 个主题")
 
 
-if __name__ == "__main__":
+if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path, default=OUTPUT)
-    prepare_assets(parser.parse_args().output)
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument('--output', type=Path, default=OUTPUT)
+    group.add_argument('--package', type=Path)
+    args = parser.parse_args()
+    prepare_assets(args.package / 'assets' if args.package else args.output, package=args.package)

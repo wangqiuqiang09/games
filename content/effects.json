@@ -1,0 +1,78 @@
+{
+  "plasma": {
+    "geometry": "plasma",
+    "colors": [
+      "#89edff",
+      "#ba94ff"
+    ],
+    "beam": {
+      "end": "#7c3aed",
+      "middle": "#38bdf8",
+      "spark": "#facc15",
+      "ultimate_end": "#f59e0b",
+      "ultimate_middle": "#fde047",
+      "ultimate_spark": "#ffffff"
+    },
+    "ultimate_color": "#ffc843"
+  },
+  "blades": {
+    "geometry": "blades",
+    "colors": [
+      "#51ffcf",
+      "#92eaff"
+    ],
+    "beam": {
+      "start": "#ffffff",
+      "middle": "#34d399",
+      "end": "#06b6d4",
+      "edge": "#38bdf8",
+      "halo": "#10b981",
+      "metal": "#e2e8f0",
+      "spark": "#fde047",
+      "impact": "#6ee7b7"
+    }
+  },
+  "rings": {
+    "geometry": "rings",
+    "colors": [
+      "#ffe082",
+      "#c38bff"
+    ],
+    "beam": {
+      "start": "#fef08a",
+      "middle": "#a855f7",
+      "end": "#38bdf8",
+      "spark": "#fde047",
+      "mark": "🔑",
+      "ultimate_mark": "🌟"
+    }
+  },
+  "cross": {
+    "geometry": "cross",
+    "colors": [
+      "#ff6683",
+      "#70ccff"
+    ],
+    "beam": {
+      "start": "#f43f5e",
+      "middle": "#a855f7",
+      "end": "#38bdf8",
+      "halo": "#e11d48",
+      "spark": "#fda4af"
+    }
+  },
+  "rainbow": {
+    "geometry": "rainbow",
+    "colors": [
+      "#9dffc3",
+      "#ffcb73"
+    ],
+    "beam": {
+      "start": "#f472b6",
+      "middle": "#fbbf24",
+      "spark": "#34d399",
+      "end": "#60a5fa",
+      "mark": "✨"
+    }
+  }
+}

@@ -78,9 +78,10 @@ export function createArena(host, config) {
   const scene = new T.Scene(),
     camera = new T.PerspectiveCamera(39, 1, 0.1, 100);
   const { actor, enemy: opponent } = config;
-  const effectStyle = actor.effect;
+  const effectStyle = actor.effect.geometry;
+  const rounds = config.battle.round_labels.length;
   const symbolActor = !!actor.symbol;
-  const [color, trim] = actor.colors;
+  const [color, trim] = actor.effect.colors;
   const simple = (color, props = {}) =>
     new T.MeshBasicMaterial({ color, ...props });
   const solid = (color) =>
@@ -257,12 +258,14 @@ export function createArena(host, config) {
   );
   // Retain the silver helmet, eyes and original painted highlights. Only the
   // saturated red and violet panels of the suit change with the active form.
-  const formColor = { value: 0 };
+  const formColor = { value: new T.Color() };
+  const formWeight = { value: 0 };
   if (actor.forms?.length) {
     hero.body.material.onBeforeCompile = (shader) => {
       shader.uniforms.formColor = formColor;
+      shader.uniforms.formWeight = formWeight;
       shader.fragmentShader =
-        'uniform float formColor;\n' +
+        'uniform vec3 formColor; uniform float formWeight;\n' +
         shader.fragmentShader.replace(
           '#include <map_fragment>',
           `
@@ -272,8 +275,7 @@ export function createArena(host, config) {
         float violet = max(0.0, min(suit.r,suit.b) - suit.g);
         float ink = smoothstep(0.015,0.12, max(red,violet));
         float value = max(suit.r,max(suit.g,suit.b));
-        vec3 dye = formColor > 0.0 ? vec3(1.0,0.07,0.09) : vec3(0.28,0.25,1.0);
-        diffuseColor.rgb = mix(suit, dye*value, abs(formColor)*ink);
+        diffuseColor.rgb = mix(suit, formColor*value, formWeight*ink);
       `,
         );
     };
@@ -287,8 +289,8 @@ export function createArena(host, config) {
     enemyPoses.ready,
     '#ff9b97',
   );
-  const shields = Array.from({ length: 3 }, (_, i) => {
-    const o = group(enemy.root, -0.94 + 0.045 * i, 0.76 + i * 0.5, 0.35);
+  const shields = Array.from({ length: rounds }, (_, i) => {
+    const o = group(enemy.root, -0.94 + 0.045 * i, 0.76 + i / Math.max(1, rounds - 1), 0.35);
     o.rotation.y = -0.4;
     mesh(
       o,
@@ -371,7 +373,7 @@ export function createArena(host, config) {
     1.27,
     0.04,
   );
-  timer.visible = !symbolActor;
+  timer.visible = !!actor.chest_light;
   const entryRing = horizontalRing(
     hero.root,
     0.94,
@@ -456,8 +458,8 @@ export function createArena(host, config) {
     const t = elapsed,
       ult = effect === 'ultimate',
       casting = effect === 'beam' || ult;
-    const duration = ult ? 1.36 : 0.83,
-      p = clamp(t / duration);
+    const duration = ult ? config.battle.finish_ms : config.battle.attack_ms;
+    const p = duration ? clamp(t * 1000 / duration) : 1;
     const block = effect === 'shield',
       blocking = block && p < 1;
     const flying = casting && p > 0.21 && p < 0.9;
@@ -484,7 +486,7 @@ export function createArena(host, config) {
       (-0.12 * lunge + 0.075 * windup + (blocking ? 0.1 * sine(p) : 0)) * step;
     const pose = blocking
       ? 'guard'
-      : (casting && (p < 0.91 || charge === 3)) || won
+      : (casting && (p < 0.91 || charge === rounds)) || won
         ? 'cast'
         : 'ready';
     hero.body.material.map = poses[pose];
@@ -499,7 +501,7 @@ export function createArena(host, config) {
       : knock > 0.05 || retreat > 0
         ? enemyPoses.recoil
         : enemyPoses.ready;
-    timer.visible = !symbolActor;
+    timer.visible = !!actor.chest_light;
     timer.position.x = pose === 'guard' ? 0.09 : 0.01;
     timer.position.y = pose === 'guard' ? 1.4 : 1.27;
     timer.scale.setScalar(isRed ? 1.35 : 1);
@@ -507,7 +509,7 @@ export function createArena(host, config) {
       isRed && Math.sin(time * 11) > -0.2 ? '#ff4b54' : '#65efff',
     );
     shields.forEach((s, i) => {
-      s.visible = i < 3 - charge + (casting && !ult && p < 0.54 ? 1 : 0);
+      s.visible = i < rounds - charge + (casting && !ult && p < 0.54 ? 1 : 0);
       s.rotation.y = -0.4 + Math.sin(time * 1.7 + i) * 0.16;
     });
     barrier.visible = blocking && p > 0.25;
@@ -541,7 +543,7 @@ export function createArena(host, config) {
       direction.subVectors(end, start);
       beam.scale.set(wide, direction.length() * Math.max(0.01, flight), wide);
       beam.quaternion.setFromUnitVectors(up, direction.normalize());
-      outer.color.set(ult && effectStyle === 'plasma' ? '#ffc843' : color);
+      outer.color.set((ult && actor.effect.ultimate_color) || color);
     }
     hoops.forEach((o, i) => {
       o.visible = beam.visible;
@@ -641,7 +643,8 @@ export function createArena(host, config) {
       stamp = next;
       charge = b.charge;
       const form = battleForm(actor, s);
-      formColor.value = form === '强力型' ? 1 : form === '空中型' ? -1 : 0;
+      formWeight.value = form?.tint ? 1 : 0;
+      if (form?.tint) formColor.value.set(form.tint);
       won = s.phase === 'result';
       isRed = b.effect === 'shield';
       effect = won

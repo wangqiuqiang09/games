@@ -73,7 +73,7 @@ test('只添加第三个剧情包就能选择、进关、出招、结算和收�
   assert.equal(base.subjects.math.name, '赛罗奥特曼');
   assert.equal(track.levels, base.subjects.math.levels);
   assert.match(mapView(catalog, { records: {} }, 'math', 1, l), /星星船长/);
-  const s = startSession(l);
+  const s = startSession(l, catalog.battle);
   assert.match(playView(catalog, track, s), /出发吧！/);
   assert.equal(levelIntro(catalog, l), '出发吧！');
   respond(s, 'begin');

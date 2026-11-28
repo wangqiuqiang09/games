@@ -11,7 +11,7 @@ export function battleRounds(level, task, tier) {
     switch (task.kind) {
       case 'count':
       case 'load':
-        answers = Array(3).fill(task.goal);
+        answers = Array(level.battle_lesson.length).fill(task.goal);
         pictures = [task.objects[0].icon.repeat(task.goal)];
         if (task.kind === 'count') pictures[2] = '🍎'.repeat(task.goal);
         break;
@@ -22,7 +22,7 @@ export function battleRounds(level, task, tier) {
         break;
       }
       case 'pick':
-        answers = Array(3).fill(task.target.items);
+        answers = Array(level.battle_lesson.length).fill(task.target.items);
         pictures = [
           level.scene_objects.map((o) => o.icon.repeat(o.items)).join('　/　'),
         ];
@@ -36,7 +36,7 @@ export function battleRounds(level, task, tier) {
       word: shapeNames[o.shape],
     }));
   } else if (task.target) {
-    words = Array(3).fill(face(task.target).word);
+    words = Array(level.battle_lesson.length).fill(face(task.target).word);
   }
   return level.battle_lesson.map(
     ({ prompt, answer: authored, distractors }, i) => {

@@ -1,9 +1,10 @@
 import { mission } from './tasks.js';
 import { battleRounds, strike } from './battle.js';
 
-export function startSession(level, tier = 'A') {
+export function startSession(level, rules, tier = 'A') {
   return {
     level,
+    rules,
     tier,
     task: mission(level, tier),
     phase: 'teach',
@@ -35,7 +36,7 @@ export function nextHintDelay(s) {
 export function resultFor(s) {
   const { blocks } = s.battle;
   return {
-    tier: blocks === 0 ? 'S' : blocks === 1 ? 'A' : 'B',
+    tier: s.rules.grades.find((grade) => grade.max_blocks === null || blocks <= grade.max_blocks).tier,
     mastery: s.assisted
       ? 'seen_demo'
       : s.highestHint || s.errors || blocks || s.tier === 'B'

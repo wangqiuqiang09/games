@@ -8,7 +8,10 @@
     "cargo": {
       "container": "热气球吊篮",
       "unit": "颗",
-      "icon": "🌰"
+      "icon": "🌰",
+      "check": "检查吊篮",
+      "prompt": "点橡果装入或取出，装好后检查吊篮。",
+      "item": "橡果"
     },
     "vocabulary": {
       "海湾": "森林",
