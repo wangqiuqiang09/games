@@ -111,6 +111,16 @@ try {
     await tap('play', 'T-001');
     if (!packed) await page.locator('.arena-world.live').waitFor();
     await tap('trace');
+    const sheet = page.locator('canvas[aria-label="笔顺描画区"]');
+    await sheet.scrollIntoViewIfNeeded();
+    const box = await sheet.boundingBox();
+    await page.mouse.move(box.x + box.width * 0.5, box.y + box.height * 0.15);
+    await page.mouse.down();
+    await page.mouse.move(box.x + box.width * 0.5, box.y + box.height * 0.73, { steps: 5 });
+    await page.mouse.up();
+    await page.getByText('从圆点起笔，第 2 / 3 笔').waitFor();
+    await tap('trace-mode');
+    await page.locator('canvas[aria-label="自由描画区"]').waitFor();
     await tap('begin');
     if (packed) {
       await tap('object', 'stone_shan');

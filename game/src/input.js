@@ -1,3 +1,4 @@
+import { swipedTone } from './tones.js';
 export function connectInput({ action, pauseHints, resumeHints }) {
   let dragging;
   let handledTouch = false;
@@ -20,7 +21,7 @@ export function connectInput({ action, pauseHints, resumeHints }) {
     if (e.isPrimary) handledTouch = false;
     if (!e.isPrimary || e.button !== 0) return;
     const el = e.target.closest(
-      '[data-movable]:not(:disabled), .trace-pad canvas',
+      '[data-movable]:not(:disabled), [data-tone-pad]',
     );
     if (!el) return;
     el.setPointerCapture(e.pointerId);
@@ -31,31 +32,22 @@ export function connectInput({ action, pauseHints, resumeHints }) {
       y: e.clientY,
       moved: false,
     };
-    if (el.tagName === 'CANVAS') {
-      const ctx = el.getContext('2d'),
-        pos = canvasPoint(e, el);
-      ctx.beginPath();
-      ctx.moveTo(...pos);
-      ctx.strokeStyle = '#e76547';
-      ctx.lineWidth = 9;
-      ctx.lineCap = 'round';
-      ctx.lineJoin = 'round';
+    if (el.hasAttribute('data-tone-pad')) {
+      dragging.points = [tonePoint(e, el)];
+      pauseHints();
+      return;
     }
+
   });
-  function canvasPoint(e, el) {
+  function tonePoint(e, el) {
     const r = el.getBoundingClientRect();
-    return [
-      ((e.clientX - r.left) * el.width) / r.width,
-      ((e.clientY - r.top) * el.height) / r.height,
-    ];
+    return { x: (e.clientX - r.left) / r.width, y: (e.clientY - r.top) / r.height };
   }
   document.addEventListener('pointermove', (e) => {
     if (dragging?.id !== e.pointerId) return;
     const { el, x, y } = dragging;
-    if (el.tagName === 'CANVAS') {
-      const ctx = el.getContext('2d');
-      ctx.lineTo(...canvasPoint(e, el));
-      ctx.stroke();
+    if (dragging.points) {
+      dragging.points.push(tonePoint(e, el));
       return;
     }
     if (Math.hypot(e.clientX - x, e.clientY - y) > 8) {
@@ -91,6 +83,13 @@ export function connectInput({ action, pauseHints, resumeHints }) {
     }
     if (dragging?.id !== e.pointerId) return;
     const { el, moved } = dragging;
+    if (dragging.points) {
+      const tone = swipedTone([...dragging.points, tonePoint(e, el)]);
+      clearDrag();
+      if (tone) action('tone', tone);
+      else resumeHints();
+      return;
+    }
     const slot = document
       .elementFromPoint(e.clientX, e.clientY)
       ?.closest('[data-slot]');

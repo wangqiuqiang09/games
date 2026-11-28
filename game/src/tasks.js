@@ -31,7 +31,11 @@ export function mission(level, tier) {
   const mode = level.gameplay_mode;
   if (c.stages) {
     const icons = Object.fromEntries(objects.map((o) => [face(o).word, face(o).icon]));
-    const stages = c.stages.map((stage) => ({ ...stage, choices: shuffled(stage.choices ?? Object.keys(icons)) }));
+    const stages = c.stages.map((stage) => {
+      const choices = shuffled(stage.choices ?? Object.keys(icons));
+      const trail = stage.motion === 'path' ? stage.order.map(() => shuffled(choices)) : undefined;
+      return { ...stage, choices, trail };
+    });
     return { kind: 'practice', stages, icons, example: level.target_skill };
   }
   if (mode === 'boss_memory_match') {

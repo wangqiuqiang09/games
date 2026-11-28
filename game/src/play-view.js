@@ -213,7 +213,10 @@ export function playView(catalog, track, s) {
     content = `<h2>${esc(catalog.text(l.title))}</h2><p>${esc(intro)}</p><div class="teach-target">${esc(s.task.kind === 'load' ? catalog.style.cargo.icon.repeat(s.task.goal) : teachingExample(s.task))}</div><div class="actions">
       ${button('listen', icon('sound') + '听一听')}${l.tracing_policy.target_glyph ? button('trace', '描一描') : ''}${button('begin', beginText, '', 'primary')}</div>`;
   } else if (s.phase === 'trace') {
-    content = `<h2>跟着轮廓描一描</h2><div class="trace-pad"><span>${esc(l.tracing_policy.target_glyph)}</span><canvas width="256" height="256" aria-label="自由描画区"></canvas></div><div class="actions">${button('trace', '重画')}${button('begin', beginText, '', 'primary')}</div>`;
+    const glyph = l.tracing_policy.target_glyph;
+    const hasGuide = l.tracing_policy.mode === 'guided_stroke' && catalog.strokes?.[glyph];
+    const guided = hasGuide && !s.freeTrace;
+    content = `<h2>${guided ? '跟着笔顺描一描' : '跟着轮廓描一描'}</h2><div class="trace-pad">${guided ? '' : `<span>${esc(glyph)}</span>`}<canvas width="256" height="256" aria-label="${guided ? '笔顺描画区' : '自由描画区'}"></canvas></div><p role="status"></p><div class="actions">${button('trace', '重画')}${hasGuide ? button('trace-mode', guided ? '自由描画' : '笔顺引导') : ''}${button('begin', beginText, '', 'primary')}</div>`;
   } else if (s.phase === 'model') {
     content = `<h2>和伙伴一起做</h2><p>${esc(catalog.text(l.task_prompt))}</p><div class="teach-target">${esc(s.task.kind === 'load' ? catalog.style.cargo.icon.repeat(s.task.goal) : teachingExample(s.task))}</div>${button('fight', '变身出战', '', 'primary')}`;
   } else if (s.phase === 'act') {

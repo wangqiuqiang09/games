@@ -1,3 +1,5 @@
+import { toneNumber } from './tones.js';
+
 // A stage owns its current sequence index and the pieces placed on its board.
 export function currentStage(s) {
   return s.task.stages[s.stageIndex];
@@ -6,6 +8,12 @@ export function currentStage(s) {
 export function practiceAction(s, action, value, dragged) {
   const stage = currentStage(s);
   const choice = dragged ?? s.selected;
+  if (action === 'tone' && stage.motion === 'tone') {
+    const word = stage.order[s.step];
+    if (toneNumber(word) !== value) return 'retry';
+    action = 'object';
+    value = word;
+  }
   if (stage.bins) {
     const placed = stage.bins.reduce((n, bin) => n + (s.counts[bin] ?? 0), 0);
     if (action === 'check') {

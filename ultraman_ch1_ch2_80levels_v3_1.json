@@ -5,7 +5,7 @@
     "subjects_count": 4,
     "levels_per_subject_planned": 200,
     "configured_levels_in_file": 80,
-    "playable_prototype_levels": 40,
+    "playable_prototype_levels": 80,
     "kid_tested_levels": 0,
     "release_ready_levels": 0,
     "remaining_levels_to_author": 720,
@@ -6414,32 +6414,40 @@
           "subject": "pinyin",
           "chapter": 1,
           "scene_slot": "scene_03_morning",
-          "title": "张大嘴巴喊出 a",
+          "title": "星云庄苏醒",
           "rhythm_type": "daily_action",
           "prerequisite_skill": "日常开口发声",
-          "target_skill": "认读并听辨单韵母 a（张大嘴巴）",
+          "target_skill": "单韵母 a",
           "next_reuse_level": "G-005",
           "teach_mode": "capsule_soundwave_crystal",
           "tracing_policy": {
-            "mode": "outline_free",
+            "mode": "guided_stroke",
             "target_glyph": "a",
             "age_3_4_behavior": "free_outline_optional",
             "age_5_6_behavior": "guided_stroke_optional"
           },
           "gameplay_mode": "capsule_signal_tap",
-          "task_prompt": "点亮张大嘴巴的「a」音波水晶，启动星云庄信号塔！",
+          "task_prompt": "点亮 a 水晶，张大嘴巴跟读。",
           "scene_objects": [
             {
-              "id": "crys_0",
-              "label": "😮a"
+              "id": "card_0",
+              "label": "a",
+              "icon": "😮"
             },
             {
-              "id": "crys_1",
-              "label": "🐓o"
+              "id": "card_1",
+              "label": "o",
+              "icon": "🐓"
             },
             {
-              "id": "crys_2",
-              "label": "🦢e"
+              "id": "card_2",
+              "label": "e",
+              "icon": "🦢"
+            },
+            {
+              "id": "card_3",
+              "label": "i",
+              "icon": "👕"
             }
           ],
           "allowed_actions": [
@@ -6449,7 +6457,7 @@
             "trace_optional"
           ],
           "success_condition": {
-            "target_match": "😮a",
+            "selected_id": "card_0",
             "voice_fallback_allowed": true
           },
           "hint_ladder": {
@@ -6505,32 +6513,40 @@
           "subject": "pinyin",
           "chapter": 1,
           "scene_slot": "scene_08_spring",
-          "title": "公鸡唱起圆圆的 o",
+          "title": "佩嘉的圆圆光球",
           "rhythm_type": "daily_action",
           "prerequisite_skill": "G-001 单韵母 a",
-          "target_skill": "认读并听辨单韵母 o（圆圆嘴巴）",
+          "target_skill": "单韵母 o",
           "next_reuse_level": "G-005",
           "teach_mode": "capsule_soundwave_crystal",
           "tracing_policy": {
-            "mode": "outline_free",
+            "mode": "guided_stroke",
             "target_glyph": "o",
             "age_3_4_behavior": "free_outline_optional",
             "age_5_6_behavior": "guided_stroke_optional"
           },
           "gameplay_mode": "capsule_signal_tap",
-          "task_prompt": "找出圆圆嘴巴的「o」水晶，帮佩嘉点亮公园气球灯！",
+          "task_prompt": "找出 o 光球，嘴巴圆圆地跟读。",
           "scene_objects": [
             {
-              "id": "crys_0",
-              "label": "🐓o"
+              "id": "card_0",
+              "label": "o",
+              "icon": "🐓"
             },
             {
-              "id": "crys_1",
-              "label": "😮a"
+              "id": "card_1",
+              "label": "a",
+              "icon": "😮"
             },
             {
-              "id": "crys_2",
-              "label": "🦢e"
+              "id": "card_2",
+              "label": "u",
+              "icon": "🐢"
+            },
+            {
+              "id": "card_3",
+              "label": "e",
+              "icon": "🦢"
             }
           ],
           "allowed_actions": [
@@ -6540,7 +6556,7 @@
             "trace_optional"
           ],
           "success_condition": {
-            "target_match": "🐓o",
+            "selected_id": "card_0",
             "voice_fallback_allowed": true
           },
           "hint_ladder": {
@@ -6596,32 +6612,40 @@
           "subject": "pinyin",
           "chapter": 1,
           "scene_slot": "scene_12_rainbow",
-          "title": "小白鹅带来 e",
+          "title": "湖面上的小白鹅",
           "rhythm_type": "daily_action",
           "prerequisite_skill": "G-002 单韵母 o",
-          "target_skill": "认读并听辨单韵母 e（扁扁微笑）",
+          "target_skill": "单韵母 e",
           "next_reuse_level": "G-005",
           "teach_mode": "capsule_soundwave_crystal",
           "tracing_policy": {
-            "mode": "outline_free",
+            "mode": "guided_stroke",
             "target_glyph": "e",
             "age_3_4_behavior": "free_outline_optional",
             "age_5_6_behavior": "guided_stroke_optional"
           },
           "gameplay_mode": "coop_ai_action",
-          "task_prompt": "和佩嘉一起点亮「e」音波水晶，唤醒湖面彩虹桥！",
+          "task_prompt": "找出 e 水晶，跟小白鹅一起读。",
           "scene_objects": [
             {
-              "id": "crys_0",
-              "label": "🦢e"
+              "id": "card_0",
+              "label": "e",
+              "icon": "🦢"
             },
             {
-              "id": "crys_1",
-              "label": "😮a"
+              "id": "card_1",
+              "label": "o",
+              "icon": "🐓"
             },
             {
-              "id": "crys_2",
-              "label": "🐓o"
+              "id": "card_2",
+              "label": "a",
+              "icon": "😮"
+            },
+            {
+              "id": "card_3",
+              "label": "i",
+              "icon": "👕"
             }
           ],
           "allowed_actions": [
@@ -6631,7 +6655,7 @@
             "trace_optional"
           ],
           "success_condition": {
-            "target_match": "🦢e",
+            "selected_id": "card_0",
             "voice_fallback_allowed": true
           },
           "hint_ladder": {
@@ -6687,32 +6711,40 @@
           "subject": "pinyin",
           "chapter": 1,
           "scene_slot": "scene_04_gold",
-          "title": "三个韵母排排队",
+          "title": "捷德升华器扫描",
           "rhythm_type": "daily_action",
-          "prerequisite_skill": "G-001~G-003",
-          "target_skill": "综合听辨 a / o / e 三音不混淆",
+          "prerequisite_skill": "单韵母 e",
+          "target_skill": "单韵母 i",
           "next_reuse_level": "G-005",
           "teach_mode": "capsule_soundwave_crystal",
           "tracing_policy": {
-            "mode": "none",
-            "target_glyph": null,
+            "mode": "guided_stroke",
+            "target_glyph": "i",
             "age_3_4_behavior": "skip_focus_listening_and_tone_slide",
             "age_5_6_behavior": "skip_focus_listening_and_tone_slide"
           },
-          "gameplay_mode": "drag_match_and_light",
-          "task_prompt": "按语音把 a、o、e 三颗音波水晶放进对应的信号槽！",
+          "gameplay_mode": "capsule_signal_tap",
+          "task_prompt": "点亮带一个小圆点的 i，帮升华器扫描。",
           "scene_objects": [
             {
-              "id": "crys_0",
-              "label": "😮a"
+              "id": "card_0",
+              "label": "i",
+              "icon": "👕"
             },
             {
-              "id": "crys_1",
-              "label": "🐓o"
+              "id": "card_1",
+              "label": "u",
+              "icon": "🐢"
             },
             {
-              "id": "crys_2",
-              "label": "🦢e"
+              "id": "card_2",
+              "label": "ü",
+              "icon": "🐟"
+            },
+            {
+              "id": "card_3",
+              "label": "a",
+              "icon": "😮"
             }
           ],
           "allowed_actions": [
@@ -6721,7 +6753,7 @@
             "voice_repeat_optional"
           ],
           "success_condition": {
-            "target_match": "😮a/🐓o/🦢e",
+            "selected_id": "card_0",
             "voice_fallback_allowed": true
           },
           "hint_ladder": {
@@ -6760,16 +6792,16 @@
             "primary_modality": "phonemic_listening_and_repeat",
             "story_clear_decoupled_from_mastery": true,
             "parent_report_templates": {
-              "independent": "能独立听辨「😮a/🐓o/🦢e」并参与跟读",
-              "prompted": "在提示下辨认出「😮a/🐓o/🦢e」，下次换音序再试"
+              "independent": "独立听辨单韵母 i",
+              "prompted": "在提示下听辨单韵母 i"
             }
           },
           "transfer_variant": {
-            "prompt": "打乱水晶顺序后听音依次点出 o、e、a",
+            "prompt": "换一组水晶，独立找出单韵母 i",
             "shuffled_layout": true,
             "start_without_hint": true
           },
-          "skill_slot": "ult_slot_02",
+          "skill_slot": "ult_slot_01",
           "vo_pack_id": "VO_G004"
         },
         {
@@ -6777,32 +6809,40 @@
           "subject": "pinyin",
           "chapter": 1,
           "scene_slot": "scene_13_sun",
-          "title": "嘴形水晶捉迷藏",
+          "title": "乌龟盾牌大防守",
           "rhythm_type": "tokusatsu_climax",
-          "prerequisite_skill": "G-001~G-004",
-          "target_skill": "复习 a/o/e 并在情境中快速听辨",
+          "prerequisite_skill": "单韵母 i",
+          "target_skill": "单韵母 u",
           "next_reuse_level": "G-010",
           "teach_mode": "capsule_soundwave_crystal",
           "tracing_policy": {
-            "mode": "none",
-            "target_glyph": null,
+            "mode": "guided_stroke",
+            "target_glyph": "u",
             "age_3_4_behavior": "skip_focus_listening_and_tone_slide",
             "age_5_6_behavior": "skip_focus_listening_and_tone_slide"
           },
           "gameplay_mode": "boss_memory_match",
-          "task_prompt": "翻开 6 块水晶石板把嘴型图和 a/o/e 配对，驱散干扰小怪兽！",
+          "task_prompt": "翻牌找出 u、ü、i 的图音伙伴，修复乌龟盾牌。",
           "scene_objects": [
             {
-              "id": "crys_0",
-              "label": "😮a"
+              "id": "card_0",
+              "label": "u",
+              "icon": "🐢"
             },
             {
-              "id": "crys_1",
-              "label": "🐓o"
+              "id": "card_1",
+              "label": "ü",
+              "icon": "🐟"
             },
             {
-              "id": "crys_2",
-              "label": "🦢e"
+              "id": "card_2",
+              "label": "i",
+              "icon": "👕"
+            },
+            {
+              "id": "card_3",
+              "label": "o",
+              "icon": "🐓"
             }
           ],
           "allowed_actions": [
@@ -6811,7 +6851,7 @@
             "voice_repeat_optional"
           ],
           "success_condition": {
-            "target_match": "😮a/🐓o/🦢e",
+            "matched_pairs": 3,
             "voice_fallback_allowed": true
           },
           "hint_ladder": {
@@ -6850,49 +6890,57 @@
             "primary_modality": "phonemic_listening_and_repeat",
             "story_clear_decoupled_from_mastery": true,
             "parent_report_templates": {
-              "independent": "能独立听辨「😮a/🐓o/🦢e」并参与跟读",
-              "prompted": "在提示下辨认出「😮a/🐓o/🦢e」，下次换音序再试"
+              "independent": "独立听辨单韵母 u",
+              "prompted": "在提示下听辨单韵母 u"
             }
           },
           "transfer_variant": {
-            "prompt": "换一套动物图卡独立听辨 a/o/e",
+            "prompt": "换一组水晶，独立找出单韵母 u",
             "shuffled_layout": true,
             "start_without_hint": true
           },
-          "skill_slot": "ult_slot_02",
+          "skill_slot": "coop_slot_01",
           "vo_pack_id": "VO_G005"
         },
         {
           "level_id": "G-006",
           "subject": "pinyin",
           "chapter": 1,
-          "scene_slot": "scene_04_forge",
-          "title": "谁戴着 i 的小圆点",
+          "scene_slot": "scene_13_glow",
+          "title": "小鱼吐泡泡",
           "rhythm_type": "daily_action",
-          "prerequisite_skill": "G-005 a/o/e复习",
-          "target_skill": "认读并听辨单韵母 i（牙齿对齐）",
+          "prerequisite_skill": "单韵母 u",
+          "target_skill": "单韵母 ü",
           "next_reuse_level": "G-010",
           "teach_mode": "capsule_soundwave_crystal",
           "tracing_policy": {
-            "mode": "outline_free",
-            "target_glyph": "i",
+            "mode": "guided_stroke",
+            "target_glyph": "ü",
             "age_3_4_behavior": "free_outline_optional",
             "age_5_6_behavior": "guided_stroke_optional"
           },
           "gameplay_mode": "capsule_signal_tap",
-          "task_prompt": "把戴着小圆点的「i」水晶装回工坊扫描仪！",
+          "task_prompt": "给小鱼找出戴两点的 ü，圆起嘴唇跟读。",
           "scene_objects": [
             {
-              "id": "crys_0",
-              "label": "👕i"
+              "id": "card_0",
+              "label": "ü",
+              "icon": "🐟"
             },
             {
-              "id": "crys_1",
-              "label": "😮a"
+              "id": "card_1",
+              "label": "u",
+              "icon": "🐢"
             },
             {
-              "id": "crys_2",
-              "label": "🦢e"
+              "id": "card_2",
+              "label": "i",
+              "icon": "👕"
+            },
+            {
+              "id": "card_3",
+              "label": "e",
+              "icon": "🦢"
             }
           ],
           "allowed_actions": [
@@ -6902,7 +6950,7 @@
             "trace_optional"
           ],
           "success_condition": {
-            "target_match": "👕i",
+            "selected_id": "card_0",
             "voice_fallback_allowed": true
           },
           "hint_ladder": {
@@ -6941,59 +6989,86 @@
             "primary_modality": "phonemic_listening_and_repeat",
             "story_clear_decoupled_from_mastery": true,
             "parent_report_templates": {
-              "independent": "能独立听辨「👕i」并参与跟读",
-              "prompted": "在提示下辨认出「👕i」，下次换音序再试"
+              "independent": "独立听辨单韵母 ü",
+              "prompted": "在提示下听辨单韵母 ü"
             }
           },
           "transfer_variant": {
-            "prompt": "从 a/e/i 里听音独立选出 i",
+            "prompt": "换一组水晶，独立找出单韵母 ü",
             "shuffled_layout": true,
             "start_without_hint": true
           },
-          "skill_slot": "ult_slot_01",
+          "skill_slot": "ult_slot_02",
           "vo_pack_id": "VO_G006"
         },
         {
           "level_id": "G-007",
           "subject": "pinyin",
           "chapter": 1,
-          "scene_slot": "scene_13_glow",
-          "title": "小乌龟的 u 形门",
+          "scene_slot": "scene_01_amber",
+          "title": "声调信号塔一声平",
           "rhythm_type": "daily_action",
-          "prerequisite_skill": "G-006 单韵母 i",
-          "target_skill": "认读并听辨单韵母 u（嘴巴翘圆）",
+          "prerequisite_skill": "单韵母 ü",
+          "target_skill": "一声平 ā",
           "next_reuse_level": "G-010",
           "teach_mode": "capsule_soundwave_crystal",
           "tracing_policy": {
             "mode": "outline_free",
-            "target_glyph": "u",
+            "target_glyph": "ā",
             "age_3_4_behavior": "free_outline_optional",
             "age_5_6_behavior": "guided_stroke_optional"
           },
           "gameplay_mode": "capsule_signal_tap",
-          "task_prompt": "点亮「u」音波水晶，帮深海小乌龟打开安全门！",
+          "task_prompt": "帮 a 戴上声调帽，沿着滑梯读一读。",
           "scene_objects": [
             {
-              "id": "crys_0",
-              "label": "🐢u"
+              "id": "card_0",
+              "label": "ā",
+              "icon": ""
             },
             {
-              "id": "crys_1",
-              "label": "👕i"
+              "id": "card_1",
+              "label": "á",
+              "icon": ""
             },
             {
-              "id": "crys_2",
-              "label": "🐓o"
+              "id": "card_2",
+              "label": "ǎ",
+              "icon": ""
+            },
+            {
+              "id": "card_3",
+              "label": "à",
+              "icon": ""
             }
           ],
           "allowed_actions": [
             "tap_listen",
-            "tap_or_slide_tone",
-            "voice_repeat_optional",
+            "tap_choice",
             "trace_optional"
           ],
           "success_condition": {
-            "target_match": "🐢u",
+            "stages": [
+              {
+                "prompt": "帮 a 戴上声调帽，沿着滑梯读一读。",
+                "choices": [
+                  "ā",
+                  "á",
+                  "ǎ",
+                  "à"
+                ],
+                "order": [
+                  "ā"
+                ],
+                "motion": "tone",
+                "cues": [
+                  "a 的一声平平走，跟读 ā。"
+                ],
+                "voice": [
+                  "a 的一声平平走，跟读 ā。"
+                ]
+              }
+            ],
             "voice_fallback_allowed": true
           },
           "hint_ladder": {
@@ -7032,12 +7107,12 @@
             "primary_modality": "phonemic_listening_and_repeat",
             "story_clear_decoupled_from_mastery": true,
             "parent_report_templates": {
-              "independent": "能独立听辨「🐢u」并参与跟读",
-              "prompted": "在提示下辨认出「🐢u」，下次换音序再试"
+              "independent": "独立听辨一声平 ā",
+              "prompted": "在提示下听辨一声平 ā"
             }
           },
           "transfer_variant": {
-            "prompt": "听音分辨 o 和 u，独立选出 u",
+            "prompt": "换一组水晶，独立找出一声平 ā",
             "shuffled_layout": true,
             "start_without_hint": true
           },
@@ -7048,43 +7123,70 @@
           "level_id": "G-008",
           "subject": "pinyin",
           "chapter": 1,
-          "scene_slot": "scene_13_sun",
-          "title": "小鱼吹出 ü 泡泡",
+          "scene_slot": "scene_07_sunny",
+          "title": "音波滑梯二声扬",
           "rhythm_type": "daily_action",
-          "prerequisite_skill": "G-007 单韵母 u",
-          "target_skill": "认读并听辨单韵母 ü（两点泡泡）",
+          "prerequisite_skill": "一声平 ā",
+          "target_skill": "二声扬 á",
           "next_reuse_level": "G-010",
           "teach_mode": "capsule_soundwave_crystal",
           "tracing_policy": {
             "mode": "outline_free",
-            "target_glyph": "ü",
+            "target_glyph": "á",
             "age_3_4_behavior": "free_outline_optional",
             "age_5_6_behavior": "guided_stroke_optional"
           },
           "gameplay_mode": "capsule_signal_tap",
-          "task_prompt": "找出头顶两颗泡泡的「ü」水晶，帮小鱼吹出彩虹泡！",
+          "task_prompt": "帮 a 戴上声调帽，沿着滑梯读一读。",
           "scene_objects": [
             {
-              "id": "crys_0",
-              "label": "🐟ü"
+              "id": "card_0",
+              "label": "á",
+              "icon": ""
             },
             {
-              "id": "crys_1",
-              "label": "🐢u"
+              "id": "card_1",
+              "label": "ā",
+              "icon": ""
             },
             {
-              "id": "crys_2",
-              "label": "👕i"
+              "id": "card_2",
+              "label": "ǎ",
+              "icon": ""
+            },
+            {
+              "id": "card_3",
+              "label": "à",
+              "icon": ""
             }
           ],
           "allowed_actions": [
             "tap_listen",
-            "tap_or_slide_tone",
-            "voice_repeat_optional",
+            "tap_choice",
             "trace_optional"
           ],
           "success_condition": {
-            "target_match": "🐟ü",
+            "stages": [
+              {
+                "prompt": "帮 a 戴上声调帽，沿着滑梯读一读。",
+                "choices": [
+                  "ā",
+                  "á",
+                  "ǎ",
+                  "à"
+                ],
+                "order": [
+                  "á"
+                ],
+                "motion": "tone",
+                "cues": [
+                  "a 的二声往上扬，跟读 á。"
+                ],
+                "voice": [
+                  "a 的二声往上扬，跟读 á。"
+                ]
+              }
+            ],
             "voice_fallback_allowed": true
           },
           "hint_ladder": {
@@ -7123,12 +7225,12 @@
             "primary_modality": "phonemic_listening_and_repeat",
             "story_clear_decoupled_from_mastery": true,
             "parent_report_templates": {
-              "independent": "能独立听辨「🐟ü」并参与跟读",
-              "prompted": "在提示下辨认出「🐟ü」，下次换音序再试"
+              "independent": "独立听辨二声扬 á",
+              "prompted": "在提示下听辨二声扬 á"
             }
           },
           "transfer_variant": {
-            "prompt": "对比 u 和 ü 两张卡，听音独立选出 ü",
+            "prompt": "换一组水晶，独立找出二声扬 á",
             "shuffled_layout": true,
             "start_without_hint": true
           },
@@ -7139,42 +7241,71 @@
           "level_id": "G-009",
           "subject": "pinyin",
           "chapter": 1,
-          "scene_slot": "scene_07_sunny",
-          "title": "一起点亮韵母灯塔",
+          "scene_slot": "scene_04_forge",
+          "title": "音波拐弯三声拐",
           "rhythm_type": "daily_action",
-          "prerequisite_skill": "G-006~G-008",
-          "target_skill": "综合听辨 i / u / ü 及其字形差异",
+          "prerequisite_skill": "二声扬 á",
+          "target_skill": "三声拐 ǎ",
           "next_reuse_level": "G-010",
           "teach_mode": "capsule_soundwave_crystal",
           "tracing_policy": {
-            "mode": "none",
-            "target_glyph": null,
+            "mode": "outline_free",
+            "target_glyph": "ǎ",
             "age_3_4_behavior": "skip_focus_listening_and_tone_slide",
             "age_5_6_behavior": "skip_focus_listening_and_tone_slide"
           },
           "gameplay_mode": "coop_parent_relay",
-          "task_prompt": "爸爸妈妈读声音，小朋友把 i、u、ü 水晶放回海港灯塔！",
+          "task_prompt": "帮 a 戴上声调帽，沿着滑梯读一读。",
           "scene_objects": [
             {
-              "id": "crys_0",
-              "label": "👕i"
+              "id": "card_0",
+              "label": "ǎ",
+              "icon": ""
             },
             {
-              "id": "crys_1",
-              "label": "🐢u"
+              "id": "card_1",
+              "label": "ā",
+              "icon": ""
             },
             {
-              "id": "crys_2",
-              "label": "🐟ü"
+              "id": "card_2",
+              "label": "á",
+              "icon": ""
+            },
+            {
+              "id": "card_3",
+              "label": "à",
+              "icon": ""
             }
           ],
           "allowed_actions": [
             "tap_listen",
-            "tap_or_slide_tone",
-            "voice_repeat_optional"
+            "tap_choice",
+            "parent_hold",
+            "trace_optional"
           ],
           "success_condition": {
-            "target_match": "👕i/🐢u/🐟ü",
+            "stages": [
+              {
+                "prompt": "帮 a 戴上声调帽，沿着滑梯读一读。",
+                "choices": [
+                  "ā",
+                  "á",
+                  "ǎ",
+                  "à"
+                ],
+                "order": [
+                  "ǎ"
+                ],
+                "motion": "tone",
+                "cues": [
+                  "a 的三声先下再上，跟读 ǎ。"
+                ],
+                "voice": [
+                  "a 的三声先下再上，跟读 ǎ。"
+                ]
+              }
+            ],
             "voice_fallback_allowed": true
           },
           "hint_ladder": {
@@ -7213,12 +7344,12 @@
             "primary_modality": "phonemic_listening_and_repeat",
             "story_clear_decoupled_from_mastery": true,
             "parent_report_templates": {
-              "independent": "能独立听辨「👕i/🐢u/🐟ü」并参与跟读",
-              "prompted": "在提示下辨认出「👕i/🐢u/🐟ü」，下次换音序再试"
+              "independent": "独立听辨三声拐 ǎ",
+              "prompted": "在提示下听辨三声拐 ǎ"
             }
           },
           "transfer_variant": {
-            "prompt": "无提示听音区分 u 和 ü",
+            "prompt": "换一组水晶，独立找出三声拐 ǎ",
             "shuffled_layout": true,
             "start_without_hint": true
           },
@@ -7230,53 +7361,95 @@
           "subject": "pinyin",
           "chapter": 1,
           "scene_slot": "scene_10_night",
-          "title": "六颗水晶齐声唱",
+          "title": "骷髅哥莫拉决战",
           "rhythm_type": "tokusatsu_climax",
-          "prerequisite_skill": "G-001~G-009",
-          "target_skill": "6 个单韵母（a o e i u ü）全集听辨",
+          "prerequisite_skill": "三声拐 ǎ",
+          "target_skill": "单韵母与四声调综合",
           "next_reuse_level": "G-020",
           "teach_mode": "capsule_soundwave_crystal",
           "tracing_policy": {
-            "mode": "none",
-            "target_glyph": null,
+            "mode": "guided_stroke",
+            "target_glyph": "a",
             "age_3_4_behavior": "skip_focus_listening_and_tone_slide",
             "age_5_6_behavior": "skip_focus_listening_and_tone_slide"
           },
           "gameplay_mode": "boss_assemble_shield",
-          "task_prompt": "按语音点亮 6 颗单韵母音波水晶，合体释放必杀技！",
+          "task_prompt": "把单韵母送回对应的嘴形，帮伙伴集齐信号。",
           "scene_objects": [
             {
-              "id": "crys_0",
-              "label": "😮a"
+              "id": "card_0",
+              "label": "ā",
+              "icon": ""
             },
             {
-              "id": "crys_1",
-              "label": "🐓o"
+              "id": "card_1",
+              "label": "á",
+              "icon": ""
             },
             {
-              "id": "crys_2",
-              "label": "🦢e"
+              "id": "card_2",
+              "label": "ǎ",
+              "icon": ""
             },
             {
-              "id": "crys_3",
-              "label": "👕i"
-            },
-            {
-              "id": "crys_4",
-              "label": "🐢u"
-            },
-            {
-              "id": "crys_5",
-              "label": "🐟ü"
+              "id": "card_3",
+              "label": "à",
+              "icon": ""
             }
           ],
           "allowed_actions": [
             "tap_listen",
-            "tap_or_slide_tone",
-            "voice_repeat_optional"
+            "tap_choice",
+            "drag_to_slot",
+            "trace_optional"
           ],
           "success_condition": {
-            "target_match": "a/o/e/i/u/ü",
+            "stages": [
+              {
+                "prompt": "把单韵母送回对应的嘴形，帮伙伴集齐信号。",
+                "choices": [
+                  "a",
+                  "o",
+                  "e",
+                  "i",
+                  "u",
+                  "ü"
+                ],
+                "sockets": {
+                  "张大嘴巴": "a",
+                  "牙齿对齐嘴角展开": "i",
+                  "圆嘴两点小鱼": "ü"
+                }
+              },
+              {
+                "prompt": "帮 a 戴上声调帽，沿着滑梯读一读。",
+                "choices": [
+                  "ā",
+                  "á",
+                  "ǎ",
+                  "à"
+                ],
+                "order": [
+                  "ā",
+                  "á",
+                  "ǎ",
+                  "à"
+                ],
+                "motion": "tone",
+                "cues": [
+                  "a 的一声平平走，跟读 ā。",
+                  "a 的二声往上扬，跟读 á。",
+                  "a 的三声先下再上，跟读 ǎ。",
+                  "a 的四声往下降，跟读 à。"
+                ],
+                "voice": [
+                  "a 的一声平平走，跟读 ā。",
+                  "a 的二声往上扬，跟读 á。",
+                  "a 的三声先下再上，跟读 ǎ。",
+                  "a 的四声往下降，跟读 à。"
+                ]
+              }
+            ],
             "voice_fallback_allowed": true
           },
           "hint_ladder": {
@@ -7315,12 +7488,12 @@
             "primary_modality": "phonemic_listening_and_repeat",
             "story_clear_decoupled_from_mastery": true,
             "parent_report_templates": {
-              "independent": "能独立听辨「a/o/e/i/u/ü」并参与跟读",
-              "prompted": "在提示下辨认出「a/o/e/i/u/ü」，下次换音序再试"
+              "independent": "独立听辨单韵母与四声调综合",
+              "prompted": "在提示下听辨单韵母与四声调综合"
             }
           },
           "transfer_variant": {
-            "prompt": "换一套云端音符图，无提示听辨全部 6 个单韵母",
+            "prompt": "换一组水晶，独立找出单韵母与四声调综合",
             "shuffled_layout": true,
             "start_without_hint": true
           },
@@ -7345,7 +7518,7 @@
             "age_5_6_behavior": "skip_focus_listening_and_tone_slide"
           },
           "gameplay_mode": "tone_slide_action",
-          "task_prompt": "小手沿着平平的云朵滑梯滑过去，大声跟读平平的 ā！",
+          "task_prompt": "帮 a 戴上声调帽，沿着滑梯读一读。",
           "scene_objects": [
             {
               "id": "crys_0",
@@ -7358,11 +7531,30 @@
           ],
           "allowed_actions": [
             "tap_listen",
-            "tap_or_slide_tone",
-            "voice_repeat_optional"
+            "tap_choice"
           ],
           "success_condition": {
-            "target_match": "ā (一声平)",
+            "stages": [
+              {
+                "prompt": "帮 a 戴上声调帽，沿着滑梯读一读。",
+                "choices": [
+                  "ā",
+                  "á",
+                  "ǎ",
+                  "à"
+                ],
+                "order": [
+                  "ā"
+                ],
+                "motion": "tone",
+                "cues": [
+                  "a 的一声平平走，跟读 ā。"
+                ],
+                "voice": [
+                  "a 的一声平平走，跟读 ā。"
+                ]
+              }
+            ],
             "voice_fallback_allowed": true
           },
           "hint_ladder": {
@@ -7431,7 +7623,7 @@
             "age_5_6_behavior": "skip_focus_listening_and_tone_slide"
           },
           "gameplay_mode": "tone_slide_action",
-          "task_prompt": "顺着往上爬的彩虹坡滑上去，跟读往上扬的 á！",
+          "task_prompt": "帮 a 戴上声调帽，沿着滑梯读一读。",
           "scene_objects": [
             {
               "id": "crys_0",
@@ -7444,11 +7636,30 @@
           ],
           "allowed_actions": [
             "tap_listen",
-            "tap_or_slide_tone",
-            "voice_repeat_optional"
+            "tap_choice"
           ],
           "success_condition": {
-            "target_match": "á (二声扬)",
+            "stages": [
+              {
+                "prompt": "帮 a 戴上声调帽，沿着滑梯读一读。",
+                "choices": [
+                  "ā",
+                  "á",
+                  "ǎ",
+                  "à"
+                ],
+                "order": [
+                  "á"
+                ],
+                "motion": "tone",
+                "cues": [
+                  "a 的二声往上扬，跟读 á。"
+                ],
+                "voice": [
+                  "a 的二声往上扬，跟读 á。"
+                ]
+              }
+            ],
             "voice_fallback_allowed": true
           },
           "hint_ladder": {
@@ -7517,7 +7728,7 @@
             "age_5_6_behavior": "skip_focus_listening_and_tone_slide"
           },
           "gameplay_mode": "tone_slide_action",
-          "task_prompt": "沿着先下坡再上坡的弯弯滑梯滑过去，跟读 ǎ！",
+          "task_prompt": "帮 a 戴上声调帽，沿着滑梯读一读。",
           "scene_objects": [
             {
               "id": "crys_0",
@@ -7534,11 +7745,30 @@
           ],
           "allowed_actions": [
             "tap_listen",
-            "tap_or_slide_tone",
-            "voice_repeat_optional"
+            "tap_choice"
           ],
           "success_condition": {
-            "target_match": "ǎ (三声拐弯)",
+            "stages": [
+              {
+                "prompt": "帮 a 戴上声调帽，沿着滑梯读一读。",
+                "choices": [
+                  "ā",
+                  "á",
+                  "ǎ",
+                  "à"
+                ],
+                "order": [
+                  "ǎ"
+                ],
+                "motion": "tone",
+                "cues": [
+                  "a 的三声先下再上，跟读 ǎ。"
+                ],
+                "voice": [
+                  "a 的三声先下再上，跟读 ǎ。"
+                ]
+              }
+            ],
             "voice_fallback_allowed": true
           },
           "hint_ladder": {
@@ -7607,7 +7837,7 @@
             "age_5_6_behavior": "skip_focus_listening_and_tone_slide"
           },
           "gameplay_mode": "tone_slide_action",
-          "task_prompt": "乘着雪橇从山顶嗖地滑下去，大声跟读干脆的 à！",
+          "task_prompt": "帮 a 戴上声调帽，沿着滑梯读一读。",
           "scene_objects": [
             {
               "id": "crys_0",
@@ -7624,11 +7854,30 @@
           ],
           "allowed_actions": [
             "tap_listen",
-            "tap_or_slide_tone",
-            "voice_repeat_optional"
+            "tap_choice"
           ],
           "success_condition": {
-            "target_match": "à (四声降)",
+            "stages": [
+              {
+                "prompt": "帮 a 戴上声调帽，沿着滑梯读一读。",
+                "choices": [
+                  "ā",
+                  "á",
+                  "ǎ",
+                  "à"
+                ],
+                "order": [
+                  "à"
+                ],
+                "motion": "tone",
+                "cues": [
+                  "a 的四声往下降，跟读 à。"
+                ],
+                "voice": [
+                  "a 的四声往下降，跟读 à。"
+                ]
+              }
+            ],
             "voice_fallback_allowed": true
           },
           "hint_ladder": {
@@ -7697,7 +7946,7 @@
             "age_5_6_behavior": "skip_focus_listening_and_tone_slide"
           },
           "gameplay_mode": "boss_rhythm_wave",
-          "task_prompt": "听音波怪兽发出的声调，踩亮对应滑梯安抚它！",
+          "task_prompt": "帮 a 戴上声调帽，沿着滑梯读一读。",
           "scene_objects": [
             {
               "id": "crys_0",
@@ -7718,11 +7967,39 @@
           ],
           "allowed_actions": [
             "tap_listen",
-            "tap_or_slide_tone",
-            "voice_repeat_optional"
+            "tap_choice"
           ],
           "success_condition": {
-            "target_match": "ā/á/ǎ/à",
+            "stages": [
+              {
+                "prompt": "帮 a 戴上声调帽，沿着滑梯读一读。",
+                "choices": [
+                  "ā",
+                  "á",
+                  "ǎ",
+                  "à"
+                ],
+                "order": [
+                  "ā",
+                  "á",
+                  "ǎ",
+                  "à"
+                ],
+                "motion": "tone",
+                "cues": [
+                  "a 的一声平平走，跟读 ā。",
+                  "a 的二声往上扬，跟读 á。",
+                  "a 的三声先下再上，跟读 ǎ。",
+                  "a 的四声往下降，跟读 à。"
+                ],
+                "voice": [
+                  "a 的一声平平走，跟读 ā。",
+                  "a 的二声往上扬，跟读 á。",
+                  "a 的三声先下再上，跟读 ǎ。",
+                  "a 的四声往下降，跟读 à。"
+                ]
+              }
+            ],
             "voice_fallback_allowed": true
           },
           "hint_ladder": {
@@ -7791,7 +8068,7 @@
             "age_5_6_behavior": "guided_stroke_optional"
           },
           "gameplay_mode": "tone_slide_action",
-          "task_prompt": "听语音把正确的声调小帽戴到 o 和 e 水晶头上！",
+          "task_prompt": "帮 o 戴上声调帽，沿着滑梯读一读。",
           "scene_objects": [
             {
               "id": "crys_0",
@@ -7812,12 +8089,68 @@
           ],
           "allowed_actions": [
             "tap_listen",
-            "tap_or_slide_tone",
-            "voice_repeat_optional",
+            "tap_choice",
             "trace_optional"
           ],
           "success_condition": {
-            "target_match": "ō/ó/ǒ/ò",
+            "stages": [
+              {
+                "prompt": "帮 o 戴上声调帽，沿着滑梯读一读。",
+                "choices": [
+                  "ō",
+                  "ó",
+                  "ǒ",
+                  "ò"
+                ],
+                "order": [
+                  "ō",
+                  "ó",
+                  "ǒ",
+                  "ò"
+                ],
+                "motion": "tone",
+                "cues": [
+                  "o 的一声平平走，跟读 ō。",
+                  "o 的二声往上扬，跟读 ó。",
+                  "o 的三声先下再上，跟读 ǒ。",
+                  "o 的四声往下降，跟读 ò。"
+                ],
+                "voice": [
+                  "o 的一声平平走，跟读 ō。",
+                  "o 的二声往上扬，跟读 ó。",
+                  "o 的三声先下再上，跟读 ǒ。",
+                  "o 的四声往下降，跟读 ò。"
+                ]
+              },
+              {
+                "prompt": "帮 e 戴上声调帽，沿着滑梯读一读。",
+                "choices": [
+                  "ē",
+                  "é",
+                  "ě",
+                  "è"
+                ],
+                "order": [
+                  "ē",
+                  "é",
+                  "ě",
+                  "è"
+                ],
+                "motion": "tone",
+                "cues": [
+                  "e 的一声平平走，跟读 ē。",
+                  "e 的二声往上扬，跟读 é。",
+                  "e 的三声先下再上，跟读 ě。",
+                  "e 的四声往下降，跟读 è。"
+                ],
+                "voice": [
+                  "e 的一声平平走，跟读 ē。",
+                  "e 的二声往上扬，跟读 é。",
+                  "e 的三声先下再上，跟读 ě。",
+                  "e 的四声往下降，跟读 è。"
+                ]
+              }
+            ],
             "voice_fallback_allowed": true
           },
           "hint_ladder": {
@@ -7886,7 +8219,7 @@
             "age_5_6_behavior": "guided_stroke_optional"
           },
           "gameplay_mode": "drag_tone_hat",
-          "task_prompt": "给「i」戴上声调小帽时，它会自动摘下小圆点哦，快来试试！",
+          "task_prompt": "帮 i 戴上声调帽，沿着滑梯读一读。",
           "scene_objects": [
             {
               "id": "crys_0",
@@ -7907,12 +8240,40 @@
           ],
           "allowed_actions": [
             "tap_listen",
-            "tap_or_slide_tone",
-            "voice_repeat_optional",
+            "tap_choice",
             "trace_optional"
           ],
           "success_condition": {
-            "target_match": "ī/í/ǐ/ì",
+            "stages": [
+              {
+                "prompt": "帮 i 戴上声调帽，沿着滑梯读一读。",
+                "choices": [
+                  "ī",
+                  "í",
+                  "ǐ",
+                  "ì"
+                ],
+                "order": [
+                  "ī",
+                  "í",
+                  "ǐ",
+                  "ì"
+                ],
+                "motion": "tone",
+                "cues": [
+                  "i 的一声平平走，跟读 ī。",
+                  "i 的二声往上扬，跟读 í。",
+                  "i 的三声先下再上，跟读 ǐ。",
+                  "i 的四声往下降，跟读 ì。"
+                ],
+                "voice": [
+                  "i 的一声平平走，跟读 ī。",
+                  "i 的二声往上扬，跟读 í。",
+                  "i 的三声先下再上，跟读 ǐ。",
+                  "i 的四声往下降，跟读 ì。"
+                ]
+              }
+            ],
             "voice_fallback_allowed": true
           },
           "hint_ladder": {
@@ -7981,7 +8342,7 @@
             "age_5_6_behavior": "guided_stroke_optional"
           },
           "gameplay_mode": "tone_slide_action",
-          "task_prompt": "听海底泡泡声，帮 u 和 ü 选出正确的声调滑梯！",
+          "task_prompt": "帮 u 戴上声调帽，沿着滑梯读一读。",
           "scene_objects": [
             {
               "id": "crys_0",
@@ -8002,12 +8363,68 @@
           ],
           "allowed_actions": [
             "tap_listen",
-            "tap_or_slide_tone",
-            "voice_repeat_optional",
+            "tap_choice",
             "trace_optional"
           ],
           "success_condition": {
-            "target_match": "ū/ú/ǔ/ù",
+            "stages": [
+              {
+                "prompt": "帮 u 戴上声调帽，沿着滑梯读一读。",
+                "choices": [
+                  "ū",
+                  "ú",
+                  "ǔ",
+                  "ù"
+                ],
+                "order": [
+                  "ū",
+                  "ú",
+                  "ǔ",
+                  "ù"
+                ],
+                "motion": "tone",
+                "cues": [
+                  "u 的一声平平走，跟读 ū。",
+                  "u 的二声往上扬，跟读 ú。",
+                  "u 的三声先下再上，跟读 ǔ。",
+                  "u 的四声往下降，跟读 ù。"
+                ],
+                "voice": [
+                  "u 的一声平平走，跟读 ū。",
+                  "u 的二声往上扬，跟读 ú。",
+                  "u 的三声先下再上，跟读 ǔ。",
+                  "u 的四声往下降，跟读 ù。"
+                ]
+              },
+              {
+                "prompt": "帮 ü 戴上声调帽，沿着滑梯读一读。",
+                "choices": [
+                  "ǖ",
+                  "ǘ",
+                  "ǚ",
+                  "ǜ"
+                ],
+                "order": [
+                  "ǖ",
+                  "ǘ",
+                  "ǚ",
+                  "ǜ"
+                ],
+                "motion": "tone",
+                "cues": [
+                  "ü 的一声平平走，跟读 ǖ。",
+                  "ü 的二声往上扬，跟读 ǘ。",
+                  "ü 的三声先下再上，跟读 ǚ。",
+                  "ü 的四声往下降，跟读 ǜ。"
+                ],
+                "voice": [
+                  "ü 的一声平平走，跟读 ǖ。",
+                  "ü 的二声往上扬，跟读 ǘ。",
+                  "ü 的三声先下再上，跟读 ǚ。",
+                  "ü 的四声往下降，跟读 ǜ。"
+                ]
+              }
+            ],
             "voice_fallback_allowed": true
           },
           "hint_ladder": {
@@ -8076,7 +8493,7 @@
             "age_5_6_behavior": "skip_focus_listening_and_tone_slide"
           },
           "gameplay_mode": "coop_parent_relay",
-          "task_prompt": "爸爸妈妈领唱一声，小朋友滑出对应声调点亮彩虹桥！",
+          "task_prompt": "帮 a 戴上声调帽，沿着滑梯读一读。",
           "scene_objects": [
             {
               "id": "crys_0",
@@ -8097,11 +8514,88 @@
           ],
           "allowed_actions": [
             "tap_listen",
-            "tap_or_slide_tone",
-            "voice_repeat_optional"
+            "tap_choice",
+            "parent_hold"
           ],
           "success_condition": {
-            "target_match": "六韵母四声",
+            "stages": [
+              {
+                "prompt": "帮 a 戴上声调帽，沿着滑梯读一读。",
+                "choices": [
+                  "ā",
+                  "á",
+                  "ǎ",
+                  "à"
+                ],
+                "order": [
+                  "ā"
+                ],
+                "motion": "tone",
+                "cues": [
+                  "a 的一声平平走，跟读 ā。"
+                ],
+                "voice": [
+                  "a 的一声平平走，跟读 ā。"
+                ]
+              },
+              {
+                "prompt": "帮 o 戴上声调帽，沿着滑梯读一读。",
+                "choices": [
+                  "ō",
+                  "ó",
+                  "ǒ",
+                  "ò"
+                ],
+                "order": [
+                  "ó"
+                ],
+                "motion": "tone",
+                "cues": [
+                  "o 的二声往上扬，跟读 ó。"
+                ],
+                "voice": [
+                  "o 的二声往上扬，跟读 ó。"
+                ]
+              },
+              {
+                "prompt": "帮 e 戴上声调帽，沿着滑梯读一读。",
+                "choices": [
+                  "ē",
+                  "é",
+                  "ě",
+                  "è"
+                ],
+                "order": [
+                  "ě"
+                ],
+                "motion": "tone",
+                "cues": [
+                  "e 的三声先下再上，跟读 ě。"
+                ],
+                "voice": [
+                  "e 的三声先下再上，跟读 ě。"
+                ]
+              },
+              {
+                "prompt": "帮 i 戴上声调帽，沿着滑梯读一读。",
+                "choices": [
+                  "ī",
+                  "í",
+                  "ǐ",
+                  "ì"
+                ],
+                "order": [
+                  "ì"
+                ],
+                "motion": "tone",
+                "cues": [
+                  "i 的四声往下降，跟读 ì。"
+                ],
+                "voice": [
+                  "i 的四声往下降，跟读 ì。"
+                ]
+              }
+            ],
             "voice_fallback_allowed": true
           },
           "hint_ladder": {
@@ -8170,7 +8664,7 @@
             "age_5_6_behavior": "skip_focus_listening_and_tone_slide"
           },
           "gameplay_mode": "boss_rhythm_wave",
-          "task_prompt": "依次点亮 4 颗不同声调的音波水晶，释放必杀技守护信号塔！",
+          "task_prompt": "把单韵母送回对应的嘴形，帮伙伴集齐信号。",
           "scene_objects": [
             {
               "id": "crys_0",
@@ -8199,11 +8693,142 @@
           ],
           "allowed_actions": [
             "tap_listen",
-            "tap_or_slide_tone",
-            "voice_repeat_optional"
+            "tap_choice",
+            "drag_to_slot"
           ],
           "success_condition": {
-            "target_match": "单韵母+四声综合",
+            "stages": [
+              {
+                "prompt": "把单韵母送回对应的嘴形，帮伙伴集齐信号。",
+                "choices": [
+                  "a",
+                  "o",
+                  "e",
+                  "i",
+                  "u",
+                  "ü"
+                ],
+                "sockets": {
+                  "张大嘴巴": "a",
+                  "牙齿对齐嘴角展开": "i",
+                  "圆嘴两点小鱼": "ü"
+                }
+              },
+              {
+                "prompt": "帮 a 戴上声调帽，沿着滑梯读一读。",
+                "choices": [
+                  "ā",
+                  "á",
+                  "ǎ",
+                  "à"
+                ],
+                "order": [
+                  "ā"
+                ],
+                "motion": "tone",
+                "cues": [
+                  "a 的一声平平走，跟读 ā。"
+                ],
+                "voice": [
+                  "a 的一声平平走，跟读 ā。"
+                ]
+              },
+              {
+                "prompt": "帮 o 戴上声调帽，沿着滑梯读一读。",
+                "choices": [
+                  "ō",
+                  "ó",
+                  "ǒ",
+                  "ò"
+                ],
+                "order": [
+                  "ó"
+                ],
+                "motion": "tone",
+                "cues": [
+                  "o 的二声往上扬，跟读 ó。"
+                ],
+                "voice": [
+                  "o 的二声往上扬，跟读 ó。"
+                ]
+              },
+              {
+                "prompt": "帮 e 戴上声调帽，沿着滑梯读一读。",
+                "choices": [
+                  "ē",
+                  "é",
+                  "ě",
+                  "è"
+                ],
+                "order": [
+                  "ě"
+                ],
+                "motion": "tone",
+                "cues": [
+                  "e 的三声先下再上，跟读 ě。"
+                ],
+                "voice": [
+                  "e 的三声先下再上，跟读 ě。"
+                ]
+              },
+              {
+                "prompt": "帮 i 戴上声调帽，沿着滑梯读一读。",
+                "choices": [
+                  "ī",
+                  "í",
+                  "ǐ",
+                  "ì"
+                ],
+                "order": [
+                  "ì"
+                ],
+                "motion": "tone",
+                "cues": [
+                  "i 的四声往下降，跟读 ì。"
+                ],
+                "voice": [
+                  "i 的四声往下降，跟读 ì。"
+                ]
+              },
+              {
+                "prompt": "帮 u 戴上声调帽，沿着滑梯读一读。",
+                "choices": [
+                  "ū",
+                  "ú",
+                  "ǔ",
+                  "ù"
+                ],
+                "order": [
+                  "ǔ"
+                ],
+                "motion": "tone",
+                "cues": [
+                  "u 的三声先下再上，跟读 ǔ。"
+                ],
+                "voice": [
+                  "u 的三声先下再上，跟读 ǔ。"
+                ]
+              },
+              {
+                "prompt": "帮 ü 戴上声调帽，沿着滑梯读一读。",
+                "choices": [
+                  "ǖ",
+                  "ǘ",
+                  "ǚ",
+                  "ǜ"
+                ],
+                "order": [
+                  "ǜ"
+                ],
+                "motion": "tone",
+                "cues": [
+                  "ü 的四声往下降，跟读 ǜ。"
+                ],
+                "voice": [
+                  "ü 的四声往下降，跟读 ǜ。"
+                ]
+              }
+            ],
             "voice_fallback_allowed": true
           },
           "hint_ladder": {

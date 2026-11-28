@@ -44,7 +44,7 @@ export function selectTheme(source, requested) {
     need: data.reward_thresholds[i],
   }));
   const words = style.vocabulary ?? {};
-  const keys = Object.keys(words);
+  const keys = Object.keys(words).sort((a, b) => b.length - a.length);
   const pattern = keys.length
     ? new RegExp(keys.map(escapePattern).join('|'), 'gu')
     : null;
@@ -64,6 +64,7 @@ export function selectTheme(source, requested) {
     },
     brand: { ...data.brand, ...style.brand },
     battle: data.battle,
+    strokes: data.strokes,
     rewards,
     scenes: art.scenes,
     text: (value) =>

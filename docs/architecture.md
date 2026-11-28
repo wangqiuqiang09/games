@@ -31,8 +31,8 @@ flowchart TD
 | 修改内容 | 权威来源与公开入口 | 状态所有权和验证 |
 | --- | --- | --- |
 | 已有玩法的三击课 | `content/lessons/<subject>.json` 按稳定关卡 ID 补充，`course.playable` 决定入口 | 按学科并行编辑。编译按 `battle.round_labels` 校验 ID 和题数，课程测试覆盖答案与干扰项 |
-| 新 IP | `content/themes/<id>.json`；`selectTheme` 解析显示名称、图像或符号、敌人、地图、招式与收藏 | 原始包和课程只读。切换返回新的表现对象。`levelIntro`、`clearLine` 各自服务屏显与朗读 |
-| 新练习 | `tasks.mission` 解释成功条件，`session.respond` 接受对象、放置、检查或求助等指令 | `session` 独占当局集合、阶段、错误、提示和结算；`battle` 在它的调用中推进三击。视图只读 |
+| 新 IP | `content/themes/<id>.json`；`selectTheme` 解析显示名称、图像或符号、敌人、地图、招式与收藏 | 运行时只读课程与剧情包。切换返回新的表现对象。`levelIntro`、`clearLine` 各自服务屏显与朗读 |
+| 新练习 | `tasks.mission` 解释成功条件；`practice` 处理分步摆放、分装和路线，`tones` 判断声调轨迹，`session.respond` 接受对象、放置、检查或求助等指令 | `session` 独占当局集合、阶段、错误、提示和结算；`battle` 在它的调用中推进三击。视图只读 |
 | 评级和掌握记录 | `progress.enterLevel`、`recordResult`、`restoreProgress`、`learned` | 一个关卡 ID 一条长期记录。最近评级可变、历史最佳单调，存档保留额外 v1 字段 |
 | 页面与弹窗 | `app` 管路由、选关、提示时钟、攻击冷却和家长门禁；三个视图各自生成一个页面族 | 当前学科从偏好读取，手势状态由 `input` 维护，拖放与点选都送入同一会话 |
 | 视觉与声音 | `poseImage`、`battleForm` 和同一个角色配置供 WebGL 与轻量战场使用 | `arena` 独占 GPU 资源、渲染时钟和恢复逻辑，`platform` 负责语音与音效。`style.css` 管公共控件，`map.css` 管地图，`touch.css` 管视口、可触面积和战场布局 |

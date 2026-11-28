@@ -6,8 +6,9 @@
     "build": "node prepare.mjs",
     "android:prepare": "node prepare.mjs android",
     "ios:prepare": "node prepare.mjs ios",
-    "test": "python3 ../tools/prepare_assets.py && node --test ../tests/*.test.mjs && node test/architecture.mjs",
-    "verify": "npm test && npm run build && node test/smoke.mjs && node test/smoke.mjs --packed && python3 test/release.py"
+    "test": "python3 ../tools/prepare_assets.py && python3 ../tests/design.py && node --test ../tests/*.test.mjs && node test/architecture.mjs",
+    "verify": "npm test && npm run build && node test/smoke.mjs && node test/smoke.mjs --packed && python3 test/release.py && npm run test:levels",
+    "test:levels": "node test/smoke.mjs --packed --course chinese && node test/smoke.mjs --packed --course math && node test/smoke.mjs --packed --course english && node test/smoke.mjs --packed --course pinyin"
   },
   "dependencies": {
     "@capacitor/android": "8.6.3",

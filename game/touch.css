@@ -811,3 +811,12 @@ dialog button,
 .practice-board.beat .choice { animation: beat-pulse 1s ease-in-out infinite; }
 @keyframes beat-pulse { 50% { box-shadow: 0 0 0 4px #ffd46a; } }
 @media (prefers-reduced-motion: reduce) { .practice-board.beat .choice { animation: none; } }
+.tone-pad { display: grid; place-content: center; min-height: 66px; touch-action: none; user-select: none; background: #e3f4fc; color: #173957; border-radius: 12px; margin-block: 5px; }
+.tone-pad strong { text-align: center; font-size: 32px; line-height: 1; }
+.tone-pad span { font-size: 16px; }
+
+.trail { display: grid; gap: 6px; }
+.trail-row { display: flex; justify-content: center; gap: 6px; }
+.trail-row .choice { flex: 1; font-size: clamp(16px, 2.5vw, 24px); min-width: 0; }
+.trail-row .choice:disabled { opacity: .45; }
+.trail-done { color: #185c49; text-align: center; font-weight: bold; }

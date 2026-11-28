@@ -149,6 +149,10 @@ function chooseObject(s, id) {
 }
 // A command changes only this session. Optional feedback is spoken by the host.
 export function respond(s, name, value, objectId) {
+  if (name === 'trace-mode' && s.phase === 'trace') {
+    s.freeTrace = !s.freeTrace;
+    return;
+  }
   if (name === 'trace' && ['teach', 'trace'].includes(s.phase)) {
     s.phase = 'trace';
     return;
@@ -173,7 +177,7 @@ export function respond(s, name, value, objectId) {
   }
   if (s.phase !== 'act') return;
   if (name !== 'listen') s.message = '';
-  if (s.task.kind === 'practice' && ['object', 'drop', 'check', 'remove'].includes(name)) {
+  if (s.task.kind === 'practice' && ['object', 'drop', 'check', 'remove', 'tone'].includes(name)) {
     if (!familyReady(s)) return;
     const feedback = practiceAction(s, name, value, objectId);
     if (feedback === 'retry') return retry(s);

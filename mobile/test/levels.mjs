@@ -3,6 +3,21 @@ import { readFile } from 'node:fs/promises';
 import { startSession } from '../../game/src/session.js';
 import { battleRounds } from '../../game/src/battle.js';
 
+async function swipeTone(page, word) {
+  const shapes = { ā: [0.5, 0.5, 0.5], á: [0.8, 0.5, 0.2], ǎ: [0.2, 0.8, 0.2], à: [0.2, 0.5, 0.8] };
+  const pad = page.locator('[data-tone-pad]');
+  await pad.scrollIntoViewIfNeeded();
+  const box = await pad.boundingBox();
+  const cdp = await page.context().newCDPSession(page);
+  try {
+    for (const [i, y] of shapes[word].entries()) {
+      const point = { x: box.x + (0.2 + 0.3 * i) * box.width, y: box.y + y * box.height };
+      await cdp.send('Input.dispatchTouchEvent', { type: i ? 'touchMove' : 'touchStart', touchPoints: [point] });
+    }
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+  } finally { await cdp.detach(); }
+}
+
 // Drive only public touch controls. Compute the test inputs from the shipped curriculum.
 export async function verifyLevels(page, button, tap, subjectId) {
   const data = JSON.parse(await readFile(new URL('../dist/assets/levels.json', import.meta.url)));
@@ -21,7 +36,13 @@ export async function verifyLevels(page, button, tap, subjectId) {
       switch (task.kind) {
         case 'practice':
           for (const stage of task.stages) {
-            if (stage.order) for (const word of stage.order) await tap('object', word);
+            if (stage.order) {
+              for (const word of stage.order) {
+                if (stage.voice && stage.lang === 'en-US') assert.equal(await page.evaluate(() => window.spoken.at(-1)), word);
+                if (stage.motion === 'tone' && ['G-011', 'G-012', 'G-013', 'G-014'].includes(level.level_id)) await swipeTone(page, word);
+                else await tap('object', word);
+              }
+            }
             else if (stage.bins) {
               const items = stage.goal - (stage.initial ?? []).reduce((a, b) => a + b, 0);
               for (let n = 0; n < items; n++) await drop(stage.choices[0], stage.bins[n % stage.bins.length]);

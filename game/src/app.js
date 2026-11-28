@@ -1,3 +1,4 @@
+import { enableTracing } from './tracing.js';
 import { currentStage } from './practice.js';
 import { loadCatalog } from './catalog.js';
 import { playable, nextPlayable } from './course.js';
@@ -106,7 +107,14 @@ function render() {
     route.scrollLeft =
       current.offsetLeft - (route.clientWidth - current.offsetWidth) / 2;
   }
-  if (page === 'play') app.innerHTML = playView(catalog, track, session);
+  if (page === 'play') {
+    app.innerHTML = playView(catalog, track, session);
+    if (session.phase === 'trace') {
+      const policy = session.level.tracing_policy;
+      const guide = policy.mode === 'guided_stroke' && !session.freeTrace ? catalog.strokes[policy.target_glyph] : null;
+      enableTracing(app.querySelector('.trace-pad canvas'), guide);
+    }
+  }
   if (page === 'parent') app.innerHTML = parentView(catalog, progress.records);
   if (page === 'collection')
     app.innerHTML = collectionView(catalog, progress.records);

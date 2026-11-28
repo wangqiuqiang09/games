@@ -72,6 +72,8 @@ def prepare_course(release):
     data = read_json(ROOT / relative_path(release['course_file']))
     content = ROOT / relative_path(release['content_dir'])
     data.update(read_json(content / 'course.json'))
+    strokes = content / 'strokes.json'
+    data['strokes'] = read_json(strokes) if strokes.is_file() else {}
     data['brand'] = release['brand']
     data['default_theme'] = release['default_theme']
     effects = read_json(content / 'effects.json')
