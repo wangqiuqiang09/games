@@ -18,3 +18,4 @@ jobs:
       - run: npm ci
       - run: npx --no-install playwright-core install --with-deps chromium
       - run: npm run verify
+      - run: npm run android:prepare && npm run ios:prepare && node test/native.mjs
