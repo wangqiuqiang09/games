@@ -1,0 +1,1800 @@
+[
+  {
+    "id": "G-141",
+    "title": "鼻音观测站·白菜",
+    "skill": "ai · bái、cài",
+    "method": "final_contrast",
+    "scene": "scene_01",
+    "requires": "G-140",
+    "reuse": "G-142",
+    "stages": [
+      {
+        "prompt": "听两个字，给它们找共同的韵母。",
+        "order": [
+          "ai"
+        ],
+        "choices": [
+          "ai",
+          "ei",
+          "ou",
+          "ie"
+        ],
+        "cues": [
+          "白（bái）、菜（cài）"
+        ],
+        "voice": [
+          "白，菜"
+        ]
+      },
+      {
+        "prompt": "把韵母相同的字和它的拼音配好。",
+        "sockets": {
+          "白": "bái",
+          "菜": "cài"
+        },
+        "choices": [
+          "bái",
+          "cài",
+          "bēi",
+          "māo"
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "bái 的韵母是哪一个？",
+        "answer": "ai",
+        "choices": [
+          "ai",
+          "ei",
+          "ou",
+          "ie"
+        ]
+      },
+      {
+        "prompt": "「白」怎么读？",
+        "answer": "bái",
+        "choices": [
+          "bái",
+          "cài",
+          "bēi",
+          "māo"
+        ],
+        "voice": "白"
+      },
+      {
+        "prompt": "给「菜」贴拼音。",
+        "answer": "cài",
+        "choices": [
+          "cài",
+          "bái",
+          "bēi",
+          "māo"
+        ]
+      }
+    ],
+    "trace": "ai"
+  },
+  {
+    "id": "G-142",
+    "title": "鼻音观测站·杯雷",
+    "skill": "ei · bēi、léi",
+    "method": "final_contrast",
+    "scene": "scene_16",
+    "requires": "G-141",
+    "reuse": "G-143",
+    "stages": [
+      {
+        "prompt": "听两个字，给它们找共同的韵母。",
+        "order": [
+          "ei"
+        ],
+        "choices": [
+          "ei",
+          "ui",
+          "iu",
+          "üe"
+        ],
+        "cues": [
+          "杯（bēi）、雷（léi）"
+        ],
+        "voice": [
+          "杯，雷"
+        ]
+      },
+      {
+        "prompt": "把韵母相同的字和它的拼音配好。",
+        "sockets": {
+          "杯": "bēi",
+          "雷": "léi"
+        },
+        "choices": [
+          "bēi",
+          "léi",
+          "shuǐ",
+          "gǒu"
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "bēi 的韵母是哪一个？",
+        "answer": "ei",
+        "choices": [
+          "ei",
+          "ui",
+          "iu",
+          "üe"
+        ]
+      },
+      {
+        "prompt": "「杯」怎么读？",
+        "answer": "bēi",
+        "choices": [
+          "bēi",
+          "léi",
+          "shuǐ",
+          "gǒu"
+        ],
+        "voice": "杯"
+      },
+      {
+        "prompt": "给「雷」贴拼音。",
+        "answer": "léi",
+        "choices": [
+          "léi",
+          "bēi",
+          "shuǐ",
+          "gǒu"
+        ]
+      }
+    ],
+    "trace": "ei"
+  },
+  {
+    "id": "G-143",
+    "title": "鼻音观测站·水嘴",
+    "skill": "ui · shuǐ、zuǐ",
+    "method": "final_contrast",
+    "scene": "scene_06",
+    "requires": "G-142",
+    "reuse": "G-144",
+    "stages": [
+      {
+        "prompt": "听两个字，给它们找共同的韵母。",
+        "order": [
+          "ui"
+        ],
+        "choices": [
+          "ui",
+          "ao",
+          "ie",
+          "er"
+        ],
+        "cues": [
+          "水（shuǐ）、嘴（zuǐ）"
+        ],
+        "voice": [
+          "水，嘴"
+        ]
+      },
+      {
+        "prompt": "把韵母相同的字和它的拼音配好。",
+        "sockets": {
+          "水": "shuǐ",
+          "嘴": "zuǐ"
+        },
+        "choices": [
+          "shuǐ",
+          "zuǐ",
+          "māo",
+          "niú"
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "shuǐ 的韵母是哪一个？",
+        "answer": "ui",
+        "choices": [
+          "ui",
+          "ao",
+          "ie",
+          "er"
+        ]
+      },
+      {
+        "prompt": "「水」怎么读？",
+        "answer": "shuǐ",
+        "choices": [
+          "shuǐ",
+          "zuǐ",
+          "māo",
+          "niú"
+        ],
+        "voice": "水"
+      },
+      {
+        "prompt": "给「嘴」贴拼音。",
+        "answer": "zuǐ",
+        "choices": [
+          "zuǐ",
+          "shuǐ",
+          "māo",
+          "niú"
+        ]
+      }
+    ],
+    "trace": "ui"
+  },
+  {
+    "id": "G-144",
+    "title": "鼻音观测站·猫桃",
+    "skill": "ao · māo、táo",
+    "method": "final_contrast",
+    "scene": "scene_11",
+    "requires": "G-143",
+    "reuse": "G-145",
+    "stages": [
+      {
+        "prompt": "听两个字，给它们找共同的韵母。",
+        "order": [
+          "ao"
+        ],
+        "choices": [
+          "ao",
+          "ou",
+          "üe",
+          "an"
+        ],
+        "cues": [
+          "猫（māo）、桃（táo）"
+        ],
+        "voice": [
+          "猫，桃"
+        ]
+      },
+      {
+        "prompt": "把韵母相同的字和它的拼音配好。",
+        "sockets": {
+          "猫": "māo",
+          "桃": "táo"
+        },
+        "choices": [
+          "māo",
+          "táo",
+          "gǒu",
+          "dié"
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "māo 的韵母是哪一个？",
+        "answer": "ao",
+        "choices": [
+          "ao",
+          "ou",
+          "üe",
+          "an"
+        ]
+      },
+      {
+        "prompt": "「猫」怎么读？",
+        "answer": "māo",
+        "choices": [
+          "māo",
+          "táo",
+          "gǒu",
+          "dié"
+        ],
+        "voice": "猫"
+      },
+      {
+        "prompt": "给「桃」贴拼音。",
+        "answer": "táo",
+        "choices": [
+          "táo",
+          "māo",
+          "gǒu",
+          "dié"
+        ]
+      }
+    ],
+    "trace": "ao"
+  },
+  {
+    "id": "G-145",
+    "title": "鼻音观测站·狗手",
+    "skill": "ou · gǒu、shǒu",
+    "method": "final_contrast",
+    "scene": "scene_17",
+    "requires": "G-144",
+    "reuse": "G-146",
+    "stages": [
+      {
+        "prompt": "听两个字，给它们找共同的韵母。",
+        "order": [
+          "ou"
+        ],
+        "choices": [
+          "ou",
+          "iu",
+          "er",
+          "en"
+        ],
+        "cues": [
+          "狗（gǒu）、手（shǒu）"
+        ],
+        "voice": [
+          "狗，手"
+        ]
+      },
+      {
+        "prompt": "把韵母相同的字和它的拼音配好。",
+        "sockets": {
+          "狗": "gǒu",
+          "手": "shǒu"
+        },
+        "choices": [
+          "gǒu",
+          "shǒu",
+          "niú",
+          "yuè"
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "gǒu 的韵母是哪一个？",
+        "answer": "ou",
+        "choices": [
+          "ou",
+          "iu",
+          "er",
+          "en"
+        ]
+      },
+      {
+        "prompt": "「狗」怎么读？",
+        "answer": "gǒu",
+        "choices": [
+          "gǒu",
+          "shǒu",
+          "niú",
+          "yuè"
+        ],
+        "voice": "狗"
+      },
+      {
+        "prompt": "给「手」贴拼音。",
+        "answer": "shǒu",
+        "choices": [
+          "shǒu",
+          "gǒu",
+          "niú",
+          "yuè"
+        ]
+      }
+    ],
+    "trace": "ou"
+  },
+  {
+    "id": "G-146",
+    "title": "鼻音观测站·牛球",
+    "skill": "iu · niú、qiú",
+    "method": "final_contrast",
+    "scene": "scene_04",
+    "requires": "G-145",
+    "reuse": "G-147",
+    "stages": [
+      {
+        "prompt": "听两个字，给它们找共同的韵母。",
+        "order": [
+          "iu"
+        ],
+        "choices": [
+          "iu",
+          "ie",
+          "an",
+          "in"
+        ],
+        "cues": [
+          "牛（niú）、球（qiú）"
+        ],
+        "voice": [
+          "牛，球"
+        ]
+      },
+      {
+        "prompt": "把韵母相同的字和它的拼音配好。",
+        "sockets": {
+          "牛": "niú",
+          "球": "qiú"
+        },
+        "choices": [
+          "niú",
+          "qiú",
+          "dié",
+          "ěr"
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "niú 的韵母是哪一个？",
+        "answer": "iu",
+        "choices": [
+          "iu",
+          "ie",
+          "an",
+          "in"
+        ]
+      },
+      {
+        "prompt": "「牛」怎么读？",
+        "answer": "niú",
+        "choices": [
+          "niú",
+          "qiú",
+          "dié",
+          "ěr"
+        ],
+        "voice": "牛"
+      },
+      {
+        "prompt": "给「球」贴拼音。",
+        "answer": "qiú",
+        "choices": [
+          "qiú",
+          "niú",
+          "dié",
+          "ěr"
+        ]
+      }
+    ],
+    "trace": "iu"
+  },
+  {
+    "id": "G-147",
+    "title": "鼻音观测站·蝶街",
+    "skill": "ie · dié、jiē",
+    "method": "final_contrast",
+    "scene": "scene_09",
+    "requires": "G-146",
+    "reuse": "G-148",
+    "stages": [
+      {
+        "prompt": "听两个字，给它们找共同的韵母。",
+        "order": [
+          "ie"
+        ],
+        "choices": [
+          "ie",
+          "üe",
+          "en",
+          "ün"
+        ],
+        "cues": [
+          "蝶（dié）、街（jiē）"
+        ],
+        "voice": [
+          "蝶，街"
+        ]
+      },
+      {
+        "prompt": "把韵母相同的字和它的拼音配好。",
+        "sockets": {
+          "蝶": "dié",
+          "街": "jiē"
+        },
+        "choices": [
+          "dié",
+          "jiē",
+          "yuè",
+          "shān"
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "dié 的韵母是哪一个？",
+        "answer": "ie",
+        "choices": [
+          "ie",
+          "üe",
+          "en",
+          "ün"
+        ]
+      },
+      {
+        "prompt": "「蝶」怎么读？",
+        "answer": "dié",
+        "choices": [
+          "dié",
+          "jiē",
+          "yuè",
+          "shān"
+        ],
+        "voice": "蝶"
+      },
+      {
+        "prompt": "给「街」贴拼音。",
+        "answer": "jiē",
+        "choices": [
+          "jiē",
+          "dié",
+          "yuè",
+          "shān"
+        ]
+      }
+    ],
+    "trace": "ie"
+  },
+  {
+    "id": "G-148",
+    "title": "鼻音观测站·月雪",
+    "skill": "üe · yuè、xuě",
+    "method": "final_contrast",
+    "scene": "scene_14",
+    "requires": "G-147",
+    "reuse": "G-149",
+    "stages": [
+      {
+        "prompt": "听两个字，给它们找共同的韵母。",
+        "order": [
+          "üe"
+        ],
+        "choices": [
+          "üe",
+          "er",
+          "in",
+          "un"
+        ],
+        "cues": [
+          "月（yuè）、雪（xuě）"
+        ],
+        "voice": [
+          "月，雪"
+        ]
+      },
+      {
+        "prompt": "把韵母相同的字和它的拼音配好。",
+        "sockets": {
+          "月": "yuè",
+          "雪": "xuě"
+        },
+        "choices": [
+          "yuè",
+          "xuě",
+          "ěr",
+          "mén"
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "yuè 的韵母是哪一个？",
+        "answer": "üe",
+        "choices": [
+          "üe",
+          "er",
+          "in",
+          "un"
+        ]
+      },
+      {
+        "prompt": "「月」怎么读？",
+        "answer": "yuè",
+        "choices": [
+          "yuè",
+          "xuě",
+          "ěr",
+          "mén"
+        ],
+        "voice": "月"
+      },
+      {
+        "prompt": "给「雪」贴拼音。",
+        "answer": "xuě",
+        "choices": [
+          "xuě",
+          "yuè",
+          "ěr",
+          "mén"
+        ]
+      }
+    ],
+    "trace": "üe"
+  },
+  {
+    "id": "G-149",
+    "title": "鼻音观测站·耳二",
+    "skill": "er · ěr、èr",
+    "method": "final_contrast",
+    "scene": "scene_10",
+    "requires": "G-148",
+    "reuse": "G-150",
+    "stages": [
+      {
+        "prompt": "听两个字，给它们找共同的韵母。",
+        "order": [
+          "er"
+        ],
+        "choices": [
+          "er",
+          "an",
+          "ün",
+          "ang"
+        ],
+        "cues": [
+          "耳（ěr）、二（èr）"
+        ],
+        "voice": [
+          "耳，二"
+        ]
+      },
+      {
+        "prompt": "把韵母相同的字和它的拼音配好。",
+        "sockets": {
+          "耳": "ěr",
+          "二": "èr"
+        },
+        "choices": [
+          "ěr",
+          "èr",
+          "shān",
+          "lín"
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "ěr 的韵母是哪一个？",
+        "answer": "er",
+        "choices": [
+          "er",
+          "an",
+          "ün",
+          "ang"
+        ]
+      },
+      {
+        "prompt": "「耳」怎么读？",
+        "answer": "ěr",
+        "choices": [
+          "ěr",
+          "èr",
+          "shān",
+          "lín"
+        ],
+        "voice": "耳"
+      },
+      {
+        "prompt": "给「二」贴拼音。",
+        "answer": "èr",
+        "choices": [
+          "èr",
+          "ěr",
+          "shān",
+          "lín"
+        ]
+      }
+    ],
+    "trace": "er"
+  },
+  {
+    "id": "G-150",
+    "title": "鼻音观测站·山伞",
+    "skill": "an · shān、sǎn",
+    "method": "final_contrast",
+    "scene": "scene_16",
+    "requires": "G-149",
+    "reuse": "G-151",
+    "stages": [
+      {
+        "prompt": "听两个字，给它们找共同的韵母。",
+        "order": [
+          "an"
+        ],
+        "choices": [
+          "an",
+          "en",
+          "un",
+          "eng"
+        ],
+        "cues": [
+          "山（shān）、伞（sǎn）"
+        ],
+        "voice": [
+          "山，伞"
+        ]
+      },
+      {
+        "prompt": "把韵母相同的字和它的拼音配好。",
+        "sockets": {
+          "山": "shān",
+          "伞": "sǎn"
+        },
+        "choices": [
+          "shān",
+          "sǎn",
+          "mén",
+          "yún"
+        ]
+      },
+      {
+        "prompt": "听收音，区分前鼻韵母和后鼻韵母。",
+        "order": [
+          "前鼻音"
+        ],
+        "choices": [
+          "前鼻音",
+          "后鼻音"
+        ],
+        "cues": [
+          "sǎn"
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "shān 的韵母是哪一个？",
+        "answer": "an",
+        "choices": [
+          "an",
+          "en",
+          "un",
+          "eng"
+        ]
+      },
+      {
+        "prompt": "「山」怎么读？",
+        "answer": "shān",
+        "choices": [
+          "shān",
+          "sǎn",
+          "mén",
+          "yún"
+        ],
+        "voice": "山"
+      },
+      {
+        "prompt": "sǎn 用哪种鼻音收尾？",
+        "answer": "前鼻音",
+        "choices": [
+          "前鼻音",
+          "后鼻音"
+        ]
+      }
+    ],
+    "trace": "an"
+  },
+  {
+    "id": "G-151",
+    "title": "雨来了·拼读启程",
+    "skill": "huā / zhī · yǔ lái le",
+    "method": "independent_reading",
+    "scene": "scene_01",
+    "requires": "G-150",
+    "reuse": "G-152",
+    "stages": [
+      {
+        "prompt": "读三拼音节，先声母，再介母，最后韵母。",
+        "order": [
+          "h",
+          "u",
+          "a"
+        ],
+        "choices": [
+          "h",
+          "u",
+          "a",
+          "b",
+          "e"
+        ],
+        "cues": [
+          "花（huā）：找声母。",
+          "再加介母。",
+          "最后放韵母，完整读一次。"
+        ]
+      },
+      {
+        "prompt": "整体认读，听字音，点整个音节。",
+        "order": [
+          "zhi"
+        ],
+        "choices": [
+          "zhi",
+          "chi",
+          "ri",
+          "wu"
+        ],
+        "cues": [
+          "知（zhī）"
+        ],
+        "voice": [
+          "知"
+        ]
+      },
+      {
+        "prompt": "看拼音，按句子顺序逐个拼读。",
+        "order": [
+          "yǔ",
+          "lái",
+          "le"
+        ],
+        "choices": [
+          "yǔ",
+          "lái",
+          "le",
+          "dà",
+          "fēi"
+        ],
+        "cues": [
+          "yǔ lái le",
+          "yǔ lái le",
+          "yǔ lái le"
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "在 huā 里，哪个是介母？",
+        "answer": "u",
+        "choices": [
+          "u",
+          "i",
+          "ü"
+        ]
+      },
+      {
+        "prompt": "「知」的整体认读音节去掉声调后怎么写？",
+        "answer": "zhi",
+        "choices": [
+          "zhi",
+          "chi",
+          "ri",
+          "wu"
+        ]
+      },
+      {
+        "prompt": "谁出现在这句拼音里？ yǔ lái le",
+        "answer": "雨",
+        "choices": [
+          "雨",
+          "月亮",
+          "鱼儿"
+        ]
+      }
+    ],
+    "intro": "今天一起拼读「花」，再读一本小故事。"
+  },
+  {
+    "id": "G-152",
+    "title": "月亮升起·拼读启程",
+    "skill": "guā / chī · yuè liang shēng qǐ",
+    "method": "independent_reading",
+    "scene": "scene_16",
+    "requires": "G-151",
+    "reuse": "G-153",
+    "stages": [
+      {
+        "prompt": "读三拼音节，先声母，再介母，最后韵母。",
+        "order": [
+          "g",
+          "u",
+          "a"
+        ],
+        "choices": [
+          "g",
+          "u",
+          "a",
+          "b",
+          "e"
+        ],
+        "cues": [
+          "瓜（guā）：找声母。",
+          "再加介母。",
+          "最后放韵母，完整读一次。"
+        ]
+      },
+      {
+        "prompt": "整体认读，听字音，点整个音节。",
+        "order": [
+          "chi"
+        ],
+        "choices": [
+          "chi",
+          "shi",
+          "zi",
+          "yu"
+        ],
+        "cues": [
+          "吃（chī）"
+        ],
+        "voice": [
+          "吃"
+        ]
+      },
+      {
+        "prompt": "看拼音，按句子顺序逐个拼读。",
+        "order": [
+          "yuè",
+          "liang",
+          "shēng",
+          "qǐ"
+        ],
+        "choices": [
+          "yuè",
+          "liang",
+          "shēng",
+          "qǐ",
+          "dà",
+          "fēi"
+        ],
+        "cues": [
+          "yuè liang shēng qǐ",
+          "yuè liang shēng qǐ",
+          "yuè liang shēng qǐ",
+          "yuè liang shēng qǐ"
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "在 guā 里，哪个是介母？",
+        "answer": "u",
+        "choices": [
+          "u",
+          "i",
+          "ü"
+        ]
+      },
+      {
+        "prompt": "「吃」的整体认读音节去掉声调后怎么写？",
+        "answer": "chi",
+        "choices": [
+          "chi",
+          "shi",
+          "zi",
+          "yu"
+        ]
+      },
+      {
+        "prompt": "谁出现在这句拼音里？ yuè liang shēng qǐ",
+        "answer": "月亮",
+        "choices": [
+          "月亮",
+          "鱼儿",
+          "小猫"
+        ]
+      }
+    ],
+    "intro": "今天一起拼读「瓜」，再读一本小故事。"
+  },
+  {
+    "id": "G-153",
+    "title": "鱼儿游走·拼读启程",
+    "skill": "jiā / shí · yú ér yóu zǒu",
+    "method": "independent_reading",
+    "scene": "scene_06",
+    "requires": "G-152",
+    "reuse": "G-154",
+    "stages": [
+      {
+        "prompt": "读三拼音节，先声母，再介母，最后韵母。",
+        "order": [
+          "j",
+          "i",
+          "a"
+        ],
+        "choices": [
+          "j",
+          "i",
+          "a",
+          "b",
+          "e"
+        ],
+        "cues": [
+          "家（jiā）：找声母。",
+          "再加介母。",
+          "最后放韵母，完整读一次。"
+        ]
+      },
+      {
+        "prompt": "整体认读，听字音，点整个音节。",
+        "order": [
+          "shi"
+        ],
+        "choices": [
+          "shi",
+          "ri",
+          "ci",
+          "ye"
+        ],
+        "cues": [
+          "石（shí）"
+        ],
+        "voice": [
+          "石"
+        ]
+      },
+      {
+        "prompt": "看拼音，按句子顺序逐个拼读。",
+        "order": [
+          "yú",
+          "ér",
+          "yóu",
+          "zǒu"
+        ],
+        "choices": [
+          "yú",
+          "ér",
+          "yóu",
+          "zǒu",
+          "dà",
+          "fēi"
+        ],
+        "cues": [
+          "yú ér yóu zǒu",
+          "yú ér yóu zǒu",
+          "yú ér yóu zǒu",
+          "yú ér yóu zǒu"
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "在 jiā 里，哪个是介母？",
+        "answer": "i",
+        "choices": [
+          "i",
+          "u",
+          "ü"
+        ]
+      },
+      {
+        "prompt": "「石」的整体认读音节去掉声调后怎么写？",
+        "answer": "shi",
+        "choices": [
+          "shi",
+          "ri",
+          "ci",
+          "ye"
+        ]
+      },
+      {
+        "prompt": "谁出现在这句拼音里？ yú ér yóu zǒu",
+        "answer": "鱼儿",
+        "choices": [
+          "鱼儿",
+          "小猫",
+          "白云"
+        ]
+      }
+    ],
+    "intro": "今天一起拼读「家」，再读一本小故事。"
+  },
+  {
+    "id": "G-154",
+    "title": "小猫喝水·拼读启程",
+    "skill": "huà / rì · xiǎo māo hē shuǐ",
+    "method": "independent_reading",
+    "scene": "scene_11",
+    "requires": "G-153",
+    "reuse": "G-155",
+    "stages": [
+      {
+        "prompt": "读三拼音节，先声母，再介母，最后韵母。",
+        "order": [
+          "h",
+          "u",
+          "a"
+        ],
+        "choices": [
+          "h",
+          "u",
+          "a",
+          "b",
+          "e"
+        ],
+        "cues": [
+          "画（huà）：找声母。",
+          "再加介母。",
+          "最后放韵母，完整读一次。"
+        ]
+      },
+      {
+        "prompt": "整体认读，听字音，点整个音节。",
+        "order": [
+          "ri"
+        ],
+        "choices": [
+          "ri",
+          "zi",
+          "si",
+          "yue"
+        ],
+        "cues": [
+          "日（rì）"
+        ],
+        "voice": [
+          "日"
+        ]
+      },
+      {
+        "prompt": "看拼音，按句子顺序逐个拼读。",
+        "order": [
+          "xiǎo",
+          "māo",
+          "hē",
+          "shuǐ"
+        ],
+        "choices": [
+          "xiǎo",
+          "māo",
+          "hē",
+          "shuǐ",
+          "dà",
+          "fēi"
+        ],
+        "cues": [
+          "xiǎo māo hē shuǐ",
+          "xiǎo māo hē shuǐ",
+          "xiǎo māo hē shuǐ",
+          "xiǎo māo hē shuǐ"
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "在 huà 里，哪个是介母？",
+        "answer": "u",
+        "choices": [
+          "u",
+          "i",
+          "ü"
+        ]
+      },
+      {
+        "prompt": "「日」的整体认读音节去掉声调后怎么写？",
+        "answer": "ri",
+        "choices": [
+          "ri",
+          "zi",
+          "si",
+          "yue"
+        ]
+      },
+      {
+        "prompt": "谁出现在这句拼音里？ xiǎo māo hē shuǐ",
+        "answer": "小猫",
+        "choices": [
+          "小猫",
+          "白云",
+          "绿叶"
+        ]
+      }
+    ],
+    "intro": "今天一起拼读「画」，再读一本小故事。"
+  },
+  {
+    "id": "G-155",
+    "title": "白云飘过·拼读启程",
+    "skill": "guō / zǐ · bái yún piāo guò",
+    "method": "independent_reading",
+    "scene": "scene_17",
+    "requires": "G-154",
+    "reuse": "G-156",
+    "stages": [
+      {
+        "prompt": "读三拼音节，先声母，再介母，最后韵母。",
+        "order": [
+          "g",
+          "u",
+          "o"
+        ],
+        "choices": [
+          "g",
+          "u",
+          "o",
+          "b",
+          "e"
+        ],
+        "cues": [
+          "锅（guō）：找声母。",
+          "再加介母。",
+          "最后放韵母，完整读一次。"
+        ]
+      },
+      {
+        "prompt": "整体认读，听字音，点整个音节。",
+        "order": [
+          "zi"
+        ],
+        "choices": [
+          "zi",
+          "ci",
+          "yi",
+          "yuan"
+        ],
+        "cues": [
+          "子（zǐ）"
+        ],
+        "voice": [
+          "子"
+        ]
+      },
+      {
+        "prompt": "看拼音，按句子顺序逐个拼读。",
+        "order": [
+          "bái",
+          "yún",
+          "piāo",
+          "guò"
+        ],
+        "choices": [
+          "bái",
+          "yún",
+          "piāo",
+          "guò",
+          "dà",
+          "fēi"
+        ],
+        "cues": [
+          "bái yún piāo guò",
+          "bái yún piāo guò",
+          "bái yún piāo guò",
+          "bái yún piāo guò"
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "在 guō 里，哪个是介母？",
+        "answer": "u",
+        "choices": [
+          "u",
+          "i",
+          "ü"
+        ]
+      },
+      {
+        "prompt": "「子」的整体认读音节去掉声调后怎么写？",
+        "answer": "zi",
+        "choices": [
+          "zi",
+          "ci",
+          "yi",
+          "yuan"
+        ]
+      },
+      {
+        "prompt": "谁出现在这句拼音里？ bái yún piāo guò",
+        "answer": "白云",
+        "choices": [
+          "白云",
+          "绿叶",
+          "河水"
+        ]
+      }
+    ],
+    "intro": "今天一起拼读「锅」，再读一本小故事。"
+  },
+  {
+    "id": "G-156",
+    "title": "绿叶落下·拼读启程",
+    "skill": "guǒ / cí · lǜ yè luò xià",
+    "method": "independent_reading",
+    "scene": "scene_04",
+    "requires": "G-155",
+    "reuse": "G-157",
+    "stages": [
+      {
+        "prompt": "读三拼音节，先声母，再介母，最后韵母。",
+        "order": [
+          "g",
+          "u",
+          "o"
+        ],
+        "choices": [
+          "g",
+          "u",
+          "o",
+          "b",
+          "e"
+        ],
+        "cues": [
+          "果（guǒ）：找声母。",
+          "再加介母。",
+          "最后放韵母，完整读一次。"
+        ]
+      },
+      {
+        "prompt": "整体认读，听字音，点整个音节。",
+        "order": [
+          "ci"
+        ],
+        "choices": [
+          "ci",
+          "si",
+          "wu",
+          "yin"
+        ],
+        "cues": [
+          "词（cí）"
+        ],
+        "voice": [
+          "词"
+        ]
+      },
+      {
+        "prompt": "看拼音，按句子顺序逐个拼读。",
+        "order": [
+          "lǜ",
+          "yè",
+          "luò",
+          "xià"
+        ],
+        "choices": [
+          "lǜ",
+          "yè",
+          "luò",
+          "xià",
+          "dà",
+          "fēi"
+        ],
+        "cues": [
+          "lǜ yè luò xià",
+          "lǜ yè luò xià",
+          "lǜ yè luò xià",
+          "lǜ yè luò xià"
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "在 guǒ 里，哪个是介母？",
+        "answer": "u",
+        "choices": [
+          "u",
+          "i",
+          "ü"
+        ]
+      },
+      {
+        "prompt": "「词」的整体认读音节去掉声调后怎么写？",
+        "answer": "ci",
+        "choices": [
+          "ci",
+          "si",
+          "wu",
+          "yin"
+        ]
+      },
+      {
+        "prompt": "谁出现在这句拼音里？ lǜ yè luò xià",
+        "answer": "绿叶",
+        "choices": [
+          "绿叶",
+          "河水",
+          "小鸟"
+        ]
+      }
+    ],
+    "intro": "今天一起拼读「果」，再读一本小故事。"
+  },
+  {
+    "id": "G-157",
+    "title": "河水流走·拼读启程",
+    "skill": "qiáo / sī · hé shuǐ liú zǒu",
+    "method": "independent_reading",
+    "scene": "scene_09",
+    "requires": "G-156",
+    "reuse": "G-158",
+    "stages": [
+      {
+        "prompt": "读三拼音节，先声母，再介母，最后韵母。",
+        "order": [
+          "q",
+          "i",
+          "ao"
+        ],
+        "choices": [
+          "q",
+          "i",
+          "ao",
+          "b",
+          "e"
+        ],
+        "cues": [
+          "桥（qiáo）：找声母。",
+          "再加介母。",
+          "最后放韵母，完整读一次。"
+        ]
+      },
+      {
+        "prompt": "整体认读，听字音，点整个音节。",
+        "order": [
+          "si"
+        ],
+        "choices": [
+          "si",
+          "yi",
+          "yu",
+          "yun"
+        ],
+        "cues": [
+          "丝（sī）"
+        ],
+        "voice": [
+          "丝"
+        ]
+      },
+      {
+        "prompt": "看拼音，按句子顺序逐个拼读。",
+        "order": [
+          "hé",
+          "shuǐ",
+          "liú",
+          "zǒu"
+        ],
+        "choices": [
+          "hé",
+          "shuǐ",
+          "liú",
+          "zǒu",
+          "dà",
+          "fēi"
+        ],
+        "cues": [
+          "hé shuǐ liú zǒu",
+          "hé shuǐ liú zǒu",
+          "hé shuǐ liú zǒu",
+          "hé shuǐ liú zǒu"
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "在 qiáo 里，哪个是介母？",
+        "answer": "i",
+        "choices": [
+          "i",
+          "u",
+          "ü"
+        ]
+      },
+      {
+        "prompt": "「丝」的整体认读音节去掉声调后怎么写？",
+        "answer": "si",
+        "choices": [
+          "si",
+          "yi",
+          "yu",
+          "yun"
+        ]
+      },
+      {
+        "prompt": "谁出现在这句拼音里？ hé shuǐ liú zǒu",
+        "answer": "河水",
+        "choices": [
+          "河水",
+          "小鸟",
+          "花儿"
+        ]
+      }
+    ],
+    "intro": "今天一起拼读「桥」，再读一本小故事。"
+  },
+  {
+    "id": "G-158",
+    "title": "小鸟回家·拼读启程",
+    "skill": "miáo / yī · xiǎo niǎo huí jiā",
+    "method": "independent_reading",
+    "scene": "scene_14",
+    "requires": "G-157",
+    "reuse": "G-159",
+    "stages": [
+      {
+        "prompt": "读三拼音节，先声母，再介母，最后韵母。",
+        "order": [
+          "m",
+          "i",
+          "ao"
+        ],
+        "choices": [
+          "m",
+          "i",
+          "ao",
+          "b",
+          "e"
+        ],
+        "cues": [
+          "苗（miáo）：找声母。",
+          "再加介母。",
+          "最后放韵母，完整读一次。"
+        ]
+      },
+      {
+        "prompt": "整体认读，听字音，点整个音节。",
+        "order": [
+          "yi"
+        ],
+        "choices": [
+          "yi",
+          "wu",
+          "ye",
+          "ying"
+        ],
+        "cues": [
+          "衣（yī）"
+        ],
+        "voice": [
+          "衣"
+        ]
+      },
+      {
+        "prompt": "看拼音，按句子顺序逐个拼读。",
+        "order": [
+          "xiǎo",
+          "niǎo",
+          "huí",
+          "jiā"
+        ],
+        "choices": [
+          "xiǎo",
+          "niǎo",
+          "huí",
+          "jiā",
+          "dà",
+          "fēi"
+        ],
+        "cues": [
+          "xiǎo niǎo huí jiā",
+          "xiǎo niǎo huí jiā",
+          "xiǎo niǎo huí jiā",
+          "xiǎo niǎo huí jiā"
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "在 miáo 里，哪个是介母？",
+        "answer": "i",
+        "choices": [
+          "i",
+          "u",
+          "ü"
+        ]
+      },
+      {
+        "prompt": "「衣」的整体认读音节去掉声调后怎么写？",
+        "answer": "yi",
+        "choices": [
+          "yi",
+          "wu",
+          "ye",
+          "ying"
+        ]
+      },
+      {
+        "prompt": "谁出现在这句拼音里？ xiǎo niǎo huí jiā",
+        "answer": "小鸟",
+        "choices": [
+          "小鸟",
+          "花儿",
+          "星星"
+        ]
+      }
+    ],
+    "intro": "今天一起拼读「苗」，再读一本小故事。"
+  },
+  {
+    "id": "G-159",
+    "title": "花儿开了·拼读启程",
+    "skill": "niǎo / wū · huā ér kāi le",
+    "method": "independent_reading",
+    "scene": "scene_10",
+    "requires": "G-158",
+    "reuse": "G-160",
+    "stages": [
+      {
+        "prompt": "读三拼音节，先声母，再介母，最后韵母。",
+        "order": [
+          "n",
+          "i",
+          "ao"
+        ],
+        "choices": [
+          "n",
+          "i",
+          "ao",
+          "b",
+          "e"
+        ],
+        "cues": [
+          "鸟（niǎo）：找声母。",
+          "再加介母。",
+          "最后放韵母，完整读一次。"
+        ]
+      },
+      {
+        "prompt": "整体认读，听字音，点整个音节。",
+        "order": [
+          "wu"
+        ],
+        "choices": [
+          "wu",
+          "yu",
+          "yue",
+          "zhi"
+        ],
+        "cues": [
+          "屋（wū）"
+        ],
+        "voice": [
+          "屋"
+        ]
+      },
+      {
+        "prompt": "看拼音，按句子顺序逐个拼读。",
+        "order": [
+          "huā",
+          "ér",
+          "kāi",
+          "le"
+        ],
+        "choices": [
+          "huā",
+          "ér",
+          "kāi",
+          "le",
+          "dà",
+          "fēi"
+        ],
+        "cues": [
+          "huā ér kāi le",
+          "huā ér kāi le",
+          "huā ér kāi le",
+          "huā ér kāi le"
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "在 niǎo 里，哪个是介母？",
+        "answer": "i",
+        "choices": [
+          "i",
+          "u",
+          "ü"
+        ]
+      },
+      {
+        "prompt": "「屋」的整体认读音节去掉声调后怎么写？",
+        "answer": "wu",
+        "choices": [
+          "wu",
+          "yu",
+          "yue",
+          "zhi"
+        ]
+      },
+      {
+        "prompt": "谁出现在这句拼音里？ huā ér kāi le",
+        "answer": "花儿",
+        "choices": [
+          "花儿",
+          "星星",
+          "春风"
+        ]
+      }
+    ],
+    "intro": "今天一起拼读「鸟」，再读一本小故事。"
+  },
+  {
+    "id": "G-160",
+    "title": "星星闪亮·拼读启程",
+    "skill": "chuán / yú · xīng xing shǎn liàng",
+    "method": "independent_reading",
+    "scene": "scene_16",
+    "requires": "G-159",
+    "reuse": "G-161",
+    "stages": [
+      {
+        "prompt": "读三拼音节，先声母，再介母，最后韵母。",
+        "order": [
+          "ch",
+          "u",
+          "an"
+        ],
+        "choices": [
+          "ch",
+          "u",
+          "an",
+          "b",
+          "e"
+        ],
+        "cues": [
+          "船（chuán）：找声母。",
+          "再加介母。",
+          "最后放韵母，完整读一次。"
+        ]
+      },
+      {
+        "prompt": "整体认读，听字音，点整个音节。",
+        "order": [
+          "yu"
+        ],
+        "choices": [
+          "yu",
+          "ye",
+          "yuan",
+          "chi"
+        ],
+        "cues": [
+          "鱼（yú）"
+        ],
+        "voice": [
+          "鱼"
+        ]
+      },
+      {
+        "prompt": "看拼音，按句子顺序逐个拼读。",
+        "order": [
+          "xīng",
+          "xing",
+          "shǎn",
+          "liàng"
+        ],
+        "choices": [
+          "xīng",
+          "xing",
+          "shǎn",
+          "liàng",
+          "dà",
+          "fēi"
+        ],
+        "cues": [
+          "xīng xing shǎn liàng",
+          "xīng xing shǎn liàng",
+          "xīng xing shǎn liàng",
+          "xīng xing shǎn liàng"
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "在 chuán 里，哪个是介母？",
+        "answer": "u",
+        "choices": [
+          "u",
+          "i",
+          "ü"
+        ]
+      },
+      {
+        "prompt": "「鱼」的整体认读音节去掉声调后怎么写？",
+        "answer": "yu",
+        "choices": [
+          "yu",
+          "ye",
+          "yuan",
+          "chi"
+        ]
+      },
+      {
+        "prompt": "谁出现在这句拼音里？ xīng xing shǎn liàng",
+        "answer": "星星",
+        "choices": [
+          "星星",
+          "春风",
+          "孩子"
+        ]
+      }
+    ],
+    "intro": "今天一起拼读「船」，再读一本小故事。"
+  }
+]
