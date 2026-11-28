@@ -187,19 +187,3 @@ export function strike(s, word) {
     b.effect = 'shield';
   }
 }
-
-// These forms belong to the moves used by the currently open levels.
-export function battleForm(session) {
-  const charge = session.battle?.charge || 0;
-  if (
-    session.level.subject === 'chinese' &&
-    session.level.skill_slot === 'ult_slot_02' &&
-    charge === 3
-  )
-    return '强力型';
-  if (session.level.subject === 'english') {
-    if (charge === 1) return '强力型';
-    if (charge === 2) return '空中型';
-  }
-  return '';
-}

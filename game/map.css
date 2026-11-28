@@ -211,7 +211,7 @@
 .story-portrait,
 .node-hero,
 .identity > img,
-.identity > .forest-hero {
+.identity > .actor-symbol {
   display: grid;
   place-items: center;
   flex: none;
@@ -398,7 +398,7 @@
   white-space: nowrap;
 }
 .identity > img,
-.identity > .forest-hero {
+.identity > .actor-symbol {
   width: 29px;
   height: 29px;
   border: 1px solid #f4ca66;

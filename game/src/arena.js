@@ -1,17 +1,17 @@
 // The battle plays on one lane. Depth, camera, shields and projectiles share
 // world coordinates. The illustrated actors pivot at the soles of their feet.
 import * as T from '../vendor/three-r180.js';
-import { battleForm } from './battle.js';
+import { battleForm, poseImage } from './themes.js';
 
 const TAU = Math.PI * 2;
 const clamp = (x) => Math.max(0, Math.min(1, x));
 const sine = (x) => Math.sin(Math.PI * clamp(x));
 const palettes = {
-  tiga: ['#89edff', '#ba94ff'],
-  zero: ['#51ffcf', '#92eaff'],
-  trigger: ['#ffe082', '#c38bff'],
-  geed: ['#ff6683', '#70ccff'],
-  forest: ['#9dffc3', '#ffcb73'],
+  plasma: ['#89edff', '#ba94ff'],
+  blades: ['#51ffcf', '#92eaff'],
+  rings: ['#ffe082', '#c38bff'],
+  cross: ['#ff6683', '#70ccff'],
+  rainbow: ['#9dffc3', '#ffcb73'],
 };
 
 function paintedTexture(draw, size = 256) {
@@ -85,9 +85,10 @@ export function createArena(host, config) {
   renderer.outputColorSpace = T.SRGBColorSpace;
   const scene = new T.Scene(),
     camera = new T.PerspectiveCamera(39, 1, 0.1, 100);
-  const actor = config.hero,
-    forest = !!config.emblem;
-  const [color, trim] = palettes[forest ? 'forest' : actor];
+  const { actor, enemy: opponent } = config;
+  const effectStyle = actor.effect;
+  const symbolActor = !!actor.symbol;
+  const [color, trim] = palettes[effectStyle];
   const simple = (color, props = {}) =>
     new T.MeshBasicMaterial({ color, ...props });
   const solid = (color) =>
@@ -246,26 +247,26 @@ export function createArena(host, config) {
     );
     return { root, pivot, body, ring };
   }
-  const readyTex = forest
-    ? emblem(config.emblem)
-    : load(`./art/combat/${actor}-ready.webp`);
-  const poses = {
-    ready: readyTex,
-    guard: forest ? readyTex : load(`./art/combat/${actor}-guard.webp`),
-    cast: forest ? readyTex : load(`./art/combat/${actor}-cast.webp`),
-  };
+  function texturesFor(character, moves) {
+    if (character.symbol) {
+      const texture = emblem(character.symbol);
+      return Object.fromEntries(moves.map(move => [move, texture]));
+    }
+    return Object.fromEntries(moves.map(move => [move, load(poseImage(character, move))]));
+  }
+  const poses = texturesFor(actor, ['ready', 'guard', 'cast']);
   const hero = fighter(
     -1.78,
     0.62,
     2.96,
-    forest ? 2.96 : (2.96 * 326) / 278,
-    readyTex,
+    symbolActor ? 2.96 : (2.96 * 326) / 278,
+    poses.ready,
     color,
   );
   // Retain the silver helmet, eyes and original painted highlights. Only the
   // saturated red and violet panels of the suit change with the active form.
   const formColor = { value: 0 };
-  if (!forest && (actor === 'tiga' || actor === 'trigger')) {
+  if (actor.forms?.length) {
     hero.body.material.onBeforeCompile = (shader) => {
       shader.uniforms.formColor = formColor;
       shader.fragmentShader =
@@ -285,24 +286,13 @@ export function createArena(host, config) {
         );
     };
   }
-  const enemyReady = forest
-    ? emblem('🐻')
-    : load(`./art/combat/${config.enemy}-ready.webp`);
-  const enemyPoses = {
-    ready: enemyReady,
-    counter: forest
-      ? enemyReady
-      : load(`./art/combat/${config.enemy}-counter.webp`),
-    recoil: forest
-      ? enemyReady
-      : load(`./art/combat/${config.enemy}-recoil.webp`),
-  };
+  const enemyPoses = texturesFor(opponent, ['ready', 'counter', 'recoil']);
   const enemy = fighter(
     1.92,
     -0.6,
     3.08,
-    forest ? 3.08 : (3.08 * 396) / 360,
-    enemyReady,
+    opponent.symbol ? 3.08 : (3.08 * 396) / 360,
+    enemyPoses.ready,
     '#ff9b97',
   );
   const shields = Array.from({ length: 3 }, (_, i) => {
@@ -389,7 +379,7 @@ export function createArena(host, config) {
     1.27,
     0.04,
   );
-  timer.visible = !forest;
+  timer.visible = !symbolActor;
   const entryRing = horizontalRing(
     hero.root,
     0.94,
@@ -517,7 +507,7 @@ export function createArena(host, config) {
       : knock > 0.05 || retreat > 0
         ? enemyPoses.recoil
         : enemyPoses.ready;
-    timer.visible = !forest;
+    timer.visible = !symbolActor;
     timer.position.x = pose === 'guard' ? 0.09 : 0.01;
     timer.position.y = pose === 'guard' ? 1.4 : 1.27;
     timer.scale.setScalar(isRed ? 1.35 : 1);
@@ -540,14 +530,14 @@ export function createArena(host, config) {
       );
     }
     start.set(
-      hero.root.position.x + (forest ? 0.72 : 1.08),
+      hero.root.position.x + (symbolActor ? 0.72 : 1.08),
       1.55 + 0.11 * lunge,
       hero.root.position.z + 0.12,
     );
     end.set(enemy.root.position.x - 0.7, 1.68, enemy.root.position.z + 0.22);
     const flight = clamp((p - 0.22) / 0.32);
-    const isBlade = !forest && actor === 'zero' && charge <= 2 && !ult;
-    const isBolt = !forest && charge === 1 && !ult && actor !== 'zero';
+    const isBlade = !symbolActor && effectStyle === 'blades' && charge <= 2 && !ult;
+    const isBolt = !symbolActor && charge === 1 && !ult && effectStyle !== 'blades';
     muzzle.visible = casting && p < 0.86;
     muzzle.position.copy(start);
     if (isBolt && p > 0.24) muzzle.position.lerp(end, flight);
@@ -559,12 +549,12 @@ export function createArena(host, config) {
       direction.subVectors(end, start);
       beam.scale.set(wide, direction.length() * Math.max(0.01, flight), wide);
       beam.quaternion.setFromUnitVectors(up, direction.normalize());
-      outer.color.set(ult && actor === 'tiga' && !forest ? '#ffc843' : color);
+      outer.color.set(ult && effectStyle === 'plasma' && !symbolActor ? '#ffc843' : color);
     }
     hoops.forEach((o, i) => {
       o.visible = beam.visible;
       o.position.lerpVectors(start, end, ((p * 2 + i * 0.24) % 1) * flight);
-      o.scale.setScalar(wide * (actor === 'trigger' ? 1.6 : 1));
+      o.scale.setScalar(wide * (effectStyle === 'rings' ? 1.6 : 1));
       o.rotation.z = time * 3;
     });
     blades.forEach((o, i) => {
@@ -573,7 +563,7 @@ export function createArena(host, config) {
       o.position.y += sine(flight) * (0.45 + i * 0.25);
       o.rotation.z = p * TAU * (i ? -2 : 2);
     });
-    cross.visible = actor === 'geed' && !forest && flying && !isBolt;
+    cross.visible = effectStyle === 'cross' && !symbolActor && flying && !isBolt;
     cross.position.lerpVectors(start, end, flight);
     cross.scale.setScalar(wide);
     impact.visible = casting && p > 0.5 && p < 0.98;
@@ -658,7 +648,7 @@ export function createArena(host, config) {
       const initial = !stamp;
       stamp = next;
       charge = b.charge;
-      const form = battleForm(s);
+      const form = battleForm(actor, s);
       formColor.value = form === '强力型' ? 1 : form === '空中型' ? -1 : 0;
       won = s.phase === 'result';
       isRed = b.effect === 'shield';

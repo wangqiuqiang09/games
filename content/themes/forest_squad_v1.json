@@ -1,0 +1,87 @@
+{
+  "presentation": {
+    "label": "森林探险队",
+    "team": "森林探险队",
+    "boss": {
+      "symbol": "🐻"
+    },
+    "cargo": {
+      "container": "热气球吊篮",
+      "unit": "颗",
+      "icon": "🌰"
+    },
+    "vocabulary": {
+      "海湾": "森林",
+      "灯塔": "树屋",
+      "星云庄": "林间小屋",
+      "佩嘉": "萤火虫闪闪",
+      "精英胜利队": "小兔绵绵",
+      "飞船": "热气球",
+      "舰桥": "树屋",
+      "金字塔": "守护树",
+      "机甲": "大风",
+      "能量石": "橡果",
+      "晶石": "彩石",
+      "火花塔": "树屋",
+      "胶囊": "树屋",
+      "水晶": "音符石"
+    },
+    "tracks": {
+      "chinese": {
+        "actor": {
+          "symbol": "🦊",
+          "effect": "rainbow",
+          "portrait": "./art/map/fox.jpg"
+        },
+        "scene": "scene_15"
+      },
+      "math": {
+        "actor": {
+          "symbol": "🐿️",
+          "effect": "rainbow"
+        },
+        "scene": "scene_11"
+      },
+      "english": {
+        "actor": {
+          "symbol": "🐦",
+          "effect": "rainbow"
+        },
+        "scene": "scene_27"
+      },
+      "pinyin": {
+        "actor": {
+          "symbol": "🦔",
+          "effect": "rainbow"
+        },
+        "scene": "scene_12"
+      }
+    },
+    "rewards": [
+      {
+        "name": "魔法树叶手杖",
+        "symbol": "🌿"
+      },
+      {
+        "name": "森林探险铜哨",
+        "symbol": "🪈"
+      },
+      {
+        "name": "七彩发光蘑菇",
+        "symbol": "🍄"
+      },
+      {
+        "name": "树叶滑翔翼",
+        "symbol": "🍃"
+      }
+    ],
+    "map": {
+      "image": "./art/map/bgCosmos.jpg",
+      "place": "彩虹森林"
+    },
+    "enemy": {
+      "name": "调皮的小熊",
+      "symbol": "🐻"
+    }
+  }
+}

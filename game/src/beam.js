@@ -1,12 +1,12 @@
 // Adapted from the track-specific beam effects in 10_demo.html.
-export function beamFX(hero, chargeLevel, isUlt, isForest) {
+export function beamFX(effect, chargeLevel, isUlt) {
   const lvl = isUlt ? 4 : Math.max(1, Math.min(3, chargeLevel || 1));
   const h = lvl === 1 ? 10 : lvl === 2 ? 18 : lvl === 3 ? 28 : 42;
   const cy = 44;
-  const nonce = `battle-${hero}-${lvl}`;
+  const nonce = `battle-${effect}-${lvl}`;
 
   // Alternate IP: Forest Rainbow Star Stream
-  if (isForest) {
+  if (effect === 'rainbow') {
     const sw = lvl * 5 + 6;
     return `
       <svg data-fx="${nonce}" viewBox="0 0 280 88" class="battle-ray beam-shoot" aria-hidden="true">
@@ -23,7 +23,7 @@ export function beamFX(hero, chargeLevel, isUlt, isForest) {
   }
 
   // Trigger (特利迦): Victory Hyper Key Energy Ring -> Glitter Eternity Core Tri-Beam
-  if (hero === 'trigger') {
+  if (effect === 'rings') {
     const rings = lvl === 1 ? [1] : lvl === 2 ? [1, 2] : [1, 2, 3];
     return `
       <svg data-fx="${nonce}" viewBox="0 0 280 88" class="battle-ray beam-shoot" aria-hidden="true">
@@ -46,7 +46,7 @@ export function beamFX(hero, chargeLevel, isUlt, isForest) {
   }
 
   // Geed (捷德): Capsule Fusion Ring -> Red-Purple-Blue Wrecking Burst (十字冲击波)
-  if (hero === 'geed') {
+  if (effect === 'cross') {
     return `
       <svg data-fx="${nonce}" viewBox="0 0 280 88" class="battle-ray beam-shoot" aria-hidden="true">
         <defs>
@@ -66,7 +66,7 @@ export function beamFX(hero, chargeLevel, isUlt, isForest) {
   }
 
   // Zero: Hit 1-2 = Dual Spinning Zero Sluggers; Hit 3 & Ult = Emerald-Cyan Wide Zero Shot
-  if (hero === 'zero') {
+  if (effect === 'blades') {
     if (!isUlt && lvl <= 2) {
       return `
         <svg data-fx="${nonce}" viewBox="0 0 280 88" class="battle-ray" aria-hidden="true">

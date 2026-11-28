@@ -7,7 +7,7 @@ import {
   connectControls,
   combatTone,
 } from './platform.js';
-import { activateTheme, setting } from './themes.js';
+import { selectTheme, levelIntro, clearLine, sceneForLevel } from './themes.js';
 import { startSession, respond, nextHintDelay } from './session.js';
 import { enterLevel, recordResult } from './progress.js';
 import { currentRound } from './battle.js';
@@ -27,7 +27,7 @@ const app = document.querySelector('#app');
 const dialog = document.querySelector('dialog');
 const progress = await loadProgress();
 let lockedUntil = 0;
-let catalog, track, selected, session, gateAnswer;
+let source, catalog, track, selected, session, gateAnswer;
 let arenaOwner, arenaHost, arena;
 function syncArena() {
   const slot = app.querySelector('.arena-world');
@@ -46,7 +46,7 @@ function syncArena() {
   import('./arena.js')
     .then(({ createArena }) => {
       if (arenaOwner !== owner) return;
-      arena = createArena(slot, slot.dataset);
+      arena = createArena(slot, { actor: track.actor, enemy: track.enemy, backdrop: sceneForLevel(catalog, owner.level) });
       arena.update(owner);
       arena.setActive(isActive && !dialog.open);
     })
@@ -74,7 +74,7 @@ async function persist() {
 }
 function speak(text, lang = 'zh-CN') {
   if (!progress.sound || !text) return;
-  if (!narrate(setting(catalog, text), lang))
+  if (!narrate(text, lang))
     notice('此设备暂时无法朗读，可看图继续。');
 }
 function render() {
@@ -138,26 +138,26 @@ function openLevel(id) {
   session = startSession(level, tier);
   navigate('play');
   persist();
-  speak(level.task_prompt);
+  speak(levelIntro(catalog, level));
 }
 function listen() {
   const s = session;
   if (s.phase === 'fight') {
-    speak(currentRound(s).prompt);
+    speak(catalog.text(currentRound(s).prompt));
     return;
   }
   if (s.phase === 'act') respond(s, 'listen');
   const term = spokenTarget(s.task);
   if (s.level.subject === 'english' && s.task.target) speak(term, 'en-US');
   else if (s.phase === 'teach' && s.task.target)
-    speak(`${s.level.task_prompt} ${term}`);
-  else speak(s.level.task_prompt);
+    speak(`${levelIntro(catalog, s.level)} ${term}`);
+  else speak(s.phase === 'teach' ? levelIntro(catalog, s.level) : catalog.text(s.level.task_prompt));
 }
 function setHint() {
   const s = session;
   const text =
     s.hint === 0
-      ? setting(catalog, s.level.task_prompt)
+      ? catalog.text(s.level.task_prompt)
       : s.hint === 1
         ? `一起找一找：${spokenTarget(s.task)}`
         : '可以和伙伴一起完成，也可以自己再试试。';
@@ -194,9 +194,7 @@ function finish() {
   selected = s.next || s.level;
   persist();
   if (progress.sound) combatTone('win');
-  speak(
-    `${catalog.theme.skill_slots[s.level.skill_slot][s.level.subject]}！守护任务完成！`,
-  );
+  speak(clearLine(catalog, s.level));
 }
 function openGate() {
   clearTimeout(hintTimer);
@@ -292,8 +290,9 @@ function action(name, value, objectId) {
     }
     case 'theme':
       if (page !== 'parent') return;
-      activateTheme(catalog, value);
-      progress.theme = value;
+      catalog = selectTheme(source, value);
+      track = catalog.subjects[progress.track];
+      progress.theme = catalog.id;
       persist();
       render();
       return;
@@ -350,7 +349,7 @@ function action(name, value, objectId) {
     if (progress.sound) combatTone(blocked ? 'shield' : 'beam');
     if (blocked) speak(`光盾挡住了，试试发光的「${currentRound(s).answer}」。`);
     else if (s.phase === 'ready') speak('三层护盾全破了！点一下，释放必杀技！');
-    else speak(currentRound(s).prompt);
+    else speak(catalog.text(currentRound(s).prompt));
     showAttack(850);
     return;
   }
@@ -360,7 +359,7 @@ function action(name, value, objectId) {
     if (s.phase === 'teach') listen();
     if (s.phase === 'fight') {
       if (progress.sound && ['act', 'model'].includes(previousPhase)) combatTone('transform');
-      speak(currentRound(s).prompt);
+      speak(catalog.text(currentRound(s).prompt));
     }
   }
   scheduleHint();
@@ -369,7 +368,7 @@ function listenTaskCue() {
   const s = session;
   if (s.level.subject === 'english' && s.task.target)
     speak(spokenTarget(s.task), 'en-US');
-  else speak(s.level.task_prompt);
+  else speak(s.phase === 'teach' ? levelIntro(catalog, s.level) : catalog.text(s.level.task_prompt));
 }
 let handledTouch = false;
 document.addEventListener('click', (e) => {
@@ -485,8 +484,8 @@ document.addEventListener('pointercancel', () => {
 });
 
 try {
-  catalog = await loadCatalog();
-  activateTheme(catalog, progress.theme);
+  source = await loadCatalog();
+  catalog = selectTheme(source, progress.theme);
   if (!catalog.subjects[progress.track]) progress.track = 'chinese';
   track = catalog.subjects[progress.track];
   chooseChapter(1);

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Extract the bundled Ultraman artwork with `python3 tools/prepare_assets.py`."""
 
+import json
 from pathlib import Path, PurePosixPath
 from zipfile import ZipFile
 
@@ -33,8 +34,34 @@ def prepare_assets():
                     raise ValueError(f"Invalid path in {filename}: {entry.filename}")
                 write_if_changed(OUTPUT / relative, archive.read(entry))
                 count += 1
+    def entries(name):
+        return json.loads((OUTPUT / name).read_text(encoding="utf-8"))
+
+    def url(entry):
+        relative = PurePosixPath(entry["path"]).relative_to(PACK_PREFIX)
+        if ".." in relative.parts or not (OUTPUT / relative).is_file():
+            raise ValueError(f"Missing art: {entry['path']}")
+        return f"./assets/{relative}"
+
+    objects = entries("monsters_collectibles_manifest.json")
+    index = {
+        "scenes": {e["scene_id"]: url(e) for e in entries("scenes/manifest.json")},
+        "heroes": {f"{e['hero_id']}_{e['pose']}": url(e) for e in entries("characters/manifest.json")},
+        "items": {e["id"]: url(e) for e in objects["monsters"] + objects["collectibles"]},
+    }
+    write_if_changed(OUTPUT / "art-index.json", json.dumps(index, ensure_ascii=False).encode())
     level_file = ROOT / "ultraman_ch1_ch2_80levels_v3_1.json"
-    write_if_changed(OUTPUT / "levels.json", level_file.read_bytes())
+    data = json.loads(level_file.read_bytes())
+    content = ROOT / "content"
+    data.update(json.loads((content / "course.json").read_bytes()))
+    for file in sorted((content / "themes").glob("*.json")):
+        theme = data["theme_packs"].setdefault(file.stem, {})
+        supplement = json.loads(file.read_bytes())
+        overlap = theme.keys() & supplement.keys()
+        if overlap:
+            raise ValueError(f"Duplicate theme fields in {file.name}: {sorted(overlap)}")
+        theme.update(supplement)
+    write_if_changed(OUTPUT / "levels.json", json.dumps(data, ensure_ascii=False).encode())
     print(f"已准备 {count} 个素材和索引文件及关卡配置，目录为 {OUTPUT}")
 
 

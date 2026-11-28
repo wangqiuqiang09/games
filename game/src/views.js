@@ -1,6 +1,6 @@
-import { playable, rewards } from './catalog.js';
-import { forest, setting } from './themes.js';
-import { battleForm, currentRound } from './battle.js';
+import { playable } from './catalog.js';
+import { levelIntro, clearLine, sceneForLevel, poseImage, battleForm } from './themes.js';
+import { currentRound } from './battle.js';
 import { beamFX } from './beam.js';
 import { face, shapeNames } from './tasks.js';
 import { learned } from './progress.js';
@@ -36,10 +36,14 @@ const attr = (action, value = '') =>
   `data-action="${action}" data-value="${esc(value)}"`;
 export const button = (action, text, value = '', css = 'secondary') =>
   `<button type="button" class="${css}" ${attr(action, value)}>${text}</button>`;
-const heroImg = (catalog, track, pose, cls = '') =>
-  catalog.isForest
-    ? `<span aria-hidden="true" class="forest-hero ${cls}">${forest.heroes[track.hero]}</span>`
-    : `<img alt="" class="${cls}" src="${catalog.heroes[`${track.hero}_${pose}`]}">`;
+function illustration({ symbol, image }, cls = '', symbolClass = '') {
+  return symbol
+    ? `<span aria-hidden="true" class="${symbolClass} ${cls}">${esc(symbol)}</span>`
+    : `<img alt="" class="${cls}" src="${esc(image)}">`;
+}
+function heroImg(track, cls = '') {
+  return illustration(track.actor, cls, 'actor-symbol');
+}
 const pad = (number) => String(number).padStart(2, '0');
 const chapterName = (chapter) => (chapter === 1 ? '第一章' : '第二章');
 const masteryLabel = {
@@ -48,20 +52,8 @@ const masteryLabel = {
   independent: '独立完成',
   transfer: '换情境完成',
 };
-const mapScenes = {
-  chinese: ['./art/map/bgTiga.jpg', '超古代金字塔'],
-  math: ['./art/map/bgZero.jpg', '等离子火花塔'],
-  english: ['scene_19', '火星遗迹温室'],
-  pinyin: ['scene_03', '星云庄秘密基地'],
-};
-function mapPortrait(catalog, track) {
-  if (catalog.isForest)
-    return track.hero === 'tiga'
-      ? '<img alt="" src="./art/map/fox.jpg">'
-      : heroImg(catalog, track, 'idle');
-  if (['tiga', 'zero'].includes(track.hero))
-    return `<img alt="" src="./art/map/${track.hero}.jpg">`;
-  return heroImg(catalog, track, 'idle');
+function mapPortrait(track) {
+  return track.actor.portrait ? illustration({ image: track.actor.portrait }) : heroImg(track);
 }
 function trackBar(catalog, trackId) {
   return `<div class="track-switch" aria-label="选择剧集">${Object.entries(
@@ -69,7 +61,7 @@ function trackBar(catalog, trackId) {
   )
     .map(
       ([id, t]) =>
-        `<button ${attr('track', id)} aria-pressed="${id === trackId}">${esc(t.name.replace('奥特曼', ''))}${id === 'chinese' ? '汉字' : t.subjectName}</button>`,
+        `<button ${attr('track', id)} aria-pressed="${id === trackId}">${esc(t.shortName)}${id === 'chinese' ? '汉字' : t.subjectName}</button>`,
     )
     .join('')}</div>`;
 }
@@ -82,13 +74,6 @@ function missionType(l) {
   if (l.gameplay_mode.startsWith('coop_parent')) return '亲子接力';
   if (l.gameplay_mode.startsWith('coop_')) return '伙伴合作';
   return '日常守护';
-}
-function sceneForLevel(catalog, level) {
-  return catalog.scenes[
-    catalog.isForest
-      ? forest.chapters[level.subject]
-      : level.scene_slot.match(/^scene_\d+/)[0]
-  ];
 }
 function statusOf(l, records) {
   return records[l.level_id]?.cleared
@@ -103,18 +88,14 @@ function mapNode(catalog, track, l, current, records) {
   const boss = n % 10 === 0,
     selected = l === current;
   const state = record?.cleared ? 'done' : playable(l) ? 'open' : 'future';
-  const mark = boss
-    ? catalog.isForest
-      ? '🐻'
-      : '<img class="boss-face" alt="" src="./art/map/monster.jpg">'
-    : pad(n);
+  const mark = boss ? illustration(catalog.style.boss, 'boss-face') : pad(n);
   const type = l.gameplay_mode.startsWith('coop')
     ? 'cooperative'
     : l.rhythm_type === 'tokusatsu_climax'
       ? 'climax'
       : '';
-  return `<button type="button" class="node ${state} ${type} ${selected ? 'current' : ''}" ${attr('select', l.level_id)} aria-pressed="${selected}" aria-label="第${n}关 ${esc(setting(catalog, l.title))}，${statusOf(l, records)}">
-    <span class="node-tile">${selected ? `<span class="node-hero">${mapPortrait(catalog, track)}</span>` : ''}<strong>${mark}</strong>${record?.cleared ? `<i>${esc(record.lastTier || '✓')}</i>` : state === 'future' ? `<i>${icon('lock')}</i>` : ''}</span><span class="node-title">${esc(setting(catalog, l.title))}</span></button>`;
+  return `<button type="button" class="node ${state} ${type} ${selected ? 'current' : ''}" ${attr('select', l.level_id)} aria-pressed="${selected}" aria-label="第${n}关 ${esc(catalog.text(l.title))}，${statusOf(l, records)}">
+    <span class="node-tile">${selected ? `<span class="node-hero">${mapPortrait(track)}</span>` : ''}<strong>${mark}</strong>${record?.cleared ? `<i>${esc(record.lastTier || '✓')}</i>` : state === 'future' ? `<i>${icon('lock')}</i>` : ''}</span><span class="node-title">${esc(catalog.text(l.title))}</span></button>`;
 }
 function mapShortcuts() {
   return `<div class="map-shortcuts" aria-label="冒险快捷入口">${button('battle', icon('bolt') + '战斗充能', '', 'shortcut')}${button('partners', icon('team') + '携手合作', '', 'shortcut')}${button('branches', icon('branch') + '分支图鉴', '', 'shortcut')}</div>`;
@@ -125,23 +106,20 @@ export function mapView(catalog, progress, trackId, chapter, level) {
   const completed = levels.filter(
     (l) => progress.records[l.level_id]?.cleared,
   ).length;
-  const [scene, place] = catalog.isForest
-    ? ['./art/map/bgCosmos.jpg', '彩虹森林']
-    : mapScenes[trackId];
-  const photo = catalog.scenes[scene] || scene;
-  const hero = track.name.replace('奥特曼', '');
-  const title = esc(setting(catalog, level.title));
+  const { image: photo, place } = track.map;
+  const hero = esc(track.shortName);
+  const title = esc(catalog.text(level.title));
   const index = Number(level.level_id.split('-')[1]);
-  return `<section class="adventure-map" aria-label="${place}冒险地图" style="--scene:url('${photo}')">
+  return `<section class="adventure-map" aria-label="${esc(place)}冒险地图" style="--scene:url('${photo}')">
     <div class="map-hud">${trackBar(catalog, trackId)}${button('menu', icon('map') + '基地', '', 'map-parent')}</div>
     <div class="chapter-hud">${chapterBar(chapter)}</div>
-    <div class="field"><div class="field-hero">${heroImg(catalog, track, 'idle')}</div>
+    <div class="field"><div class="field-hero">${heroImg(track)}</div>
       <div class="story-bubble"><div><small>${hero} · 第 ${index} 关 · ${missionType(level)}</small><h2>${title}</h2></div>
       ${playable(level) ? button('play', icon('play') + (progress.records[level.level_id]?.cleared ? '再玩一次' : '出发'), level.level_id, 'launch') : '<span class="preview-only">待开放</span>'}</div>
     </div>
-    <div class="route-hud"><div class="route-caption"><span>${icon('pin')} ${place}</span><span>${chapterName(chapter)} · 已通关 ${completed}/${levels.length}</span></div>
+    <div class="route-hud"><div class="route-caption"><span>${icon('pin')} ${esc(place)}</span><span>${chapterName(chapter)} · 已通关 ${completed}/${levels.length}</span></div>
       <div class="map-route" tabindex="0" aria-label="本章十关路线，可横向滑动">${levels.map((l) => mapNode(catalog, track, l, level, progress.records)).join('')}</div>
-      <div class="map-dock"><span class="identity">${mapPortrait(catalog, track)}${catalog.isForest ? '森林探险队' : '光之国守护队'}</span>${mapShortcuts()}</div>
+      <div class="map-dock"><span class="identity">${mapPortrait(track)}${esc(catalog.style.team)}</span>${mapShortcuts()}</div>
     </div></section>`;
 }
 export function levelsView(catalog, progress, trackId, chapter) {
@@ -151,7 +129,7 @@ export function levelsView(catalog, progress, trackId, chapter) {
       .filter((l) => l.chapter === chapter)
       .map(
         (l) =>
-          `<article class="mission-entry"><img loading="lazy" alt="" src="${sceneForLevel(catalog, l)}"><div><small>${l.level_id} · ${missionType(l)} · ${statusOf(l, progress.records)}</small><h2>${esc(setting(catalog, l.title))}</h2><p>${esc(setting(catalog, l.task_prompt))}</p>${playable(l) ? button('play', '出战试玩', l.level_id, 'launch') : button('locate', '在地图上查看', l.level_id, 'file-link')}</div></article>`,
+          `<article class="mission-entry"><img loading="lazy" alt="" src="${sceneForLevel(catalog, l)}"><div><small>${l.level_id} · ${missionType(l)} · ${statusOf(l, progress.records)}</small><h2>${esc(catalog.text(l.title))}</h2><p>${esc(catalog.text(l.task_prompt))}</p>${playable(l) ? button('play', '出战试玩', l.level_id, 'launch') : button('locate', '在地图上查看', l.level_id, 'file-link')}</div></article>`,
       )
       .join('')}</div></section>`;
 }
@@ -161,7 +139,7 @@ const outcomes = {
   B: ['伙伴援手', '格挡两次或更多，跟随金光提示完成守护。'],
 };
 export function branchesView(catalog, track, records) {
-  return `<section class="sheet"><div class="section-head"><h1>分支图鉴</h1>${button('map', '返回地图')}</div><p>${track.name} · 每一条故事路线都能继续前进。</p><div class="branch-list">${Object.entries(
+  return `<section class="sheet"><div class="section-head"><h1>分支图鉴</h1>${button('map', '返回地图')}</div><p>${esc(track.name)} · 每一条故事路线都能继续前进。</p><div class="branch-list">${Object.entries(
     outcomes,
   )
     .map(([tier, [title, desc]]) => {
@@ -169,7 +147,7 @@ export function branchesView(catalog, track, records) {
         (l) =>
           records[l.level_id]?.cleared && records[l.level_id].lastTier === tier,
       );
-      return `<article><b>${tier}</b><div><h2>${title}</h2><p>${desc}</p><small>${matches.length ? '本路线的通关记录：' + matches.map((l) => esc(setting(catalog, l.title))).join('、') : '尚无此结局记录'}</small></div></article>`;
+      return `<article><b>${tier}</b><div><h2>${title}</h2><p>${desc}</p><small>${matches.length ? '本路线的通关记录：' + matches.map((l) => esc(catalog.text(l.title))).join('、') : '尚无此结局记录'}</small></div></article>`;
     })
     .join('')}</div></section>`;
 }
@@ -179,7 +157,7 @@ export function shortcutsView(catalog, trackId, kind) {
   const tracks = Object.entries(catalog.subjects).sort(
     ([a], [b]) => Number(b === trackId) - Number(a === trackId),
   );
-  return `<section class="sheet"><div class="section-head"><h1>${title}</h1>${button('map', '返回地图')}</div><div class="mission-grid shortcuts-list">${tracks.flatMap(([, t]) => t.levels.filter((l) => playable(l) && (isPartner ? l.gameplay_mode.startsWith('coop_') : l.rhythm_type === 'tokusatsu_climax')).map((l) => `<article class="mission-entry"><img alt="" src="${sceneForLevel(catalog, l)}"><div><small>${t.name} · ${l.level_id}</small><h2>${esc(setting(catalog, l.title))}</h2>${button('play', title, l.level_id, 'launch')}</div></article>`)).join('')}</div></section>`;
+  return `<section class="sheet"><div class="section-head"><h1>${title}</h1>${button('map', '返回地图')}</div><div class="mission-grid shortcuts-list">${tracks.flatMap(([, t]) => t.levels.filter((l) => playable(l) && (isPartner ? l.gameplay_mode.startsWith('coop_') : l.rhythm_type === 'tokusatsu_climax')).map((l) => `<article class="mission-entry"><img alt="" src="${sceneForLevel(catalog, l)}"><div><small>${esc(t.name)} · ${l.level_id}</small><h2>${esc(catalog.text(l.title))}</h2>${button('play', title, l.level_id, 'launch')}</div></article>`)).join('')}</div></section>`;
 }
 
 const shapeIcons = { circle: '🔵', square: '🟦', triangle: '🔺' };
@@ -253,7 +231,7 @@ export function board(s, catalog) {
   if (t.kind === 'load') {
     slots = target(
       'goal',
-      `${catalog.isForest ? '热气球吊篮' : '飞船货舱'} · ${s.used.size} ${catalog.isForest ? '颗' : '块'}`,
+      `${esc(catalog.style.cargo.container)} · ${s.used.size} ${esc(catalog.style.cargo.unit)}`,
     );
     extra = button('check', '检查货舱', '', 'primary small');
     prompt = '点能量石装入或取出，装好后检查货舱。';
@@ -279,7 +257,7 @@ export function board(s, catalog) {
       if (t.kind === 'count')
         content = `<em>${used ? '🌟' : '⭐'}</em>${used ? '已点亮' : ''}`;
       if (t.kind === 'load')
-        content = `<em>${catalog.isForest ? '🌰' : '💎'}</em>${used ? '已装入' : setting(catalog, '能量石')}`;
+        content = `<em>${esc(catalog.style.cargo.icon)}</em>${used ? '已装入' : catalog.text('能量石')}`;
       if (t.kind === 'shield')
         content = `<em>${shapeIcons[o.shape]}</em>${shapeNames[o.shape]} × ${s.counts[o.id] || 0}`;
       if (t.kind === 'memory')
@@ -295,32 +273,16 @@ export function board(s, catalog) {
       return `<button class="choice ${chosen ? 'picked' : ''} ${used ? 'used' : ''} ${highlight ? 'highlight' : ''}" ${attr('object', o.id)} ${isDrop ? 'data-movable' : ''} ${used && t.kind !== 'load' ? 'disabled' : ''}>${content}</button>`;
     })
     .join('');
-  return `<p class="instructions">${esc(setting(catalog, prompt))}</p><div class="choices">${choices}</div>${slots ? `<div class="slots">${slots}</div>` : ''}${extra}`;
+  return `<p class="instructions">${esc(catalog.text(prompt))}</p><div class="choices">${choices}</div>${slots ? `<div class="slots">${slots}</div>` : ''}${extra}`;
 }
 
-const enemies = {
-  chinese: ['mon_golza_shield', '哥尔赞'],
-  math: ['mon_darklops_clone', '黑暗洛普斯'],
-  english: ['mon_eleking_friendly', '艾雷王'],
-  pinyin: ['mon_gazort_sound', '加佐特'],
-};
-function monster(catalog, subject, pose) {
-  const [id, name] = enemies[subject];
-  return catalog.isForest
-    ? ['<span class="forest-fighter">🐻</span>', '调皮的小熊']
-    : [
-        `<img src="${pose ? `./art/combat/${id.split('_')[1]}-${pose}.webp` : catalog.items[id]}" alt="">`,
-        name,
-      ];
+function monster(track, pose) {
+  const enemy = track.enemy;
+  return [illustration({ ...enemy, image: pose ? poseImage(enemy, pose) : enemy.image }, '', 'enemy-symbol'), enemy.name];
 }
-function arenaWorld(catalog, track, level) {
-  const [enemyId] = enemies[level.subject];
-  return `<div class="arena-world" aria-hidden="true" data-hero="${track.hero}" data-emblem="${catalog.isForest ? forest.heroes[track.hero] : ''}" data-enemy="${enemyId.split('_')[1]}" data-backdrop="${sceneForLevel(catalog, level)}"></div>`;
-}
-function combatPortrait(catalog, track, pose) {
-  return catalog.isForest
-    ? heroImg(catalog, track, 'idle')
-    : `<img src="./art/combat/${track.hero}-${pose}.webp" alt="">`;
+const arenaWorld = '<div class="arena-world" aria-hidden="true"></div>';
+function combatPortrait(track, pose) {
+  return illustration({ ...track.actor, image: poseImage(track.actor, pose) }, '', 'actor-symbol');
 }
 const roundLabels = ['看图出招', '独立辨认', '情境运用'];
 function combatView(catalog, track, s) {
@@ -331,20 +293,19 @@ function combatView(catalog, track, s) {
     won = s.phase === 'result';
   const blocked = b.effect === 'shield';
   const [enemyArt, enemyName] = monster(
-    catalog,
-    l.subject,
+    track,
     blocked ? 'counter' : b.effect === 'beam' ? 'recoil' : 'ready',
   );
   const skill = catalog.theme.skill_slots[l.skill_slot][l.subject];
-  const hero = track.name.replace('奥特曼', '');
-  const form = catalog.isForest ? '' : battleForm(s);
+  const hero = track.shortName;
+  const form = battleForm(track.actor, s);
   const showRay = b.effect === 'beam';
   const meter = (filled) =>
     `<span class="segments" aria-hidden="true">${[1, 2, 3].map((i) => `<i class="${i <= filled ? 'lit' : ''}"></i>`).join('')}</span>`;
   let controls;
   if (won) {
     controls = `<div class="stage-label ribbon dark">${s.result.tier} 级 · 格挡 ${b.blocks} 次</div>
-      <h2>${outcomes[s.result.tier][0]}</h2><p>${esc(setting(catalog, l.title))} · 已通关</p>
+      <h2>${outcomes[s.result.tier][0]}</h2><p>${esc(catalog.text(l.title))} · 已通关</p><p>${esc(clearLine(catalog, l))}</p>
       <div class="actions">${button('map', '回到地图')}${s.next ? button('play', '进入下一关', s.next.level_id, 'primary') : button('collection', '打开收藏柜', '', 'primary')}</div>`;
   } else if (ready) {
     controls = `<div class="stage-label">必杀时刻</div><h2>三层护盾全破了！</h2>
@@ -367,7 +328,7 @@ function combatView(catalog, track, s) {
       })
       .join('');
     controls = `<div class="round-line"><span class="stage-label">第 ${b.charge + 1} 击 · ${roundLabels[b.charge]}</span>${button('listen', icon('sound') + '听题', '', 'battle-tool')}</div>
-      <h2>${esc(setting(catalog, round.prompt))}</h2>${round.picture ? `<div class="question-picture">${esc(catalog.isForest ? round.picture.replaceAll('💎', '🌰') : round.picture)}</div>` : ''}
+      <h2>${esc(catalog.text(round.prompt))}</h2>${round.picture ? `<div class="question-picture">${esc(s.task.kind === 'load' ? round.picture.replaceAll(s.task.objects[0].icon, catalog.style.cargo.icon) : round.picture)}</div>` : ''}
       ${s.coopMode === 'family' && !s.shieldReady ? button('support', '请家长点亮护盾', '', 'primary') : `<div class="attack-grid" data-count="${round.options.length}" style="--choices:${round.options.length}">${choices}</div>`}
       ${button('review', icon('book') + '回去学一学', '', 'battle-tool')}`;
   }
@@ -375,11 +336,11 @@ function combatView(catalog, track, s) {
   if (blocked) feedback = '光盾格挡 · 试试发光的答案';
   if (won) feedback = skill;
   return `<section class="stage fight-screen" data-effect="${won ? 'ultimate' : b.effect}" style="--scene:url('${sceneForLevel(catalog, l)}')">
-    ${arenaWorld(catalog, track, l)}<div class="stage-top">${button(won ? 'map' : 'back', icon('map') + '地图', '', 'arena-back')}<strong>${esc(setting(catalog, l.title))}</strong></div>
+    ${arenaWorld}<div class="stage-top">${button(won ? 'map' : 'back', icon('map') + '地图', '', 'arena-back')}<strong>${esc(catalog.text(l.title))}</strong></div>
     <div class="arena">
       <div class="battle-hud"><div class="hero-meter"><span>${esc(hero)}${form ? ` · ${form}` : ''}</span><b><i class="timer-lamp"></i>能量 ${b.charge}/3</b>${meter(b.charge)}</div><div class="enemy-meter"><span>${esc(enemyName)}</span><b>敌盾 ${3 - b.charge}/3</b>${meter(3 - b.charge)}</div></div>
-      <div class="duel"><figure class="fighter player">${combatPortrait(catalog, track, blocked ? 'guard' : showRay ? 'cast' : 'ready')}<figcaption>${esc(hero)}</figcaption></figure>
-        ${showRay ? `<div class="ray-path">${beamFX(track.hero, b.charge, won, catalog.isForest)}</div>` : ''}
+      <div class="duel"><figure class="fighter player">${combatPortrait(track, blocked ? 'guard' : showRay ? 'cast' : 'ready')}<figcaption>${esc(hero)}</figcaption></figure>
+        ${showRay ? `<div class="ray-path">${beamFX(track.actor.effect, b.charge, won)}</div>` : ''}
         <figure class="fighter enemy">${enemyArt}<figcaption>${esc(enemyName)}</figcaption></figure></div>
       <div class="impact-caption" role="status">${esc(feedback)}</div>
     </div>
@@ -402,40 +363,40 @@ export function playView(catalog, track, s) {
   let content = '';
   if (s.phase === 'teach') {
     const intro =
-      catalog.theme.level_dialogue_overrides[l.level_id]?.intro ||
-      setting(catalog, l.task_prompt);
-    content = `<h2>${esc(setting(catalog, l.title))}</h2><p>${esc(intro)}</p><div class="teach-target">${esc(catalog.isForest && s.task.kind === 'load' ? '🌰'.repeat(s.task.goal) : teachingExample(s.task))}</div><div class="actions">
+      levelIntro(catalog, l);
+    content = `<h2>${esc(catalog.text(l.title))}</h2><p>${esc(intro)}</p><div class="teach-target">${esc(s.task.kind === 'load' ? catalog.style.cargo.icon.repeat(s.task.goal) : teachingExample(s.task))}</div><div class="actions">
       ${button('listen', icon('sound') + '听一听')}${l.tracing_policy.target_glyph ? button('trace', '描一描') : ''}${button('begin', beginText, '', 'primary')}</div>`;
   } else if (s.phase === 'trace') {
     content = `<h2>跟着轮廓描一描</h2><div class="trace-pad"><span>${esc(l.tracing_policy.target_glyph)}</span><canvas width="256" height="256" aria-label="自由描画区"></canvas></div><div class="actions">${button('trace', '重画')}${button('begin', beginText, '', 'primary')}</div>`;
   } else if (s.phase === 'model') {
-    content = `<h2>和伙伴一起做</h2><p>${esc(setting(catalog, l.task_prompt))}</p><div class="teach-target">${esc(catalog.isForest && s.task.kind === 'load' ? '🌰'.repeat(s.task.goal) : teachingExample(s.task))}</div>${button('fight', '变身出战', '', 'primary')}`;
+    content = `<h2>和伙伴一起做</h2><p>${esc(catalog.text(l.task_prompt))}</p><div class="teach-target">${esc(s.task.kind === 'load' ? catalog.style.cargo.icon.repeat(s.task.goal) : teachingExample(s.task))}</div>${button('fight', '变身出战', '', 'primary')}`;
   } else if (s.phase === 'act') {
     const partner = coop
-      ? `<div class="coop"><strong>${track.partner} · 携手合作</strong>${button('coop', s.coopMode === 'partner' ? '切换亲子接力' : '切换伙伴协作')}${s.coopMode === 'family' && !s.shieldReady ? button('support', '家长点亮护盾') : '<span>护盾已就绪 ✓</span>'}</div>`
+      ? `<div class="coop"><strong>${esc(track.partner)} · 携手合作</strong>${button('coop', s.coopMode === 'partner' ? '切换亲子接力' : '切换伙伴协作')}${s.coopMode === 'family' && !s.shieldReady ? button('support', '家长点亮护盾') : '<span>护盾已就绪 ✓</span>'}</div>`
       : '';
-    content = `<h2>${esc(setting(catalog, l.task_prompt))}</h2>${partner}${board(s, catalog)}<p class="feedback" role="status">${esc(s.message)}</p><div class="actions">${button('listen', icon('sound') + '再听一次')}${button('hint', '伙伴提示')}${s.hint >= 3 ? button('assist', '和伙伴一起完成') : ''}</div>`;
+    content = `<h2>${esc(catalog.text(l.task_prompt))}</h2>${partner}${board(s, catalog)}<p class="feedback" role="status">${esc(s.message)}</p><div class="actions">${button('listen', icon('sound') + '再听一次')}${button('hint', '伙伴提示')}${s.hint >= 3 ? button('assist', '和伙伴一起完成') : ''}</div>`;
   }
-  const [enemyArt, enemyName] = monster(catalog, l.subject);
-  return `<section class="stage" style="--scene:url('${scene}')">${arenaWorld(catalog, track, l)}<div class="stage-top">${button('back', icon('map') + '返回地图')}<span>${l.level_id} · ${track.subjectName}</span></div>
-    <div class="stage-art">${heroImg(catalog, track, 'idle', 'stage-hero')}${s.phase === 'teach' ? `<figure class="opponent intro-enemy">${enemyArt}<figcaption>${esc(enemyName)}</figcaption></figure>` : ''}</div>
-    <div class="stage-panel"><div class="stage-label">${track.name}　/　${phaseNames[s.phase]}</div>${content}</div></section>`;
+  const [enemyArt, enemyName] = monster(track);
+  return `<section class="stage" style="--scene:url('${scene}')">${arenaWorld}<div class="stage-top">${button('back', icon('map') + '返回地图')}<span>${l.level_id} · ${track.subjectName}</span></div>
+    <div class="stage-art">${heroImg(track, 'stage-hero')}${s.phase === 'teach' ? `<figure class="opponent intro-enemy">${enemyArt}<figcaption>${esc(enemyName)}</figcaption></figure>` : ''}</div>
+    <div class="stage-panel"><div class="stage-label">${esc(track.name)}　/　${phaseNames[s.phase]}</div>${content}</div></section>`;
 }
 
 export function collectionView(catalog, records) {
   const count = learned(records);
-  return `<section class="sheet"><div class="section-head"><h1>光之收藏柜</h1>${button('map', '返回地图')}</div><p>已独立完成 ${count} 个关卡，收集了 ${rewards.filter((r) => count >= r.need).length} / ${rewards.length} 件藏品。</p><div class="rewards">${rewards.map((r, i) => `<article class="reward ${count >= r.need ? '' : 'locked'}">${catalog.isForest ? `<span class="forest-item">${forest.items[i]}</span>` : `<img src="${catalog.items[r.id]}" alt="">`}<h2>${catalog.isForest ? forest.names[i] : r.name}</h2><span>${count >= r.need ? '已收藏' : `独立完成 ${r.need} 关解锁`}</span></article>`).join('')}</div></section>`;
+  const { rewards } = catalog;
+  return `<section class="sheet"><div class="section-head"><h1>光之收藏柜</h1>${button('map', '返回地图')}</div><p>已独立完成 ${count} 个关卡，收集了 ${rewards.filter((r) => count >= r.need).length} / ${rewards.length} 件藏品。</p><div class="rewards">${rewards.map((r) => `<article class="reward ${count >= r.need ? '' : 'locked'}">${illustration(r, '', 'reward-symbol')}<h2>${esc(r.name)}</h2><span>${count >= r.need ? '已收藏' : `独立完成 ${r.need} 关解锁`}</span></article>`).join('')}</div></section>`;
 }
 export function parentView(catalog, records) {
   const all = Object.values(catalog.subjects).flatMap((t) => t.levels);
   const entries = all.filter((l) => records[l.level_id]);
-  return `<section class="sheet"><div class="section-head"><h1>家长中心</h1>${button('map', '返回地图')}</div><div class="theme-control"><strong>故事主题</strong><div class="switch">${button('theme', '奥特曼海湾', 'ultraman_bay_v1', catalog.isForest ? '' : 'selected')}${button('theme', '森林探险队', forest.id, catalog.isForest ? 'selected' : '')}</div></div><p>剧情已通关 ${entries.filter((l) => records[l.level_id].cleared).length} 关，独立完成 ${learned(records)} 关。</p>
+  return `<section class="sheet"><div class="section-head"><h1>家长中心</h1>${button('map', '返回地图')}</div><div class="theme-control"><strong>故事主题</strong><div class="switch">${catalog.choices.map(({ id, label }) => button('theme', esc(label), id, catalog.id === id ? 'selected' : '')).join('')}</div></div><p>剧情已通关 ${entries.filter((l) => records[l.level_id].cleared).length} 关，独立完成 ${learned(records)} 关。</p>
     ${
       entries.length
         ? `<div class="report">${entries
             .map((l) => {
               const r = records[l.level_id];
-              return `<article><b>${l.level_id} · ${esc(setting(catalog, l.title))}</b><span>${masteryLabel[r.best]} · ${r.cleared ? '剧情已通关' : '已开始学习'}</span></article>`;
+              return `<article><b>${l.level_id} · ${esc(catalog.text(l.title))}</b><span>${masteryLabel[r.best]} · ${r.cleared ? '剧情已通关' : '已开始学习'}</span></article>`;
             })
             .join('')}</div>`
         : '<p>孩子开始第一个任务后，这里会显示学习记录。</p>'

@@ -731,21 +731,21 @@ dialog input {
   gap: 15px;
   margin-top: 23px;
 }
-.forest-hero,
-.forest-item {
+.actor-symbol,
+.reward-symbol {
   display: inline-grid;
   place-items: center;
   user-select: none;
   line-height: 1.1;
 }
-.stage-art .forest-hero {
+.stage-art .actor-symbol {
   font-size: clamp(4rem, 13vw, 9rem);
 }
-.forest-item {
+.reward-symbol {
   font-size: 5rem;
   height: 130px;
 }
-.locked .forest-item {
+.locked .reward-symbol {
   filter: grayscale(1);
   opacity: 0.5;
 }

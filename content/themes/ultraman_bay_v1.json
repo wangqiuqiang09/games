@@ -1,0 +1,122 @@
+{
+  "presentation": {
+    "label": "奥特曼海湾",
+    "team": "光之国守护队",
+    "boss": {
+      "image": "./art/map/monster.jpg"
+    },
+    "cargo": {
+      "container": "飞船货舱",
+      "unit": "块",
+      "icon": "💎"
+    },
+    "vocabulary": {},
+    "tracks": {
+      "chinese": {
+        "actor": {
+          "idle": "tiga_idle",
+          "combat": "./art/combat/tiga",
+          "effect": "plasma",
+          "portrait": "./art/map/tiga.jpg",
+          "forms": [
+            {
+              "slot": "ult_slot_02",
+              "charge": 3,
+              "name": "强力型"
+            }
+          ],
+          "short_name": "迪迦"
+        },
+        "map": {
+          "image": "./art/map/bgTiga.jpg",
+          "place": "超古代金字塔"
+        },
+        "enemy": {
+          "name": "哥尔赞",
+          "item": "mon_golza_shield",
+          "combat": "./art/combat/golza"
+        }
+      },
+      "math": {
+        "actor": {
+          "idle": "zero_idle",
+          "combat": "./art/combat/zero",
+          "effect": "blades",
+          "portrait": "./art/map/zero.jpg",
+          "short_name": "赛罗"
+        },
+        "map": {
+          "image": "./art/map/bgZero.jpg",
+          "place": "等离子火花塔"
+        },
+        "enemy": {
+          "name": "黑暗洛普斯",
+          "item": "mon_darklops_clone",
+          "combat": "./art/combat/darklops"
+        }
+      },
+      "english": {
+        "actor": {
+          "idle": "trigger_idle",
+          "combat": "./art/combat/trigger",
+          "effect": "rings",
+          "forms": [
+            {
+              "charge": 1,
+              "name": "强力型"
+            },
+            {
+              "charge": 2,
+              "name": "空中型"
+            }
+          ],
+          "short_name": "特利迦"
+        },
+        "map": {
+          "image": "scene_19",
+          "place": "火星遗迹温室"
+        },
+        "enemy": {
+          "name": "艾雷王",
+          "item": "mon_eleking_friendly",
+          "combat": "./art/combat/eleking"
+        }
+      },
+      "pinyin": {
+        "actor": {
+          "idle": "geed_idle",
+          "combat": "./art/combat/geed",
+          "effect": "cross",
+          "short_name": "捷德"
+        },
+        "map": {
+          "image": "scene_03",
+          "place": "星云庄秘密基地"
+        },
+        "enemy": {
+          "name": "加佐特",
+          "item": "mon_gazort_sound",
+          "combat": "./art/combat/gazort"
+        }
+      }
+    },
+    "rewards": [
+      {
+        "name": "迪迦神光棒",
+        "item": "col_sparklence"
+      },
+      {
+        "name": "赛罗双头镖",
+        "item": "col_zero_slugger"
+      },
+      {
+        "name": "胜利超越之匙",
+        "item": "col_guts_sparklence"
+      },
+      {
+        "name": "胜利飞燕号",
+        "item": "col_guts_wing"
+      }
+    ]
+  }
+}

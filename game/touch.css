@@ -124,7 +124,7 @@ button:active:not(:disabled) {
   object-fit: contain;
   filter: drop-shadow(0 8px 5px #17263c85);
 }
-.field-hero .forest-hero {
+.field-hero .actor-symbol {
   font-size: clamp(56px, 16vh, 170px);
 }
 .story-bubble {
@@ -548,8 +548,8 @@ dialog button,
   object-position: center bottom;
   filter: drop-shadow(0 7px 5px #101e3780);
 }
-.forest-fighter,
-.fighter .forest-hero {
+.enemy-symbol,
+.fighter .actor-symbol {
   align-self: end;
   font-size: clamp(3rem, 12vmin, 9rem);
 }
