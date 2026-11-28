@@ -1,6 +1,8 @@
 // Serve either the plain ES modules or the exact directory shipped in the app.
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { readFile } from 'node:fs/promises';
 import { createInterface } from 'node:readline/promises';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright-core';
@@ -127,7 +129,16 @@ try {
     await tap('chap', '1');
     await tap('map');
     await tap('play', 'T-001');
-    if (!packed) await page.locator('.arena-world.live').waitFor();
+    if (!packed) {
+      await page.locator('.arena-world.live').waitFor();
+      const arena = await readFile(new URL('../../game/src/arena.js', import.meta.url));
+      const version = createHash('sha256').update(arena).digest('hex').slice(0, 16);
+      const arenaRequests = await page.evaluate(() => performance.getEntriesByType('resource')
+        .map(({ name }) => new URL(name))
+        .filter(({ pathname }) => pathname.endsWith('/src/arena.js'))
+        .map(({ search }) => search));
+      assert.deepEqual(arenaRequests, [`?v=${version}`], '试玩加载与当前内容一致的战场模块');
+    }
     await tap('trace');
     const sheet = page.locator('canvas[aria-label="笔顺描画区"]');
     await sheet.scrollIntoViewIfNeeded();

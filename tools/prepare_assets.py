@@ -3,6 +3,7 @@
 from curriculum import extend_subject
 import argparse
 from contextlib import ExitStack
+import hashlib
 import html
 import json
 import os
@@ -223,6 +224,27 @@ def prepare_art(release, course, output, package):
     return index
 
 
+def game_page(brand, *, packaged):
+    game = ROOT / 'game'
+    entry = './src/app.js'
+    module_map = ''
+    if not packaged:
+        # A cached importer can lazy-load a module long after the document loads.
+        # Resolve each import to the content served by this build, including arena.js.
+        imports = {}
+        for folder in (game / 'src', game / 'vendor'):
+            for path in sorted(folder.rglob('*.js')):
+                url = './' + path.relative_to(game).as_posix()
+                digest = hashlib.sha256(path.read_bytes()).hexdigest()[:16]
+                imports[url] = f'{url}?v={digest}'
+        entry = imports[entry]
+        module_map = '<script type="importmap">' + json.dumps({'imports': imports}) + '</script>'
+    fields = {'title': html.escape(brand['title']), 'loading': html.escape(brand['loading']),
+              'entry': entry, 'module_map': module_map}
+    template = (game / 'index.template.html').read_text(encoding='utf-8')
+    return re.sub(r'{{(title|loading|entry|module_map)}}', lambda match: fields[match[1]], template)
+
+
 def prepare_assets(output=OUTPUT, *, package=None):
     release = release_profile()
     course = prepare_course(release)
@@ -230,8 +252,7 @@ def prepare_assets(output=OUTPUT, *, package=None):
     for name, data in [('art-index.json', index), ('levels.json', course)]:
         write_if_changed(output / name, json.dumps(data, ensure_ascii=False).encode())
     if package or output == OUTPUT:
-        template = (ROOT / 'game/index.template.html').read_text(encoding='utf-8')
-        page = re.sub(r'{{(title|loading)}}', lambda m: html.escape(release['brand'][m[1]]), template)
+        page = game_page(release['brand'], packaged=package is not None)
         write_if_changed((package or OUTPUT.parent) / 'index.html', page.encode())
     print(f"已准备 {release['application']['appName']}，包含 {len(course['theme_packs'])} 个主题")
 

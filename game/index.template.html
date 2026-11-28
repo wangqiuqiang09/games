@@ -17,6 +17,7 @@
     <main id="app"><p class="loading" role="status">{{loading}}</p></main>
     <dialog id="dialog"></dialog>
     <div id="notice" role="status"></div>
-    <script type="module" src="./src/app.js"></script>
+    {{module_map}}
+    <script type="module" src="{{entry}}"></script>
   </body>
 </html>

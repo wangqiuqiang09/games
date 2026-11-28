@@ -7,6 +7,12 @@ from pathlib import Path
 from prepare_assets import prepare_assets, release_profile
 
 
+class PreviewHandler(SimpleHTTPRequestHandler):
+    def end_headers(self):
+        self.send_header('Cache-Control', 'no-cache')
+        super().end_headers()
+
+
 def main():
     name = release_profile()['application']['appName']
     parser = argparse.ArgumentParser(description=f'启动{name}本地试玩')
@@ -15,7 +21,7 @@ def main():
     args = parser.parse_args()
     prepare_assets()
     directory = Path(__file__).resolve().parents[1] / 'game'
-    handler = partial(SimpleHTTPRequestHandler, directory=str(directory))
+    handler = partial(PreviewHandler, directory=str(directory))
     with ThreadingHTTPServer((args.host, args.port), handler) as server:
         print(f'{name} http://{args.host}:{server.server_port}/', flush=True)
         try:
