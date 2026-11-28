@@ -5,7 +5,7 @@ import { playable } from '../game/src/catalog.js';
 import { startSession, resultFor } from '../game/src/session.js';
 import { battleRounds, strike, currentRound } from '../game/src/battle.js';
 
-const data = JSON.parse(await readFile(new URL('../ultraman_ch1_ch2_80levels_v3_1.json', import.meta.url)));
+const data = JSON.parse(await readFile(new URL('../game/assets/levels.json', import.meta.url)));
 const subjects = Object.values(data.subjects);
 const answers = {
   chinese: ['山', '火', '飞', '光', '大/小/山'],

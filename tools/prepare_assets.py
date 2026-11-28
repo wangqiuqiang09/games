@@ -61,6 +61,18 @@ def prepare_assets():
         if overlap:
             raise ValueError(f"Duplicate theme fields in {file.name}: {sorted(overlap)}")
         theme.update(supplement)
+    for subject in data["subjects"].values():
+        file = content / "lessons" / f"{subject['subject_id']}.json"
+        lessons = json.loads(file.read_bytes())
+        for level in subject["levels"]:
+            key = level["level_id"]
+            if key in lessons:
+                rounds = lessons.pop(key)
+                if len(rounds) != 3 or not all(r.get("prompt") for r in rounds):
+                    raise ValueError(f"{file.name}: expected three prompts for {key}")
+                level["battle_lesson"] = rounds
+        if lessons:
+            raise ValueError(f"{file.name}: unknown level IDs {sorted(lessons)}")
     write_if_changed(OUTPUT / "levels.json", json.dumps(data, ensure_ascii=False).encode())
     print(f"已准备 {count} 个素材和索引文件及关卡配置，目录为 {OUTPUT}")
 

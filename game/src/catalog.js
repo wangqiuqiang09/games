@@ -8,7 +8,7 @@ export async function loadCatalog() {
   return { data, art };
 }
 
-// The first five missions in each track form the released, tested slice.
+// A released level has an authored and validated three-round lesson.
 export function playable(level) {
-  return level.chapter === 1 && Number(level.level_id.split('-')[1]) <= 5;
+  return Boolean(level.battle_lesson);
 }

@@ -27,9 +27,9 @@ export function mission(level, tier) {
   const mode = level.gameplay_mode;
   if (mode === 'boss_memory_match') {
     const pairs =
-      level.subject === 'english'
-        ? objects.filter((o) => ['Apple', 'Bird', 'Sun'].includes(face(o).word))
-        : objects.slice(0, c.matched_pairs || 3);
+      c.matched_pairs
+        ? objects.slice(0, c.matched_pairs)
+        : objects.filter(o => level.battle_lesson.some(round => round.answer === face(o).word));
     return {
       kind: 'memory',
       goal: pairs.length,
