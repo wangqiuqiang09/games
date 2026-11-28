@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """Extract the bundled Ultraman artwork with `python3 tools/prepare_assets.py`."""
 
+import argparse
 import json
+import os
+import tempfile
 from pathlib import Path, PurePosixPath
 from zipfile import ZipFile
 
@@ -18,11 +21,21 @@ PACKS = (
 
 def write_if_changed(target, data):
     target.parent.mkdir(parents=True, exist_ok=True)
-    if not target.is_file() or target.read_bytes() != data:
-        target.write_bytes(data)
+    if target.is_file() and target.read_bytes() == data:
+        return
+    with tempfile.NamedTemporaryFile(dir=target.parent, delete=False) as output:
+        temp = Path(output.name)
+        try:
+            output.write(data)
+            output.flush()
+            os.chmod(temp, 0o644)
+            output.close()
+            temp.replace(target)
+        finally:
+            temp.unlink(missing_ok=True)
 
 
-def prepare_assets():
+def extract_art(output):
     count = 0
     for filename in PACKS:
         with ZipFile(ROOT / filename) as archive:
@@ -32,24 +45,30 @@ def prepare_assets():
                 relative = PurePosixPath(entry.filename).relative_to(PACK_PREFIX)
                 if ".." in relative.parts:
                     raise ValueError(f"Invalid path in {filename}: {entry.filename}")
-                write_if_changed(OUTPUT / relative, archive.read(entry))
+                write_if_changed(output / relative, archive.read(entry))
                 count += 1
+    return count
+
+
+def art_index(output):
     def entries(name):
-        return json.loads((OUTPUT / name).read_text(encoding="utf-8"))
+        return json.loads((output / name).read_text(encoding="utf-8"))
 
     def url(entry):
         relative = PurePosixPath(entry["path"]).relative_to(PACK_PREFIX)
-        if ".." in relative.parts or not (OUTPUT / relative).is_file():
+        if ".." in relative.parts or not (output / relative).is_file():
             raise ValueError(f"Missing art: {entry['path']}")
         return f"./assets/{relative}"
 
     objects = entries("monsters_collectibles_manifest.json")
-    index = {
+    return {
         "scenes": {e["scene_id"]: url(e) for e in entries("scenes/manifest.json")},
         "heroes": {f"{e['hero_id']}_{e['pose']}": url(e) for e in entries("characters/manifest.json")},
         "items": {e["id"]: url(e) for e in objects["monsters"] + objects["collectibles"]},
     }
-    write_if_changed(OUTPUT / "art-index.json", json.dumps(index, ensure_ascii=False).encode())
+
+
+def prepare_course():
     level_file = ROOT / "ultraman_ch1_ch2_80levels_v3_1.json"
     data = json.loads(level_file.read_bytes())
     content = ROOT / "content"
@@ -73,9 +92,18 @@ def prepare_assets():
                 level["battle_lesson"] = rounds
         if lessons:
             raise ValueError(f"{file.name}: unknown level IDs {sorted(lessons)}")
-    write_if_changed(OUTPUT / "levels.json", json.dumps(data, ensure_ascii=False).encode())
-    print(f"已准备 {count} 个素材和索引文件及关卡配置，目录为 {OUTPUT}")
+    return data
+
+
+def prepare_assets(output=OUTPUT):
+    course = prepare_course()
+    count = extract_art(output)
+    for name, data in [("art-index.json", art_index(output)), ("levels.json", course)]:
+        write_if_changed(output / name, json.dumps(data, ensure_ascii=False).encode())
+    print(f"已准备 {count} 个素材和索引文件及关卡配置，目录为 {output}")
 
 
 if __name__ == "__main__":
-    prepare_assets()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path, default=OUTPUT)
+    prepare_assets(parser.parse_args().output)
