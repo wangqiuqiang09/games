@@ -1,6 +1,5 @@
 """Expand authored twenty-level curriculum packs into the shared game contract."""
 import json
-from pathlib import Path
 
 
 def extend_subject(subject, content, round_count):
