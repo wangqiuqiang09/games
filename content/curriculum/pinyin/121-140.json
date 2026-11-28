@@ -1,0 +1,1621 @@
+[
+  {
+    "id": "G-121",
+    "title": "拼读回声谷·菜白",
+    "skill": "ai · cài、bái",
+    "method": "final_contrast",
+    "scene": "scene_01",
+    "requires": "G-120",
+    "reuse": "G-122",
+    "stages": [
+      {
+        "prompt": "听两个字，给它们找共同的韵母。",
+        "order": [
+          "ai"
+        ],
+        "choices": [
+          "ai",
+          "ei",
+          "ou",
+          "ie"
+        ],
+        "cues": [
+          "菜（cài）、白（bái）"
+        ],
+        "voice": [
+          "菜，白"
+        ]
+      },
+      {
+        "prompt": "把韵母相同的字和它的拼音配好。",
+        "sockets": {
+          "菜": "cài",
+          "白": "bái"
+        },
+        "choices": [
+          "cài",
+          "bái",
+          "bēi",
+          "māo"
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "cài 的韵母是哪一个？",
+        "answer": "ai",
+        "choices": [
+          "ai",
+          "ei",
+          "ou",
+          "ie"
+        ]
+      },
+      {
+        "prompt": "「菜」怎么读？",
+        "answer": "cài",
+        "choices": [
+          "cài",
+          "bái",
+          "bēi",
+          "māo"
+        ],
+        "voice": "菜"
+      },
+      {
+        "prompt": "给「白」贴拼音。",
+        "answer": "bái",
+        "choices": [
+          "bái",
+          "cài",
+          "bēi",
+          "māo"
+        ]
+      }
+    ],
+    "trace": "ai"
+  },
+  {
+    "id": "G-122",
+    "title": "拼读回声谷·雷杯",
+    "skill": "ei · léi、bēi",
+    "method": "final_contrast",
+    "scene": "scene_16",
+    "requires": "G-121",
+    "reuse": "G-123",
+    "stages": [
+      {
+        "prompt": "听两个字，给它们找共同的韵母。",
+        "order": [
+          "ei"
+        ],
+        "choices": [
+          "ei",
+          "ui",
+          "iu",
+          "üe"
+        ],
+        "cues": [
+          "雷（léi）、杯（bēi）"
+        ],
+        "voice": [
+          "雷，杯"
+        ]
+      },
+      {
+        "prompt": "把韵母相同的字和它的拼音配好。",
+        "sockets": {
+          "雷": "léi",
+          "杯": "bēi"
+        },
+        "choices": [
+          "léi",
+          "bēi",
+          "shuǐ",
+          "gǒu"
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "léi 的韵母是哪一个？",
+        "answer": "ei",
+        "choices": [
+          "ei",
+          "ui",
+          "iu",
+          "üe"
+        ]
+      },
+      {
+        "prompt": "「雷」怎么读？",
+        "answer": "léi",
+        "choices": [
+          "léi",
+          "bēi",
+          "shuǐ",
+          "gǒu"
+        ],
+        "voice": "雷"
+      },
+      {
+        "prompt": "给「杯」贴拼音。",
+        "answer": "bēi",
+        "choices": [
+          "bēi",
+          "léi",
+          "shuǐ",
+          "gǒu"
+        ]
+      }
+    ],
+    "trace": "ei"
+  },
+  {
+    "id": "G-123",
+    "title": "拼读回声谷·嘴水",
+    "skill": "ui · zuǐ、shuǐ",
+    "method": "final_contrast",
+    "scene": "scene_06",
+    "requires": "G-122",
+    "reuse": "G-124",
+    "stages": [
+      {
+        "prompt": "听两个字，给它们找共同的韵母。",
+        "order": [
+          "ui"
+        ],
+        "choices": [
+          "ui",
+          "ao",
+          "ie",
+          "er"
+        ],
+        "cues": [
+          "嘴（zuǐ）、水（shuǐ）"
+        ],
+        "voice": [
+          "嘴，水"
+        ]
+      },
+      {
+        "prompt": "把韵母相同的字和它的拼音配好。",
+        "sockets": {
+          "嘴": "zuǐ",
+          "水": "shuǐ"
+        },
+        "choices": [
+          "zuǐ",
+          "shuǐ",
+          "māo",
+          "niú"
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "zuǐ 的韵母是哪一个？",
+        "answer": "ui",
+        "choices": [
+          "ui",
+          "ao",
+          "ie",
+          "er"
+        ]
+      },
+      {
+        "prompt": "「嘴」怎么读？",
+        "answer": "zuǐ",
+        "choices": [
+          "zuǐ",
+          "shuǐ",
+          "māo",
+          "niú"
+        ],
+        "voice": "嘴"
+      },
+      {
+        "prompt": "给「水」贴拼音。",
+        "answer": "shuǐ",
+        "choices": [
+          "shuǐ",
+          "zuǐ",
+          "māo",
+          "niú"
+        ]
+      }
+    ],
+    "trace": "ui"
+  },
+  {
+    "id": "G-124",
+    "title": "拼读回声谷·桃猫",
+    "skill": "ao · táo、māo",
+    "method": "final_contrast",
+    "scene": "scene_11",
+    "requires": "G-123",
+    "reuse": "G-125",
+    "stages": [
+      {
+        "prompt": "听两个字，给它们找共同的韵母。",
+        "order": [
+          "ao"
+        ],
+        "choices": [
+          "ao",
+          "ou",
+          "üe",
+          "an"
+        ],
+        "cues": [
+          "桃（táo）、猫（māo）"
+        ],
+        "voice": [
+          "桃，猫"
+        ]
+      },
+      {
+        "prompt": "把韵母相同的字和它的拼音配好。",
+        "sockets": {
+          "桃": "táo",
+          "猫": "māo"
+        },
+        "choices": [
+          "táo",
+          "māo",
+          "gǒu",
+          "dié"
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "táo 的韵母是哪一个？",
+        "answer": "ao",
+        "choices": [
+          "ao",
+          "ou",
+          "üe",
+          "an"
+        ]
+      },
+      {
+        "prompt": "「桃」怎么读？",
+        "answer": "táo",
+        "choices": [
+          "táo",
+          "māo",
+          "gǒu",
+          "dié"
+        ],
+        "voice": "桃"
+      },
+      {
+        "prompt": "给「猫」贴拼音。",
+        "answer": "māo",
+        "choices": [
+          "māo",
+          "táo",
+          "gǒu",
+          "dié"
+        ]
+      }
+    ],
+    "trace": "ao"
+  },
+  {
+    "id": "G-125",
+    "title": "拼读回声谷·手狗",
+    "skill": "ou · shǒu、gǒu",
+    "method": "final_contrast",
+    "scene": "scene_17",
+    "requires": "G-124",
+    "reuse": "G-126",
+    "stages": [
+      {
+        "prompt": "听两个字，给它们找共同的韵母。",
+        "order": [
+          "ou"
+        ],
+        "choices": [
+          "ou",
+          "iu",
+          "er",
+          "en"
+        ],
+        "cues": [
+          "手（shǒu）、狗（gǒu）"
+        ],
+        "voice": [
+          "手，狗"
+        ]
+      },
+      {
+        "prompt": "把韵母相同的字和它的拼音配好。",
+        "sockets": {
+          "手": "shǒu",
+          "狗": "gǒu"
+        },
+        "choices": [
+          "shǒu",
+          "gǒu",
+          "niú",
+          "yuè"
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "shǒu 的韵母是哪一个？",
+        "answer": "ou",
+        "choices": [
+          "ou",
+          "iu",
+          "er",
+          "en"
+        ]
+      },
+      {
+        "prompt": "「手」怎么读？",
+        "answer": "shǒu",
+        "choices": [
+          "shǒu",
+          "gǒu",
+          "niú",
+          "yuè"
+        ],
+        "voice": "手"
+      },
+      {
+        "prompt": "给「狗」贴拼音。",
+        "answer": "gǒu",
+        "choices": [
+          "gǒu",
+          "shǒu",
+          "niú",
+          "yuè"
+        ]
+      }
+    ],
+    "trace": "ou"
+  },
+  {
+    "id": "G-126",
+    "title": "拼读回声谷·球牛",
+    "skill": "iu · qiú、niú",
+    "method": "final_contrast",
+    "scene": "scene_04",
+    "requires": "G-125",
+    "reuse": "G-127",
+    "stages": [
+      {
+        "prompt": "听两个字，给它们找共同的韵母。",
+        "order": [
+          "iu"
+        ],
+        "choices": [
+          "iu",
+          "ie",
+          "an",
+          "in"
+        ],
+        "cues": [
+          "球（qiú）、牛（niú）"
+        ],
+        "voice": [
+          "球，牛"
+        ]
+      },
+      {
+        "prompt": "把韵母相同的字和它的拼音配好。",
+        "sockets": {
+          "球": "qiú",
+          "牛": "niú"
+        },
+        "choices": [
+          "qiú",
+          "niú",
+          "dié",
+          "ěr"
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "qiú 的韵母是哪一个？",
+        "answer": "iu",
+        "choices": [
+          "iu",
+          "ie",
+          "an",
+          "in"
+        ]
+      },
+      {
+        "prompt": "「球」怎么读？",
+        "answer": "qiú",
+        "choices": [
+          "qiú",
+          "niú",
+          "dié",
+          "ěr"
+        ],
+        "voice": "球"
+      },
+      {
+        "prompt": "给「牛」贴拼音。",
+        "answer": "niú",
+        "choices": [
+          "niú",
+          "qiú",
+          "dié",
+          "ěr"
+        ]
+      }
+    ],
+    "trace": "iu"
+  },
+  {
+    "id": "G-127",
+    "title": "拼读回声谷·街蝶",
+    "skill": "ie · jiē、dié",
+    "method": "final_contrast",
+    "scene": "scene_09",
+    "requires": "G-126",
+    "reuse": "G-128",
+    "stages": [
+      {
+        "prompt": "听两个字，给它们找共同的韵母。",
+        "order": [
+          "ie"
+        ],
+        "choices": [
+          "ie",
+          "üe",
+          "en",
+          "ün"
+        ],
+        "cues": [
+          "街（jiē）、蝶（dié）"
+        ],
+        "voice": [
+          "街，蝶"
+        ]
+      },
+      {
+        "prompt": "把韵母相同的字和它的拼音配好。",
+        "sockets": {
+          "街": "jiē",
+          "蝶": "dié"
+        },
+        "choices": [
+          "jiē",
+          "dié",
+          "yuè",
+          "shān"
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "jiē 的韵母是哪一个？",
+        "answer": "ie",
+        "choices": [
+          "ie",
+          "üe",
+          "en",
+          "ün"
+        ]
+      },
+      {
+        "prompt": "「街」怎么读？",
+        "answer": "jiē",
+        "choices": [
+          "jiē",
+          "dié",
+          "yuè",
+          "shān"
+        ],
+        "voice": "街"
+      },
+      {
+        "prompt": "给「蝶」贴拼音。",
+        "answer": "dié",
+        "choices": [
+          "dié",
+          "jiē",
+          "yuè",
+          "shān"
+        ]
+      }
+    ],
+    "trace": "ie"
+  },
+  {
+    "id": "G-128",
+    "title": "拼读回声谷·雪月",
+    "skill": "üe · xuě、yuè",
+    "method": "final_contrast",
+    "scene": "scene_14",
+    "requires": "G-127",
+    "reuse": "G-129",
+    "stages": [
+      {
+        "prompt": "听两个字，给它们找共同的韵母。",
+        "order": [
+          "üe"
+        ],
+        "choices": [
+          "üe",
+          "er",
+          "in",
+          "un"
+        ],
+        "cues": [
+          "雪（xuě）、月（yuè）"
+        ],
+        "voice": [
+          "雪，月"
+        ]
+      },
+      {
+        "prompt": "把韵母相同的字和它的拼音配好。",
+        "sockets": {
+          "雪": "xuě",
+          "月": "yuè"
+        },
+        "choices": [
+          "xuě",
+          "yuè",
+          "ěr",
+          "mén"
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "xuě 的韵母是哪一个？",
+        "answer": "üe",
+        "choices": [
+          "üe",
+          "er",
+          "in",
+          "un"
+        ]
+      },
+      {
+        "prompt": "「雪」怎么读？",
+        "answer": "xuě",
+        "choices": [
+          "xuě",
+          "yuè",
+          "ěr",
+          "mén"
+        ],
+        "voice": "雪"
+      },
+      {
+        "prompt": "给「月」贴拼音。",
+        "answer": "yuè",
+        "choices": [
+          "yuè",
+          "xuě",
+          "ěr",
+          "mén"
+        ]
+      }
+    ],
+    "trace": "üe"
+  },
+  {
+    "id": "G-129",
+    "title": "拼读回声谷·二耳",
+    "skill": "er · èr、ěr",
+    "method": "final_contrast",
+    "scene": "scene_10",
+    "requires": "G-128",
+    "reuse": "G-130",
+    "stages": [
+      {
+        "prompt": "听两个字，给它们找共同的韵母。",
+        "order": [
+          "er"
+        ],
+        "choices": [
+          "er",
+          "an",
+          "ün",
+          "ang"
+        ],
+        "cues": [
+          "二（èr）、耳（ěr）"
+        ],
+        "voice": [
+          "二，耳"
+        ]
+      },
+      {
+        "prompt": "把韵母相同的字和它的拼音配好。",
+        "sockets": {
+          "二": "èr",
+          "耳": "ěr"
+        },
+        "choices": [
+          "èr",
+          "ěr",
+          "shān",
+          "lín"
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "èr 的韵母是哪一个？",
+        "answer": "er",
+        "choices": [
+          "er",
+          "an",
+          "ün",
+          "ang"
+        ]
+      },
+      {
+        "prompt": "「二」怎么读？",
+        "answer": "èr",
+        "choices": [
+          "èr",
+          "ěr",
+          "shān",
+          "lín"
+        ],
+        "voice": "二"
+      },
+      {
+        "prompt": "给「耳」贴拼音。",
+        "answer": "ěr",
+        "choices": [
+          "ěr",
+          "èr",
+          "shān",
+          "lín"
+        ]
+      }
+    ],
+    "trace": "er"
+  },
+  {
+    "id": "G-130",
+    "title": "拼读回声谷·伞山",
+    "skill": "an · sǎn、shān",
+    "method": "final_contrast",
+    "scene": "scene_16",
+    "requires": "G-129",
+    "reuse": "G-131",
+    "stages": [
+      {
+        "prompt": "听两个字，给它们找共同的韵母。",
+        "order": [
+          "an"
+        ],
+        "choices": [
+          "an",
+          "en",
+          "un",
+          "eng"
+        ],
+        "cues": [
+          "伞（sǎn）、山（shān）"
+        ],
+        "voice": [
+          "伞，山"
+        ]
+      },
+      {
+        "prompt": "把韵母相同的字和它的拼音配好。",
+        "sockets": {
+          "伞": "sǎn",
+          "山": "shān"
+        },
+        "choices": [
+          "sǎn",
+          "shān",
+          "mén",
+          "yún"
+        ]
+      },
+      {
+        "prompt": "听收音，区分前鼻韵母和后鼻韵母。",
+        "order": [
+          "前鼻音"
+        ],
+        "choices": [
+          "前鼻音",
+          "后鼻音"
+        ],
+        "cues": [
+          "shān"
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "sǎn 的韵母是哪一个？",
+        "answer": "an",
+        "choices": [
+          "an",
+          "en",
+          "un",
+          "eng"
+        ]
+      },
+      {
+        "prompt": "「伞」怎么读？",
+        "answer": "sǎn",
+        "choices": [
+          "sǎn",
+          "shān",
+          "mén",
+          "yún"
+        ],
+        "voice": "伞"
+      },
+      {
+        "prompt": "shān 用哪种鼻音收尾？",
+        "answer": "前鼻音",
+        "choices": [
+          "前鼻音",
+          "后鼻音"
+        ]
+      }
+    ],
+    "trace": "an"
+  },
+  {
+    "id": "G-131",
+    "title": "拼读回声谷·盆门",
+    "skill": "en · pén、mén",
+    "method": "final_contrast",
+    "scene": "scene_01",
+    "requires": "G-130",
+    "reuse": "G-132",
+    "stages": [
+      {
+        "prompt": "听两个字，给它们找共同的韵母。",
+        "order": [
+          "en"
+        ],
+        "choices": [
+          "en",
+          "in",
+          "ang",
+          "ing"
+        ],
+        "cues": [
+          "盆（pén）、门（mén）"
+        ],
+        "voice": [
+          "盆，门"
+        ]
+      },
+      {
+        "prompt": "把韵母相同的字和它的拼音配好。",
+        "sockets": {
+          "盆": "pén",
+          "门": "mén"
+        },
+        "choices": [
+          "pén",
+          "mén",
+          "lín",
+          "chūn"
+        ]
+      },
+      {
+        "prompt": "听收音，区分前鼻韵母和后鼻韵母。",
+        "order": [
+          "前鼻音"
+        ],
+        "choices": [
+          "前鼻音",
+          "后鼻音"
+        ],
+        "cues": [
+          "mén"
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "pén 的韵母是哪一个？",
+        "answer": "en",
+        "choices": [
+          "en",
+          "in",
+          "ang",
+          "ing"
+        ]
+      },
+      {
+        "prompt": "「盆」怎么读？",
+        "answer": "pén",
+        "choices": [
+          "pén",
+          "mén",
+          "lín",
+          "chūn"
+        ],
+        "voice": "盆"
+      },
+      {
+        "prompt": "mén 用哪种鼻音收尾？",
+        "answer": "前鼻音",
+        "choices": [
+          "前鼻音",
+          "后鼻音"
+        ]
+      }
+    ],
+    "trace": "en"
+  },
+  {
+    "id": "G-132",
+    "title": "拼读回声谷·心林",
+    "skill": "in · xīn、lín",
+    "method": "final_contrast",
+    "scene": "scene_16",
+    "requires": "G-131",
+    "reuse": "G-133",
+    "stages": [
+      {
+        "prompt": "听两个字，给它们找共同的韵母。",
+        "order": [
+          "in"
+        ],
+        "choices": [
+          "in",
+          "ün",
+          "eng",
+          "ong"
+        ],
+        "cues": [
+          "心（xīn）、林（lín）"
+        ],
+        "voice": [
+          "心，林"
+        ]
+      },
+      {
+        "prompt": "把韵母相同的字和它的拼音配好。",
+        "sockets": {
+          "心": "xīn",
+          "林": "lín"
+        },
+        "choices": [
+          "xīn",
+          "lín",
+          "yún",
+          "táng"
+        ]
+      },
+      {
+        "prompt": "听收音，区分前鼻韵母和后鼻韵母。",
+        "order": [
+          "前鼻音"
+        ],
+        "choices": [
+          "前鼻音",
+          "后鼻音"
+        ],
+        "cues": [
+          "lín"
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "xīn 的韵母是哪一个？",
+        "answer": "in",
+        "choices": [
+          "in",
+          "ün",
+          "eng",
+          "ong"
+        ]
+      },
+      {
+        "prompt": "「心」怎么读？",
+        "answer": "xīn",
+        "choices": [
+          "xīn",
+          "lín",
+          "yún",
+          "táng"
+        ],
+        "voice": "心"
+      },
+      {
+        "prompt": "lín 用哪种鼻音收尾？",
+        "answer": "前鼻音",
+        "choices": [
+          "前鼻音",
+          "后鼻音"
+        ]
+      }
+    ],
+    "trace": "in"
+  },
+  {
+    "id": "G-133",
+    "title": "拼读回声谷·群云",
+    "skill": "ün · qún、yún",
+    "method": "final_contrast",
+    "scene": "scene_06",
+    "requires": "G-132",
+    "reuse": "G-134",
+    "stages": [
+      {
+        "prompt": "听两个字，给它们找共同的韵母。",
+        "order": [
+          "ün"
+        ],
+        "choices": [
+          "ün",
+          "un",
+          "ing",
+          "ian"
+        ],
+        "cues": [
+          "群（qún）、云（yún）"
+        ],
+        "voice": [
+          "群，云"
+        ]
+      },
+      {
+        "prompt": "把韵母相同的字和它的拼音配好。",
+        "sockets": {
+          "群": "qún",
+          "云": "yún"
+        },
+        "choices": [
+          "qún",
+          "yún",
+          "chūn",
+          "dēng"
+        ]
+      },
+      {
+        "prompt": "听收音，区分前鼻韵母和后鼻韵母。",
+        "order": [
+          "前鼻音"
+        ],
+        "choices": [
+          "前鼻音",
+          "后鼻音"
+        ],
+        "cues": [
+          "yún"
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "qún 的韵母是哪一个？",
+        "answer": "ün",
+        "choices": [
+          "ün",
+          "un",
+          "ing",
+          "ian"
+        ]
+      },
+      {
+        "prompt": "「群」怎么读？",
+        "answer": "qún",
+        "choices": [
+          "qún",
+          "yún",
+          "chūn",
+          "dēng"
+        ],
+        "voice": "群"
+      },
+      {
+        "prompt": "yún 用哪种鼻音收尾？",
+        "answer": "前鼻音",
+        "choices": [
+          "前鼻音",
+          "后鼻音"
+        ]
+      }
+    ],
+    "trace": "ün"
+  },
+  {
+    "id": "G-134",
+    "title": "拼读回声谷·轮春",
+    "skill": "un · lún、chūn",
+    "method": "final_contrast",
+    "scene": "scene_11",
+    "requires": "G-133",
+    "reuse": "G-135",
+    "stages": [
+      {
+        "prompt": "听两个字，给它们找共同的韵母。",
+        "order": [
+          "un"
+        ],
+        "choices": [
+          "un",
+          "ang",
+          "ong",
+          "iang"
+        ],
+        "cues": [
+          "轮（lún）、春（chūn）"
+        ],
+        "voice": [
+          "轮，春"
+        ]
+      },
+      {
+        "prompt": "把韵母相同的字和它的拼音配好。",
+        "sockets": {
+          "轮": "lún",
+          "春": "chūn"
+        },
+        "choices": [
+          "lún",
+          "chūn",
+          "táng",
+          "xīng"
+        ]
+      },
+      {
+        "prompt": "听收音，区分前鼻韵母和后鼻韵母。",
+        "order": [
+          "前鼻音"
+        ],
+        "choices": [
+          "前鼻音",
+          "后鼻音"
+        ],
+        "cues": [
+          "chūn"
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "lún 的韵母是哪一个？",
+        "answer": "un",
+        "choices": [
+          "un",
+          "ang",
+          "ong",
+          "iang"
+        ]
+      },
+      {
+        "prompt": "「轮」怎么读？",
+        "answer": "lún",
+        "choices": [
+          "lún",
+          "chūn",
+          "táng",
+          "xīng"
+        ],
+        "voice": "轮"
+      },
+      {
+        "prompt": "chūn 用哪种鼻音收尾？",
+        "answer": "前鼻音",
+        "choices": [
+          "前鼻音",
+          "后鼻音"
+        ]
+      }
+    ],
+    "trace": "un"
+  },
+  {
+    "id": "G-135",
+    "title": "拼读回声谷·狼糖",
+    "skill": "ang · láng、táng",
+    "method": "final_contrast",
+    "scene": "scene_17",
+    "requires": "G-134",
+    "reuse": "G-136",
+    "stages": [
+      {
+        "prompt": "听两个字，给它们找共同的韵母。",
+        "order": [
+          "ang"
+        ],
+        "choices": [
+          "ang",
+          "eng",
+          "ian",
+          "ai"
+        ],
+        "cues": [
+          "狼（láng）、糖（táng）"
+        ],
+        "voice": [
+          "狼，糖"
+        ]
+      },
+      {
+        "prompt": "把韵母相同的字和它的拼音配好。",
+        "sockets": {
+          "狼": "láng",
+          "糖": "táng"
+        },
+        "choices": [
+          "láng",
+          "táng",
+          "dēng",
+          "chóng"
+        ]
+      },
+      {
+        "prompt": "听收音，区分前鼻韵母和后鼻韵母。",
+        "order": [
+          "后鼻音"
+        ],
+        "choices": [
+          "前鼻音",
+          "后鼻音"
+        ],
+        "cues": [
+          "táng"
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "láng 的韵母是哪一个？",
+        "answer": "ang",
+        "choices": [
+          "ang",
+          "eng",
+          "ian",
+          "ai"
+        ]
+      },
+      {
+        "prompt": "「狼」怎么读？",
+        "answer": "láng",
+        "choices": [
+          "láng",
+          "táng",
+          "dēng",
+          "chóng"
+        ],
+        "voice": "狼"
+      },
+      {
+        "prompt": "táng 用哪种鼻音收尾？",
+        "answer": "后鼻音",
+        "choices": [
+          "后鼻音",
+          "前鼻音"
+        ]
+      }
+    ],
+    "trace": "ang"
+  },
+  {
+    "id": "G-136",
+    "title": "拼读回声谷·风灯",
+    "skill": "eng · fēng、dēng",
+    "method": "final_contrast",
+    "scene": "scene_04",
+    "requires": "G-135",
+    "reuse": "G-137",
+    "stages": [
+      {
+        "prompt": "听两个字，给它们找共同的韵母。",
+        "order": [
+          "eng"
+        ],
+        "choices": [
+          "eng",
+          "ing",
+          "iang",
+          "ei"
+        ],
+        "cues": [
+          "风（fēng）、灯（dēng）"
+        ],
+        "voice": [
+          "风，灯"
+        ]
+      },
+      {
+        "prompt": "把韵母相同的字和它的拼音配好。",
+        "sockets": {
+          "风": "fēng",
+          "灯": "dēng"
+        },
+        "choices": [
+          "fēng",
+          "dēng",
+          "xīng",
+          "tián"
+        ]
+      },
+      {
+        "prompt": "听收音，区分前鼻韵母和后鼻韵母。",
+        "order": [
+          "后鼻音"
+        ],
+        "choices": [
+          "前鼻音",
+          "后鼻音"
+        ],
+        "cues": [
+          "dēng"
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "fēng 的韵母是哪一个？",
+        "answer": "eng",
+        "choices": [
+          "eng",
+          "ing",
+          "iang",
+          "ei"
+        ]
+      },
+      {
+        "prompt": "「风」怎么读？",
+        "answer": "fēng",
+        "choices": [
+          "fēng",
+          "dēng",
+          "xīng",
+          "tián"
+        ],
+        "voice": "风"
+      },
+      {
+        "prompt": "dēng 用哪种鼻音收尾？",
+        "answer": "后鼻音",
+        "choices": [
+          "后鼻音",
+          "前鼻音"
+        ]
+      }
+    ],
+    "trace": "eng"
+  },
+  {
+    "id": "G-137",
+    "title": "拼读回声谷·冰星",
+    "skill": "ing · bīng、xīng",
+    "method": "final_contrast",
+    "scene": "scene_09",
+    "requires": "G-136",
+    "reuse": "G-138",
+    "stages": [
+      {
+        "prompt": "听两个字，给它们找共同的韵母。",
+        "order": [
+          "ing"
+        ],
+        "choices": [
+          "ing",
+          "ong",
+          "ai",
+          "ui"
+        ],
+        "cues": [
+          "冰（bīng）、星（xīng）"
+        ],
+        "voice": [
+          "冰，星"
+        ]
+      },
+      {
+        "prompt": "把韵母相同的字和它的拼音配好。",
+        "sockets": {
+          "冰": "bīng",
+          "星": "xīng"
+        },
+        "choices": [
+          "bīng",
+          "xīng",
+          "chóng",
+          "yáng"
+        ]
+      },
+      {
+        "prompt": "听收音，区分前鼻韵母和后鼻韵母。",
+        "order": [
+          "后鼻音"
+        ],
+        "choices": [
+          "前鼻音",
+          "后鼻音"
+        ],
+        "cues": [
+          "xīng"
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "bīng 的韵母是哪一个？",
+        "answer": "ing",
+        "choices": [
+          "ing",
+          "ong",
+          "ai",
+          "ui"
+        ]
+      },
+      {
+        "prompt": "「冰」怎么读？",
+        "answer": "bīng",
+        "choices": [
+          "bīng",
+          "xīng",
+          "chóng",
+          "yáng"
+        ],
+        "voice": "冰"
+      },
+      {
+        "prompt": "xīng 用哪种鼻音收尾？",
+        "answer": "后鼻音",
+        "choices": [
+          "后鼻音",
+          "前鼻音"
+        ]
+      }
+    ],
+    "trace": "ing"
+  },
+  {
+    "id": "G-138",
+    "title": "拼读回声谷·钟虫",
+    "skill": "ong · zhōng、chóng",
+    "method": "final_contrast",
+    "scene": "scene_14",
+    "requires": "G-137",
+    "reuse": "G-139",
+    "stages": [
+      {
+        "prompt": "听两个字，给它们找共同的韵母。",
+        "order": [
+          "ong"
+        ],
+        "choices": [
+          "ong",
+          "ian",
+          "ei",
+          "ao"
+        ],
+        "cues": [
+          "钟（zhōng）、虫（chóng）"
+        ],
+        "voice": [
+          "钟，虫"
+        ]
+      },
+      {
+        "prompt": "把韵母相同的字和它的拼音配好。",
+        "sockets": {
+          "钟": "zhōng",
+          "虫": "chóng"
+        },
+        "choices": [
+          "zhōng",
+          "chóng",
+          "tián",
+          "bái"
+        ]
+      },
+      {
+        "prompt": "听收音，区分前鼻韵母和后鼻韵母。",
+        "order": [
+          "后鼻音"
+        ],
+        "choices": [
+          "前鼻音",
+          "后鼻音"
+        ],
+        "cues": [
+          "chóng"
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "zhōng 的韵母是哪一个？",
+        "answer": "ong",
+        "choices": [
+          "ong",
+          "ian",
+          "ei",
+          "ao"
+        ]
+      },
+      {
+        "prompt": "「钟」怎么读？",
+        "answer": "zhōng",
+        "choices": [
+          "zhōng",
+          "chóng",
+          "tián",
+          "bái"
+        ],
+        "voice": "钟"
+      },
+      {
+        "prompt": "chóng 用哪种鼻音收尾？",
+        "answer": "后鼻音",
+        "choices": [
+          "后鼻音",
+          "前鼻音"
+        ]
+      }
+    ],
+    "trace": "ong"
+  },
+  {
+    "id": "G-139",
+    "title": "拼读回声谷·天田",
+    "skill": "ian · tiān、tián",
+    "method": "final_contrast",
+    "scene": "scene_10",
+    "requires": "G-138",
+    "reuse": "G-140",
+    "stages": [
+      {
+        "prompt": "听两个字，给它们找共同的韵母。",
+        "order": [
+          "ian"
+        ],
+        "choices": [
+          "ian",
+          "iang",
+          "ui",
+          "ou"
+        ],
+        "cues": [
+          "天（tiān）、田（tián）"
+        ],
+        "voice": [
+          "天，田"
+        ]
+      },
+      {
+        "prompt": "把韵母相同的字和它的拼音配好。",
+        "sockets": {
+          "天": "tiān",
+          "田": "tián"
+        },
+        "choices": [
+          "tiān",
+          "tián",
+          "yáng",
+          "bēi"
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "tiān 的韵母是哪一个？",
+        "answer": "ian",
+        "choices": [
+          "ian",
+          "iang",
+          "ui",
+          "ou"
+        ]
+      },
+      {
+        "prompt": "「天」怎么读？",
+        "answer": "tiān",
+        "choices": [
+          "tiān",
+          "tián",
+          "yáng",
+          "bēi"
+        ],
+        "voice": "天"
+      },
+      {
+        "prompt": "给「田」贴拼音。",
+        "answer": "tián",
+        "choices": [
+          "tián",
+          "tiān",
+          "yáng",
+          "bēi"
+        ]
+      }
+    ],
+    "trace": "ian"
+  },
+  {
+    "id": "G-140",
+    "title": "拼读回声谷·墙羊",
+    "skill": "iang · qiáng、yáng",
+    "method": "final_contrast",
+    "scene": "scene_16",
+    "requires": "G-139",
+    "reuse": "G-141",
+    "stages": [
+      {
+        "prompt": "听两个字，给它们找共同的韵母。",
+        "order": [
+          "iang"
+        ],
+        "choices": [
+          "iang",
+          "ai",
+          "ao",
+          "iu"
+        ],
+        "cues": [
+          "墙（qiáng）、羊（yáng）"
+        ],
+        "voice": [
+          "墙，羊"
+        ]
+      },
+      {
+        "prompt": "把韵母相同的字和它的拼音配好。",
+        "sockets": {
+          "墙": "qiáng",
+          "羊": "yáng"
+        },
+        "choices": [
+          "qiáng",
+          "yáng",
+          "bái",
+          "shuǐ"
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "qiáng 的韵母是哪一个？",
+        "answer": "iang",
+        "choices": [
+          "iang",
+          "ai",
+          "ao",
+          "iu"
+        ]
+      },
+      {
+        "prompt": "「墙」怎么读？",
+        "answer": "qiáng",
+        "choices": [
+          "qiáng",
+          "yáng",
+          "bái",
+          "shuǐ"
+        ],
+        "voice": "墙"
+      },
+      {
+        "prompt": "给「羊」贴拼音。",
+        "answer": "yáng",
+        "choices": [
+          "yáng",
+          "qiáng",
+          "bái",
+          "shuǐ"
+        ]
+      }
+    ],
+    "trace": "iang"
+  }
+]
