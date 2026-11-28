@@ -1,4 +1,5 @@
-import { loadCatalog, playable } from './catalog.js';
+import { loadCatalog } from './catalog.js';
+import { playable, nextPlayable } from './course.js';
 import {
   loadProgress,
   saveProgress,
@@ -187,9 +188,7 @@ function finish() {
   const s = session;
   recordResult(progress.records, s);
   const levels = catalog.subjects[s.level.subject].levels;
-  const next = levels[levels.indexOf(s.level) + 1];
-  s.next = next && playable(next) ? next : null;
-  selected = s.next || s.level;
+  selected = nextPlayable(levels, s.level) ?? s.level;
   persist();
   if (progress.sound) combatTone('win');
   speak(clearLine(catalog, s.level));

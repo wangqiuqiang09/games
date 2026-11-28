@@ -1,3 +1,4 @@
+import { nextPlayable } from './course.js';
 import { levelIntro, clearLine, sceneForLevel, poseImage, battleForm } from './themes.js';
 import { currentRound } from './battle.js';
 import { beamFX } from './beam.js';
@@ -132,9 +133,10 @@ function combatView(catalog, track, s) {
     `<span class="segments" aria-hidden="true">${[1, 2, 3].map((i) => `<i class="${i <= filled ? 'lit' : ''}"></i>`).join('')}</span>`;
   let controls;
   if (won) {
+    const next = nextPlayable(track.levels, l);
     controls = `<div class="stage-label ribbon dark">${s.result.tier} 级 · 格挡 ${b.blocks} 次</div>
       <h2>${outcomes[s.result.tier][0]}</h2><p>${esc(catalog.text(l.title))} · 已通关</p><p>${esc(clearLine(catalog, l))}</p>
-      <div class="actions">${button('map', '回到地图')}${s.next ? button('play', '进入下一关', s.next.level_id, 'primary') : button('collection', '打开收藏柜', '', 'primary')}</div>`;
+      <div class="actions">${button('map', '回到地图')}${next ? button('play', '进入下一关', next.level_id, 'primary') : button('collection', '打开收藏柜', '', 'primary')}</div>`;
   } else if (ready) {
     controls = `<div class="stage-label">必杀时刻</div><h2>三层护盾全破了！</h2>
       ${button('finish', `释放必杀技<strong>${esc(skill)}</strong>`, '', 'ultimate')}`;

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { playable } from '../game/src/catalog.js';
+import { playable } from '../game/src/course.js';
 import { startSession, resultFor } from '../game/src/session.js';
 import { battleRounds, strike, currentRound } from '../game/src/battle.js';
 

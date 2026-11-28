@@ -7,8 +7,3 @@ export async function loadCatalog() {
   const [data, art] = await Promise.all([load('levels.json'), load('art-index.json')]);
   return { data, art };
 }
-
-// A released level has an authored and validated three-round lesson.
-export function playable(level) {
-  return Boolean(level.battle_lesson);
-}

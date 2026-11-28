@@ -1,4 +1,4 @@
-import { playable } from './catalog.js';
+import { playable, levelNumber } from './course.js';
 import { sceneForLevel } from './themes.js';
 import { icon, esc, attr, button, illustration, heroImg } from './ui.js';
 
@@ -22,7 +22,7 @@ function chapterBar(chapter) {
 }
 function missionType(l) {
   if (l.rhythm_type === 'tokusatsu_climax')
-    return Number(l.level_id.split('-')[1]) % 10 === 0 ? '章末决战' : '守护战';
+    return levelNumber(l) % 10 === 0 ? '章末决战' : '守护战';
   if (l.gameplay_mode.startsWith('coop_parent')) return '亲子接力';
   if (l.gameplay_mode.startsWith('coop_')) return '伙伴合作';
   return '日常守护';
@@ -36,7 +36,7 @@ function statusOf(l, records) {
 }
 function mapNode(catalog, track, l, current, records) {
   const record = records[l.level_id];
-  const n = Number(l.level_id.split('-')[1]);
+  const n = levelNumber(l);
   const boss = n % 10 === 0,
     selected = l === current;
   const state = record?.cleared ? 'done' : playable(l) ? 'open' : 'future';
@@ -61,7 +61,7 @@ export function mapView(catalog, progress, trackId, chapter, level) {
   const { image: photo, place } = track.map;
   const hero = esc(track.shortName);
   const title = esc(catalog.text(level.title));
-  const index = Number(level.level_id.split('-')[1]);
+  const index = levelNumber(level);
   return `<section class="adventure-map" aria-label="${esc(place)}冒险地图" style="--scene:url('${photo}')">
     <div class="map-hud">${trackBar(catalog, trackId)}${button('menu', icon('map') + '基地', '', 'map-parent')}</div>
     <div class="chapter-hud">${chapterBar(chapter)}</div>
