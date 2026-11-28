@@ -22,7 +22,11 @@ export async function verifyLevels(page, button, tap, subjectId) {
         case 'practice':
           for (const stage of task.stages) {
             if (stage.order) for (const word of stage.order) await tap('object', word);
-            else for (const [slot, word] of Object.entries(stage.sockets)) await drop(word, slot);
+            else if (stage.bins) {
+              const items = stage.goal - (stage.initial ?? []).reduce((a, b) => a + b, 0);
+              for (let n = 0; n < items; n++) await drop(stage.choices[0], stage.bins[n % stage.bins.length]);
+              await tap('check');
+            } else for (const [slot, word] of Object.entries(stage.sockets)) await drop(word, slot);
           }
           break;
         case 'memory':

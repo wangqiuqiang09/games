@@ -9,10 +9,10 @@ const data = JSON.parse(
   await readFile(new URL('../game/assets/levels.json', import.meta.url)),
 );
 const subjects = Object.values(data.subjects);
-const released = { chinese: 20, math: 5, english: 5, pinyin: 5 };
+const released = { chinese: 20, math: 20, english: 5, pinyin: 5 };
 const answers = {
   chinese: ['山', '火', '飞', '光', '大/小/大'],
-  math: ['3', '4', '5/5/4', '圆形/方形/三角形', '3/2/5'],
+  math: ['3', '4', '5/5/4', '圆形/方形/三角形', '蓝星/红星/黄圆'],
   english: ['Hello', 'Bird', 'Blue', 'Sun', 'Apple/Bird/Sun'],
   pinyin: ['a', 'o', 'e', 'a/o/e', 'a/o/e'],
 };
@@ -64,7 +64,11 @@ test('所有开放关从真实练习进入战斗、复习再结算，旧最佳�
         case 'practice':
           for (const stage of t.stages) {
             if (stage.order) for (const word of stage.order) act('object', word);
-            else for (const [slot, word] of Object.entries(stage.sockets)) act('drop', slot, word);
+            else if (stage.bins) {
+              const items = stage.goal - (stage.initial ?? []).reduce((a,b) => a+b, 0);
+              for (let n = 0; n < items; n++) act('drop', stage.bins[n % stage.bins.length], stage.choices[0]);
+              act('check');
+            } else for (const [slot, word] of Object.entries(stage.sockets)) act('drop', slot, word);
           }
           break;
         case 'pick':
@@ -132,4 +136,21 @@ test('亲子护盾、三级提示和示范可推进剧情并保留援助记录',
   for (const r of s.battle.rounds) respond(s, 'answer', r.answer);
   respond(s, 'finish');
   assert.deepEqual(s.result, { tier: 'B', mastery: 'seen_demo' });
+});
+
+test('分装允许不同分法，空仓和提前检查不能过关，取回后可修正', () => {
+  const level = subjects.find((s) => s.subject_id === 'math').levels[12];
+  for (const left of [1, 2, 3]) {
+    const s = startSession(level, data.battle);
+    respond(s, 'begin');
+    for (let i = 0; i < 4; i++) respond(s, 'drop', '左引擎', '晶石');
+    respond(s, 'check');
+    assert.equal(s.phase, 'act');
+    for (let i = left; i < 4; i++) {
+      respond(s, 'remove', '左引擎');
+      respond(s, 'drop', '右引擎', '晶石');
+    }
+    respond(s, 'check');
+    assert.equal(s.phase, 'fight');
+  }
 });

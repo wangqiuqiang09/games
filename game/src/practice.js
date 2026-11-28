@@ -6,6 +6,21 @@ export function currentStage(s) {
 export function practiceAction(s, action, value, dragged) {
   const stage = currentStage(s);
   const choice = dragged ?? s.selected;
+  if (stage.bins) {
+    const placed = stage.bins.reduce((n, bin) => n + (s.counts[bin] ?? 0), 0);
+    if (action === 'check') {
+      const total = placed + (stage.initial ?? []).reduce((a, b) => a + b, 0);
+      return total === stage.goal && stage.bins.every((bin) => (s.counts[bin] ?? 0) >= (stage.minimum ?? 0))
+        ? 'complete' : 'retry';
+    }
+    if (stage.bins.includes(value)) {
+      if (action === 'remove' && s.counts[value] > 0) s.counts[value]--;
+      if (action === 'drop' && stage.choices.includes(choice) && placed < stage.supply) {
+        s.counts[value] = (s.counts[value] ?? 0) + 1;
+        s.selected = null;
+      }
+    }
+  }
   if (action === 'object' && stage.choices.includes(value)) {
     if (stage.order) {
       if (stage.order[s.step] !== value) return 'retry';

@@ -2163,10 +2163,10 @@
           "subject": "math",
           "chapter": 1,
           "scene_slot": "scene_18_jade",
-          "title": "火花塔的三颗星",
+          "title": "等离子火花塔初训",
           "rhythm_type": "daily_action",
           "prerequisite_skill": "日常生活点数感知",
-          "target_skill": "手口一致点数 1–3",
+          "target_skill": "1–3点数",
           "next_reuse_level": "Z-002",
           "teach_mode": "counting_objects",
           "tracing_policy": {
@@ -2253,10 +2253,10 @@
           "subject": "math",
           "chapter": 1,
           "scene_slot": "scene_17_sky",
-          "title": "四颗晶石助飞船起飞",
+          "title": "飞船装能量石",
           "rhythm_type": "daily_action",
           "prerequisite_skill": "Z-001 1–3点数",
-          "target_skill": "1–5 按数取物（取出 4 个）",
+          "target_skill": "1-5按数取物(4)",
           "next_reuse_level": "Z-005",
           "teach_mode": "counting_objects",
           "tracing_policy": {
@@ -2373,10 +2373,10 @@
           "subject": "math",
           "chapter": 1,
           "scene_slot": "scene_24_morning",
-          "title": "苹果列车哪节多",
+          "title": "双头镖切苹果",
           "rhythm_type": "daily_action",
           "prerequisite_skill": "Z-002 1–5按数取物",
-          "target_skill": "5 以内数量比较（多/少/一样多）",
+          "target_skill": "5以内比大小",
           "next_reuse_level": "Z-006",
           "teach_mode": "counting_objects",
           "tracing_policy": {
@@ -2459,10 +2459,10 @@
           "subject": "math",
           "chapter": 1,
           "scene_slot": "scene_14_snow",
-          "title": "飞船丢了三扇窗",
+          "title": "飞船装窗片",
           "rhythm_type": "daily_action",
           "prerequisite_skill": "日常形状直觉",
-          "target_skill": "辨认圆形、方形、三角形并匹配",
+          "target_skill": "圆/方/三角",
           "next_reuse_level": "Z-005",
           "teach_mode": "shape_manipulation",
           "tracing_policy": {
@@ -2553,7 +2553,7 @@
             "shuffled_layout": true,
             "start_without_hint": true
           },
-          "skill_slot": "ult_slot_02",
+          "skill_slot": "coop_slot_01",
           "vo_pack_id": "VO_Z004"
         },
         {
@@ -2561,10 +2561,10 @@
           "subject": "math",
           "chapter": 1,
           "scene_slot": "scene_03_warm",
-          "title": "拼好五块盾牌石",
+          "title": "镜子骑士的对称阵",
           "rhythm_type": "tokusatsu_climax",
           "prerequisite_skill": "Z-001~Z-004",
-          "target_skill": "综合巩固 1–5 按数取物与圆/方/三角",
+          "target_skill": "镜像分类",
           "next_reuse_level": "Z-010",
           "teach_mode": "counting_objects",
           "tracing_policy": {
@@ -2573,38 +2573,50 @@
             "reason": "数学启蒙关通过实物拖拽、计数与空间操作验证理解，不强制描数字"
           },
           "gameplay_mode": "boss_assemble_shield",
-          "task_prompt": "给护盾装上 3 块圆形晶石和 2 块方形晶石，挡住机甲并反击！",
+          "task_prompt": "镜子两边颜色和形状都要相同，把右侧缺失的盾片补好。",
           "scene_objects": [
             {
-              "id": "c_gem",
-              "shape": "circle",
-              "count_available": 5,
-              "draggable": true
+              "id": "card_0",
+              "label": "蓝星",
+              "icon": "🔵"
             },
             {
-              "id": "s_gem",
-              "shape": "square",
-              "count_available": 4,
-              "draggable": true
+              "id": "card_1",
+              "label": "红星",
+              "icon": "🔴"
             },
             {
-              "id": "shield_frame",
-              "needs": {
-                "circle": 3,
-                "square": 2
-              }
+              "id": "card_2",
+              "label": "黄圆",
+              "icon": "🟡"
+            },
+            {
+              "id": "card_3",
+              "label": "三角",
+              "icon": "🔺"
             }
           ],
           "allowed_actions": [
-            "drag_to_slot",
-            "drag_back_out",
-            "tap_ult"
+            "tap_listen",
+            "tap_choice",
+            "drag_to_slot"
           ],
           "success_condition": {
-            "shield_counts_match": {
-              "circle": 3,
-              "square": 2
-            },
+            "stages": [
+              {
+                "prompt": "镜子两边颜色和形状都要相同，把右侧缺失的盾片补好。",
+                "choices": [
+                  "蓝星",
+                  "红星",
+                  "黄圆",
+                  "三角"
+                ],
+                "sockets": {
+                  "左上蓝星的镜像": "蓝星",
+                  "左下黄圆的镜像": "黄圆"
+                }
+              }
+            ],
             "trigger_effect": "mid_boss_clear"
           },
           "hint_ladder": {
@@ -2643,16 +2655,16 @@
             "primary_modality": "concrete_operation",
             "story_clear_decoupled_from_mastery": true,
             "parent_report_templates": {
-              "independent": "能独立通过实物操作完成「综合巩固 1–5 按数取物与圆/方/三角」",
-              "prompted": "在提示下完成「综合巩固 1–5 按数取物与圆/方/三角」，下次换个生活场景再试"
+              "independent": "独立完成镜像分类",
+              "prompted": "在帮助下完成镜像分类"
             }
           },
           "transfer_variant": {
-            "prompt": "在果园桌子上按语音摆出 3 个圆形盘子和 2 块方形饼干",
+            "prompt": "在另一面镜子旁配对颜色和形状相同的积木。",
             "shuffled_layout": true,
             "start_without_hint": true
           },
-          "skill_slot": "ult_slot_02",
+          "skill_slot": "coop_slot_01",
           "vo_pack_id": "VO_Z005"
         },
         {
@@ -2660,10 +2672,10 @@
           "subject": "math",
           "chapter": 1,
           "scene_slot": "scene_11_autumn",
-          "title": "给小怪兽凑五个苹果",
+          "title": "果园合果子",
           "rhythm_type": "daily_action",
-          "prerequisite_skill": "Z-002 按数取物(4)",
-          "target_skill": "1–5 按数取物（取出 5 个）与补足",
+          "prerequisite_skill": "1–5 按数取物",
+          "target_skill": "5以内实物合并",
           "next_reuse_level": "Z-010",
           "teach_mode": "counting_objects",
           "tracing_policy": {
@@ -2672,26 +2684,36 @@
             "reason": "数学启蒙关通过实物拖拽、计数与空间操作验证理解，不强制描数字"
           },
           "gameplay_mode": "drag_count_to_container",
-          "task_prompt": "篮子里已经有 2 个苹果，再放进去几个才能凑满 5 个送给小怪兽？",
+          "task_prompt": "筐里已有两个苹果，再从树上摘三个，合起来凑五个。",
           "scene_objects": [
             {
-              "id": "basket",
-              "initial_count": 2,
-              "target_count": 5
-            },
-            {
-              "id": "apple_pile",
-              "count_available": 6,
-              "icon": "🍎",
-              "draggable": true
+              "id": "card_0",
+              "label": "苹果",
+              "icon": "🍎"
             }
           ],
           "allowed_actions": [
-            "drag_to_slot",
-            "drag_back_out"
+            "tap_listen",
+            "tap_choice",
+            "drag_to_slot"
           ],
           "success_condition": {
-            "container_count_equals": 5,
+            "stages": [
+              {
+                "prompt": "筐里已有两个苹果，再从树上摘三个，合起来凑五个。",
+                "choices": [
+                  "苹果"
+                ],
+                "bins": [
+                  "果筐"
+                ],
+                "goal": 5,
+                "supply": 5,
+                "initial": [
+                  2
+                ]
+              }
+            ],
             "trigger_effect": "monster_happy_eat"
           },
           "hint_ladder": {
@@ -2730,27 +2752,27 @@
             "primary_modality": "concrete_operation",
             "story_clear_decoupled_from_mastery": true,
             "parent_report_templates": {
-              "independent": "能独立通过实物操作完成「1–5 按数取物（取出 5 个）与补足」",
-              "prompted": "在提示下完成「1–5 按数取物（取出 5 个）与补足」，下次换个生活场景再试"
+              "independent": "独立完成5以内实物合并",
+              "prompted": "在帮助下完成5以内实物合并"
             }
           },
           "transfer_variant": {
-            "prompt": "书架上已有 3 本绘本，自己再摆上去凑满 5 本",
+            "prompt": "把两盘果子合在一起，数数一共有几个。",
             "shuffled_layout": true,
             "start_without_hint": true
           },
-          "skill_slot": "ult_slot_01",
+          "skill_slot": "ult_slot_02",
           "vo_pack_id": "VO_Z006"
         },
         {
           "level_id": "Z-007",
           "subject": "math",
           "chapter": 1,
-          "scene_slot": "scene_08_party",
-          "title": "大小球各回各家",
+          "scene_slot": "scene_18_gold",
+          "title": "拿走坏果子",
           "rhythm_type": "daily_action",
-          "prerequisite_skill": "Z-003 比大小",
-          "target_skill": "按单一特征（大/小或颜色）分类",
+          "prerequisite_skill": "5 以内一一对应点数",
+          "target_skill": "5以内实物拆分",
           "next_reuse_level": "Z-010",
           "teach_mode": "classification",
           "tracing_policy": {
@@ -2759,43 +2781,46 @@
             "reason": "数学启蒙关通过实物拖拽、计数与空间操作验证理解，不强制描数字"
           },
           "gameplay_mode": "drag_sort_bins",
-          "task_prompt": "把大能量球放进大箱子，把小能量球放进小箱子！",
+          "task_prompt": "篮子有五个果子。把其中两个坏果子移到堆肥桶。",
           "scene_objects": [
             {
-              "id": "ball_big_1",
-              "size": "big",
-              "draggable": true
-            },
-            {
-              "id": "ball_big_2",
-              "size": "big",
-              "draggable": true
-            },
-            {
-              "id": "ball_sm_1",
-              "size": "small",
-              "draggable": true
-            },
-            {
-              "id": "ball_sm_2",
-              "size": "small",
-              "draggable": true
-            },
-            {
-              "id": "bin_big",
-              "accepts": "big"
-            },
-            {
-              "id": "bin_sm",
-              "accepts": "small"
+              "id": "card_0",
+              "label": "果子",
+              "icon": "🍏"
             }
           ],
           "allowed_actions": [
-            "drag_to_slot",
-            "drag_back_out"
+            "tap_listen",
+            "tap_choice",
+            "drag_to_slot"
           ],
           "success_condition": {
-            "all_sorted_correctly": true,
+            "stages": [
+              {
+                "prompt": "篮子有五个果子。把其中两个坏果子移到堆肥桶。",
+                "choices": [
+                  "果子"
+                ],
+                "bins": [
+                  "堆肥桶"
+                ],
+                "goal": 2,
+                "supply": 5
+              },
+              {
+                "prompt": "看篮子，五个移走两个，还剩几个？",
+                "choices": [
+                  "1",
+                  "2",
+                  "3",
+                  "4",
+                  "5"
+                ],
+                "order": [
+                  "3"
+                ]
+              }
+            ],
             "trigger_effect": "storage_tidy"
           },
           "hint_ladder": {
@@ -2834,12 +2859,12 @@
             "primary_modality": "concrete_operation",
             "story_clear_decoupled_from_mastery": true,
             "parent_report_templates": {
-              "independent": "能独立通过实物操作完成「按单一特征（大/小或颜色）分类」",
-              "prompted": "在提示下完成「按单一特征（大/小或颜色）分类」，下次换个生活场景再试"
+              "independent": "独立完成5以内实物拆分",
+              "prompted": "在帮助下完成5以内实物拆分"
             }
           },
           "transfer_variant": {
-            "prompt": "把 4 件水果玩具按红色和黄色分别放进两个篮子",
+            "prompt": "从另一盘果子中拿走两颗，数出剩余的数量。",
             "shuffled_layout": true,
             "start_without_hint": true
           },
@@ -2851,10 +2876,10 @@
           "subject": "math",
           "chapter": 1,
           "scene_slot": "scene_06_sunset",
-          "title": "彩虹桥少了两块板",
+          "title": "铺路灯过桥",
           "rhythm_type": "daily_action",
           "prerequisite_skill": "Z-004 图形辨认",
-          "target_skill": "发现并续接 ABAB 交替规律",
+          "target_skill": "ABAB规律",
           "next_reuse_level": "Z-010",
           "teach_mode": "pattern_sequence",
           "tracing_policy": {
@@ -2863,43 +2888,49 @@
             "reason": "数学启蒙关通过实物拖拽、计数与空间操作验证理解，不强制描数字"
           },
           "gameplay_mode": "drag_pattern_next",
-          "task_prompt": "彩虹桥是“红、蓝、红、蓝”排队的，快把缺掉的 2 块桥板补上！",
+          "task_prompt": "桥上是红、蓝、红、蓝。把第五和第六盏灯接好。",
           "scene_objects": [
             {
-              "id": "bridge_seq",
-              "pattern": [
-                "red",
-                "blue",
-                "red",
-                "blue",
-                null,
-                null
-              ]
+              "id": "card_0",
+              "label": "红灯",
+              "icon": "🔴"
             },
             {
-              "id": "tile_red",
-              "color": "red",
-              "draggable": true
+              "id": "card_1",
+              "label": "蓝灯",
+              "icon": "🔵"
             },
             {
-              "id": "tile_blue",
-              "color": "blue",
-              "draggable": true
+              "id": "card_2",
+              "label": "黄灯",
+              "icon": "🟡"
             },
             {
-              "id": "tile_yellow",
-              "color": "yellow",
-              "draggable": true
+              "id": "card_3",
+              "label": "绿灯",
+              "icon": "🟢"
             }
           ],
           "allowed_actions": [
-            "drag_to_slot",
-            "drag_back_out"
+            "tap_listen",
+            "tap_choice",
+            "drag_to_slot"
           ],
           "success_condition": {
-            "filled_slots": [
-              "red",
-              "blue"
+            "stages": [
+              {
+                "prompt": "桥上是红、蓝、红、蓝。把第五和第六盏灯接好。",
+                "choices": [
+                  "红灯",
+                  "蓝灯",
+                  "黄灯",
+                  "绿灯"
+                ],
+                "sockets": {
+                  "第五盏": "红灯",
+                  "第六盏": "蓝灯"
+                }
+              }
             ],
             "trigger_effect": "rainbow_bridge_open"
           },
@@ -2948,7 +2979,7 @@
             "shuffled_layout": true,
             "start_without_hint": true
           },
-          "skill_slot": "ult_slot_02",
+          "skill_slot": "coop_slot_01",
           "vo_pack_id": "VO_Z008"
         },
         {
@@ -2956,10 +2987,10 @@
           "subject": "math",
           "chapter": 1,
           "scene_slot": "scene_02_cloud",
-          "title": "水壶住哪一层",
+          "title": "按语音送上/下层",
           "rhythm_type": "daily_action",
           "prerequisite_skill": "日常空间词听辨",
-          "target_skill": "理解空间方位（上/下、里/外）",
+          "target_skill": "空间方位上/下",
           "next_reuse_level": "Z-010",
           "teach_mode": "spatial_action",
           "tracing_policy": {
@@ -2968,38 +2999,38 @@
             "reason": "数学启蒙关通过实物拖拽、计数与空间操作验证理解，不强制描数字"
           },
           "gameplay_mode": "coop_parent_spatial",
-          "task_prompt": "听语音指令：把水壶放到货架上层，把急救箱放到货架下层！",
+          "task_prompt": "把水壶送到上层，把急救箱送到下层。",
           "scene_objects": [
             {
-              "id": "item_bottle",
-              "icon": "🧴",
-              "draggable": true
+              "id": "card_0",
+              "label": "水壶",
+              "icon": "🧴"
             },
             {
-              "id": "item_kit",
-              "icon": "🧰",
-              "draggable": true
-            },
-            {
-              "id": "shelf_upper",
-              "position": "upper"
-            },
-            {
-              "id": "shelf_lower",
-              "position": "lower"
+              "id": "card_1",
+              "label": "急救箱",
+              "icon": "🧰"
             }
           ],
           "allowed_actions": [
-            "parent_read_or_hold",
+            "tap_listen",
+            "tap_choice",
             "drag_to_slot",
-            "drag_back_out"
+            "parent_hold"
           ],
           "success_condition": {
-            "shelf_upper": [
-              "item_bottle"
-            ],
-            "shelf_lower": [
-              "item_kit"
+            "stages": [
+              {
+                "prompt": "把水壶送到上层，把急救箱送到下层。",
+                "choices": [
+                  "水壶",
+                  "急救箱"
+                ],
+                "sockets": {
+                  "上层": "水壶",
+                  "下层": "急救箱"
+                }
+              }
             ],
             "trigger_effect": "cargo_ready"
           },
@@ -3056,10 +3087,10 @@
           "subject": "math",
           "chapter": 1,
           "scene_slot": "scene_18_star",
-          "title": "五格满了就出发",
+          "title": "贝利亚银河决战",
           "rhythm_type": "tokusatsu_climax",
           "prerequisite_skill": "Z-001~Z-009 全部能力",
-          "target_skill": "综合运用 1–5 取物、图形、方位与 ABAB 规律",
+          "target_skill": "1-5综合应用",
           "next_reuse_level": "Z-020",
           "teach_mode": "counting_objects",
           "tracing_policy": {
@@ -3068,31 +3099,59 @@
             "reason": "数学启蒙关通过实物拖拽、计数与空间操作验证理解，不强制描数字"
           },
           "gameplay_mode": "boss_multi_action",
-          "task_prompt": "先给飞船装 5 块晶石，再补齐 1 块三角形窗片，发射光线击退训练机甲！",
+          "task_prompt": "先给飞船引擎装满五块晶石。",
           "scene_objects": [
             {
-              "id": "stones_pool",
-              "count_available": 7,
-              "draggable": true
+              "id": "card_0",
+              "label": "晶石",
+              "icon": "💎"
             },
             {
-              "id": "shape_pool",
-              "shapes": [
-                "circle",
-                "triangle",
-                "square"
-              ],
-              "draggable": true
+              "id": "card_1",
+              "label": "三角形",
+              "icon": "🔺"
+            },
+            {
+              "id": "card_2",
+              "label": "圆形",
+              "icon": "🔵"
+            },
+            {
+              "id": "card_3",
+              "label": "方形",
+              "icon": "🟦"
             }
           ],
           "allowed_actions": [
-            "drag_to_slot",
-            "drag_back_out",
-            "tap_ult"
+            "tap_listen",
+            "tap_choice",
+            "drag_to_slot"
           ],
           "success_condition": {
-            "stone_count": 5,
-            "window_shape": "triangle",
+            "stages": [
+              {
+                "prompt": "先给飞船引擎装满五块晶石。",
+                "choices": [
+                  "晶石"
+                ],
+                "bins": [
+                  "引擎"
+                ],
+                "goal": 5,
+                "supply": 7
+              },
+              {
+                "prompt": "再把形状相同的窗片装上，准备迎战贝利亚。",
+                "choices": [
+                  "三角形",
+                  "圆形",
+                  "方形"
+                ],
+                "sockets": {
+                  "三角窗": "三角形"
+                }
+              }
+            ],
             "trigger_effect": "chapter1_boss_clear"
           },
           "hint_ladder": {
@@ -3160,40 +3219,37 @@
             "reason": "数学启蒙关通过实物拖拽、计数与空间操作验证理解，不强制描数字"
           },
           "gameplay_mode": "drag_order_sequence",
-          "task_prompt": "5 艘小火箭要按 1、2、3、4、5 排队起飞，把跑乱的 3 号和 5 号摆回正确发射台！",
+          "task_prompt": "发射台按一到五排列：1、2、空、4、空。把火箭放回去。",
           "scene_objects": [
             {
-              "id": "pad_seq",
-              "slots": [
-                1,
-                2,
-                null,
-                4,
-                null
-              ]
+              "id": "card_0",
+              "label": "三点火箭",
+              "icon": "🚀"
             },
             {
-              "id": "rocket_3",
-              "dots": 3,
-              "draggable": true
-            },
-            {
-              "id": "rocket_5",
-              "dots": 5,
-              "draggable": true
+              "id": "card_1",
+              "label": "五点火箭",
+              "icon": "🚀"
             }
           ],
           "allowed_actions": [
-            "drag_to_slot",
-            "drag_back_out"
+            "tap_listen",
+            "tap_choice",
+            "drag_to_slot"
           ],
           "success_condition": {
-            "pad_order": [
-              1,
-              2,
-              3,
-              4,
-              5
+            "stages": [
+              {
+                "prompt": "发射台按一到五排列：1、2、空、4、空。把火箭放回去。",
+                "choices": [
+                  "三点火箭",
+                  "五点火箭"
+                ],
+                "sockets": {
+                  "第三台": "三点火箭",
+                  "第五台": "五点火箭"
+                }
+              }
             ],
             "trigger_effect": "rockets_launch"
           },
@@ -3262,28 +3318,36 @@
             "reason": "数学启蒙关通过实物拖拽、计数与空间操作验证理解，不强制描数字"
           },
           "gameplay_mode": "drag_make_equal",
-          "task_prompt": "左边贝壳有 4 颗珍珠，右边只有 2 颗，从旁边多拿几颗放进右边让两边一样多！",
+          "task_prompt": "左边四颗，右边两颗。把珍珠放进右贝壳，让两边一样多。",
           "scene_objects": [
             {
-              "id": "shell_left",
-              "count": 4
-            },
-            {
-              "id": "shell_right",
-              "initial_count": 2
-            },
-            {
-              "id": "pearl_pool",
-              "count_available": 5,
-              "draggable": true
+              "id": "card_0",
+              "label": "珍珠",
+              "icon": "🫧"
             }
           ],
           "allowed_actions": [
-            "drag_to_slot",
-            "drag_back_out"
+            "tap_listen",
+            "tap_choice",
+            "drag_to_slot"
           ],
           "success_condition": {
-            "shell_right_count": 4,
+            "stages": [
+              {
+                "prompt": "左边四颗，右边两颗。把珍珠放进右贝壳，让两边一样多。",
+                "choices": [
+                  "珍珠"
+                ],
+                "bins": [
+                  "右贝壳"
+                ],
+                "goal": 4,
+                "supply": 5,
+                "initial": [
+                  2
+                ]
+              }
+            ],
             "trigger_effect": "shells_sing"
           },
           "hint_ladder": {
@@ -3351,30 +3415,35 @@
             "reason": "数学启蒙关通过实物拖拽、计数与空间操作验证理解，不强制描数字"
           },
           "gameplay_mode": "drag_split_two_slots",
-          "task_prompt": "这里有 4 块能量石，请分到左右两个引擎仓里，两边都不能为空哦！",
+          "task_prompt": "把 4 颗晶石分进两边，每边至少一颗。",
           "scene_objects": [
             {
-              "id": "stones",
-              "count": 4,
-              "draggable": true
-            },
-            {
-              "id": "left_pod",
-              "min": 1
-            },
-            {
-              "id": "right_pod",
-              "min": 1
+              "id": "card_0",
+              "label": "晶石",
+              "icon": "💎"
             }
           ],
           "allowed_actions": [
-            "drag_to_slot",
-            "drag_back_out"
+            "tap_listen",
+            "tap_choice",
+            "drag_to_slot"
           ],
           "success_condition": {
-            "total_placed": 4,
-            "left_min": 1,
-            "right_min": 1,
+            "stages": [
+              {
+                "prompt": "把 4 颗晶石分进两边，每边至少一颗。",
+                "choices": [
+                  "晶石"
+                ],
+                "bins": [
+                  "左引擎",
+                  "右引擎"
+                ],
+                "goal": 4,
+                "supply": 4,
+                "minimum": 1
+              }
+            ],
             "trigger_effect": "dual_engine_start"
           },
           "hint_ladder": {
@@ -3442,30 +3511,51 @@
             "reason": "数学启蒙关通过实物拖拽、计数与空间操作验证理解，不强制描数字"
           },
           "gameplay_mode": "drag_merge_and_count",
-          "task_prompt": "树下有 2 个苹果，又掉下来 1 个，一起装进篮子里数数现在一共有几个？",
+          "task_prompt": "把树下两个苹果和新落下的一个都收进篮子。",
           "scene_objects": [
             {
-              "id": "apples_init",
-              "count": 2,
-              "draggable": true
+              "id": "card_0",
+              "label": "两只苹果",
+              "icon": "🍎"
             },
             {
-              "id": "apple_new",
-              "count": 1,
-              "draggable": true
-            },
-            {
-              "id": "basket",
-              "lights_per_item": true
+              "id": "card_1",
+              "label": "一只苹果",
+              "icon": "🍎"
             }
           ],
           "allowed_actions": [
-            "drag_to_slot",
-            "tap_count_result"
+            "tap_listen",
+            "tap_choice",
+            "drag_to_slot"
           ],
           "success_condition": {
-            "basket_count": 3,
-            "selected_total": 3,
+            "stages": [
+              {
+                "prompt": "把树下两个苹果和新落下的一个都收进篮子。",
+                "choices": [
+                  "两只苹果",
+                  "一只苹果"
+                ],
+                "sockets": {
+                  "树下这一组": "两只苹果",
+                  "刚落下的一组": "一只苹果"
+                }
+              },
+              {
+                "prompt": "数数篮里一共有几个苹果？",
+                "choices": [
+                  "1",
+                  "2",
+                  "3",
+                  "4",
+                  "5"
+                ],
+                "order": [
+                  "3"
+                ]
+              }
+            ],
             "trigger_effect": "orchard_cheer"
           },
           "hint_ladder": {
@@ -3533,29 +3623,51 @@
             "reason": "数学启蒙关通过实物拖拽、计数与空间操作验证理解，不强制描数字"
           },
           "gameplay_mode": "boss_assemble_shield",
-          "task_prompt": "把 3 块化石和 2 块化石合进能量槽凑满 5 格，发射射线驱散沙暴怪兽！",
+          "task_prompt": "把两组化石拼到能量槽的对应位置。",
           "scene_objects": [
             {
-              "id": "fossil_a",
-              "count": 3,
-              "draggable": true
+              "id": "card_0",
+              "label": "三块化石",
+              "icon": "🦴"
             },
             {
-              "id": "fossil_b",
-              "count": 2,
-              "draggable": true
-            },
-            {
-              "id": "energy_bar",
-              "target": 5
+              "id": "card_1",
+              "label": "两块化石",
+              "icon": "🦴"
             }
           ],
           "allowed_actions": [
-            "drag_to_slot",
-            "tap_ult"
+            "tap_listen",
+            "tap_choice",
+            "drag_to_slot"
           ],
           "success_condition": {
-            "energy_bar_count": 5,
+            "stages": [
+              {
+                "prompt": "把两组化石拼到能量槽的对应位置。",
+                "choices": [
+                  "三块化石",
+                  "两块化石"
+                ],
+                "sockets": {
+                  "三个空格": "三块化石",
+                  "两个空格": "两块化石"
+                }
+              },
+              {
+                "prompt": "两组都装上了，一共亮几格？",
+                "choices": [
+                  "1",
+                  "2",
+                  "3",
+                  "4",
+                  "5"
+                ],
+                "order": [
+                  "5"
+                ]
+              }
+            ],
             "trigger_effect": "mid_boss_clear"
           },
           "hint_ladder": {
@@ -3623,25 +3735,46 @@
             "reason": "数学启蒙关通过实物拖拽、计数与空间操作验证理解，不强制描数字"
           },
           "gameplay_mode": "drag_remove_and_count",
-          "task_prompt": "岸边有 4 只小鸭，1 只游去湖心玩了，把它拖到湖里，再点一点岸上还剩几只？",
+          "task_prompt": "岸边四只小鸭，让一只游到湖心。",
           "scene_objects": [
             {
-              "id": "ducks",
-              "count": 4,
-              "draggable": true
-            },
-            {
-              "id": "lake_zone",
-              "needs_moved": 1
+              "id": "card_0",
+              "label": "小鸭",
+              "icon": "🦆"
             }
           ],
           "allowed_actions": [
-            "drag_to_slot",
-            "tap_count_remaining"
+            "tap_listen",
+            "tap_choice",
+            "drag_to_slot"
           ],
           "success_condition": {
-            "moved_to_lake": 1,
-            "remaining_counted": 3,
+            "stages": [
+              {
+                "prompt": "岸边四只小鸭，让一只游到湖心。",
+                "choices": [
+                  "小鸭"
+                ],
+                "bins": [
+                  "湖心"
+                ],
+                "goal": 1,
+                "supply": 4
+              },
+              {
+                "prompt": "数数岸上留下的小鸭。",
+                "choices": [
+                  "1",
+                  "2",
+                  "3",
+                  "4",
+                  "5"
+                ],
+                "order": [
+                  "3"
+                ]
+              }
+            ],
             "trigger_effect": "ducks_quack"
           },
           "hint_ladder": {
@@ -3709,34 +3842,43 @@
             "reason": "数学启蒙关通过实物拖拽、计数与空间操作验证理解，不强制描数字"
           },
           "gameplay_mode": "compare_length_height",
-          "task_prompt": "海底宝箱沉得很深，比一比 3 条绳子，把最长那条挂到绞盘上！",
+          "task_prompt": "宝箱在最深处，把最长的绳子挂到绞盘。",
           "scene_objects": [
             {
-              "id": "rope_short",
-              "length": 1,
-              "draggable": true
+              "id": "card_0",
+              "label": "短绳",
+              "icon": "➖"
             },
             {
-              "id": "rope_mid",
-              "length": 2,
-              "draggable": true
+              "id": "card_1",
+              "label": "中绳",
+              "icon": "➖➖"
             },
             {
-              "id": "rope_long",
-              "length": 3,
-              "draggable": true
-            },
-            {
-              "id": "winch_hook",
-              "type": "target_slot"
+              "id": "card_2",
+              "label": "长绳",
+              "icon": "➖➖➖"
             }
           ],
           "allowed_actions": [
-            "drag_to_slot",
-            "drag_back_out"
+            "tap_listen",
+            "tap_choice",
+            "drag_to_slot"
           ],
           "success_condition": {
-            "placed_object_id": "rope_long",
+            "stages": [
+              {
+                "prompt": "宝箱在最深处，把最长的绳子挂到绞盘。",
+                "choices": [
+                  "短绳",
+                  "中绳",
+                  "长绳"
+                ],
+                "sockets": {
+                  "绞盘": "长绳"
+                }
+              }
+            ],
             "trigger_effect": "chest_lifted"
           },
           "hint_ladder": {
@@ -3804,37 +3946,37 @@
             "reason": "数学启蒙关通过实物拖拽、计数与空间操作验证理解，不强制描数字"
           },
           "gameplay_mode": "drag_spatial_position",
-          "task_prompt": "听语音指令：把小灯笼放在树屋前面，把小背包放到树屋后面！",
+          "task_prompt": "把灯笼放在树屋前面，再把背包放到后面。",
           "scene_objects": [
             {
-              "id": "lantern",
-              "icon": "🏮",
-              "draggable": true
+              "id": "card_0",
+              "label": "灯笼",
+              "icon": "🏮"
             },
             {
-              "id": "backpack",
-              "icon": "🎒",
-              "draggable": true
-            },
-            {
-              "id": "zone_front",
-              "pos": "front"
-            },
-            {
-              "id": "zone_back",
-              "pos": "back"
+              "id": "card_1",
+              "label": "背包",
+              "icon": "🎒"
             }
           ],
           "allowed_actions": [
-            "drag_to_slot",
-            "drag_back_out"
+            "tap_listen",
+            "tap_choice",
+            "drag_to_slot"
           ],
           "success_condition": {
-            "zone_front": [
-              "lantern"
-            ],
-            "zone_back": [
-              "backpack"
+            "stages": [
+              {
+                "prompt": "把灯笼放在树屋前面，再把背包放到后面。",
+                "choices": [
+                  "灯笼",
+                  "背包"
+                ],
+                "sockets": {
+                  "树屋前": "灯笼",
+                  "树屋后": "背包"
+                }
+              }
             ],
             "trigger_effect": "treehouse_lit"
           },
@@ -3903,31 +4045,36 @@
             "reason": "数学启蒙关通过实物拖拽、计数与空间操作验证理解，不强制描数字"
           },
           "gameplay_mode": "coop_parent_split",
-          "task_prompt": "和爸爸妈妈一起把 5 颗宝石分进左、右两只能量盒，看看能有几种分法！",
+          "task_prompt": "把 5 颗宝石分进两边，每边至少一颗。",
           "scene_objects": [
             {
-              "id": "gems",
-              "count": 5,
-              "draggable": true
-            },
-            {
-              "id": "box_left",
-              "min": 1
-            },
-            {
-              "id": "box_right",
-              "min": 1
+              "id": "card_0",
+              "label": "宝石",
+              "icon": "💎"
             }
           ],
           "allowed_actions": [
-            "parent_hold",
+            "tap_listen",
+            "tap_choice",
             "drag_to_slot",
-            "drag_back_out"
+            "parent_hold"
           ],
           "success_condition": {
-            "total_placed": 5,
-            "left_min": 1,
-            "right_min": 1,
+            "stages": [
+              {
+                "prompt": "把 5 颗宝石分进两边，每边至少一颗。",
+                "choices": [
+                  "宝石"
+                ],
+                "bins": [
+                  "左盒",
+                  "右盒"
+                ],
+                "goal": 5,
+                "supply": 5,
+                "minimum": 1
+              }
+            ],
             "trigger_effect": "gem_box_harmony"
           },
           "hint_ladder": {
@@ -3995,32 +4142,64 @@
             "reason": "数学启蒙关通过实物拖拽、计数与空间操作验证理解，不强制描数字"
           },
           "gameplay_mode": "boss_multi_action",
-          "task_prompt": "挑出最长的能量桥板放在飞船前面，再把 3 块和 2 块能量石合进引擎，发射必杀技！",
+          "task_prompt": "飞船前面缺桥板，把最长的一块搭过去。",
           "scene_objects": [
             {
-              "id": "bridges",
-              "lengths": [
-                1,
-                2,
-                3
-              ],
-              "draggable": true
+              "id": "card_0",
+              "label": "短板",
+              "icon": "▬"
             },
             {
-              "id": "stones",
-              "count_available": 6,
-              "draggable": true
+              "id": "card_1",
+              "label": "中板",
+              "icon": "▬▬"
+            },
+            {
+              "id": "card_2",
+              "label": "长板",
+              "icon": "▬▬▬"
+            },
+            {
+              "id": "card_3",
+              "label": "三块晶石",
+              "icon": "💎"
+            },
+            {
+              "id": "card_4",
+              "label": "两块晶石",
+              "icon": "💎"
             }
           ],
           "allowed_actions": [
-            "drag_to_slot",
-            "drag_back_out",
-            "tap_ult"
+            "tap_listen",
+            "tap_choice",
+            "drag_to_slot"
           ],
           "success_condition": {
-            "bridge": "longest",
-            "position": "front",
-            "stone_count": 5,
+            "stages": [
+              {
+                "prompt": "飞船前面缺桥板，把最长的一块搭过去。",
+                "choices": [
+                  "短板",
+                  "中板",
+                  "长板"
+                ],
+                "sockets": {
+                  "飞船前方": "长板"
+                }
+              },
+              {
+                "prompt": "把两组晶石合起来点亮五格引擎。",
+                "choices": [
+                  "三块晶石",
+                  "两块晶石"
+                ],
+                "sockets": {
+                  "三格槽": "三块晶石",
+                  "两格槽": "两块晶石"
+                }
+              }
+            ],
             "trigger_effect": "chapter2_boss_clear"
           },
           "hint_ladder": {
