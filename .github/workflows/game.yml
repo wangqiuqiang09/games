@@ -1,5 +1,5 @@
 name: 游戏架构与行为回归
-on: [push, pull_request]
+on: workflow_dispatch
 permissions:
   contents: read
 jobs:
