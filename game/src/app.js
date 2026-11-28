@@ -14,7 +14,7 @@ import { selectTheme, levelIntro, clearLine, sceneForLevel } from './themes.js';
 import { startSession, respond, nextHintDelay } from './session.js';
 import { enterLevel, recordResult } from './progress.js';
 import { currentRound } from './battle.js';
-import { mapView, levelsView, shortcutsView } from './map-view.js';
+import { baseView, chaptersView, mapView, levelsView, shortcutsView } from './map-view.js';
 import { branchesView, parentView, collectionView } from './reports-view.js';
 import { playView } from './play-view.js';
 import { button, esc } from './ui.js';
@@ -97,10 +97,6 @@ function render() {
     );
   if (page === 'levels')
     app.innerHTML = levelsView(catalog, progress, progress.track, chapter);
-  if (page === 'map' || page === 'levels') {
-    const active = app.querySelector('[data-action=chap][aria-pressed=true]');
-    active?.scrollIntoView({block: 'nearest', inline: 'center'});
-  }
   if (page === 'branches')
     app.innerHTML = branchesView(catalog, track, progress.records);
   if (page === 'battle' || page === 'partners')
@@ -232,6 +228,7 @@ function openGate() {
   const a = 6 + Math.floor(Math.random() * 4),
     b = 6 + Math.floor(Math.random() * 4);
   gateAnswer = a * b;
+  dialog.removeAttribute('aria-labelledby');
   dialog.innerHTML = `<form method="dialog"><h2>请家长解锁</h2><label>${a} × ${b} 等于多少？<input name="answer" inputmode="numeric" required autocomplete="off" autofocus></label><p role="status"></p><div class="actions">${button('cancel', '返回')}<button class="primary">进入家长中心</button></div></form>`;
   dialog.showModal();
 }
@@ -271,6 +268,7 @@ function back() {
   if (page === 'play' && session.phase !== 'result') {
     clearTimeout(hintTimer);
     silence();
+    dialog.removeAttribute('aria-labelledby');
     dialog.innerHTML = `<h2>要回到地图吗？</h2><p>这次挑战还没结束。</p><div class="actions">${button('cancel', '继续挑战')}${button('leave', '回到地图')}</div>`;
     dialog.showModal();
     arena?.setActive(false);
@@ -290,8 +288,15 @@ function action(name, value, objectId) {
       back();
       return;
     case 'menu':
-      dialog.innerHTML = `<h2>${esc(catalog.brand.base)}</h2><div class="base-menu">${button('levels', '关卡手册')}${button('collection', esc(catalog.brand.collection))}${button('branches', '分支图鉴')}${button('parent', '家长中心')}${button('sound', progress.sound ? '关闭声音' : '开启声音')}${button('cancel', '回到冒险')}</div>`;
+      dialog.innerHTML = baseView(catalog, catalog.subjects[progress.track], chapter, progress.sound);
+      dialog.setAttribute('aria-labelledby', 'panel-title');
       dialog.showModal();
+      return;
+    case 'chapters':
+      dialog.innerHTML = chaptersView(catalog.subjects[progress.track], chapter);
+      dialog.setAttribute('aria-labelledby', 'panel-title');
+      dialog.showModal();
+      dialog.querySelector('[aria-pressed=true]')?.focus({ preventScroll: true });
       return;
     case 'cancel':
       dialog.close();
@@ -316,8 +321,10 @@ function action(name, value, objectId) {
       progress.sound = !progress.sound;
       if (!progress.sound) silence();
       persist();
-      if (soundButton)
-        soundButton.textContent = progress.sound ? '关闭声音' : '开启声音';
+      if (soundButton) {
+        soundButton.setAttribute('aria-pressed', String(progress.sound));
+        soundButton.querySelector('span').textContent = progress.sound ? '声音开' : '声音关';
+      }
       return;
     }
     case 'theme':
@@ -334,8 +341,10 @@ function action(name, value, objectId) {
       render();
       return;
     case 'chap':
+      if (dialog.open) dialog.close();
       chooseChapter(Number(value));
       render();
+      app.querySelector('[data-action=chapters]')?.focus({ preventScroll: true });
       return;
     case 'locate':
       selected = catalog.subjects[progress.track].levels.find(

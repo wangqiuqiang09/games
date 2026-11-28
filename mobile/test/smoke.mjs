@@ -110,6 +110,22 @@ try {
     assert.deepEqual(errors, []);
     console.log(`独立 IP 离线包 ${lightweight ? '轻量' : 'WebGL'} 两击、变身、评级和重载通过`);
   } else {
+    await tap('chapters');
+    assert.equal(await page.locator('dialog [data-action=chap]').count(), 20);
+    const fits = () => page.locator('dialog').evaluate((el) =>
+      el.scrollWidth <= el.clientWidth + 1 && el.scrollHeight <= el.clientHeight + 1);
+    assert.ok(await fits(), '章节网格在一屏内完整显示');
+    await tap('chap', '20');
+    await button('select', 'T-200').waitFor();
+    await tap('menu');
+    assert.ok(await fits(), '基地完整显示');
+    await tap('sound');
+    assert.equal(await button('sound').getAttribute('aria-pressed'), 'false');
+    await tap('sound');
+    await tap('levels');
+    await tap('chapters');
+    await tap('chap', '1');
+    await tap('map');
     await tap('play', 'T-001');
     if (!packed) await page.locator('.arena-world.live').waitFor();
     await tap('trace');

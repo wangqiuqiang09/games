@@ -1,4 +1,8 @@
 const paths = {
+  down: '<path d="m6 9 6 6 6-6"/>',
+  close: '<path d="m6 6 12 12M18 6 6 18"/>',
+  gem: '<path d="m3 9 4-5h10l4 5-9 12zM3 9h18m-9 12L8 9l2-5m2 17 4-12-2-5"/>',
+  base: '<path d="M2 20h20M4 20v-7h5l3-7 3 7h5v7M9 20v-4h6v4M12 6V2m0 0h5l-2 2h-3"/>',
   book: '<path d="M3 4c4-1 7 0 9 2 2-2 5-3 9-2v14c-4-1-7 0-9 2-2-2-5-3-9-2zM12 6v14"/>',
   bolt: '<path d="m14 2-10 12h7l-1 8 10-13h-7z"/>',
   team: '<circle cx="9" cy="8" r="3"/><path d="M2 20v-2a7 7 0 0 1 14 0v2M16 5a3 3 0 0 1 0 6m2 3a5 5 0 0 1 4 5"/>',

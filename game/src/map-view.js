@@ -18,14 +18,33 @@ function trackBar(catalog, trackId) {
   return `<div class="track-switch" aria-label="选择剧集">${Object.entries(
     catalog.subjects,
   )
-    .map(
-      ([id, t]) =>
-        `<button ${attr('track', id)} aria-pressed="${id === trackId}">${esc(t.shortName)}${id === 'chinese' ? '汉字' : t.subjectName}</button>`,
-    )
+    .map(([id, track]) => {
+      const name = id === 'chinese' ? '汉字' : track.subjectName;
+      return `<button ${attr('track', id)} aria-label="${esc(track.shortName + name)}" aria-pressed="${id === trackId}"><span class="track-hero-name">${esc(track.shortName)}</span>${esc(name)}</button>`;
+    })
     .join('')}</div>`;
 }
-function chapterBar(track, chapter) {
-  return `<div class="switch" aria-label="选择章节">${[...new Set(track.levels.map((level) => level.chapter))].map((n) => `<button ${attr('chap', n)} aria-pressed="${n === chapter}" class="${n === chapter ? 'selected' : ''}">${chapterName(n)}</button>`).join('')}</div>`;
+function chapterButton(chapter) {
+  return `<button class="chapter-trigger" ${attr('chapters')} aria-label="选择章节，当前${chapterName(chapter)}" aria-haspopup="dialog">${icon('book')}<strong>${chapterName(chapter)}</strong>${icon('down')}</button>`;
+}
+export function chaptersView(track, chapter) {
+  const numbers = [...new Set(track.levels.map((level) => level.chapter))];
+  const cells = numbers.map((n) => {
+    const levels = track.levels.filter((level) => level.chapter === n);
+    return `<button class="chapter-cell" ${attr('chap', n)} aria-pressed="${n === chapter}"><strong>${chapterName(n)}</strong><small>${levelNumber(levels[0])}–${levelNumber(levels.at(-1))} 关</small></button>`;
+  }).join('');
+  return `<section class="chapter-panel"><header class="panel-head"><div>${esc(track.shortName)} · ${esc(track.subjectName)}<h2 id="panel-title">选择章节</h2></div>${closePanel()}</header><div class="chapter-grid">${cells}</div></section>`;
+}
+function closePanel() {
+  return `<button class="panel-close" aria-label="关闭" ${attr('cancel')}>${icon('close')}</button>`;
+}
+export function baseView(catalog, track, chapter, sound) {
+  const tile = (action, glyph, title) => button(action, `<span>${icon(glyph)}</span><strong>${esc(title)}</strong>`, '', 'station-tile');
+  return `<section class="station-panel"><div class="station-scene" style="--scene:url('${esc(track.map.image)}')">
+    <div class="station-hero">${heroImg(track)}</div><div class="station-heading"><p>${icon('pin')}${esc(track.map.place)}</p><h2 id="panel-title">${esc(catalog.brand.base)}</h2></div>
+    <div class="station-resume"><span>${esc(track.shortName)} · ${chapterName(chapter)}</span>${button('cancel', icon('play') + '回到冒险', '', 'resume-game')}</div></div>
+    <div class="station-controls"><div class="station-tools"><button class="station-sound" ${attr('sound')} aria-label="游戏声音" aria-pressed="${sound}">${icon('sound')}<span>声音${sound ? '开' : '关'}</span></button>${closePanel()}</div>
+    <div class="station-grid">${tile('levels', 'book', '关卡手册')}${tile('collection', 'gem', catalog.brand.collection)}${tile('branches', 'branch', '分支图鉴')}${tile('parent', 'team', '家长中心')}</div></div></section>`;
 }
 function missionType(l) {
   if (l.rhythm_type === 'tokusatsu_climax')
@@ -70,20 +89,19 @@ export function mapView(catalog, progress, trackId, chapter, level) {
   const title = esc(catalog.text(level.title));
   const index = levelNumber(level);
   return `<section class="adventure-map" aria-label="${esc(place)}冒险地图" style="--scene:url('${photo}')">
-    <div class="map-hud">${trackBar(catalog, trackId)}${button('menu', icon('map') + '基地', '', 'map-parent')}</div>
-    <div class="chapter-hud">${chapterBar(track, chapter)}</div>
+    <div class="map-hud">${trackBar(catalog, trackId)}${button('menu', icon('base') + '基地', '', 'map-parent')}</div>
     <div class="field"><div class="field-hero">${heroImg(track)}</div>
       <div class="story-bubble"><div><small>${hero} · 第 ${index} 关 · ${missionType(level)}</small><h2>${title}</h2></div>
       ${playable(level) ? button('play', icon('play') + (progress.records[level.level_id]?.cleared ? '再玩一次' : '出发'), level.level_id, 'launch') : '<span class="preview-only">待开放</span>'}</div>
     </div>
-    <div class="route-hud"><div class="route-caption"><span>${icon('pin')} ${esc(place)}</span><span>${chapterName(chapter)} · 已通关 ${completed}/${levels.length}</span></div>
+    <div class="route-hud"><div class="route-caption"><span>${icon('pin')} ${esc(place)}</span><div class="route-chapter"><span>已通关 ${completed}/${levels.length}</span>${chapterButton(chapter)}</div></div>
       <div class="map-route" tabindex="0" aria-label="本章十关路线，可横向滑动">${levels.map((l) => mapNode(catalog, track, l, level, progress.records)).join('')}</div>
       <div class="map-dock"><span class="identity">${mapPortrait(track)}${esc(catalog.style.team)}</span>${mapShortcuts()}</div>
     </div></section>`;
 }
 export function levelsView(catalog, progress, trackId, chapter) {
   const track = catalog.subjects[trackId];
-  return `<section class="handbook"><div class="map-heading"><h1>关卡手册</h1>${button('map', '返回地图')}</div><div class="handbook-bar">${trackBar(catalog, trackId)}${chapterBar(track, chapter)}</div>
+  return `<section class="handbook"><div class="map-heading"><h1>关卡手册</h1>${button('map', '返回地图')}</div><div class="handbook-bar">${trackBar(catalog, trackId)}${chapterButton(chapter)}</div>
     <div class="mission-grid">${track.levels
       .filter((l) => l.chapter === chapter)
       .map(

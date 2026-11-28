@@ -30,7 +30,10 @@ export async function verifyLevels(page, button, tap, subjectId, range) {
   await page.clock.install();
   for (const level of levels) {
     try {
-      await tap('chap', level.chapter);
+      if (!(await button('select', level.level_id).count())) {
+        await tap('chapters');
+        await tap('chap', level.chapter);
+      }
       await tap('select', level.level_id);
       await tap('play', level.level_id);
       await tap('begin');

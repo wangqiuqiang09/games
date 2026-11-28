@@ -53,11 +53,10 @@ button:active:not(:disabled) {
 }
 .adventure-map {
   display: grid;
-  grid-template-rows: auto auto minmax(0, 1fr) auto;
+  grid-template-rows: auto minmax(0, 1fr) auto;
   grid-template-columns: minmax(0, 1fr);
 }
 .map-hud,
-.chapter-hud,
 .route-hud {
   position: relative;
   z-index: 1;
@@ -69,39 +68,22 @@ button:active:not(:disabled) {
 }
 .map-hud .track-switch {
   width: auto;
-  max-width: calc(100% - 67px);
-  overflow: auto;
-  scrollbar-width: none;
+  min-width: 0;
 }
 .track-switch button,
 .map-parent,
-.handbook .switch button,
-.chapter-hud .switch button,
 .launch,
 .shortcut,
 .file-link,
 .sheet button,
 .stage button,
 .handbook .secondary,
-.base-menu button {
+dialog .station-tile {
   min-height: 48px;
   min-width: 48px;
 }
 .map-parent {
   flex: none;
-}
-.chapter-hud {
-  display: flex;
-  margin-top: 6px;
-}
-.chapter-hud .switch {
-  background: #192741bd;
-}
-.chapter-hud .switch button {
-  color: white;
-}
-.chapter-hud .switch button.selected {
-  color: #393486;
 }
 .field {
   position: relative;
@@ -149,12 +131,6 @@ button:active:not(:disabled) {
 .map-dock {
   margin-top: 0;
 }
-.base-menu {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-  margin-top: 14px;
-}
 #app > .sheet,
 #app > .handbook {
   height: 100%;
@@ -184,7 +160,7 @@ button:active:not(:disabled) {
   flex-wrap: wrap;
 }
 .handbook .track-switch {
-  overflow: auto;
+  flex-wrap: wrap;
 }
 .stage {
   display: grid;
@@ -272,38 +248,24 @@ dialog .actions button {
   }
 }
 @media (max-height: 530px) and (orientation: landscape) {
-  .adventure-map {
-    grid-template:
-      'hud chapter' auto 'field field' minmax(0, 1fr)
-      'route route' auto / minmax(0, 1fr) auto;
-    column-gap: 10px;
-  }
-  .map-hud {
-    grid-area: hud;
-  }
-  .chapter-hud {
-    grid-area: chapter;
-    margin: 0;
-  }
   .field {
-    grid-area: field;
     align-items: center;
     justify-content: center;
   }
-  .route-hud {
-    grid-area: route;
-  }
   .field-hero {
-    place-items: center start;
-    left: 8%;
+    place-items: center;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+    inset: 0 auto 0 4%;
+    width: 25%;
   }
   .field-hero img {
     height: 100%;
-    max-height: 44vh;
-    width: 35%;
+    max-height: 100%;
+    width: 100%;
   }
   .story-bubble {
-    margin: 0;
+    margin: 0 0 0 20%;
+    max-width: 71%;
   }
   .story-bubble:after {
     display: none;
@@ -365,7 +327,6 @@ dialog .actions button {
 }
 .track-switch button,
 .map-parent,
-.chapter-hud .switch button,
 .shortcut,
 .launch,
 .handbook-bar button,
@@ -821,11 +782,119 @@ dialog button,
 .trail-row .choice:disabled { opacity: .45; }
 .trail-done { color: #185c49; text-align: center; font-weight: bold; }
 
-.chapter-hud .switch, .handbook-bar .switch {
-  max-width: min(88vw, 22rem);
-  overflow-x: auto;
-  flex-wrap: nowrap;
-  justify-content: flex-start;
+/* The chapter atlas opens from the route. Its tiles fit without a scrolling strip. */
+.map-hud .track-switch { max-width: 100%; }
+.map-hud .map-parent, .chapter-trigger, .resume-game, .station-sound, .panel-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  white-space: nowrap;
+  font-weight: 750;
 }
-.chapter-hud .switch button, .handbook-bar .switch button { flex: none; }
-@media (orientation: landscape) { .chapter-hud .switch { max-width: 30vw; } }
+.map-hud .map-parent {
+  color: #283249;
+  background: #ffdfa0;
+  border: 1px solid #ffefbf;
+  border-radius: 16px;
+  padding: 0 14px;
+  box-shadow: 0 3px 0 #856137, 0 5px 14px #161d3d44;
+}
+.route-chapter { display: flex; align-items: center; gap: 8px; }
+.chapter-trigger {
+  background: #edf3ff;
+  color: #263d77;
+  border: 1px solid #fff;
+  border-radius: 13px;
+  padding: 0 10px;
+  box-shadow: 0 3px 0 #7e8cae;
+}
+.chapter-trigger .icon:last-child { width: 16px; }
+.route-caption .chapter-trigger { font-size: 1.05rem; }
+.map-route::-webkit-scrollbar { display: none; }
+@media (max-width: 560px) {
+  .map-hud .track-switch { display: grid; grid-auto-columns: minmax(0, 1fr); grid-auto-flow: column; flex: 1; }
+  .map-hud .track-switch button { display: grid; place-content: center; padding: 1px 4px; font-size: 16px; line-height: 1.18; }
+  .map-hud .track-hero-name { font-size: 12px; }
+  .map-hud .map-parent { gap: 4px; padding: 0 8px; }
+  .route-caption { flex-wrap: wrap; gap: 4px; }
+  .route-chapter { margin-left: auto; gap: 4px; }
+  .route-caption span { padding: 4px 6px; font-size: 14px; }
+}
+
+dialog:has(.station-panel), dialog:has(.chapter-panel) {
+  --panel-width: 700px;
+  width: min(var(--panel-width), calc(100% - var(--left) - var(--right)));
+  max-width: none;
+  max-height: calc(100dvh - var(--top) - var(--bottom));
+  padding: 0;
+  border: 1px solid #b6cade;
+  border-radius: 24px;
+  overflow: auto;
+  color: #172f48;
+  background: #f0f5fa;
+  box-shadow: 0 18px 80px #08152e96;
+}
+dialog:has(.station-panel)::backdrop, dialog:has(.chapter-panel)::backdrop {
+  background: #0b1937a8; backdrop-filter: blur(5px);
+}
+.panel-close {
+  width: 44px; height: 44px; flex: none;
+  color: #314862; background: #fff; border: 1px solid #bccbdb; border-radius: 50%;
+}
+.panel-close .icon { width: 18px; height: 18px; }
+.chapter-panel { padding: clamp(10px, 2.5vmin, 22px); }
+.panel-head, .station-tools { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.panel-head { margin-bottom: 14px; font-size: .9rem; color: #4c6680; font-weight: 650; }
+.panel-head h2 { margin: 1px 0 0; color: #1b3553; line-height: 1.2; font-size: clamp(22px, 4vmin, 30px); }
+.chapter-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 7px; }
+.chapter-cell {
+  min-height: 52px; display: grid; align-content: center; gap: 2px;
+  padding: 3px 2px; background: #fff; color: #254360; border: 1px solid #c7d6e4; border-radius: 12px;
+}
+.chapter-cell strong { font-size: clamp(15px, 2.6vmin, 19px); }
+.chapter-cell small { font-size: 12px; font-variant-numeric: tabular-nums; }
+.chapter-cell[aria-pressed=true] { background: #3153a5; border-color: #27448c; color: white; }
+.station-panel { position: relative; display: grid; grid-template-columns: 45% minmax(0,1fr); }
+.station-scene {
+  position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: space-between;
+  min-width: 0; min-height: 300px; overflow: hidden; padding: 22px; color: white;
+  background: #213e65 var(--scene) center / cover;
+}
+.station-scene::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(165deg, #122847d4, transparent 55%), linear-gradient(0deg,#0f223af2 1%,#102240aa 17%,transparent 58%); }
+.station-hero { position: absolute; inset: 8% -3% 0 8%; display: grid; place-items: center; z-index: -1; }
+.station-hero img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 6px 10px #08152a70); }
+.station-hero .actor-symbol { font-size: 5rem; }
+.station-heading p, .station-resume { display: flex; gap: 6px; }
+.station-heading p { align-items: center; font-size: .9rem; font-weight: 650; margin: 0 0 4px; }
+.station-heading h2 { color: white; margin: 0; line-height: 1.15; font-size: clamp(24px, 4vw, 38px); text-shadow: 0 2px 6px #162b4b; }
+.station-resume { flex-direction: column; align-items: flex-start; font-weight: 650; }
+.resume-game { background: #ffdc87; color: #342f35; border-radius: 12px; padding: 0 16px; box-shadow: 0 3px 0 #997444; }
+.station-controls { display: grid; align-content: center; gap: 14px; padding: clamp(12px, 3vmin, 24px); }
+.station-sound { border: 1px solid #bccbdb; color: #294764; background: #fff; padding: 0 11px; border-radius: 15px; font-size: 15px; }
+.station-sound[aria-pressed=false] { color: #616775; }
+.station-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.station-tile { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 12px; background: #fff; border: 1px solid #c7d4e2; border-bottom-width: 3px; border-radius: 16px; color: #223750; text-align: left; line-height: 1.2; }
+.station-tile span { display: grid; width: 36px; height: 36px; place-items: center; border-radius: 11px; background: #e4eaff; color: #524ac1; }
+.station-tile:nth-child(2) span { background: #fff0ce; color: #976311; }
+.station-tile:nth-child(3) span { background: #d5f2ef; color: #24736a; }
+.station-tile:nth-child(4) span { background: #f4e6f2; color: #8e4c83; }
+.station-tile strong { font-size: clamp(16px, 2.6vmin, 20px); }
+@media (max-width: 530px) and (orientation: portrait) {
+  .chapter-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; }
+  .station-panel { grid-template-columns: 1fr; }
+  .station-scene { min-height: clamp(140px, 26dvh, 210px); padding: 14px 18px; }
+  .station-hero { inset: 0 0 0 37%; }
+  .station-panel .panel-close { position: absolute; top: 10px; right: 10px; }
+  .station-controls { gap: 8px; }
+  .station-tile { flex-direction: row; align-items: center; padding: 9px; }
+}
+@media (max-height: 410px) and (orientation: landscape) {
+  .station-scene { min-height: 224px; padding: 15px; }
+  .station-controls { gap: 7px; }
+  .station-tile { flex-direction: row; align-items: center; padding: 8px; }
+  .chapter-cell { min-height: 44px; }
+  .panel-head { margin-bottom: 6px; }
+  .chapter-grid { gap: 4px; }
+}
