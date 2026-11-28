@@ -1,0 +1,2057 @@
+[
+  {
+    "id": "G-161",
+    "title": "春风吹来·拼读启程",
+    "skill": "guāng / yè · chūn fēng chuī lái",
+    "method": "independent_reading",
+    "scene": "scene_01",
+    "requires": "G-160",
+    "reuse": "G-162",
+    "stages": [
+      {
+        "prompt": "读三拼音节，先声母，再介母，最后韵母。",
+        "order": [
+          "g",
+          "u",
+          "ang"
+        ],
+        "choices": [
+          "g",
+          "u",
+          "ang",
+          "b",
+          "e"
+        ],
+        "cues": [
+          "光（guāng）：找声母。",
+          "再加介母。",
+          "最后放韵母，完整读一次。"
+        ]
+      },
+      {
+        "prompt": "整体认读，听字音，点整个音节。",
+        "order": [
+          "ye"
+        ],
+        "choices": [
+          "ye",
+          "yue",
+          "yin",
+          "shi"
+        ],
+        "cues": [
+          "叶（yè）"
+        ],
+        "voice": [
+          "叶"
+        ]
+      },
+      {
+        "prompt": "看拼音，按句子顺序逐个拼读。",
+        "order": [
+          "chūn",
+          "fēng",
+          "chuī",
+          "lái"
+        ],
+        "choices": [
+          "chūn",
+          "fēng",
+          "chuī",
+          "lái",
+          "dà",
+          "fēi"
+        ],
+        "cues": [
+          "chūn fēng chuī lái",
+          "chūn fēng chuī lái",
+          "chūn fēng chuī lái",
+          "chūn fēng chuī lái"
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "在 guāng 里，哪个是介母？",
+        "answer": "u",
+        "choices": [
+          "u",
+          "i",
+          "ü"
+        ]
+      },
+      {
+        "prompt": "「叶」的整体认读音节去掉声调后怎么写？",
+        "answer": "ye",
+        "choices": [
+          "ye",
+          "yue",
+          "yin",
+          "shi"
+        ]
+      },
+      {
+        "prompt": "谁出现在这句拼音里？ chūn fēng chuī lái",
+        "answer": "春风",
+        "choices": [
+          "春风",
+          "孩子",
+          "大船"
+        ]
+      }
+    ],
+    "intro": "今天一起拼读「光」，再读一本小故事。"
+  },
+  {
+    "id": "G-162",
+    "title": "孩子唱歌·拼读启程",
+    "skill": "chuāng / yuè · hái zi chàng gē",
+    "method": "independent_reading",
+    "scene": "scene_16",
+    "requires": "G-161",
+    "reuse": "G-163",
+    "stages": [
+      {
+        "prompt": "读三拼音节，先声母，再介母，最后韵母。",
+        "order": [
+          "ch",
+          "u",
+          "ang"
+        ],
+        "choices": [
+          "ch",
+          "u",
+          "ang",
+          "b",
+          "e"
+        ],
+        "cues": [
+          "窗（chuāng）：找声母。",
+          "再加介母。",
+          "最后放韵母，完整读一次。"
+        ]
+      },
+      {
+        "prompt": "整体认读，听字音，点整个音节。",
+        "order": [
+          "yue"
+        ],
+        "choices": [
+          "yue",
+          "yuan",
+          "yun",
+          "ri"
+        ],
+        "cues": [
+          "月（yuè）"
+        ],
+        "voice": [
+          "月"
+        ]
+      },
+      {
+        "prompt": "看拼音，按句子顺序逐个拼读。",
+        "order": [
+          "hái",
+          "zi",
+          "chàng",
+          "gē"
+        ],
+        "choices": [
+          "hái",
+          "zi",
+          "chàng",
+          "gē",
+          "dà",
+          "fēi"
+        ],
+        "cues": [
+          "hái zi chàng gē",
+          "hái zi chàng gē",
+          "hái zi chàng gē",
+          "hái zi chàng gē"
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "在 chuāng 里，哪个是介母？",
+        "answer": "u",
+        "choices": [
+          "u",
+          "i",
+          "ü"
+        ]
+      },
+      {
+        "prompt": "「月」的整体认读音节去掉声调后怎么写？",
+        "answer": "yue",
+        "choices": [
+          "yue",
+          "yuan",
+          "yun",
+          "ri"
+        ]
+      },
+      {
+        "prompt": "谁出现在这句拼音里？ hái zi chàng gē",
+        "answer": "孩子",
+        "choices": [
+          "孩子",
+          "大船",
+          "白兔"
+        ]
+      }
+    ],
+    "intro": "今天一起拼读「窗」，再读一本小故事。"
+  },
+  {
+    "id": "G-163",
+    "title": "大船出海·拼读启程",
+    "skill": "tián / yuán · dà chuán chū hǎi",
+    "method": "independent_reading",
+    "scene": "scene_06",
+    "requires": "G-162",
+    "reuse": "G-164",
+    "stages": [
+      {
+        "prompt": "读三拼音节，先声母，再介母，最后韵母。",
+        "order": [
+          "t",
+          "i",
+          "an"
+        ],
+        "choices": [
+          "t",
+          "i",
+          "an",
+          "b",
+          "e"
+        ],
+        "cues": [
+          "甜（tián）：找声母。",
+          "再加介母。",
+          "最后放韵母，完整读一次。"
+        ]
+      },
+      {
+        "prompt": "整体认读，听字音，点整个音节。",
+        "order": [
+          "yuan"
+        ],
+        "choices": [
+          "yuan",
+          "yin",
+          "ying",
+          "zi"
+        ],
+        "cues": [
+          "圆（yuán）"
+        ],
+        "voice": [
+          "圆"
+        ]
+      },
+      {
+        "prompt": "看拼音，按句子顺序逐个拼读。",
+        "order": [
+          "dà",
+          "chuán",
+          "chū",
+          "hǎi"
+        ],
+        "choices": [
+          "dà",
+          "chuán",
+          "chū",
+          "hǎi",
+          "fēi"
+        ],
+        "cues": [
+          "dà chuán chū hǎi",
+          "dà chuán chū hǎi",
+          "dà chuán chū hǎi",
+          "dà chuán chū hǎi"
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "在 tián 里，哪个是介母？",
+        "answer": "i",
+        "choices": [
+          "i",
+          "u",
+          "ü"
+        ]
+      },
+      {
+        "prompt": "「圆」的整体认读音节去掉声调后怎么写？",
+        "answer": "yuan",
+        "choices": [
+          "yuan",
+          "yin",
+          "ying",
+          "zi"
+        ]
+      },
+      {
+        "prompt": "谁出现在这句拼音里？ dà chuán chū hǎi",
+        "answer": "大船",
+        "choices": [
+          "大船",
+          "白兔",
+          "苗儿"
+        ]
+      }
+    ],
+    "intro": "今天一起拼读「甜」，再读一本小故事。"
+  },
+  {
+    "id": "G-164",
+    "title": "白兔吃草·拼读启程",
+    "skill": "nián / yín · bái tù chī cǎo",
+    "method": "independent_reading",
+    "scene": "scene_11",
+    "requires": "G-163",
+    "reuse": "G-165",
+    "stages": [
+      {
+        "prompt": "读三拼音节，先声母，再介母，最后韵母。",
+        "order": [
+          "n",
+          "i",
+          "an"
+        ],
+        "choices": [
+          "n",
+          "i",
+          "an",
+          "b",
+          "e"
+        ],
+        "cues": [
+          "年（nián）：找声母。",
+          "再加介母。",
+          "最后放韵母，完整读一次。"
+        ]
+      },
+      {
+        "prompt": "整体认读，听字音，点整个音节。",
+        "order": [
+          "yin"
+        ],
+        "choices": [
+          "yin",
+          "yun",
+          "zhi",
+          "ci"
+        ],
+        "cues": [
+          "银（yín）"
+        ],
+        "voice": [
+          "银"
+        ]
+      },
+      {
+        "prompt": "看拼音，按句子顺序逐个拼读。",
+        "order": [
+          "bái",
+          "tù",
+          "chī",
+          "cǎo"
+        ],
+        "choices": [
+          "bái",
+          "tù",
+          "chī",
+          "cǎo",
+          "dà",
+          "fēi"
+        ],
+        "cues": [
+          "bái tù chī cǎo",
+          "bái tù chī cǎo",
+          "bái tù chī cǎo",
+          "bái tù chī cǎo"
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "在 nián 里，哪个是介母？",
+        "answer": "i",
+        "choices": [
+          "i",
+          "u",
+          "ü"
+        ]
+      },
+      {
+        "prompt": "「银」的整体认读音节去掉声调后怎么写？",
+        "answer": "yin",
+        "choices": [
+          "yin",
+          "yun",
+          "zhi",
+          "ci"
+        ]
+      },
+      {
+        "prompt": "谁出现在这句拼音里？ bái tù chī cǎo",
+        "answer": "白兔",
+        "choices": [
+          "白兔",
+          "苗儿",
+          "树叶"
+        ]
+      }
+    ],
+    "intro": "今天一起拼读「年」，再读一本小故事。"
+  },
+  {
+    "id": "G-165",
+    "title": "苗儿长高·拼读启程",
+    "skill": "liàng / yún · miáo ér zhǎng gāo",
+    "method": "independent_reading",
+    "scene": "scene_17",
+    "requires": "G-164",
+    "reuse": "G-166",
+    "stages": [
+      {
+        "prompt": "读三拼音节，先声母，再介母，最后韵母。",
+        "order": [
+          "l",
+          "i",
+          "ang"
+        ],
+        "choices": [
+          "l",
+          "i",
+          "ang",
+          "b",
+          "e"
+        ],
+        "cues": [
+          "亮（liàng）：找声母。",
+          "再加介母。",
+          "最后放韵母，完整读一次。"
+        ]
+      },
+      {
+        "prompt": "整体认读，听字音，点整个音节。",
+        "order": [
+          "yun"
+        ],
+        "choices": [
+          "yun",
+          "ying",
+          "chi",
+          "si"
+        ],
+        "cues": [
+          "云（yún）"
+        ],
+        "voice": [
+          "云"
+        ]
+      },
+      {
+        "prompt": "看拼音，按句子顺序逐个拼读。",
+        "order": [
+          "miáo",
+          "ér",
+          "zhǎng",
+          "gāo"
+        ],
+        "choices": [
+          "miáo",
+          "ér",
+          "zhǎng",
+          "gāo",
+          "dà",
+          "fēi"
+        ],
+        "cues": [
+          "miáo ér zhǎng gāo",
+          "miáo ér zhǎng gāo",
+          "miáo ér zhǎng gāo",
+          "miáo ér zhǎng gāo"
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "在 liàng 里，哪个是介母？",
+        "answer": "i",
+        "choices": [
+          "i",
+          "u",
+          "ü"
+        ]
+      },
+      {
+        "prompt": "「云」的整体认读音节去掉声调后怎么写？",
+        "answer": "yun",
+        "choices": [
+          "yun",
+          "ying",
+          "chi",
+          "si"
+        ]
+      },
+      {
+        "prompt": "谁出现在这句拼音里？ miáo ér zhǎng gāo",
+        "answer": "苗儿",
+        "choices": [
+          "苗儿",
+          "树叶",
+          "伙伴"
+        ]
+      }
+    ],
+    "intro": "今天一起拼读「亮」，再读一本小故事。"
+  },
+  {
+    "id": "G-166",
+    "title": "树叶发黄·拼读启程",
+    "skill": "xiǎng / yīng · shù yè fā huáng",
+    "method": "independent_reading",
+    "scene": "scene_04",
+    "requires": "G-165",
+    "reuse": "G-167",
+    "stages": [
+      {
+        "prompt": "读三拼音节，先声母，再介母，最后韵母。",
+        "order": [
+          "x",
+          "i",
+          "ang"
+        ],
+        "choices": [
+          "x",
+          "i",
+          "ang",
+          "b",
+          "e"
+        ],
+        "cues": [
+          "想（xiǎng）：找声母。",
+          "再加介母。",
+          "最后放韵母，完整读一次。"
+        ]
+      },
+      {
+        "prompt": "整体认读，听字音，点整个音节。",
+        "order": [
+          "ying"
+        ],
+        "choices": [
+          "ying",
+          "zhi",
+          "shi",
+          "yi"
+        ],
+        "cues": [
+          "鹰（yīng）"
+        ],
+        "voice": [
+          "鹰"
+        ]
+      },
+      {
+        "prompt": "看拼音，按句子顺序逐个拼读。",
+        "order": [
+          "shù",
+          "yè",
+          "fā",
+          "huáng"
+        ],
+        "choices": [
+          "shù",
+          "yè",
+          "fā",
+          "huáng",
+          "dà",
+          "fēi"
+        ],
+        "cues": [
+          "shù yè fā huáng",
+          "shù yè fā huáng",
+          "shù yè fā huáng",
+          "shù yè fā huáng"
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "在 xiǎng 里，哪个是介母？",
+        "answer": "i",
+        "choices": [
+          "i",
+          "u",
+          "ü"
+        ]
+      },
+      {
+        "prompt": "「鹰」的整体认读音节去掉声调后怎么写？",
+        "answer": "ying",
+        "choices": [
+          "ying",
+          "zhi",
+          "shi",
+          "yi"
+        ]
+      },
+      {
+        "prompt": "谁出现在这句拼音里？ shù yè fā huáng",
+        "answer": "树叶",
+        "choices": [
+          "树叶",
+          "伙伴",
+          "雨"
+        ]
+      }
+    ],
+    "intro": "今天一起拼读「想」，再读一本小故事。"
+  },
+  {
+    "id": "G-167",
+    "title": "伙伴回家·夜读接力",
+    "skill": "kuài / zhī · huǒ bàn huí jiā",
+    "method": "independent_reading",
+    "scene": "scene_09",
+    "requires": "G-166",
+    "reuse": "G-168",
+    "stages": [
+      {
+        "prompt": "读三拼音节，先声母，再介母，最后韵母。",
+        "order": [
+          "k",
+          "u",
+          "ai"
+        ],
+        "choices": [
+          "k",
+          "u",
+          "ai",
+          "b",
+          "e"
+        ],
+        "cues": [
+          "快（kuài）：找声母。",
+          "再加介母。",
+          "最后放韵母，完整读一次。"
+        ]
+      },
+      {
+        "prompt": "整体认读，听字音，点整个音节。",
+        "order": [
+          "zhi"
+        ],
+        "choices": [
+          "zhi",
+          "chi",
+          "ri",
+          "wu"
+        ],
+        "cues": [
+          "知（zhī）"
+        ],
+        "voice": [
+          "知"
+        ]
+      },
+      {
+        "prompt": "看拼音，按句子顺序逐个拼读。",
+        "order": [
+          "huǒ",
+          "bàn",
+          "huí",
+          "jiā"
+        ],
+        "choices": [
+          "huǒ",
+          "bàn",
+          "huí",
+          "jiā",
+          "dà",
+          "fēi"
+        ],
+        "cues": [
+          "huǒ bàn huí jiā",
+          "huǒ bàn huí jiā",
+          "huǒ bàn huí jiā",
+          "huǒ bàn huí jiā"
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "在 kuài 里，哪个是介母？",
+        "answer": "u",
+        "choices": [
+          "u",
+          "i",
+          "ü"
+        ]
+      },
+      {
+        "prompt": "「知」的整体认读音节去掉声调后怎么写？",
+        "answer": "zhi",
+        "choices": [
+          "zhi",
+          "chi",
+          "ri",
+          "wu"
+        ]
+      },
+      {
+        "prompt": "谁出现在这句拼音里？ huǒ bàn huí jiā",
+        "answer": "伙伴",
+        "choices": [
+          "伙伴",
+          "雨",
+          "月亮"
+        ]
+      }
+    ],
+    "intro": "今天一起拼读「快」，再读一本小故事。"
+  },
+  {
+    "id": "G-168",
+    "title": "雨来了·夜读接力",
+    "skill": "guāi / chī · yǔ lái le",
+    "method": "independent_reading",
+    "scene": "scene_14",
+    "requires": "G-167",
+    "reuse": "G-169",
+    "stages": [
+      {
+        "prompt": "读三拼音节，先声母，再介母，最后韵母。",
+        "order": [
+          "g",
+          "u",
+          "ai"
+        ],
+        "choices": [
+          "g",
+          "u",
+          "ai",
+          "b",
+          "e"
+        ],
+        "cues": [
+          "乖（guāi）：找声母。",
+          "再加介母。",
+          "最后放韵母，完整读一次。"
+        ]
+      },
+      {
+        "prompt": "整体认读，听字音，点整个音节。",
+        "order": [
+          "chi"
+        ],
+        "choices": [
+          "chi",
+          "shi",
+          "zi",
+          "yu"
+        ],
+        "cues": [
+          "吃（chī）"
+        ],
+        "voice": [
+          "吃"
+        ]
+      },
+      {
+        "prompt": "看拼音，按句子顺序逐个拼读。",
+        "order": [
+          "yǔ",
+          "lái",
+          "le"
+        ],
+        "choices": [
+          "yǔ",
+          "lái",
+          "le",
+          "dà",
+          "fēi"
+        ],
+        "cues": [
+          "yǔ lái le",
+          "yǔ lái le",
+          "yǔ lái le"
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "在 guāi 里，哪个是介母？",
+        "answer": "u",
+        "choices": [
+          "u",
+          "i",
+          "ü"
+        ]
+      },
+      {
+        "prompt": "「吃」的整体认读音节去掉声调后怎么写？",
+        "answer": "chi",
+        "choices": [
+          "chi",
+          "shi",
+          "zi",
+          "yu"
+        ]
+      },
+      {
+        "prompt": "谁出现在这句拼音里？ yǔ lái le",
+        "answer": "雨",
+        "choices": [
+          "雨",
+          "月亮",
+          "鱼儿"
+        ]
+      }
+    ],
+    "intro": "今天一起拼读「乖」，再读一本小故事。"
+  },
+  {
+    "id": "G-169",
+    "title": "月亮升起·夜读接力",
+    "skill": "juān / shí · yuè liang shēng qǐ",
+    "method": "independent_reading",
+    "scene": "scene_10",
+    "requires": "G-168",
+    "reuse": "G-170",
+    "stages": [
+      {
+        "prompt": "读三拼音节，先声母，再介母，最后韵母。",
+        "order": [
+          "j",
+          "ü",
+          "an"
+        ],
+        "choices": [
+          "j",
+          "ü",
+          "an",
+          "b",
+          "e"
+        ],
+        "cues": [
+          "捐（juān）：找声母。",
+          "再加介母。",
+          "最后放韵母，完整读一次。"
+        ]
+      },
+      {
+        "prompt": "整体认读，听字音，点整个音节。",
+        "order": [
+          "shi"
+        ],
+        "choices": [
+          "shi",
+          "ri",
+          "ci",
+          "ye"
+        ],
+        "cues": [
+          "石（shí）"
+        ],
+        "voice": [
+          "石"
+        ]
+      },
+      {
+        "prompt": "看拼音，按句子顺序逐个拼读。",
+        "order": [
+          "yuè",
+          "liang",
+          "shēng",
+          "qǐ"
+        ],
+        "choices": [
+          "yuè",
+          "liang",
+          "shēng",
+          "qǐ",
+          "dà",
+          "fēi"
+        ],
+        "cues": [
+          "yuè liang shēng qǐ",
+          "yuè liang shēng qǐ",
+          "yuè liang shēng qǐ",
+          "yuè liang shēng qǐ"
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "在 juān 里，哪个是介母？",
+        "answer": "ü",
+        "choices": [
+          "ü",
+          "i",
+          "u"
+        ]
+      },
+      {
+        "prompt": "「石」的整体认读音节去掉声调后怎么写？",
+        "answer": "shi",
+        "choices": [
+          "shi",
+          "ri",
+          "ci",
+          "ye"
+        ]
+      },
+      {
+        "prompt": "谁出现在这句拼音里？ yuè liang shēng qǐ",
+        "answer": "月亮",
+        "choices": [
+          "月亮",
+          "鱼儿",
+          "小猫"
+        ]
+      }
+    ],
+    "intro": "今天一起拼读「捐」，再读一本小故事。"
+  },
+  {
+    "id": "G-170",
+    "title": "鱼儿游走·夜读接力",
+    "skill": "quān / rì · yú ér yóu zǒu",
+    "method": "independent_reading",
+    "scene": "scene_16",
+    "requires": "G-169",
+    "reuse": "G-171",
+    "stages": [
+      {
+        "prompt": "读三拼音节，先声母，再介母，最后韵母。",
+        "order": [
+          "q",
+          "ü",
+          "an"
+        ],
+        "choices": [
+          "q",
+          "ü",
+          "an",
+          "b",
+          "e"
+        ],
+        "cues": [
+          "圈（quān）：找声母。",
+          "再加介母。",
+          "最后放韵母，完整读一次。"
+        ]
+      },
+      {
+        "prompt": "整体认读，听字音，点整个音节。",
+        "order": [
+          "ri"
+        ],
+        "choices": [
+          "ri",
+          "zi",
+          "si",
+          "yue"
+        ],
+        "cues": [
+          "日（rì）"
+        ],
+        "voice": [
+          "日"
+        ]
+      },
+      {
+        "prompt": "看拼音，按句子顺序逐个拼读。",
+        "order": [
+          "yú",
+          "ér",
+          "yóu",
+          "zǒu"
+        ],
+        "choices": [
+          "yú",
+          "ér",
+          "yóu",
+          "zǒu",
+          "dà",
+          "fēi"
+        ],
+        "cues": [
+          "yú ér yóu zǒu",
+          "yú ér yóu zǒu",
+          "yú ér yóu zǒu",
+          "yú ér yóu zǒu"
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "在 quān 里，哪个是介母？",
+        "answer": "ü",
+        "choices": [
+          "ü",
+          "i",
+          "u"
+        ]
+      },
+      {
+        "prompt": "「日」的整体认读音节去掉声调后怎么写？",
+        "answer": "ri",
+        "choices": [
+          "ri",
+          "zi",
+          "si",
+          "yue"
+        ]
+      },
+      {
+        "prompt": "谁出现在这句拼音里？ yú ér yóu zǒu",
+        "answer": "鱼儿",
+        "choices": [
+          "鱼儿",
+          "小猫",
+          "白云"
+        ]
+      }
+    ],
+    "intro": "今天一起拼读「圈」，再读一本小故事。"
+  },
+  {
+    "id": "G-171",
+    "title": "小猫喝水·夜读接力",
+    "skill": "xuǎn / zǐ · xiǎo māo hē shuǐ",
+    "method": "independent_reading",
+    "scene": "scene_01",
+    "requires": "G-170",
+    "reuse": "G-172",
+    "stages": [
+      {
+        "prompt": "读三拼音节，先声母，再介母，最后韵母。",
+        "order": [
+          "x",
+          "ü",
+          "an"
+        ],
+        "choices": [
+          "x",
+          "ü",
+          "an",
+          "b",
+          "e"
+        ],
+        "cues": [
+          "选（xuǎn）：找声母。",
+          "再加介母。",
+          "最后放韵母，完整读一次。"
+        ]
+      },
+      {
+        "prompt": "整体认读，听字音，点整个音节。",
+        "order": [
+          "zi"
+        ],
+        "choices": [
+          "zi",
+          "ci",
+          "yi",
+          "yuan"
+        ],
+        "cues": [
+          "子（zǐ）"
+        ],
+        "voice": [
+          "子"
+        ]
+      },
+      {
+        "prompt": "看拼音，按句子顺序逐个拼读。",
+        "order": [
+          "xiǎo",
+          "māo",
+          "hē",
+          "shuǐ"
+        ],
+        "choices": [
+          "xiǎo",
+          "māo",
+          "hē",
+          "shuǐ",
+          "dà",
+          "fēi"
+        ],
+        "cues": [
+          "xiǎo māo hē shuǐ",
+          "xiǎo māo hē shuǐ",
+          "xiǎo māo hē shuǐ",
+          "xiǎo māo hē shuǐ"
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "在 xuǎn 里，哪个是介母？",
+        "answer": "ü",
+        "choices": [
+          "ü",
+          "i",
+          "u"
+        ]
+      },
+      {
+        "prompt": "「子」的整体认读音节去掉声调后怎么写？",
+        "answer": "zi",
+        "choices": [
+          "zi",
+          "ci",
+          "yi",
+          "yuan"
+        ]
+      },
+      {
+        "prompt": "谁出现在这句拼音里？ xiǎo māo hē shuǐ",
+        "answer": "小猫",
+        "choices": [
+          "小猫",
+          "白云",
+          "绿叶"
+        ]
+      }
+    ],
+    "intro": "今天一起拼读「选」，再读一本小故事。"
+  },
+  {
+    "id": "G-172",
+    "title": "白云飘过·夜读接力",
+    "skill": "huā / cí · bái yún piāo guò",
+    "method": "independent_reading",
+    "scene": "scene_16",
+    "requires": "G-171",
+    "reuse": "G-173",
+    "stages": [
+      {
+        "prompt": "读三拼音节，先声母，再介母，最后韵母。",
+        "order": [
+          "h",
+          "u",
+          "a"
+        ],
+        "choices": [
+          "h",
+          "u",
+          "a",
+          "b",
+          "e"
+        ],
+        "cues": [
+          "花（huā）：找声母。",
+          "再加介母。",
+          "最后放韵母，完整读一次。"
+        ]
+      },
+      {
+        "prompt": "整体认读，听字音，点整个音节。",
+        "order": [
+          "ci"
+        ],
+        "choices": [
+          "ci",
+          "si",
+          "wu",
+          "yin"
+        ],
+        "cues": [
+          "词（cí）"
+        ],
+        "voice": [
+          "词"
+        ]
+      },
+      {
+        "prompt": "看拼音，按句子顺序逐个拼读。",
+        "order": [
+          "bái",
+          "yún",
+          "piāo",
+          "guò"
+        ],
+        "choices": [
+          "bái",
+          "yún",
+          "piāo",
+          "guò",
+          "dà",
+          "fēi"
+        ],
+        "cues": [
+          "bái yún piāo guò",
+          "bái yún piāo guò",
+          "bái yún piāo guò",
+          "bái yún piāo guò"
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "在 huā 里，哪个是介母？",
+        "answer": "u",
+        "choices": [
+          "u",
+          "i",
+          "ü"
+        ]
+      },
+      {
+        "prompt": "「词」的整体认读音节去掉声调后怎么写？",
+        "answer": "ci",
+        "choices": [
+          "ci",
+          "si",
+          "wu",
+          "yin"
+        ]
+      },
+      {
+        "prompt": "谁出现在这句拼音里？ bái yún piāo guò",
+        "answer": "白云",
+        "choices": [
+          "白云",
+          "绿叶",
+          "河水"
+        ]
+      }
+    ],
+    "intro": "今天一起拼读「花」，再读一本小故事。"
+  },
+  {
+    "id": "G-173",
+    "title": "绿叶落下·夜读接力",
+    "skill": "guā / sī · lǜ yè luò xià",
+    "method": "independent_reading",
+    "scene": "scene_06",
+    "requires": "G-172",
+    "reuse": "G-174",
+    "stages": [
+      {
+        "prompt": "读三拼音节，先声母，再介母，最后韵母。",
+        "order": [
+          "g",
+          "u",
+          "a"
+        ],
+        "choices": [
+          "g",
+          "u",
+          "a",
+          "b",
+          "e"
+        ],
+        "cues": [
+          "瓜（guā）：找声母。",
+          "再加介母。",
+          "最后放韵母，完整读一次。"
+        ]
+      },
+      {
+        "prompt": "整体认读，听字音，点整个音节。",
+        "order": [
+          "si"
+        ],
+        "choices": [
+          "si",
+          "yi",
+          "yu",
+          "yun"
+        ],
+        "cues": [
+          "丝（sī）"
+        ],
+        "voice": [
+          "丝"
+        ]
+      },
+      {
+        "prompt": "看拼音，按句子顺序逐个拼读。",
+        "order": [
+          "lǜ",
+          "yè",
+          "luò",
+          "xià"
+        ],
+        "choices": [
+          "lǜ",
+          "yè",
+          "luò",
+          "xià",
+          "dà",
+          "fēi"
+        ],
+        "cues": [
+          "lǜ yè luò xià",
+          "lǜ yè luò xià",
+          "lǜ yè luò xià",
+          "lǜ yè luò xià"
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "在 guā 里，哪个是介母？",
+        "answer": "u",
+        "choices": [
+          "u",
+          "i",
+          "ü"
+        ]
+      },
+      {
+        "prompt": "「丝」的整体认读音节去掉声调后怎么写？",
+        "answer": "si",
+        "choices": [
+          "si",
+          "yi",
+          "yu",
+          "yun"
+        ]
+      },
+      {
+        "prompt": "谁出现在这句拼音里？ lǜ yè luò xià",
+        "answer": "绿叶",
+        "choices": [
+          "绿叶",
+          "河水",
+          "小鸟"
+        ]
+      }
+    ],
+    "intro": "今天一起拼读「瓜」，再读一本小故事。"
+  },
+  {
+    "id": "G-174",
+    "title": "河水流走·夜读接力",
+    "skill": "jiā / yī · hé shuǐ liú zǒu",
+    "method": "independent_reading",
+    "scene": "scene_11",
+    "requires": "G-173",
+    "reuse": "G-175",
+    "stages": [
+      {
+        "prompt": "读三拼音节，先声母，再介母，最后韵母。",
+        "order": [
+          "j",
+          "i",
+          "a"
+        ],
+        "choices": [
+          "j",
+          "i",
+          "a",
+          "b",
+          "e"
+        ],
+        "cues": [
+          "家（jiā）：找声母。",
+          "再加介母。",
+          "最后放韵母，完整读一次。"
+        ]
+      },
+      {
+        "prompt": "整体认读，听字音，点整个音节。",
+        "order": [
+          "yi"
+        ],
+        "choices": [
+          "yi",
+          "wu",
+          "ye",
+          "ying"
+        ],
+        "cues": [
+          "衣（yī）"
+        ],
+        "voice": [
+          "衣"
+        ]
+      },
+      {
+        "prompt": "看拼音，按句子顺序逐个拼读。",
+        "order": [
+          "hé",
+          "shuǐ",
+          "liú",
+          "zǒu"
+        ],
+        "choices": [
+          "hé",
+          "shuǐ",
+          "liú",
+          "zǒu",
+          "dà",
+          "fēi"
+        ],
+        "cues": [
+          "hé shuǐ liú zǒu",
+          "hé shuǐ liú zǒu",
+          "hé shuǐ liú zǒu",
+          "hé shuǐ liú zǒu"
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "在 jiā 里，哪个是介母？",
+        "answer": "i",
+        "choices": [
+          "i",
+          "u",
+          "ü"
+        ]
+      },
+      {
+        "prompt": "「衣」的整体认读音节去掉声调后怎么写？",
+        "answer": "yi",
+        "choices": [
+          "yi",
+          "wu",
+          "ye",
+          "ying"
+        ]
+      },
+      {
+        "prompt": "谁出现在这句拼音里？ hé shuǐ liú zǒu",
+        "answer": "河水",
+        "choices": [
+          "河水",
+          "小鸟",
+          "花儿"
+        ]
+      }
+    ],
+    "intro": "今天一起拼读「家」，再读一本小故事。"
+  },
+  {
+    "id": "G-175",
+    "title": "小鸟回家·夜读接力",
+    "skill": "huà / wū · xiǎo niǎo huí jiā",
+    "method": "independent_reading",
+    "scene": "scene_17",
+    "requires": "G-174",
+    "reuse": "G-176",
+    "stages": [
+      {
+        "prompt": "读三拼音节，先声母，再介母，最后韵母。",
+        "order": [
+          "h",
+          "u",
+          "a"
+        ],
+        "choices": [
+          "h",
+          "u",
+          "a",
+          "b",
+          "e"
+        ],
+        "cues": [
+          "画（huà）：找声母。",
+          "再加介母。",
+          "最后放韵母，完整读一次。"
+        ]
+      },
+      {
+        "prompt": "整体认读，听字音，点整个音节。",
+        "order": [
+          "wu"
+        ],
+        "choices": [
+          "wu",
+          "yu",
+          "yue",
+          "zhi"
+        ],
+        "cues": [
+          "屋（wū）"
+        ],
+        "voice": [
+          "屋"
+        ]
+      },
+      {
+        "prompt": "看拼音，按句子顺序逐个拼读。",
+        "order": [
+          "xiǎo",
+          "niǎo",
+          "huí",
+          "jiā"
+        ],
+        "choices": [
+          "xiǎo",
+          "niǎo",
+          "huí",
+          "jiā",
+          "dà",
+          "fēi"
+        ],
+        "cues": [
+          "xiǎo niǎo huí jiā",
+          "xiǎo niǎo huí jiā",
+          "xiǎo niǎo huí jiā",
+          "xiǎo niǎo huí jiā"
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "在 huà 里，哪个是介母？",
+        "answer": "u",
+        "choices": [
+          "u",
+          "i",
+          "ü"
+        ]
+      },
+      {
+        "prompt": "「屋」的整体认读音节去掉声调后怎么写？",
+        "answer": "wu",
+        "choices": [
+          "wu",
+          "yu",
+          "yue",
+          "zhi"
+        ]
+      },
+      {
+        "prompt": "谁出现在这句拼音里？ xiǎo niǎo huí jiā",
+        "answer": "小鸟",
+        "choices": [
+          "小鸟",
+          "花儿",
+          "星星"
+        ]
+      }
+    ],
+    "intro": "今天一起拼读「画」，再读一本小故事。"
+  },
+  {
+    "id": "G-176",
+    "title": "花儿开了·夜读接力",
+    "skill": "guō / yú · huā ér kāi le",
+    "method": "independent_reading",
+    "scene": "scene_04",
+    "requires": "G-175",
+    "reuse": "G-177",
+    "stages": [
+      {
+        "prompt": "读三拼音节，先声母，再介母，最后韵母。",
+        "order": [
+          "g",
+          "u",
+          "o"
+        ],
+        "choices": [
+          "g",
+          "u",
+          "o",
+          "b",
+          "e"
+        ],
+        "cues": [
+          "锅（guō）：找声母。",
+          "再加介母。",
+          "最后放韵母，完整读一次。"
+        ]
+      },
+      {
+        "prompt": "整体认读，听字音，点整个音节。",
+        "order": [
+          "yu"
+        ],
+        "choices": [
+          "yu",
+          "ye",
+          "yuan",
+          "chi"
+        ],
+        "cues": [
+          "鱼（yú）"
+        ],
+        "voice": [
+          "鱼"
+        ]
+      },
+      {
+        "prompt": "看拼音，按句子顺序逐个拼读。",
+        "order": [
+          "huā",
+          "ér",
+          "kāi",
+          "le"
+        ],
+        "choices": [
+          "huā",
+          "ér",
+          "kāi",
+          "le",
+          "dà",
+          "fēi"
+        ],
+        "cues": [
+          "huā ér kāi le",
+          "huā ér kāi le",
+          "huā ér kāi le",
+          "huā ér kāi le"
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "在 guō 里，哪个是介母？",
+        "answer": "u",
+        "choices": [
+          "u",
+          "i",
+          "ü"
+        ]
+      },
+      {
+        "prompt": "「鱼」的整体认读音节去掉声调后怎么写？",
+        "answer": "yu",
+        "choices": [
+          "yu",
+          "ye",
+          "yuan",
+          "chi"
+        ]
+      },
+      {
+        "prompt": "谁出现在这句拼音里？ huā ér kāi le",
+        "answer": "花儿",
+        "choices": [
+          "花儿",
+          "星星",
+          "春风"
+        ]
+      }
+    ],
+    "intro": "今天一起拼读「锅」，再读一本小故事。"
+  },
+  {
+    "id": "G-177",
+    "title": "星星闪亮·夜读接力",
+    "skill": "guǒ / yè · xīng xing shǎn liàng",
+    "method": "independent_reading",
+    "scene": "scene_09",
+    "requires": "G-176",
+    "reuse": "G-178",
+    "stages": [
+      {
+        "prompt": "读三拼音节，先声母，再介母，最后韵母。",
+        "order": [
+          "g",
+          "u",
+          "o"
+        ],
+        "choices": [
+          "g",
+          "u",
+          "o",
+          "b",
+          "e"
+        ],
+        "cues": [
+          "果（guǒ）：找声母。",
+          "再加介母。",
+          "最后放韵母，完整读一次。"
+        ]
+      },
+      {
+        "prompt": "整体认读，听字音，点整个音节。",
+        "order": [
+          "ye"
+        ],
+        "choices": [
+          "ye",
+          "yue",
+          "yin",
+          "shi"
+        ],
+        "cues": [
+          "叶（yè）"
+        ],
+        "voice": [
+          "叶"
+        ]
+      },
+      {
+        "prompt": "看拼音，按句子顺序逐个拼读。",
+        "order": [
+          "xīng",
+          "xing",
+          "shǎn",
+          "liàng"
+        ],
+        "choices": [
+          "xīng",
+          "xing",
+          "shǎn",
+          "liàng",
+          "dà",
+          "fēi"
+        ],
+        "cues": [
+          "xīng xing shǎn liàng",
+          "xīng xing shǎn liàng",
+          "xīng xing shǎn liàng",
+          "xīng xing shǎn liàng"
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "在 guǒ 里，哪个是介母？",
+        "answer": "u",
+        "choices": [
+          "u",
+          "i",
+          "ü"
+        ]
+      },
+      {
+        "prompt": "「叶」的整体认读音节去掉声调后怎么写？",
+        "answer": "ye",
+        "choices": [
+          "ye",
+          "yue",
+          "yin",
+          "shi"
+        ]
+      },
+      {
+        "prompt": "谁出现在这句拼音里？ xīng xing shǎn liàng",
+        "answer": "星星",
+        "choices": [
+          "星星",
+          "春风",
+          "孩子"
+        ]
+      }
+    ],
+    "intro": "今天一起拼读「果」，再读一本小故事。"
+  },
+  {
+    "id": "G-178",
+    "title": "春风吹来·夜读接力",
+    "skill": "qiáo / yuè · chūn fēng chuī lái",
+    "method": "independent_reading",
+    "scene": "scene_14",
+    "requires": "G-177",
+    "reuse": "G-179",
+    "stages": [
+      {
+        "prompt": "读三拼音节，先声母，再介母，最后韵母。",
+        "order": [
+          "q",
+          "i",
+          "ao"
+        ],
+        "choices": [
+          "q",
+          "i",
+          "ao",
+          "b",
+          "e"
+        ],
+        "cues": [
+          "桥（qiáo）：找声母。",
+          "再加介母。",
+          "最后放韵母，完整读一次。"
+        ]
+      },
+      {
+        "prompt": "整体认读，听字音，点整个音节。",
+        "order": [
+          "yue"
+        ],
+        "choices": [
+          "yue",
+          "yuan",
+          "yun",
+          "ri"
+        ],
+        "cues": [
+          "月（yuè）"
+        ],
+        "voice": [
+          "月"
+        ]
+      },
+      {
+        "prompt": "看拼音，按句子顺序逐个拼读。",
+        "order": [
+          "chūn",
+          "fēng",
+          "chuī",
+          "lái"
+        ],
+        "choices": [
+          "chūn",
+          "fēng",
+          "chuī",
+          "lái",
+          "dà",
+          "fēi"
+        ],
+        "cues": [
+          "chūn fēng chuī lái",
+          "chūn fēng chuī lái",
+          "chūn fēng chuī lái",
+          "chūn fēng chuī lái"
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "在 qiáo 里，哪个是介母？",
+        "answer": "i",
+        "choices": [
+          "i",
+          "u",
+          "ü"
+        ]
+      },
+      {
+        "prompt": "「月」的整体认读音节去掉声调后怎么写？",
+        "answer": "yue",
+        "choices": [
+          "yue",
+          "yuan",
+          "yun",
+          "ri"
+        ]
+      },
+      {
+        "prompt": "谁出现在这句拼音里？ chūn fēng chuī lái",
+        "answer": "春风",
+        "choices": [
+          "春风",
+          "孩子",
+          "大船"
+        ]
+      }
+    ],
+    "intro": "今天一起拼读「桥」，再读一本小故事。"
+  },
+  {
+    "id": "G-179",
+    "title": "孩子唱歌·夜读接力",
+    "skill": "miáo / yuán · hái zi chàng gē",
+    "method": "independent_reading",
+    "scene": "scene_10",
+    "requires": "G-178",
+    "reuse": "G-180",
+    "stages": [
+      {
+        "prompt": "读三拼音节，先声母，再介母，最后韵母。",
+        "order": [
+          "m",
+          "i",
+          "ao"
+        ],
+        "choices": [
+          "m",
+          "i",
+          "ao",
+          "b",
+          "e"
+        ],
+        "cues": [
+          "苗（miáo）：找声母。",
+          "再加介母。",
+          "最后放韵母，完整读一次。"
+        ]
+      },
+      {
+        "prompt": "整体认读，听字音，点整个音节。",
+        "order": [
+          "yuan"
+        ],
+        "choices": [
+          "yuan",
+          "yin",
+          "ying",
+          "zi"
+        ],
+        "cues": [
+          "圆（yuán）"
+        ],
+        "voice": [
+          "圆"
+        ]
+      },
+      {
+        "prompt": "看拼音，按句子顺序逐个拼读。",
+        "order": [
+          "hái",
+          "zi",
+          "chàng",
+          "gē"
+        ],
+        "choices": [
+          "hái",
+          "zi",
+          "chàng",
+          "gē",
+          "dà",
+          "fēi"
+        ],
+        "cues": [
+          "hái zi chàng gē",
+          "hái zi chàng gē",
+          "hái zi chàng gē",
+          "hái zi chàng gē"
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "在 miáo 里，哪个是介母？",
+        "answer": "i",
+        "choices": [
+          "i",
+          "u",
+          "ü"
+        ]
+      },
+      {
+        "prompt": "「圆」的整体认读音节去掉声调后怎么写？",
+        "answer": "yuan",
+        "choices": [
+          "yuan",
+          "yin",
+          "ying",
+          "zi"
+        ]
+      },
+      {
+        "prompt": "谁出现在这句拼音里？ hái zi chàng gē",
+        "answer": "孩子",
+        "choices": [
+          "孩子",
+          "大船",
+          "白兔"
+        ]
+      }
+    ],
+    "intro": "今天一起拼读「苗」，再读一本小故事。"
+  },
+  {
+    "id": "G-180",
+    "title": "大船出海·夜读接力",
+    "skill": "niǎo / yín · dà chuán chū hǎi",
+    "method": "independent_reading",
+    "scene": "scene_16",
+    "requires": "G-179",
+    "reuse": "G-181",
+    "stages": [
+      {
+        "prompt": "读三拼音节，先声母，再介母，最后韵母。",
+        "order": [
+          "n",
+          "i",
+          "ao"
+        ],
+        "choices": [
+          "n",
+          "i",
+          "ao",
+          "b",
+          "e"
+        ],
+        "cues": [
+          "鸟（niǎo）：找声母。",
+          "再加介母。",
+          "最后放韵母，完整读一次。"
+        ]
+      },
+      {
+        "prompt": "整体认读，听字音，点整个音节。",
+        "order": [
+          "yin"
+        ],
+        "choices": [
+          "yin",
+          "yun",
+          "zhi",
+          "ci"
+        ],
+        "cues": [
+          "银（yín）"
+        ],
+        "voice": [
+          "银"
+        ]
+      },
+      {
+        "prompt": "看拼音，按句子顺序逐个拼读。",
+        "order": [
+          "dà",
+          "chuán",
+          "chū",
+          "hǎi"
+        ],
+        "choices": [
+          "dà",
+          "chuán",
+          "chū",
+          "hǎi",
+          "fēi"
+        ],
+        "cues": [
+          "dà chuán chū hǎi",
+          "dà chuán chū hǎi",
+          "dà chuán chū hǎi",
+          "dà chuán chū hǎi"
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "prompt": "在 niǎo 里，哪个是介母？",
+        "answer": "i",
+        "choices": [
+          "i",
+          "u",
+          "ü"
+        ]
+      },
+      {
+        "prompt": "「银」的整体认读音节去掉声调后怎么写？",
+        "answer": "yin",
+        "choices": [
+          "yin",
+          "yun",
+          "zhi",
+          "ci"
+        ]
+      },
+      {
+        "prompt": "谁出现在这句拼音里？ dà chuán chū hǎi",
+        "answer": "大船",
+        "choices": [
+          "大船",
+          "白兔",
+          "苗儿"
+        ]
+      }
+    ],
+    "intro": "今天一起拼读「鸟」，再读一本小故事。"
+  }
+]
