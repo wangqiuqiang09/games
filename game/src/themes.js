@@ -1,3 +1,5 @@
+import { levelNumber } from './course.js';
+
 // Selecting a pack builds a new presentation. All packs share the same levels.
 export function selectTheme(source, requested) {
   const { data, art } = source;
@@ -28,6 +30,7 @@ export function selectTheme(source, requested) {
       shortName: actor.short_name ?? hero.name,
       subjectName: subjectNames[key],
       levels: subject.levels,
+      arcBattles: appearance.arc_battles ?? {},
       scene: appearance.scene,
       actor: {
         ...actor,
@@ -81,10 +84,12 @@ function escapePattern(key) {
 }
 
 export function levelIntro(catalog, level) {
-  return (
+  const battle = catalog.subjects[level.subject].arcBattles[levelNumber(level)];
+  const intro = (
     catalog.theme.level_dialogue_overrides?.[level.level_id]?.intro ??
     catalog.text(level.task_prompt)
   );
+  return battle ? `${battle.title}。${battle.boss}发起挑战！${intro}` : intro;
 }
 
 export function clearLine(catalog, level) {

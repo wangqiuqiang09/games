@@ -40,6 +40,24 @@
           "name": "哥尔赞",
           "item": "mon_golza_shield",
           "combat": "./art/combat/golza"
+        },
+        "arc_battles": {
+          "50": {
+            "title": "金字塔苏醒",
+            "boss": "基里艾洛德人"
+          },
+          "100": {
+            "title": "形态切换",
+            "boss": "雷丘兰星人"
+          },
+          "150": {
+            "title": "超古代遗迹",
+            "boss": "暗黑魔神与机械岛"
+          },
+          "200": {
+            "title": "闪耀迪迦",
+            "boss": "加坦杰厄"
+          }
         }
       },
       "math": {
@@ -59,6 +77,24 @@
           "name": "黑暗洛普斯",
           "item": "mon_darklops_clone",
           "combat": "./art/combat/darklops"
+        },
+        "arc_battles": {
+          "50": {
+            "title": "K76 特训",
+            "boss": "训练机甲"
+          },
+          "100": {
+            "title": "警备队集结",
+            "boss": "黑暗洛普斯军团"
+          },
+          "150": {
+            "title": "多元宇宙穿梭",
+            "boss": "海帕杰顿"
+          },
+          "200": {
+            "title": "银河帝国决战",
+            "boss": "电弧贝利亚"
+          }
         }
       },
       "english": {
@@ -89,6 +125,24 @@
           "name": "艾雷王",
           "item": "mon_eleking_friendly",
           "combat": "./art/combat/eleking"
+        },
+        "arc_battles": {
+          "50": {
+            "title": "火星遗迹苏醒",
+            "boss": "哥尔巴"
+          },
+          "100": {
+            "title": "三形态密钥",
+            "boss": "卡尔蜜拉"
+          },
+          "150": {
+            "title": "纳斯迪斯号星际巡航",
+            "boss": "希特拉姆与达贡"
+          },
+          "200": {
+            "title": "双语毕业演唱会",
+            "boss": "梅加洛杰厄"
+          }
         }
       },
       "pinyin": {
@@ -107,6 +161,24 @@
           "name": "加佐特",
           "item": "mon_gazort_sound",
           "combat": "./art/combat/gazort"
+        },
+        "arc_battles": {
+          "50": {
+            "title": "原始形态觉醒",
+            "boss": "骷髅哥莫拉"
+          },
+          "100": {
+            "title": "胶囊融合形态",
+            "boss": "佩丹尼姆杰顿"
+          },
+          "150": {
+            "title": "尊皇形态星际远征",
+            "boss": "奇美拉柏洛斯"
+          },
+          "200": {
+            "title": "终极形态决战",
+            "boss": "极恶贝利亚"
+          }
         }
       }
     },

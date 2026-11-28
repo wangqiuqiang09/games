@@ -1,5 +1,5 @@
 import { practiceBoard } from './practice-board.js';
-import { nextPlayable } from './course.js';
+import { levelNumber, nextPlayable } from './course.js';
 import {
   levelIntro,
   clearLine,
@@ -138,10 +138,12 @@ function combatView(catalog, track, s) {
   const ready = s.phase === 'ready',
     won = s.phase === 'result';
   const blocked = b.effect === 'shield';
-  const [enemyArt, enemyName] = monster(
+  const [enemyArt, guardName] = monster(
     track,
     blocked ? 'counter' : b.effect === 'beam' ? 'recoil' : 'ready',
   );
+  const boss = track.arcBattles[levelNumber(l)]?.boss;
+  const enemyName = boss ? `${boss} · 护盾` : guardName;
   const skill = catalog.theme.skill_slots[l.skill_slot][l.subject];
   const hero = track.shortName;
   const form = battleForm(track.actor, s);
