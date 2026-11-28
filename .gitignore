@@ -21,3 +21,6 @@ venv/
 # Env
 .env
 .env.local
+
+# Extracted from the tracked art packs by tools/prepare_assets.py
+/game/assets/
