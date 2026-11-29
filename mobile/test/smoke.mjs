@@ -7,7 +7,12 @@ import { createInterface } from 'node:readline/promises';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright-core';
 import { verifyPictureBooks } from './books.mjs';
-import { verifyAdaptiveSample } from './adaptive.mjs';
+import { verifyMiniChapter } from './minigames.mjs';
+import { observePlayback, sceneAudio, verifyAdaptiveSample } from './adaptive.mjs';
+import { selectTheme } from '../../game/src/themes.js';
+import { startSession } from '../../game/src/session.js';
+import { battleRounds } from '../../game/src/battle.js';
+import { gameClip, lessonSpeech, openingLine, practiceLine, roundLine, teachingLine } from '../../game/src/narration.js';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const fixture = process.argv.includes('--release-fixture');
@@ -33,7 +38,10 @@ try {
   const { value } = await lines[Symbol.asyncIterator]().next();
   const port = value?.match(/port (\d+)/)?.[1];
   assert.ok(port, 'static server started');
-  browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader'] });
+  browser = await chromium.launch({
+    executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE,
+    args: ['--enable-unsafe-swiftshader'],
+  });
   const page = await browser.newPage({
     viewport: packed
       ? { width: 844, height: 390 }
@@ -45,10 +53,12 @@ try {
   page.on('response', (r) => {
     if (r.status() >= 400) errors.push(`${r.status()} ${r.url()}`);
   });
+  await page.addInitScript(observePlayback);
   await page.addInitScript(() => {
     window.spoken = [];
     window.spokenLanguages = [];
     Object.defineProperty(window, 'speechSynthesis', {
+      configurable: true,
       value: {
         cancel() {},
         speak(utterance) {
@@ -71,6 +81,11 @@ try {
       };
     });
   const url = `http://127.0.0.1:${port}/`;
+  if (process.argv.includes('--chapter-minis')) {
+    await verifyMiniChapter(browser, url, Number(process.argv[process.argv.indexOf('--chapter-minis') + 1]));
+    process.argv.push('--minis-only');
+  }
+  if (!process.argv.includes('--minis-only')) {
   if (!fixture && !process.argv.includes('--course')) {
     const boot = await browser.newPage({
       viewport: packed ? { width: 844, height: 390 } : { width: 320, height: 568 }, reducedMotion: 'reduce',
@@ -134,10 +149,12 @@ try {
     await page.getByText('敌盾 2/2').waitFor();
     await page.locator('[data-action="answer"]:not([data-value="山"])').first().tap();
     await tap('answer', '山');
+    await tap('cast-steady');
     await page.getByText('第 2 击 · 着陆').waitFor();
     await page.getByText('航天员 · 轨道形态').waitFor();
     assert.equal(await page.locator('[data-fx="battle-rings-1"] stop').first().getAttribute('stop-color'), '#123456');
     await tap('answer', '山');
+    await tap('cast-steady');
     await page.getByRole('heading', { name: '抵达轨道' }).waitFor();
     assert.equal(await page.evaluate(() => window.spoken.at(-1)), '准备着陆');
     await tap('finish');
@@ -166,16 +183,7 @@ try {
     await tap('chap', '1');
     await tap('map');
     await tap('play', 'T-001');
-    if (!packed) {
-      await page.locator('.arena-world.live').waitFor();
-      const arena = await readFile(new URL('../../game/src/arena.js', import.meta.url));
-      const version = createHash('sha256').update(arena).digest('hex').slice(0, 16);
-      const arenaRequests = await page.evaluate(() => performance.getEntriesByType('resource')
-        .map(({ name }) => new URL(name))
-        .filter(({ pathname }) => pathname.endsWith('/src/arena.js'))
-        .map(({ search }) => search));
-      assert.deepEqual(arenaRequests, [`?v=${version}`], '试玩加载与当前内容一致的战场模块');
-    }
+    await page.locator('.scene-quest[data-kind=inscription]').waitFor();
     await tap('trace');
     const sheet = page.locator('canvas[aria-label="笔顺描画区"]');
     await sheet.scrollIntoViewIfNeeded();
@@ -188,6 +196,8 @@ try {
     await tap('trace-mode');
     await page.locator('canvas[aria-label="自由描画区"]').waitFor();
     await tap('begin');
+    await tap('discover');
+    await tap('listen');
     if (packed) {
       await tap('object', 'stone_shan');
       await tap('drop');
@@ -207,31 +217,8 @@ try {
         await cdp.send('Input.dispatchTouchEvent', { type, touchPoints: points });
       await cdp.detach();
     }
-    const wrong = page
-      .locator('[data-action="answer"]:not([data-value="山"])')
-      .first();
-    const shield = page.locator('.enemy-meter');
-    await shield.getByText('敌盾 3/3', { exact: true }).waitFor();
-    assert.equal(await shield.locator('.lit').count(), 3);
-    await wrong.tap();
-    assert.equal(await shield.locator('.lit').count(), 3);
-    await tap('review');
-    await tap('begin');
-    for (const remaining of [2, 1, 0]) {
-      await tap('answer', '山');
-      await shield.getByText(`敌盾 ${remaining}/3`, { exact: true }).waitFor();
-      assert.equal(await shield.locator('.lit').count(), remaining);
-      if (remaining === 1) {
-        const line = '高高的山峰，可以用两个字来说。第一个字是“高”，第二个字是什么呢？';
-        assert.match(await page.locator('.round-line h2').innerText(), /高 □/);
-        const heard = () => page.evaluate(words => window.spoken.filter(text => text === words).length, line);
-        assert.equal(await heard(), 1, '自动播放口头问法');
-        await tap('listen');
-        assert.equal(await heard(), 2, '听题立即重播同一句');
-      }
-    }
-    await tap('finish');
-    await page.getByText('A 级 · 格挡 1 次').waitFor();
+    await page.locator('.scene-quest[data-won="true"]').waitFor();
+    assert.equal(await button('answer').count(),0);
     const returnButton = page.getByRole('button', { name: '回到地图', exact: true });
     const contrast = await returnButton.evaluate(el => {
       const luminance = rgb => rgb.match(/\d+/g).slice(0, 3).map(Number).reduce((sum, value, i) => {
@@ -244,6 +231,73 @@ try {
     });
     assert.ok(contrast >= 4.5, '结算页返回按钮文字清晰');
     await returnButton.tap();
+    await tap('chapters'); await tap('chap', '2');
+    await page.evaluate(() => { Object.defineProperty(window, 'speechSynthesis', { configurable: true, value: undefined }); });
+    const assets = packed ? '../dist/assets/' : '../../game/assets/';
+    const [data, art] = await Promise.all(['levels', 'art-index'].map(async name =>
+      JSON.parse(await readFile(new URL(`${assets}${name}.json`, import.meta.url)))));
+    const catalog = selectTheme({ data, art }, data.default_theme);
+    const track = catalog.subjects.chinese, glyph = track.levels.find(l => l.level_id === 'T-011');
+    const session = startSession(glyph, catalog.battle), task = session.task;
+    async function hear({ text, lang = 'zh-CN' }, play) {
+      const clip = gameClip(catalog, lang, lessonSpeech(text, lang), track.actor.voice_id);
+      assert.ok(clip, `T-011 缺少离线台词 ${text}`);
+      const since = await page.evaluate(() => window.played.length);
+      await play();
+      await page.waitForFunction(([n, path]) => window.played.slice(n).includes(path), [since, new URL(clip, url).pathname]);
+    }
+    await hear({ text: openingLine(catalog, glyph) }, () => tap('play','T-011'));
+    await hear(teachingLine(catalog, session), () => tap('listen'));
+    if (!packed) {
+      await page.locator('.arena-world.live').waitFor();
+      const arena = await readFile(new URL('../../game/src/arena.js', import.meta.url));
+      const version = createHash('sha256').update(arena).digest('hex').slice(0, 16);
+      const arenaRequests = await page.evaluate(() => performance.getEntriesByType('resource')
+        .map(({ name }) => new URL(name))
+        .filter(({ pathname }) => pathname.endsWith('/src/arena.js'))
+        .map(({ search }) => search));
+      assert.deepEqual(arenaRequests, [`?v=${version}`], '试玩加载与当前内容一致的战场模块');
+    }
+    await hear(practiceLine(catalog, session), () => tap('begin'));
+    if (task.kind==='place') { await tap('object',task.target.id); await tap('drop'); }
+    else if (task.kind==='pick') await tap('object',task.target.id);
+    else for (const stage of task.stages) for (const word of stage.order) await tap('object',word);
+    const rounds=battleRounds(glyph,task,'A');
+    const shield=page.locator('.enemy-meter');
+    await shield.getByText('敌盾 3/3',{exact:true}).waitFor();
+    await page.locator('[data-action=answer]').filter({hasNotText:rounds[0].answer}).first().tap();
+    await tap('review'); await tap('begin');
+    for (const [i,r] of rounds.entries()) {
+      await hear(roundLine(catalog, r), () => tap('listen'));
+      if (i === 1) { await tap('star-clue'); assert.ok(await button('answer', r.answer).evaluate(el => el.classList.contains('guided'))); }
+      await tap('answer', r.answer);
+      if (i === 0) {
+        await tap('back');
+        assert.equal(await page.locator('.light-orb').evaluate(el => getComputedStyle(el).animationPlayState), 'paused');
+        await tap('cancel');
+        const positionOrb = (center) => page.locator('.light-orb').evaluate((el, center) => {
+          const animation = el.getAnimations()[0];
+          animation.pause();
+          const target = parseFloat(getComputedStyle(el).getPropertyValue('--gate-center')) / 100;
+          animation.currentTime = animation.effect.getTiming().duration * (center ? target : 0);
+        }, center);
+        await positionOrb(false); await tap('catch-light');
+        await page.getByText('再来一次，等光点进金圈').waitFor();
+        await shield.getByText('敌盾 3/3', { exact: true }).waitFor();
+        await positionOrb(true); await tap('catch-light');
+      } else if (i === 1) await tap('cast-steady');
+      else {
+        await page.emulateMedia({ reducedMotion: 'reduce' });
+        await button('catch-light').press('Enter');
+      }
+      await shield.getByText(`敌盾 ${2-i}/3`,{exact:true}).waitFor();
+    }
+    await page.getByText('★ 星光追击 ×1').waitFor();
+    await tap('finish'); await page.getByText('A 级 · 格挡 1 次').waitFor();
+    assert.equal(await page.locator('.star-volley i').count(), 1);
+    assert.equal(await page.locator('#notice').textContent(), '');
+    await tap('map');
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
     await tap('menu');
     await tap('parent');
     const label = await page.locator('dialog label').innerText();
@@ -260,22 +314,38 @@ try {
     const progress = await page.evaluate(() =>
       JSON.parse(localStorage.getItem('bay-guardian.v1')),
     );
-    assert.equal(progress.records['T-001'].lastTier, 'A');
-    assert.equal(progress.records['T-001'].best, 'prompted');
+    assert.equal(progress.records['T-001'].lastTier, undefined);
+    assert.equal(progress.records['T-001'].best, 'independent');
+    assert.equal(progress.records['T-011'].lastTier, 'A');
     assert.equal(progress.theme, 'forest_squad_v1');
     await tap('track', 'math');
     await tap('select', 'Z-002');
-    await tap('play', 'Z-002');
-    const intro = '小松鼠跳跳：热气球要起飞了，请帮我装上四颗发光橡果！';
+    const balloonVoice = await sceneAudio(page, 'Z-002');
+    const intro = '热气球要起飞了，请帮我装上四颗发光橡果！';
+    await balloonVoice.hear(intro, () => tap('play', 'Z-002'));
     await page.getByText(intro, { exact: true }).waitFor();
-    assert.equal(await page.evaluate(() => window.spoken.at(-1)), intro);
-    if (!packed) await page.locator('.arena-world.live').waitFor();
+    await page.locator('.air-balloon').waitFor();
+    const supplySide = () => page.locator('.quest-field').evaluate(field => {
+      const pile = field.querySelector('.ground-pile').getBoundingClientRect();
+      const dock = field.querySelector('.cargo-dock').getBoundingClientRect();
+      return innerWidth > innerHeight ? Math.sign(pile.left - dock.left) : Math.sign(pile.top - dock.top);
+    });
+    const balloonSupplySide = await supplySide();
+    for (let i=1;i<=5;i++) { await tap('object', `stone_${i}`); await tap('drop','goal'); }
+    await tap('check'); assert.equal(await page.locator('.stored.excess').count(),1);
+    await tap('object','stone_5'); await tap('check');
+    await tap('transfer','Z-002'); await page.locator('.power-house').waitFor();
+    assert.equal(await supplySide(), -balloonSupplySide);
+    for (let i=2;i<=5;i++) { await tap('object',`stone_${i}`); await tap('drop','goal'); }
+    await tap('check'); await page.locator('.scene-quest[data-won="true"]').waitFor();
+    assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('bay-guardian.v1')).records['Z-002'].best),'transfer');
     assert.deepEqual(errors, []);
     await verifyAdaptiveSample(browser, page.url());
     await verifyPictureBooks(browser, page.url());
     console.log(
       `${packed ? '离线包轻量战场' : '源码 WebGL 战场'} 触屏通关、复习、家长门禁和重载通过`,
     );
+  }
   }
 } finally {
   await browser?.close();

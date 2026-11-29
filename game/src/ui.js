@@ -10,6 +10,7 @@ const paths = {
   branch:
     '<circle cx="6" cy="5" r="2"/><circle cx="18" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><path d="M6 7v10m12-10c0 6-6 7-12 7"/>',
 
+  pencil: '<path d="m4 16-1 5 5-1L20 8l-4-4zM13 7l4 4"/>',
   map: '<path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15"/>',
   lock: '<rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/>',
   sound:

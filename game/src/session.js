@@ -1,14 +1,22 @@
 import { practiceAction } from './practice.js';
-import { mission } from './tasks.js';
-import { battleRounds, strike } from './battle.js';
+import { mission, stoneLine } from './tasks.js';
+import { battleRounds, beginCharge, canUseStar, chargeLines, releaseCharge, strike } from './battle.js';
+import { miniAction, newMini } from './minigame.js';
 
-export function startSession(level, rules, tier = 'A') {
+export function startSession(level, rules, tier = 'A', alternate = false) {
+  const game = level.mini_game;
+  const base = game ? { kind: 'minigame' } : level.scene_activity;
+  const transfer = !!(alternate && base?.transfer);
+  const scene = transfer ? { ...base, ...base.transfer } : base;
   return {
     level,
     rules,
     tier,
     task: mission(level, tier),
-    phase: 'teach',
+    phase: game ? 'mini' : scene ? 'act' : 'teach',
+    mini: game ? newMini(game) : null,
+    scene, transfer, discovered: !scene?.discover,
+    replays: 0, removals: 0, castArmed: false, stars: 0,
     errors: 0,
     hint: 0,
     highestHint: 0,
@@ -28,7 +36,7 @@ export function startSession(level, rules, tier = 'A') {
 }
 
 export function nextHintDelay(s) {
-  if (s.phase !== 'act' || s.hint >= 3) return null;
+  if (s.scene || s.phase !== 'act' || s.hint >= 3) return null;
   const delays = Object.values(s.level.hint_ladder).map(
     (h) => h.delay_sec_by_tier[s.tier],
   );
@@ -36,12 +44,18 @@ export function nextHintDelay(s) {
 }
 
 export function resultFor(s) {
+  if (s.scene && !s.battle) {
+    const mastery = s.assisted ? 'seen_demo' : s.highestHint ? 'prompted' : s.transfer ? 'transfer' : 'independent';
+    const result = { mastery };
+    if (s.mini ? s.mini.game.charge : s.level.rhythm_type === 'tokusatsu_climax') result.tier = s.rules.grades.find(g => g.max_blocks === null || s.errors <= g.max_blocks).tier;
+    return result;
+  }
   const { blocks } = s.battle;
   return {
     tier: s.rules.grades.find((grade) => grade.max_blocks === null || blocks <= grade.max_blocks).tier,
     mastery: s.assisted
       ? 'seen_demo'
-      : s.highestHint || s.errors || blocks || s.tier === 'B'
+      : s.highestHint || blocks || s.tier === 'B'
         ? 'prompted'
         : 'independent',
   };
@@ -62,7 +76,11 @@ function beginFight(s) {
 
 function success(s, complete) {
   s.message = '做到了，继续！';
-  if (complete) beginFight(s);
+  if (!complete) return;
+  if (!s.scene) return beginFight(s);
+  if (s.level.rhythm_type === 'tokusatsu_climax') return beginCharge(s);
+  s.result = resultFor(s);
+  s.phase = 'result';
 }
 export const retryLines = {
   general: '护盾接住了，再试一次吧。',
@@ -70,7 +88,7 @@ export const retryLines = {
   memory: '这两张还没有配成对，翻下一张再试。',
   check: '再数一数，可以调整后再检查。',
 };
-function retry(s, message = retryLines.general) {
+function retry(s, message = s.scene ? (s.scene.retry || sceneFeedback.retry) : retryLines.general) {
   s.errors++;
   s.message = message;
   return message;
@@ -82,11 +100,34 @@ function familyReady(s) {
   }
   return true;
 }
+export const sceneFeedback = {
+  retry: '再看一眼，试试另一个。',
+  short: '还有空着的灯，再装一些试试。',
+  remember: '我帮你记住这张。找找它的伙伴吧。',
+  paired: '一对脚印找到了！一个分身变成了气球。',
+  extra: '看看多出来的那一块，可以把它拿回来。',
+  arm: '能量到了手心，点一下伙伴面前的怪兽吧。',
+  ready: '能量齐了！从伙伴的手心划向怪兽，送出守护光。',
+};
+export function canTrace(level) {
+  const policy = level.tracing_policy;
+  if (!policy?.target_glyph || policy.mode === 'none') return false;
+  if (level.scene_activity) return !!level.scene_activity.trace;
+  if (level.subject === 'english' && ['audio_pic_listen_speak','letter_sounds'].includes(level.teach_mode)) return false;
+  return !String(policy.age_5_6_behavior || '').startsWith('skip');
+}
 function drop(s, slot, objectId = s.selected) {
   const task = s.task;
   if (!familyReady(s)) return;
   const o = task.objects.find((obj) => obj.id === objectId);
+  if (s.scene && ['place', 'load'].includes(task.kind) && slot !== 'goal') {
+    if (task.kind === 'load' && slot === 'ground' && o && s.used.delete(o.id)) {
+      s.removals++; s.selected = null; return String(s.used.size);
+    }
+    return;
+  }
   if (!o) {
+    if (s.scene?.on_pick) return s.scene.after_discover || s.scene.prompt;
     s.message = '先选一个物品。';
     return;
   }
@@ -109,9 +150,12 @@ function drop(s, slot, objectId = s.selected) {
         success(s, s.used.size === task.goal);
       } else return retry(s, retryLines.shape);
       break;
-    case 'load':
+    case 'load': {
+      const before = s.used.size;
       s.used.add(o.id);
+      if (s.scene && before !== s.used.size) return String(s.used.size);
       break;
+    }
   }
 }
 function chooseObject(s, id) {
@@ -128,6 +172,11 @@ function chooseObject(s, id) {
       success(s, s.used.size === t.goal);
       return String(s.used.size);
     case 'load':
+      if (s.scene) {
+        if (s.used.delete(id)) { s.selected = null; s.removals++; return String(s.used.size); }
+        s.selected = s.selected === id ? null : id;
+        return;
+      }
       if (s.used.has(id)) s.used.delete(id);
       else s.used.add(id);
       break;
@@ -138,28 +187,46 @@ function chooseObject(s, id) {
       if (s.open.length === 2) s.open = [];
       if (s.open.includes(id)) return;
       s.open.push(id);
+      if (s.scene && s.open.length === 1) { s.message = sceneFeedback.remember; return s.message; }
       if (s.open.length === 2) {
         const first = t.objects.find((obj) => obj.id === s.open[0]);
         if (first.pair === o.pair) {
           s.open.forEach((card) => s.used.add(card));
           s.open = [];
           success(s, s.used.size === 2 * t.goal);
+          if (s.scene && s.phase === 'act') { s.message = sceneFeedback.paired; return s.message; }
         } else return retry(s, retryLines.memory);
       }
       break;
     }
     default:
       s.selected = id;
+      if (s.scene?.on_pick) {
+        s.message = stoneLine(s.scene, o);
+        return s.message;
+      }
       s.message = '现在点一下要放的位置。';
   }
 }
 // A command changes only this session. Optional feedback is spoken by the host.
 export function respond(s, name, value, objectId) {
+  if (s.phase === 'mini') {
+    const event = miniAction(s, name, value, objectId);
+    if (event === 'done') {
+      if (s.mini.game.charge) beginCharge(s);
+      else {
+        s.result = resultFor(s);
+        s.phase = 'result';
+      }
+    }
+    return event;
+  }
+  if (s.phase === 'charge') return releaseCharge(s, name, value);
   if (name === 'trace-mode' && s.phase === 'trace') {
     s.freeTrace = !s.freeTrace;
     return;
   }
-  if (name === 'trace' && ['teach', 'trace'].includes(s.phase)) {
+  if (name === 'trace' && canTrace(s.level) && (['teach', 'trace'].includes(s.phase) || (s.scene && s.phase === 'act'))) {
     s.phase = 'trace';
     return;
   }
@@ -173,16 +240,37 @@ export function respond(s, name, value, objectId) {
     s.phase = 'result';
     return;
   }
+  if (s.phase === 'scene-ready') {
+    if (name === 'arm') { s.castArmed = true; return sceneFeedback.arm; }
+    if ((name === 'finish' && s.castArmed) || (name === 'drop' && value === 'foe' && objectId === 'beam') || name === 'hold-cast') {
+      s.result = resultFor(s); s.phase = 'result';
+    }
+    return;
+  }
   if (s.phase === 'fight') {
     if (name === 'review') {
       s.highestHint = Math.max(1, s.highestHint);
       s.phase = 'teach';
+    } else if (name === 'star-clue' && canUseStar(s)) {
+      s.stars--;
+      s.battle.hinted = true;
+      s.highestHint = Math.max(1, s.highestHint);
+      return chargeLines.clue;
     } else if (name === 'support') s.shieldReady = true;
     else if (name === 'answer' && familyReady(s)) strike(s, value);
     return;
   }
   if (s.phase !== 'act') return;
-  if (name !== 'listen') s.message = '';
+  if (name === 'listen') { s.replays++; return; }
+  if (s.scene && name === 'discover' && !s.discovered) { s.discovered = true; s.message = ''; return s.scene.after_discover; }
+  if (s.scene && (name === 'hint' || name === 'assist')) {
+    s.hint = Math.min(3, s.hint + 1); s.highestHint = s.hint;
+    if (name === 'assist') s.assisted = true;
+    s.message = (s.stageIndex && s.scene.second_hint) || s.scene.hint;
+    return s.message;
+  }
+  if (!s.discovered) return;
+  s.message = '';
   if (s.task.kind === 'practice' && ['object', 'drop', 'check', 'remove', 'tone'].includes(name)) {
     if (!familyReady(s)) return;
     const feedback = practiceAction(s, name, value, objectId);
@@ -200,12 +288,9 @@ export function respond(s, name, value, objectId) {
     return;
   }
   switch (name) {
-    case 'listen':
-      s.highestHint = Math.max(1, s.highestHint);
-      break;
     case 'hint':
       s.hint = Math.min(3, s.hint + 1);
-      s.highestHint = Math.max(s.highestHint, s.hint);
+      if (s.hint >= 2) s.highestHint = Math.max(s.highestHint, s.hint);
       s.message = value;
       break;
     case 'object':
@@ -221,6 +306,7 @@ export function respond(s, name, value, objectId) {
               (o) => s.counts[o.id] === s.task.needs[o.shape],
             );
       if (okay) success(s, true);
+      else if (s.scene && s.task.kind === 'load') return retry(s, s.used.size < s.task.goal ? sceneFeedback.short : sceneFeedback.extra);
       else return retry(s, retryLines.check);
       break;
     }
@@ -230,9 +316,11 @@ export function respond(s, name, value, objectId) {
     case 'coop':
       s.coopMode = s.coopMode === 'family' ? 'partner' : 'family';
       s.shieldReady = false;
+      if (s.scene?.kind === 'relay') return s.scene.hint;
       break;
     case 'support':
       s.shieldReady = true;
+      if (s.scene?.kind === 'relay') return s.scene.hint;
       break;
     case 'assist':
       if (s.hint === 3) {

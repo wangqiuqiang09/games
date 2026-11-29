@@ -6,6 +6,9 @@
       "image": "./art/map/monster.jpg"
     },
     "cargo": {
+      "craft": "glider",
+      "vehicle_item": "col_guts_wing",
+      "overflow": "多装的能量石",
       "container": "飞船货舱",
       "unit": "块",
       "icon": "💎",
@@ -17,6 +20,7 @@
     "tracks": {
       "chinese": {
         "actor": {
+          "voice_id": "tiga",
           "reading_english": "Tiga",
           "idle": "tiga_idle",
           "combat": "./art/combat/tiga",
@@ -63,6 +67,7 @@
       },
       "math": {
         "actor": {
+          "voice_id": "zero",
           "reading_english": "Zero",
           "idle": "zero_idle",
           "combat": "./art/combat/zero",
@@ -101,6 +106,7 @@
       },
       "english": {
         "actor": {
+          "voice_id": "trigger",
           "reading_english": "Trigger",
           "idle": "trigger_idle",
           "combat": "./art/combat/trigger",
@@ -150,6 +156,7 @@
       },
       "pinyin": {
         "actor": {
+          "voice_id": "geed",
           "reading_english": "Geed",
           "idle": "geed_idle",
           "combat": "./art/combat/geed",

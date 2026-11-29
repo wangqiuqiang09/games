@@ -1,4 +1,5 @@
 import { playable, levelNumber } from './course.js';
+import { miniSkin } from './mini-view.js';
 import { sceneForLevel } from './themes.js';
 import { icon, esc, attr, button, illustration, heroImg } from './ui.js';
 
@@ -66,7 +67,7 @@ function mapNode(catalog, track, l, current, records) {
   const boss = n % 10 === 0,
     selected = l === current;
   const state = record?.cleared ? 'done' : playable(l) ? 'open' : 'future';
-  const mark = boss ? illustration(catalog.style.boss, 'boss-face') : pad(n);
+  const mark = boss ? illustration(catalog.style.boss, 'boss-face') : l.mini_game ? '<span aria-hidden="true">🎯</span>' : pad(n);
   const type = l.gameplay_mode.startsWith('coop')
     ? 'cooperative'
     : l.rhythm_type === 'tokusatsu_climax'
@@ -86,7 +87,7 @@ export function mapView(catalog, progress, trackId, chapter, level) {
   ).length;
   const { image: photo, place } = track.map;
   const hero = esc(track.shortName);
-  const title = esc(catalog.text(level.title));
+  const title = esc(level.mini_game ? miniSkin(catalog, level).name : catalog.text(level.title));
   const index = levelNumber(level);
   return `<section class="adventure-map" aria-label="${esc(place)}冒险地图" style="--scene:url('${photo}')">
     <div class="map-hud">${trackBar(catalog, trackId)}<div class="map-destinations">${catalog.books.length ? button('books', icon('book') + '绘本', '', 'map-destination map-books') : ''}${button('menu', icon('base') + '基地', '', 'map-destination map-parent')}</div></div>

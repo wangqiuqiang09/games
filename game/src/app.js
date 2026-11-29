@@ -9,16 +9,17 @@ import {
   connectControls,
   combatTone,
 } from './platform.js';
-import { selectTheme, clearLine, sceneForLevel } from './themes.js';
-import { startSession, respond, nextHintDelay } from './session.js';
+import { selectTheme, clearLine, sceneForLevel, activityBackdrop } from './themes.js';
+import { startSession, respond, nextHintDelay, sceneFeedback } from './session.js';
 import { enterLevel, recordResult } from './progress.js';
-import { currentRound } from './battle.js';
+import { chargeLines, currentRound } from './battle.js';
 import { baseView, chaptersView, mapView, levelsView, shortcutsView } from './map-view.js';
 import { branchesView, parentView, collectionView } from './reports-view.js';
 import { createBookLibrary } from './book-library.js';
+import { positionSceneEffects } from './scene-view.js';
 import { playView } from './play-view.js';
-import { button, esc } from './ui.js';
-import { blockLine, gameClip, hintLine, lessonSpeech, openingLine, practiceLine, roundLine, teachingLine } from './narration.js';
+import { button, esc, icon } from './ui.js';
+import { blockLine, gameClip, hintLine, lessonSpeech, miniVoice, openingLine, practiceLine, roundLine, teachingLine, sceneCount, sceneVoice, sceneWin } from './narration.js';
 import { connectInput } from './input.js';
 
 const app = document.querySelector('#app');
@@ -28,6 +29,7 @@ let lockedUntil = 0;
 let source, catalog, selected, session, gateAnswer;
 const library = createBookLibrary({ app, dialog, progress, persist, navigate, active: () => isActive, notice });
 let arenaOwner, arenaHost, arena;
+let warmBackdrop;
 function syncArena() {
   const slot = app.querySelector('.arena-world');
   if (slot && arenaOwner === session) {
@@ -81,15 +83,38 @@ async function persist() {
   if (!(await saveProgress(progress)))
     notice('当前浏览器无法保存，进度仅在本次试玩中保留。');
 }
-function speak(text, lang = 'zh-CN', fallbackText) {
-  if (!progress.sound || !text) return;
-  const words = lessonSpeech(text, lang);
-  const clip = gameClip(catalog, lang, words);
-  const fallback = fallbackText && (gameClip(catalog, lang, fallbackText) ?? catalog.defaultClips?.[lang]?.[fallbackText]);
-  narrate(words, lang, [{ text: words, clip, fallback }], () => notice('本句暂时无法播放，可以看图继续。'));
+function currentLine(lang, text) {
+  const voice = catalog.subjects[session.level.subject].actor.voice_id;
+  return { text, clip: gameClip(catalog, lang, text, voice), recordedOnly: !!(session.scene && voice) };
 }
-function speakLine({ text, lang, fallback }) {
-  speak(text, lang, fallback);
+function speak(text, lang = 'zh-CN', fallbackText, requested = false) {
+  if ((!progress.sound && !requested) || !text) return;
+  const words = lessonSpeech(text, lang);
+  const line = currentLine(lang, words);
+  if (fallbackText) line.fallback = currentLine(lang, fallbackText).clip ?? catalog.defaultClips?.[lang]?.[fallbackText];
+  narrate(words, lang, [line], voiceUnavailable);
+}
+function voiceUnavailable() {
+  if (!session?.scene) { notice('本句暂时无法播放，可以看图继续。'); return; }
+  session.audioUnavailable = true;
+  const retry = app.querySelector('.quest-bar [data-action="listen"]');
+  if (retry) retry.innerHTML = icon('sound') + '重试朗读';
+  const cue = session.scene.visual_cue;
+  if (session.phase === 'act' && cue) {
+    session.visualCue = true;
+    const caption = app.querySelector('.quest-speech p');
+    if (caption) caption.textContent = catalog.text(cue);
+  }
+}
+function speakLine({ text, lang, fallback }, requested = false) {
+  speak(text, lang, fallback, requested);
+}
+function speakMini(event, requested = false) {
+  if (!progress.sound && !requested) return;
+  const { text, lang = 'zh-CN', intro } = miniVoice(session, event);
+  const line = currentLine(lang, lessonSpeech(text, lang));
+  const lines = intro ? [currentLine('zh-CN', lessonSpeech(intro)), line] : [line];
+  narrate(text, lang, lines, voiceUnavailable);
 }
 function render() {
   const track = catalog.subjects[progress.track];
@@ -112,11 +137,20 @@ function render() {
   if (page === 'map') {
     const route = app.querySelector('.map-route'),
       current = route.querySelector('.current');
+    if (selected?.scene_activity) {
+      const url = activityBackdrop(catalog, selected);
+      if (warmBackdrop?.getAttribute('src') !== url) {
+        warmBackdrop = new Image();
+        warmBackdrop.decoding = 'async';
+        warmBackdrop.src = url;
+      }
+    }
     route.scrollLeft =
       current.offsetLeft - (route.clientWidth - current.offsetWidth) / 2;
   }
   if (page === 'play') {
     app.innerHTML = playView(catalog, track, session);
+    if (session.scene && (session.assisted || session.phase === 'result')) positionSceneEffects(app);
     if (session.phase === 'trace') {
       const policy = session.level.tracing_policy;
       const guide = policy.mode === 'guided_stroke' && !session.freeTrace ? catalog.strokes[policy.target_glyph] : null;
@@ -145,7 +179,7 @@ function chooseChapter(number) {
     list.find((l) => playable(l) && !progress.records[l.level_id]?.cleared) ||
     list[0];
 }
-function openLevel(id) {
+function openLevel(id, alternate = false) {
   const owner = Object.entries(catalog.subjects).find(([, t]) =>
     t.levels.some((l) => l.level_id === id),
   );
@@ -158,19 +192,33 @@ function openLevel(id) {
   chapter = level.chapter;
   const tier = enterLevel(progress.records, subject.levels, level);
   lockedUntil = 0;
-  session = startSession(level, catalog.battle, tier);
+  const transfer = alternate && ['independent', 'transfer'].includes(progress.records[id].best);
+  session = startSession(level, catalog.battle, tier, transfer);
+  if (!progress.sound && session.scene?.visual_cue) session.visualCue = true;
   navigate('play');
   persist();
-  speak(openingLine(catalog, level));
+  if (session.mini) speakMini();
+  else if (session.scene) speakLine(sceneVoice(catalog, session));
+  else speak(openingLine(catalog, level));
 }
-function listenRound(s) {
-  speakLine(roundLine(catalog, currentRound(s)));
+function listenRound(s, requested = false) {
+  speakLine(roundLine(catalog, currentRound(s)), requested);
 }
-function listen() {
+function listen(requested = false) {
   const s = session;
-  if (s.phase === 'fight') return listenRound(s);
+  if (requested && s.audioUnavailable) { s.audioUnavailable = false; render(); }
+  if (s.phase === 'mini') {
+    respond(s, 'listen');
+    speakMini(undefined, requested);
+    return;
+  }
+  if (s.phase === 'charge') return speak(catalog.text(s.pulse.misses ? chargeLines.retry : chargeLines.start), 'zh-CN', undefined, requested);
+  if (s.phase === 'fight') return listenRound(s, requested);
   if (s.phase === 'act') respond(s, 'listen');
-  speakLine(s.phase === 'teach' ? teachingLine(catalog, s) : practiceLine(catalog, s));
+  if (s.scene) {
+    if (s.phase === 'scene-ready') speakLine({ text: catalog.text(s.castArmed ? sceneFeedback.arm : sceneFeedback.ready) }, requested);
+    else speakLine(sceneVoice(catalog, s), requested);
+  } else speakLine(s.phase === 'teach' ? teachingLine(catalog, s) : practiceLine(catalog, s), requested);
 }
 function setHint() {
   const s = session;
@@ -200,7 +248,7 @@ function showAttack(duration) {
     duration,
   );
 }
-function finish() {
+function finish(count) {
   const s = session;
   recordResult(progress.records, s);
   const levels = catalog.subjects[s.level.subject].levels;
@@ -208,7 +256,11 @@ function finish() {
   chapter = selected.chapter;
   persist();
   if (progress.sound) combatTone('win');
-  speak(clearLine(catalog, s.level));
+  if (!s.scene) { speak(clearLine(catalog, s.level)); return; }
+  if (!progress.sound) return;
+  const words = s.mini?.game.win ?? sceneWin(catalog, s);
+  const lines = count ? [count, words] : [words];
+  narrate(words, 'zh-CN', lines.map(text => currentLine('zh-CN', text)), voiceUnavailable);
 }
 function openGate() {
   clearTimeout(hintTimer);
@@ -237,6 +289,7 @@ dialog.addEventListener('close', () => {
 let isActive = true;
 function setActive(active) {
   isActive = active;
+  document.body.toggleAttribute('data-inactive', !active);
   arena?.setActive(active && !dialog.open);
   if (!active) {
     clearTimeout(hintTimer);
@@ -260,7 +313,7 @@ function back() {
     clearTimeout(hintTimer);
     silence();
     dialog.removeAttribute('aria-labelledby');
-    dialog.innerHTML = `<h2>要回到地图吗？</h2><p>这次挑战还没结束。</p><div class="actions">${button('cancel', '继续挑战')}${button('leave', '回到地图')}</div>`;
+    dialog.innerHTML = `<h2>要回到地图吗？</h2><p>这次挑战还没结束。</p><div class="actions">${button('cancel', icon('play') + '继续挑战')}${button('leave', icon('map') + '回到地图')}</div>`;
     dialog.showModal();
     arena?.setActive(false);
   } else navigate('map');
@@ -354,19 +407,26 @@ function action(name, value, objectId) {
       render();
       app.querySelector('.node.current')?.focus({ preventScroll: true });
       return;
+    case 'transfer':
+      if (session?.phase === 'result' && session.level.level_id === value && session.scene?.transfer) openLevel(value, true);
+      return;
     case 'play':
       openLevel(value);
       return;
   }
   const s = session;
   if (!s || page !== 'play' || !isActive || dialog.open) return;
+  if (name === 'hear-word' && s.phase === 'result' && ['greet','animals'].includes(s.scene?.kind)) {
+    speakLine(sceneVoice(catalog, s), true);
+    return;
+  }
   if (name === 'listen') {
-    listen();
+    listen(true);
     scheduleHint();
     return;
   }
   if (performance.now() < lockedUntil) return;
-  if (name === 'hint' && s.phase === 'act') {
+  if (!s.scene && name === 'hint' && s.phase === 'act') {
     setHint();
     scheduleHint();
     return;
@@ -375,19 +435,41 @@ function action(name, value, objectId) {
   const previousPhase = s.phase;
   const previousCharge = s.battle?.charge;
   const previousBlocks = s.battle?.blocks;
-  const feedback = respond(s, name, value, objectId);
+  if (name === 'catch-light' && s.phase === 'charge') {
+    const track = app.querySelector('.light-track').getBoundingClientRect();
+    const orb = app.querySelector('.light-orb').getBoundingClientRect();
+    value = (orb.left + orb.width / 2 - track.left) / track.width;
+  }
+  const keyboardCharge = document.activeElement?.matches('button:focus-visible');
+  const response = respond(s, name, value, objectId);
+  if (s.phase === 'mini' && previousPhase === 'mini') {
+    s.message = response && !['next', 'preview'].includes(response) ? miniVoice(s, response).text : '';
+    render();
+    if (response) speakMini(response);
+    return;
+  }
+  const feedback = previousPhase === 'mini' ? undefined : s.scene && ['count', 'load'].includes(s.task.kind) && /^\d+$/.test(response)
+    ? sceneCount(catalog, s, response) : response;
+  if (s.phase === 'result' && previousPhase !== 'result') {
+    finish(!s.mini && s.scene && s.task.kind === 'count' ? feedback : null);
+    if (s.scene) render();
+    else showAttack(s.rules.finish_ms);
+    return;
+  }
   if (feedback) speak(catalog.text(feedback));
-  if (s.phase === 'result' && previousPhase === 'ready') {
-    finish();
-    showAttack(s.rules.finish_ms);
+  if (s.phase === 'charge') {
+    if (previousPhase !== 'charge') speak(catalog.text(chargeLines.start));
+    render();
+    if (keyboardCharge) app.querySelector('[data-action="catch-light"]').focus({ preventScroll: true });
+    scheduleHint();
     return;
   }
   if (
-    previousPhase === 'fight' &&
+    s.battle && (previousPhase === 'fight' || previousPhase === 'charge') &&
     (s.battle.charge !== previousCharge || s.battle.blocks !== previousBlocks)
   ) {
     const blocked = s.battle.effect === 'shield';
-    if (progress.sound) combatTone(blocked ? 'shield' : 'beam');
+    if (progress.sound) combatTone(blocked ? 'shield' : s.battle.starHit ? 'star' : 'beam');
     if (blocked) speak(blockLine(currentRound(s).answer));
     else if (s.phase === 'ready') speak(catalog.text(s.rules.ready_voice));
     else listenRound(s);
@@ -395,6 +477,15 @@ function action(name, value, objectId) {
     return;
   }
   render();
+  if (s.scene) {
+    if (s.phase === 'trace' && s.scene.trace_voice && previousPhase !== 'trace') speakLine(sceneVoice(catalog, s));
+    else if (s.phase === 'scene-ready' && previousPhase !== s.phase) {
+      if (progress.sound) combatTone(s.stars ? 'star' : 'beam');
+      speak(catalog.text(sceneFeedback.ready));
+    }
+    else if (s.phase === 'act' && (previousStage !== s.stageIndex || previousPhase === 'trace')) speakLine(sceneVoice(catalog, s));
+    return;
+  }
   if (s.phase === 'act' && s.task.kind === 'practice' && (previousStep !== s.step || previousStage !== s.stageIndex)) speakLine(practiceLine(catalog, s));
   if (previousPhase !== s.phase) {
     if (s.phase === 'act') speakLine(practiceLine(catalog, s));

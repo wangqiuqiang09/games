@@ -101,6 +101,9 @@ def prepare_course(release):
     data['effects'] = {}
     for key, theme in packs.items():
         for track in theme['presentation']['tracks'].values():
+            voice = track['actor'].get('voice_id')
+            if voice is not None and not re.fullmatch(r'[a-z][a-z0-9_]*', voice):
+                raise ValueError(f'{key}: invalid voice_id {voice!r}')
             effect = track['actor']['effect']
             if effect not in effects:
                 raise ValueError(f'{key}: unknown effect {effect}')
@@ -135,6 +138,55 @@ def prepare_course(release):
         if lessons:
             raise ValueError(f'{file.name}: unknown level IDs {sorted(lessons)}')
         extend_subject(subject, content, len(labels))
+    scene_file = content / 'scene-activities.json'
+    if scene_file.is_file():
+        levels = {l['level_id']: l for subject in data['subjects'].values() for l in subject['levels']}
+        requirements = {'inscription': 'placed_object_id', 'signal': 'selected_id', 'pairs': 'matched_pairs',
+                        'beat': 'stages', 'trail': 'stages', 'relay': 'stages', 'armor': 'stages', 'slide': 'stages',
+                        'stars': 'counted_exact', 'cargo': 'container_count_equals', 'harvest': 'selected_group',
+                        'greet': 'selected_label', 'animals': 'selected_label', 'vowel': 'selected_id'}
+        for key, activity in read_json(scene_file).items():
+            if key not in levels or not all(activity.get(field) for field in ('kind', 'landmark', 'mark', 'prompt', 'hint', 'win')):
+                raise ValueError(f'Invalid scene activity: {key}')
+            required = requirements.get(activity['kind'])
+            if not required or required not in levels[key]['success_condition']:
+                raise ValueError(f'{key}: scene type is incompatible with its learning task')
+            if 'on_pick' in activity:
+                for obj in levels[key]['scene_objects']:
+                    if obj.get('draggable') and not activity['on_pick'].get(obj['label']):
+                        raise ValueError(f"{key}: missing spoken label for {obj['id']}")
+            levels[key]['scene_activity'] = activity
+    mini_dir = content / 'minigames'
+    if mini_dir.is_dir():
+        levels = {level['level_id']: level for subject in data['subjects'].values() for level in subject['levels']}
+        prototypes = read_json(mini_dir / 'prototypes.json')
+        for rows in sorted(mini_dir.glob('[0-9][0-9].json')):
+            for key, entry in read_json(rows).items():
+                level = levels.get(key)
+                prefix, number = key.split('-')
+                if (not level or 'mini_game' in level or int(number) % 5
+                        or level['chapter'] != int(rows.stem) or entry.get('game') not in prototypes
+                        or not entry.get('stages') or not entry.get('win')):
+                    raise ValueError(f'{rows.name}: invalid minigame {key}')
+                for prior in entry.get('prerequisites', ()):
+                    if prior not in levels or not prior.startswith(prefix + '-') or prior >= key:
+                        raise ValueError(f'{key}: invalid minigame prerequisite {prior}')
+                for stage in entry['stages']:
+                    if not stage.get('prompt'):
+                        raise ValueError(f'{key}: minigame stage needs spoken directions')
+                    if 'quantity' in stage:
+                        quantity, supply = stage['quantity'], stage.get('supply', 0)
+                        if not 1 <= quantity <= supply <= 10:
+                            raise ValueError(f'{key}: invalid quantity task')
+                    else:
+                        cards = [card['id'] for card in stage.get('cards', ())]
+                        reference = stage.get('reference', [])
+                        if isinstance(reference, str):
+                            reference = [reference]
+                        if len(cards) != len(set(cards)) or stage.get('answer') not in cards or not set(reference) <= set(cards):
+                            raise ValueError(f'{key}: invalid minigame cards')
+                level['mini_game'] = entry
+        data['minigames'] = prototypes
     if scope := data.get('delivery_scope'):
         count = sum(len(s['levels']) for s in data['subjects'].values())
         playable = sum(bool(l.get('battle_lesson')) for s in data['subjects'].values() for l in s['levels'])
@@ -149,8 +201,31 @@ def art_references(course):
         yield 'direct', image
     for scene in course.get('book_scenes', {}).values():
         yield 'direct', scene['image']
+    for subject in course['subjects'].values():
+        for level in subject['levels']:
+            activity = level.get('scene_activity', {})
+            for image in activity.get('pictures', {}).values():
+                yield 'direct', image
+            for field in ('touch_image', 'picture_notice'):
+                if image := activity.get(field):
+                    yield 'direct', image
+            for stage in level.get('mini_game', {}).get('stages', ()):
+                for card in stage.get('cards', ()):
+                    if picture := card.get('picture'):
+                        yield 'direct', picture
+    for game in course.get('minigames', {}).values():
+        for theme, skin in game['themes'].items():
+            if theme not in course['theme_packs']:
+                continue
+            if backdrop := skin.get('scene'):
+                yield 'scenes', backdrop
+            for field in ('target', 'piece'):
+                if texture := skin.get(field):
+                    yield 'direct', texture
     for pack in course['theme_packs'].values():
         style = pack['presentation']
+        if vehicle := style['cargo'].get('vehicle_item'):
+            yield 'items', vehicle
         for entry in [style['boss'], *style['rewards']]:
             if entry.get('item'):
                 yield 'items', entry['item']
@@ -158,6 +233,12 @@ def art_references(course):
                 yield 'direct', entry['image']
         for subject in course['subjects'].values():
             track = style['tracks'][subject['subject_id']]
+            for level in subject['levels']:
+                activity = level.get('scene_activity', {})
+                if activity.get('backdrop') and not track.get('scene'):
+                    yield 'scenes', activity['backdrop']
+                if backdrop := activity.get('transfer', {}).get('backdrop'):
+                    yield 'scenes', backdrop
             yield 'scenes', (track.get('map') or style['map'])['image']
             if track.get('scene'):
                 yield 'scenes', track['scene']
@@ -272,10 +353,13 @@ def prepare_assets(output=OUTPUT, *, package=None):
                     write_if_changed(output / 'voice' / path, (voices / path).read_bytes())
                     lines[text] = f'./assets/voice/{path}'
             pack['voice_clips'] = clips
-    # A recording sheet names new game takes by language and spoken text, shared by both themes.
+    # The optional speaker keeps the previous shared recording sheet usable.
+    speakers = {track['actor'].get('voice_id') for pack in course['theme_packs'].values()
+                for track in pack['presentation']['tracks'].values()}
     recordings = {}
     for take in sorted((voices / 'recordings').glob('game-*.mp3')):
-        if not re.fullmatch(r'game-(zh-CN|en-US)-[0-9a-f]{16}\.mp3', take.name):
+        match = re.fullmatch(r'game-(?:([a-z][a-z0-9_]*)-)?(?:zh-CN|en-US)-[0-9a-f]{16}\.mp3', take.name)
+        if not match or (match[1] and match[1] not in speakers):
             continue
         audio = take.read_bytes()
         name = f'{take.stem}-{hashlib.sha256(audio).hexdigest()[:16]}.mp3'
@@ -283,6 +367,19 @@ def prepare_assets(output=OUTPUT, *, package=None):
         recordings[take.name] = f'./assets/voice/recordings/{name}'
     if recordings:
         course['game_recordings'] = recordings
+    narration = {}
+    for archive in sorted((voices / 'course').glob('*.zip')):
+        with ZipFile(archive) as bank:
+            for entry in bank.infolist():
+                name = entry.filename
+                if not re.fullmatch(r'game-(?:zh-CN|en-US)-[0-9a-f]{16}\.mp3', name) or name in narration:
+                    raise ValueError(f'Invalid or duplicate course recording: {name}')
+                audio = bank.read(entry)
+                filename = f'{name[:-4]}-{hashlib.sha256(audio).hexdigest()[:16]}.mp3'
+                write_if_changed(output / 'voice' / 'course' / filename, audio)
+                narration[name] = f'./assets/voice/course/{filename}'
+    if narration:
+        course['course_narration'] = narration
     index = prepare_art(release, course, output, package)
     for name, data in [('art-index.json', index), ('levels.json', course)]:
         write_if_changed(output / name, json.dumps(data, ensure_ascii=False).encode())

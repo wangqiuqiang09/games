@@ -63,11 +63,14 @@ export function selectTheme(source, requested) {
         check: `检查${style.cargo.container}`,
         prompt: `点物品装入或取出，装好后检查${style.cargo.container}。`,
         ...style.cargo,
+        vehicleImage: style.cargo.vehicle_item ? art.items[style.cargo.vehicle_item] : null,
       },
     },
     brand: { ...data.brand, ...style.brand },
     battle: data.battle,
     recordings: data.game_recordings,
+    courseNarration: data.course_narration,
+    miniGames: data.minigames ?? {},
     defaultClips: data.theme_packs[data.default_theme].voice_clips,
     strokes: data.strokes,
     rewards,
@@ -110,6 +113,12 @@ export function sceneForLevel(catalog, level) {
     catalog.subjects[level.subject].scene ??
     level.scene_slot;
   return catalog.scenes[scene] ?? scene;
+}
+
+export function activityBackdrop(catalog, level, alternate = false) {
+  const scene = level.scene_activity;
+  const override = alternate ? scene?.transfer?.backdrop : !catalog.subjects[level.subject].scene && scene?.backdrop;
+  return catalog.scenes[override] || sceneForLevel(catalog, level);
 }
 
 export function poseImage(actor, pose) {

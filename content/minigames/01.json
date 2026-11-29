@@ -1,0 +1,395 @@
+{
+  "T-005": {
+    "game": "PG-01",
+    "prerequisites": [
+      "T-001",
+      "T-002"
+    ],
+    "stages": [
+      {
+        "prompt": "客人要山形米饼。点一下，或者送到盘里。",
+        "cards": [
+          {
+            "id": "mountain",
+            "label": "山",
+            "icon": "⛰️"
+          },
+          {
+            "id": "fire",
+            "label": "火",
+            "icon": "🔥"
+          }
+        ],
+        "answer": "mountain",
+        "reference": "mountain"
+      },
+      {
+        "prompt": "再来一份火形米饼！",
+        "cards": [
+          {
+            "id": "fire",
+            "label": "火",
+            "icon": "🔥"
+          },
+          {
+            "id": "mountain",
+            "label": "山",
+            "icon": "⛰️"
+          }
+        ],
+        "answer": "fire",
+        "reference": "fire"
+      }
+    ],
+    "win": "山形和火形米饼都送到了。客人开饭啦！",
+    "preview": {
+      "prompt": "这是大盘，这是小盘。下一关还能用到大和小。",
+      "labels": [
+        "大盘",
+        "小盘"
+      ]
+    }
+  },
+  "Z-005": {
+    "game": "PG-01",
+    "prerequisites": [
+      "Z-002"
+    ],
+    "stages": [
+      {
+        "prompt": "请装四颗点心。多了能拿回，准备好就按铃。",
+        "quantity": 4,
+        "supply": 6
+      }
+    ],
+    "win": "四颗刚刚好。谢谢你给伙伴上菜！",
+    "preview": {
+      "prompt": "看，盘子两边一样，中间像一面镜子。",
+      "labels": [
+        "左边",
+        "右边"
+      ]
+    }
+  },
+  "TR-005": {
+    "game": "PG-01",
+    "prerequisites": [
+      "TR-003"
+    ],
+    "stages": [
+      {
+        "prompt": "听一听，给客人选盘子。",
+        "cards": [
+          {
+            "id": "blue",
+            "label": "蓝色",
+            "icon": "🔵"
+          },
+          {
+            "id": "red",
+            "label": "红色",
+            "icon": "🟥"
+          }
+        ],
+        "answer": "blue",
+        "voice": "Blue",
+        "lang": "en-US"
+      },
+      {
+        "prompt": "盘子换了位置。再听一次。",
+        "cards": [
+          {
+            "id": "red",
+            "label": "红色",
+            "icon": "🟥"
+          },
+          {
+            "id": "blue",
+            "label": "蓝色",
+            "icon": "🔵"
+          }
+        ],
+        "answer": "red",
+        "voice": "Red",
+        "lang": "en-US"
+      }
+    ],
+    "win": "颜色选对了，客人吃到点心啦！",
+    "preview": {
+      "prompt": "苹果，apple。香蕉，banana。给客人看看水果吧。",
+      "labels": [
+        "🍎",
+        "🍌"
+      ]
+    }
+  },
+  "G-005": {
+    "game": "PG-01",
+    "prerequisites": [
+      "G-001",
+      "G-002"
+    ],
+    "stages": [
+      {
+        "prompt": "听口形点心的声音。",
+        "cards": [
+          {
+            "id": "a",
+            "label": "a",
+            "icon": "😮"
+          },
+          {
+            "id": "o",
+            "label": "o",
+            "icon": "⭕"
+          }
+        ],
+        "answer": "a",
+        "voice": "跟我听，a。"
+      },
+      {
+        "prompt": "换了一位客人。听听他要哪一块。",
+        "cards": [
+          {
+            "id": "o",
+            "label": "o",
+            "icon": "⭕"
+          },
+          {
+            "id": "a",
+            "label": "a",
+            "icon": "😮"
+          }
+        ],
+        "answer": "o",
+        "voice": "跟我听，o。"
+      }
+    ],
+    "win": "两个点心都找到主人啦！",
+    "preview": {
+      "prompt": "下一次会听到 u。嘴唇拢起来，听，u。",
+      "labels": [
+        "u"
+      ]
+    }
+  },
+  "T-010": {
+    "game": "PG-11",
+    "prerequisites": [
+      "T-001",
+      "T-004",
+      "T-006"
+    ],
+    "stages": [
+      {
+        "prompt": "点破水纹气球。也可以用手指划过。",
+        "cards": [
+          {
+            "id": "water",
+            "label": "水",
+            "picture": "./art/learning/water.png"
+          },
+          {
+            "id": "light",
+            "label": "光",
+            "picture": "./art/learning/light.png"
+          },
+          {
+            "id": "mountain",
+            "label": "山",
+            "picture": "./art/learning/mountain.png"
+          }
+        ],
+        "answer": "water",
+        "reference": "water"
+      },
+      {
+        "prompt": "再找到带着光的气球。",
+        "cards": [
+          {
+            "id": "light",
+            "label": "光",
+            "picture": "./art/learning/light.png"
+          },
+          {
+            "id": "mountain",
+            "label": "山",
+            "picture": "./art/learning/mountain.png"
+          },
+          {
+            "id": "water",
+            "label": "水",
+            "picture": "./art/learning/water.png"
+          }
+        ],
+        "answer": "light",
+        "reference": "light"
+      }
+    ],
+    "win": "水石和光石都装好了，护甲亮起来啦！",
+    "charge": true
+  },
+  "Z-010": {
+    "game": "PG-11",
+    "prerequisites": [
+      "Z-008"
+    ],
+    "stages": [
+      {
+        "prompt": "红、蓝、红，接下来是什么颜色？",
+        "cards": [
+          {
+            "id": "blue",
+            "label": "蓝色",
+            "icon": "🔵"
+          },
+          {
+            "id": "red",
+            "label": "红色",
+            "icon": "🟥"
+          }
+        ],
+        "answer": "blue",
+        "reference": [
+          "red",
+          "blue",
+          "red"
+        ]
+      },
+      {
+        "prompt": "蓝、红、蓝，接下来呢？",
+        "cards": [
+          {
+            "id": "red",
+            "label": "红色",
+            "icon": "🟥"
+          },
+          {
+            "id": "blue",
+            "label": "蓝色",
+            "icon": "🔵"
+          }
+        ],
+        "answer": "red",
+        "reference": [
+          "blue",
+          "red",
+          "blue"
+        ]
+      }
+    ],
+    "win": "红蓝旗接上了，整座桥亮起来啦！",
+    "charge": true
+  },
+  "TR-010": {
+    "game": "PG-11",
+    "prerequisites": [
+      "TR-007"
+    ],
+    "stages": [
+      {
+        "prompt": "听口令，点破对应的气球。也可以划。",
+        "cards": [
+          {
+            "id": "jump",
+            "label": "Jump",
+            "icon": "🦘"
+          },
+          {
+            "id": "clap",
+            "label": "Clap",
+            "icon": "👏"
+          },
+          {
+            "id": "run",
+            "label": "Run",
+            "icon": "🏃"
+          }
+        ],
+        "answer": "jump",
+        "voice": "Jump",
+        "lang": "en-US"
+      },
+      {
+        "prompt": "听第二个动作。",
+        "cards": [
+          {
+            "id": "clap",
+            "label": "Clap",
+            "icon": "👏"
+          },
+          {
+            "id": "run",
+            "label": "Run",
+            "icon": "🏃"
+          },
+          {
+            "id": "jump",
+            "label": "Jump",
+            "icon": "🦘"
+          }
+        ],
+        "answer": "clap",
+        "voice": "Clap",
+        "lang": "en-US"
+      }
+    ],
+    "win": "跳一跳，拍拍手。动作气球都打开了！",
+    "charge": true
+  },
+  "G-010": {
+    "game": "PG-11",
+    "prerequisites": [
+      "G-007",
+      "G-008"
+    ],
+    "stages": [
+      {
+        "prompt": "听声调，再找对路。",
+        "cards": [
+          {
+            "id": "flat",
+            "label": "ā",
+            "icon": "→"
+          },
+          {
+            "id": "up",
+            "label": "á",
+            "icon": "↗"
+          },
+          {
+            "id": "bend",
+            "label": "ǎ",
+            "icon": "↘↗"
+          }
+        ],
+        "answer": "flat",
+        "voice": "听一声，ā。"
+      },
+      {
+        "prompt": "换一个声调。听清再选。",
+        "cards": [
+          {
+            "id": "up",
+            "label": "á",
+            "icon": "↗"
+          },
+          {
+            "id": "bend",
+            "label": "ǎ",
+            "icon": "↘↗"
+          },
+          {
+            "id": "flat",
+            "label": "ā",
+            "icon": "→"
+          }
+        ],
+        "answer": "up",
+        "voice": "听二声，á。"
+      }
+    ],
+    "win": "平路和上坡都接通啦！",
+    "charge": true
+  }
+}

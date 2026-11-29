@@ -1,5 +1,6 @@
 import { activityCue, castFor, isCrystalPage, responseFor, roles, storyAudio, tryActivity } from './books.js';
 import { castView, listenLabel, readerView, refreshActivity, shelfResults, shelfView } from './books-view.js';
+import { roleRecording } from './narration.js';
 import { bookChime, narrate, silence } from './platform.js';
 
 async function roleImage(file) {
@@ -237,6 +238,9 @@ export function createBookLibrary({ app, dialog, progress, persist, navigate, ac
         const narrator = catalog.bookNarrator;
         const greeting = narrator.greeting[language].replace('{{hero}}', `{{${value}}}`);
         const parts = storyAudio([greeting], language, selected, narrator, 'welcome');
+        const voice = catalog.subjects[selected[value].key]?.actor.voice_id;
+        const clip = roleRecording(catalog, language, parts[0].text, voice);
+        if (clip) Object.assign(parts[0], { clip, recordedOnly: true });
         const state = activity();
         if (savedResponse(book.pages[pageIndex], state)?.tone === 'earned') notice(parts[0].text);
         else {

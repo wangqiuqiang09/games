@@ -1,0 +1,232 @@
+{
+  "T-001": {
+    "kind": "inscription",
+    "landmark": "金字塔石碑",
+    "mark": "⛰️",
+    "prompt": "摸摸远处的山峰，看看它像哪个字。",
+    "hint": "看，中间高，两边低。哪块石头上也画着山呢？",
+    "win": "山回到石碑上了，金字塔亮起来啦！",
+    "discover": "山",
+    "after_discover": "山峰变成了山字。点一点画着山的石头。",
+    "trace": true,
+    "backdrop": "scene_16",
+    "pictures": {
+      "山": "./art/learning/mountain.png",
+      "火": "./art/learning/fire.png",
+      "水": "./art/learning/water.png",
+      "木": "./art/learning/tree.png"
+    },
+    "touch_image": "./art/learning/touch.png",
+    "picture_notice": "./art/learning/NOTICE.txt",
+    "on_pick": {
+      "山": "这是大山的山。点一下亮起来的石碑吧。",
+      "水": "这是流水的水。点一下亮起来的石碑吧。",
+      "火": "这是火苗的火。点一下亮起来的石碑吧。",
+      "木": "这是树木的木。点一下亮起来的石碑吧。"
+    },
+    "retry": "看看石碑上的山峰，找一块图案一样的石头。",
+    "trace_voice": "用手指描一描山字。描好了，点小箭头回去玩。"
+  },
+  "T-002": {
+    "kind": "inscription",
+    "landmark": "火山口",
+    "mark": "🌋",
+    "prompt": "把表示火焰的字送回火山口。",
+    "hint": "看看火苗的形状，试试“火”字。",
+    "on_pick": {
+      "火": "这是火苗的火。点一下火山口，把火种送回去吧。",
+      "山": "这是山峰的山。找找画着火苗的石头吧。",
+      "土": "这是泥土的土。找找画着火苗的石头吧。",
+      "石": "这是石头的石。找找画着火苗的石头吧。"
+    },
+    "retry": "火种还没回家呢。找找有火苗的石头，再点火山口。",
+    "trace_voice": "用手指描一描火字。描好了，点小箭头回到火山口。",
+    "win": "火种回到了火山口，熔岩沿着山沟流走啦！",
+    "trace": true,
+    "backdrop": "scene_30"
+  },
+  "T-003": {
+    "kind": "signal",
+    "landmark": "救援航线",
+    "mark": "✈️",
+    "prompt": "点亮表示飞翔的字，让胜利飞燕出发。",
+    "hint": "小鸟张开翅膀飞起来。找找“飞”字。",
+    "win": "你接通了航线，胜利飞燕出发救援啦！"
+  },
+  "T-004": {
+    "kind": "inscription",
+    "landmark": "果园灯",
+    "mark": "🏮",
+    "prompt": "果园天黑了。找一找阳光的光，把它送进果园灯。",
+    "hint": "找找闪着光的那块石头。点一下它，再点果园灯。",
+    "on_pick": {
+      "光": "这是阳光的光！点一下果园灯，把光送进去吧。",
+      "日": "这是日，太阳的意思。再找找闪着光的石头吧。",
+      "月": "这是月，弯月亮的月。再找找闪着光的石头吧。",
+      "星": "这是星，星星的星。再找找闪着光的石头吧。"
+    },
+    "retry": "灯还等着光呢。试试闪着光的那块石头。",
+    "trace_voice": "伸出小手，跟着笔画描一描光字。描好了，点小箭头回到果园。",
+    "win": "光落进了灯里，果园亮起来啦！",
+    "trace": true
+  },
+  "T-005": {
+    "kind": "pairs",
+    "landmark": "分身脚印",
+    "mark": "🐾",
+    "prompt": "翻开脚印，帮伙伴把大和小各配成一对。",
+    "hint": "大象配“大”，小蚂蚁配“小”。记住刚翻过的脚印。",
+    "win": "两对脚印都配好了，假身变成气球飞走啦！",
+    "backdrop": "scene_15"
+  },
+  "T-006": {
+    "kind": "inscription",
+    "landmark": "水闸",
+    "mark": "🌊",
+    "prompt": "把河水的字装进水闸，让水重新流动。",
+    "hint": "小水滴旁边的“水”字能打开水闸。",
+    "on_pick": {
+      "水": "这是流水的水。点一下水闸，让河水流过去吧。",
+      "火": "这是火苗的火。再找找画着小水滴的石头吧。",
+      "冰": "这是冰块的冰。再找找画着小水滴的石头吧。",
+      "雨": "这是下雨的雨。再找找画着小水滴的石头吧。"
+    },
+    "retry": "河水还在等着你。点一下小水滴，再点水闸吧。",
+    "trace_voice": "用手指描一描水字。描好了，点小箭头回到河边。",
+    "win": "水闸打开了，河水沿着水渠流过去啦！",
+    "trace": true,
+    "backdrop": "scene_07"
+  },
+  "T-007": {
+    "kind": "beat",
+    "landmark": "风车",
+    "mark": "⚡",
+    "pictures": {
+      "电": "./art/learning/lightning.png",
+      "雨": "./art/learning/rain.png",
+      "风": "./art/learning/wind.png",
+      "云": "./art/learning/cloud.png"
+    },
+    "picture_notice": "./art/learning/NOTICE.txt",
+    "prompt": "跟着光环，拍三下带“电”字的云。",
+    "hint": "看准“电”字，每次拍一下。",
+    "win": "三束电光都到了，风车转起来啦！"
+  },
+  "T-008": {
+    "kind": "trail",
+    "landmark": "人行道",
+    "mark": "🚶",
+    "pictures": {
+      "人": "./art/learning/walker.png",
+      "入": "./art/learning/door.png",
+      "八": "./art/learning/eight.png",
+      "大": "./art/learning/elephant.png"
+    },
+    "picture_notice": "./art/learning/NOTICE.txt",
+    "prompt": "沿着“人”字脚印，带伙伴走过三段路。",
+    "hint": "两笔向两边分开。踩这一段的“人”字。",
+    "win": "你走通了人行道，伙伴安全过街啦！"
+  },
+  "T-009": {
+    "kind": "relay",
+    "landmark": "光桥",
+    "mark": "✋",
+    "pictures": {
+      "手": "./art/learning/hand.png",
+      "足": "./art/learning/foot.png",
+      "口": "./art/learning/mouth.png",
+      "目": "./art/learning/eyes.png"
+    },
+    "picture_notice": "./art/learning/NOTICE.txt",
+    "prompt": "大手先点亮桥头，小手再找出能牵伙伴的字。",
+    "hint": "伸出手一起过桥，找找“手”字。",
+    "win": "大手牵小手，你们一起走过了光桥！"
+  },
+  "T-010": {
+    "kind": "armor",
+    "landmark": "岩石护甲",
+    "mark": "🛡️",
+    "pictures": {
+      "山": "./art/learning/mountain.png",
+      "火": "./art/learning/fire.png",
+      "水": "./art/learning/water.png",
+      "光": "./art/learning/light.png",
+      "大": "./art/learning/elephant.png"
+    },
+    "picture_notice": "./art/learning/NOTICE.txt",
+    "prompt": "护甲上有三个缺口。把字石送回各自的位置。",
+    "hint": "山回山峰，火回火口，水回水渠。",
+    "win": "石甲松开了，金色泡泡把怪兽送回了家！",
+    "second_hint": "点亮“光”字，让护甲里的灯亮起来。"
+  },
+  "Z-001": {
+    "kind": "stars",
+    "landmark": "火花塔",
+    "mark": "⭐",
+    "prompt": "一颗一颗点亮 3 颗能量星，帮火花塔启动照明！",
+    "hint": "找还没有亮的星，每一颗只数一次。",
+    "win": "三颗星都亮了，火花塔照亮了夜空！"
+  },
+  "Z-002": {
+    "kind": "cargo",
+    "landmark": "飞船货舱",
+    "mark": "💎",
+    "prompt": "飞船要起飞了，请帮我装上四块能量石！",
+    "hint": "一扇窗配一块。看看空窗和多出来的石头。",
+    "win": "四块都装好了，飞船起飞啦！",
+    "transfer": {
+      "landmark": "救援站",
+      "mark": "🔋",
+      "prompt": "救援站需要四节电池。装好后，合上电闸。",
+      "hint": "一盏灯配一节电池。看看还差几节。",
+      "win": "四节电池接通了，救援站有电啦！",
+      "context": "救援站送电",
+      "backdrop": "scene_09"
+    },
+    "backdrop": "scene_23"
+  },
+  "Z-003": {
+    "kind": "harvest",
+    "landmark": "苹果篮",
+    "mark": "🍎",
+    "prompt": "看看两团树叶上的苹果，划过苹果更多的那一组。",
+    "hint": "每个苹果只数一次，五个比三个多。",
+    "win": "苹果落进篮子了，你找到了更多的那一组！",
+    "backdrop": "scene_11"
+  },
+  "TR-001": {
+    "kind": "greet",
+    "landmark": "微笑之门",
+    "mark": "👋",
+    "prompt": "听一听，去跟新朋友打个招呼吧。",
+    "hint": "挥手打招呼时说 Hello，找找冲你微笑的朋友。",
+    "win": "朋友也笑着跟你挥手啦！",
+    "visual_cue": "Hello，表示你好。找找笑着向你招手的朋友。"
+  },
+  "TR-002": {
+    "kind": "animals",
+    "landmark": "树枝",
+    "mark": "🌳",
+    "prompt": "听听这个英文词，再碰碰它说的小动物。",
+    "hint": "Bird 是小鸟。看看谁有翅膀。",
+    "win": "小鸟听见了，扑扑翅膀飞上树枝！",
+    "visual_cue": "Bird，小鸟。找找这位长着翅膀的朋友。"
+  },
+  "G-001": {
+    "kind": "vowel",
+    "landmark": "音波水晶",
+    "mark": "😮",
+    "prompt": "张大嘴巴，跟我读，啊——。找找发这个音的韵母。",
+    "hint": "张大嘴巴，发出啊的声音。找找张着嘴巴的水晶。",
+    "win": "你找到了啊的声音，信号塔收到啦！"
+  },
+  "G-007": {
+    "kind": "slide",
+    "landmark": "一声信号塔",
+    "mark": "🎵",
+    "prompt": "沿着平平的轨道滑过去，和伙伴一起读 ā。",
+    "model_voice": "把声音放平。跟我读，啊。",
+    "hint": "一声平，从左向右，轻轻滑一条平线。",
+    "win": "啊——，一声平平的，信号塔亮啦！"
+  }
+}

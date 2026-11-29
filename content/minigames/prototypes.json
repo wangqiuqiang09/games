@@ -1,0 +1,36 @@
+{
+  "PG-01": {
+    "engine": "container",
+    "interaction": "serve",
+    "themes": {
+      "ultraman_bay_v1": {
+        "name": "怪兽能量餐厅",
+        "scene": "scene_11",
+        "target": "./art/learning/minigames/bay-tray.webp",
+        "piece": "./art/learning/minigames/bay-food.webp"
+      },
+      "forest_squad_v1": {
+        "name": "森林蜂蜜餐厅",
+        "scene": "scene_11",
+        "target": "./art/learning/minigames/forest-tray.webp",
+        "piece": "./art/learning/minigames/forest-food.webp"
+      }
+    }
+  },
+  "PG-11": {
+    "engine": "target",
+    "interaction": "balloon",
+    "themes": {
+      "ultraman_bay_v1": {
+        "name": "双头镖切气球",
+        "scene": "scene_17",
+        "target": "./art/learning/minigames/bay-balloon.webp"
+      },
+      "forest_squad_v1": {
+        "name": "橡果回旋镖切气球",
+        "scene": "scene_17",
+        "target": "./art/learning/minigames/forest-balloon.webp"
+      }
+    }
+  }
+}

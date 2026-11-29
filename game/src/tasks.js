@@ -24,6 +24,10 @@ export function face(object) {
   };
 }
 
+export function stoneLine(scene, stone) {
+  return scene.on_pick[face(stone).word];
+}
+
 // Adapt each source success condition to a concrete interaction. No default answer path.
 export function mission(level, tier) {
   const c = level.success_condition;

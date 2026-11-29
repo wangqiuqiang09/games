@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { gameRecordingName } from '../../game/src/narration.js';
 
 export async function verifyPictureBooks(browser, url) {
   const page = await browser.newPage({ viewport: {width: 390, height: 844}, hasTouch: true });
@@ -93,6 +94,10 @@ export async function verifyPictureBooks(browser, url) {
     assert.match(await page.locator('.story-figure[data-role=hero] img').getAttribute('src'), /trigger/);
     const coverInvitation = quest.pages[0].narration['en-US'].find(line => line.includes('{{hero}}'));
     await heard(urlFor('en-US', spoken(coverInvitation, 'Trigger', 'Geed')));
+    await tap('book-greet', 'buddy');
+    const geed = catalog.theme_packs[catalog.default_theme].presentation.tracks.pinyin.actor.voice_id;
+    const greeting = spoken(narrator.greeting['en-US'], 'Geed', '');
+    await heard(catalog.game_recordings[gameRecordingName('en-US', greeting, geed)]);
     await tap('turn-book', '1');
     const word = quest.pages[1];
     assert.equal(await page.locator('.picture-choices rt').count(), 4);

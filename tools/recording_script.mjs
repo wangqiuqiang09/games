@@ -1,10 +1,12 @@
 // Export the finite recording script from the same prepared release the child plays.
 import { createHash } from 'node:crypto';
 import { readFile, writeFile } from 'node:fs/promises';
-import { startSession, retryLines } from '../game/src/session.js';
-import { battleRounds } from '../game/src/battle.js';
+import { startSession, retryLines, sceneFeedback } from '../game/src/session.js';
+import { stoneLine } from '../game/src/tasks.js';
+import { battleRounds, chargeLines } from '../game/src/battle.js';
+import { miniLines } from '../game/src/minigame.js';
 import { selectTheme, levelIntro, clearLine } from '../game/src/themes.js';
-import { blockLine, gameRecordingName, hintLine, lessonSpeech, openingLine, practiceLine, roundLine, teachingLine } from '../game/src/narration.js';
+import { blockLine, gameRecordingName, hintLine, lessonSpeech, openingLine, practiceLine, roundLine, teachingLine, sceneCount, sceneInstruction, sceneVoice, sceneWin } from '../game/src/narration.js';
 import { castFor, pageLabels, responseFor, tryActivity } from '../game/src/books.js';
 
 const output = process.argv[2];
@@ -18,6 +20,7 @@ const themes = catalogs.map(c => c.style.label);
 const bookName = (lang, words) => `${lang}-${createHash('sha256').update(words).digest('hex').slice(0, 16)}.mp3`;
 const titles = {};
 const stock = new Map();
+const usedStock = new Set();
 for (const catalog of catalogs) {
   for (const [lang, lines] of Object.entries(catalog.theme.voice_clips || {})) {
     for (const [text, file] of Object.entries(lines)) {
@@ -47,8 +50,62 @@ for (const c of catalogs) for (const track of Object.values(c.subjects)) for (co
     const { text, lang = 'zh-CN' } = typeof cue === 'string' ? { text: cue } : cue;
     const words = lessonSpeech(text, lang);
     if (!words || /□|空格|\{\{/.test(words) || words === '看看题目留下的位置，选哪一项就能补完整呢？') throw Error(`${id} 缺少口头问法：${text}`);
-    add(game, gameRecordingName(lang, words), lang, words, mood, area, { area, theme, id, slot, screen: screen ?? text });
+    const voice = track.actor.voice_id;
+    const sharedFile = gameRecordingName(lang, words);
+    usedStock.add(sharedFile);
+    add(game, gameRecordingName(lang, words, voice), lang, words, mood, track.shortName,
+      { area, theme, id, slot, voice, scene: !!s.scene, screen: screen ?? text });
   };
+  if (!s.scene || l.rhythm_type === 'tokusatsu_climax') {
+    emit('接光蓄能、重听玩法', c.text(chargeLines.start), 'guide');
+    emit('接光重试', c.text(chargeLines.retry), 'gentle');
+    if (!s.scene) emit('用星星提示', c.text(chargeLines.clue), 'guide');
+  }
+  if (s.mini) {
+    const m = s.mini.game;
+    for (const [i, stage] of m.stages.entries()) {
+      emit(`小游戏第 ${i+1} 轮动作`, stage.prompt, 'guide');
+      if (stage.voice) emit(`小游戏第 ${i+1} 轮听辨`, { text: stage.voice, lang: stage.lang }, 'model');
+    }
+    if (m.preview) emit('下一关预告', m.preview.prompt, 'guide');
+    for (const [event, line] of Object.entries(miniLines)) emit(`小游戏反馈 · ${event}`, line, 'gentle');
+    if (m.charge) for (const key of ['arm','ready']) emit('释放守护光', c.text(sceneFeedback[key]), 'anticipation');
+    emit('小游戏成功', m.win, 'celebrate');
+  }
+  if (s.scene) {
+    if (s.mini) continue;
+    const variants = s.scene.transfer ? [s, startSession(l, c.battle, 'A', true)] : [s];
+    for (const run of variants) {
+      const prefix = run.transfer ? '换情境 · ' : '';
+      const say = (slot, cue, mood, screen) => emit(prefix + slot, cue, mood, screen);
+      const opening = sceneVoice(c, run);
+      const modelsSound = opening.lang === 'en-US' || ['vowel', 'slide'].includes(run.scene.kind);
+      say('场景开场、重听', opening, modelsSound ? 'model' : 'guide', sceneInstruction(c, run));
+      if (['greet','animals'].includes(run.scene.kind)) say('完成后跟读',opening,'model');
+      if (opening.fallback && (c.theme.voice_clips?.['zh-CN']?.[opening.fallback] || c.defaultClips?.['zh-CN']?.[opening.fallback])) say('设备备用提示', opening.fallback, 'guide');
+      say('伙伴提示、示范', c.text(run.scene.hint), 'guide');
+      if (run.scene.on_pick) {
+        for (const stone of l.scene_objects.filter(o => o.draggable)) {
+          say('点选图石、重听', c.text(stoneLine(run.scene, stone)), 'guide');
+        }
+      }
+      if (run.scene.trace_voice) say('进入描画、重听', c.text(run.scene.trace_voice), 'guide');
+      if (run.scene.after_discover) say('触摸后、重听', c.text(run.scene.after_discover), 'wonder');
+      if (run.scene.second_hint) say('第二阶段提示', c.text(run.scene.second_hint), 'guide');
+      if (run.task.kind === 'practice') for (let i=1;i<run.task.stages.length;i++) {
+        run.stageIndex=i; say('下一阶段、重听', sceneVoice(c,run), 'guide', sceneInstruction(c,run));
+      }
+      if (run.task.kind !== 'count' && run.task.kind !== 'load') say('再试一次', c.text(run.task.kind==='memory' ? retryLines.memory : (run.scene.retry || sceneFeedback.retry)), 'gentle');
+      if (run.task.kind==='memory') { say('伙伴记牌',sceneFeedback.remember,'guide'); say('找到一对',sceneFeedback.paired,'celebrate'); }
+      if (['count','load'].includes(run.task.kind)) {
+        for (let i=run.task.kind==='load'?0:1;i<=run.task.objects.length;i++) say('即时点数',sceneCount(c, run, i),'count');
+        if (run.task.kind==='load') for (const key of ['short','extra']) say('检查装入数量',sceneFeedback[key],'gentle');
+      }
+      if (l.rhythm_type==='tokusatsu_climax') for (const key of ['arm','ready']) say('释放守护光',sceneFeedback[key],'anticipation');
+      say('场景完成',sceneWin(c,run),'celebrate');
+    }
+    continue;
+  }
   emit('开场', openingLine(c, l), 'welcome', levelIntro(c, l));
   emit('教学页听一听、战中复习', teachingLine(c, s), l.subject === 'english' && t.target ? 'model' : 'guide', levelIntro(c, l));
   if (t.kind === 'practice') {
@@ -75,6 +132,17 @@ for (const c of catalogs) for (const track of Object.values(c.subjects)) for (co
 }
 
 const narrator = data.book_narrator;
+// An actor can appear as the hero or the buddy. Both positions use that actor's take.
+const greetings = [];
+for (const c of catalogs) for (const track of Object.values(c.subjects)) {
+  if (!track.actor.voice_id) continue;
+  for (const lang of languages) {
+    const name = lang === 'en-US' ? track.actor.reading_english || track.shortName : track.shortName;
+    const text = narrator.greeting[lang].replace('{{hero}}', name);
+    greetings.push({ voice: track.actor.voice_id, role: track.shortName, lang, text, mood: 'welcome',
+      file: gameRecordingName(lang, text, track.actor.voice_id), sharedFile: bookName(lang, text), area: '绘本', source: '全部绘本', slot: '点角色打招呼', theme: c.style.label });
+  }
+}
 const roleLabels = { hero: '主角', buddy: '伙伴' };
 const casts = catalogs.map(c => ({ theme: c.style.label, actors: Object.values(castFor(c, {}).actors) }));
 const namedRoles = tmpl => Object.keys(roleLabels).filter(role => tmpl.includes(`{{${role}}}`));
@@ -131,7 +199,8 @@ for (const lang of languages) {
   }
   for (const text of Object.keys(narrator.voices[lang])) if (!books.has(bookName(lang, text))) throw Error(`绘本台词未定位 ${lang}: ${text}`);
 }
-for (const [file, pack] of stock) if (!game.has(file)) throw Error(`游戏台词未定位 ${pack}`);
+// Earlier level formats can retain recordings for releases that use the legacy route.
+const dormantGameFiles = [...stock].filter(([file]) => !usedStock.has(file)).map(([, takes]) => takes);
 
 function compactIds(ids) {
   const sorted = [...ids].sort(), ranges = [];
@@ -156,13 +225,25 @@ function records(bank, isBook) {
       groups.get(key).ids.add(use.id);
     }
     for (const {parts, ids} of groups.values()) locations.push([row.file, row.lang, compactIds(ids), parts[2], parts[0], parts[1], parts[3]]);
-    const source = row.first.id, existing = stock.get(row.file) || [];
-    const status = isBook ? (narrator.voices[row.lang][row.text] ? '已有录音' : '设备朗读') : data.game_recordings?.[row.file] ? '已导入录音' : existing.length ? (existing.length === row.themes.size && existing.every(([label]) => row.themes.has(label)) ? '已有录音' : `${existing.map(([label])=>label).join('、')}有录音`) : '设备朗读';
-    return { file:row.file, lang:row.lang, text:row.text, mood:row.mood, role:[...row.roles].join(' / '), theme:[...row.themes].join('、'), source, title:titles[source] || '', slot:row.first.slot, area:row.first.area, screen:row.first.screen || '', status, existing:existing.map(([,name])=>name).join('、') };
+    const source = row.first.id;
+    const sharedFile = gameRecordingName(row.lang, row.text);
+    const existing = isBook ? [] : (stock.get(sharedFile) || []).filter(([theme]) => row.themes.has(theme));
+    const uses = [...row.uses.values()];
+    const sceneIds = [...new Set(uses.filter(u => u.scene).map(u => u.id))];
+    const casting = isBook ? {} : { voice: row.first.voice, sharedFile,
+      levelIds: [...new Set(uses.map(u => u.id))], sceneIds };
+    let status = '设备朗读';
+    if (isBook && narrator.voices[row.lang][row.text]) status = '已有录音';
+    else if (!isBook && data.game_recordings?.[row.file]) status = '已导入录音';
+    else if (!isBook && data.game_recordings?.[sharedFile]) status = '通用录音';
+    else if (existing.length) status = existing.length === row.themes.size ? '已有录音' : `${existing.map(([label]) => label).join('、')}有录音`;
+    else if (!isBook && data.course_narration?.[sharedFile]) status = '离线课程旁白';
+    else if (row.first.voice && sceneIds.length) status = '待录角色配音';
+    return { ...casting, file:row.file, lang:row.lang, text:row.text, mood:row.mood, role:[...row.roles].join(' / '), theme:[...row.themes].join('、'), source, title:titles[source] || '', slot:row.first.slot, area:row.first.area, screen:row.first.screen || '', status, existing:existing.map(([,name])=>name).join('、') };
   });
 }
 const gameRows = records(game, false), bookRows = records(books,true);
 const templateRows = [...templates.values()].map(r => ({ lang:r.lang, text:r.text, role:[...r.roles].join('、'), neutral:r.neutral, offline:r.offline, ids:compactIds(new Set([...r.uses.values()].map(u=>u.id))) }));
 const counts = { levels: Object.values(data.subjects).reduce((n,t)=>n+t.levels.length,0), books:data.books.length, pages:data.books.reduce((n,b)=>n+b.pages.length,0) };
-await writeFile(output, JSON.stringify({ game:gameRows, books:bookRows, templates:templateRows, locations, counts }));
+await writeFile(output, JSON.stringify({ game:gameRows, books:bookRows, greetings, templates:templateRows, dormantGameFiles, locations, counts }));
 console.log({ ...counts, gameLines:game.size, bookLines:books.size, templates:templateRows.length, locations:locations.length });

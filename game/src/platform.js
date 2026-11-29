@@ -115,7 +115,11 @@ export function narrate(text, lang, clip, unavailable, finished) {
       if (part.fallback) voiceTimer = setTimeout(fallback, 3500);
       try { engine.speak(utterance); } catch { fallback(); }
     }
-    if (part.clip) playFile(part.clip, systemVoice);
+    if (part.recordedOnly) {
+      const file = part.clip || part.fallback;
+      if (file) playFile(file, unavailable);
+      else unavailable();
+    } else if (part.clip) playFile(part.clip, systemVoice);
     else systemVoice();
   }
   next();
@@ -150,6 +154,7 @@ let audio;
 const tones = {
   transform: ['triangle', [280, 560, 1120]],
   beam: ['triangle', [320, 720, 1180]],
+  star: ['sine', [659, 988, 1318]],
   shield: ['sine', [880, 660, 880]],
   win: ['triangle', [523, 659, 784, 1046, 1318]],
 };

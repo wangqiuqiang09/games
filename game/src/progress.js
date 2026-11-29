@@ -23,18 +23,26 @@ export function restoreProgress(data) {
 }
 
 export function enterLevel(records, levels, level) {
-  const previous = levels[levels.indexOf(level) - 1];
-  records[level.level_id] ||= { best: 'seen_demo', cleared: false };
-  return records[previous?.level_id]?.lastTier || 'A';
+  records[level.level_id] ||= { cleared: false };
+  for (let i = levels.indexOf(level) - 1; i >= 0; i--) {
+    const tier = records[levels[i].level_id]?.lastTier;
+    if (['S', 'A', 'B'].includes(tier)) return tier;
+  }
+  return 'A';
 }
 
 export function recordResult(records, session) {
   const r = records[session.level.level_id];
   const outcome = session.result;
   r.cleared = true;
-  r.lastTier = outcome.tier;
+  if (outcome.tier) r.lastTier = outcome.tier;
+  if (session.scene) {
+    r.lastObservation = { context: session.scene.context || session.scene.landmark, replays: session.replays,
+      removals: session.removals, hints: session.highestHint, demo: session.assisted, visualCue: !!session.visualCue };
+    if (outcome.mastery === 'transfer') r.transferContext = r.lastObservation.context;
+  }
   r.lastMastery = outcome.mastery;
-  r.lastBlocks = session.battle.blocks;
+  if (outcome.tier) r.lastBlocks = session.battle?.blocks ?? session.errors;
   if (masteryRank.indexOf(outcome.mastery) > masteryRank.indexOf(r.best))
     r.best = outcome.mastery;
 }

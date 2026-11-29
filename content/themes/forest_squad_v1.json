@@ -6,6 +6,8 @@
       "symbol": "🐻"
     },
     "cargo": {
+      "craft": "balloon",
+      "overflow": "多装的橡果",
       "container": "热气球吊篮",
       "unit": "颗",
       "icon": "🌰",
@@ -46,6 +48,7 @@
     "tracks": {
       "chinese": {
         "actor": {
+          "voice_id": "clementine",
           "reading_english": "Clementine",
           "symbol": "🦊",
           "reading_image": "./art/books/fox.webp",
@@ -56,6 +59,7 @@
       },
       "math": {
         "actor": {
+          "voice_id": "skippy",
           "reading_english": "Skippy",
           "symbol": "🐿️",
           "reading_image": "./art/books/squirrel.webp",
@@ -65,6 +69,7 @@
       },
       "english": {
         "actor": {
+          "voice_id": "chirpy",
           "reading_english": "Chirpy",
           "symbol": "🐦",
           "effect": "rainbow"
@@ -73,6 +78,7 @@
       },
       "pinyin": {
         "actor": {
+          "voice_id": "dingdong",
           "reading_english": "Dingdong",
           "symbol": "🦔",
           "effect": "rainbow"

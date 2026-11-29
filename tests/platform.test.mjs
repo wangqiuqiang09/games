@@ -5,6 +5,7 @@ import {
   loadProgress,
   saveProgress,
   connectControls,
+  narrate,
 } from '../game/src/platform.js';
 
 const old = {
@@ -116,4 +117,28 @@ test('v1 中单条损坏数据可恢复，其他记录和偏好保留', async ()
   assert.deepEqual(await loadProgress(), old);
   local(JSON.stringify({ ...old, records: [] }));
   assert.deepEqual((await loadProgress()).records, {});
+});
+
+
+test('角色录音出错会提示重试，重试成功仍使用同一条 MP3', async (t) => {
+  let plays = 0, systemCalls = 0, failures = 0, finished = 0;
+  const oldWindow = globalThis.window, oldAudio = globalThis.Audio;
+  t.after(() => { globalThis.window = oldWindow; globalThis.Audio = oldAudio; });
+  globalThis.window = { speechSynthesis: { cancel() {}, getVoices() { systemCalls++; return []; } }, SpeechSynthesisUtterance: class {} };
+  globalThis.Audio = class {
+    pause() {}
+    play() {
+      assert.equal(this.src, './role.mp3');
+      if (++plays === 1) return Promise.reject(new Error('decode failed'));
+      queueMicrotask(() => this.onended());
+      return Promise.resolve();
+    }
+  };
+  const replay = () => narrate('再试一次。', 'zh-CN', [{ text: '再试一次。', clip: './role.mp3', recordedOnly: true }],
+    () => failures++, () => finished++);
+  replay();
+  await new Promise(resolve => setImmediate(resolve));
+  replay();
+  await new Promise(resolve => setImmediate(resolve));
+  assert.deepEqual([plays, systemCalls, failures, finished], [2, 0, 1, 1]);
 });

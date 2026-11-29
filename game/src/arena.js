@@ -467,9 +467,10 @@ export function createArena(host, config) {
     );
     hero.pivot.rotation.z =
       (-0.12 * lunge + 0.075 * windup + (blocking ? 0.1 * sine(p) : 0)) * step;
+    const focusing = effect === 'focus';
     const pose = blocking
       ? 'guard'
-      : (casting && (p < 0.91 || charge === rounds)) || won
+      : focusing || (casting && (p < 0.91 || charge === rounds)) || won
         ? 'cast'
         : 'ready';
     hero.body.material.map = poses[pose];
@@ -511,10 +512,10 @@ export function createArena(host, config) {
     const flight = clamp((p - 0.22) / 0.32);
     const isBlade = effectStyle === 'blades' && charge <= 2 && !ult;
     const isBolt = charge === 1 && !ult && !['blades', 'rainbow'].includes(effectStyle);
-    muzzle.visible = casting && p < 0.86;
+    muzzle.visible = focusing || casting && p < 0.86;
     muzzle.position.copy(start);
     if (isBolt && p > 0.24) muzzle.position.lerp(end, flight);
-    muzzle.scale.setScalar(0.55 + 1.3 * windup + (ult ? 0.9 : 0));
+    muzzle.scale.setScalar(focusing ? 1.3 + 0.2 * step * Math.sin(time * 4) : 0.55 + 1.3 * windup + (ult ? 0.9 : 0));
     const wide = ult ? 1.85 : 0.58 + charge * 0.22;
     beam.visible = flying && !isBlade && !isBolt;
     if (beam.visible) {

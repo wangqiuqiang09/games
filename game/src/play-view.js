@@ -1,3 +1,5 @@
+import { sceneView } from './scene-view.js';
+import { canTrace } from './session.js';
 import { practiceBoard } from './practice-board.js';
 import { levelNumber, nextPlayable } from './course.js';
 import {
@@ -7,7 +9,8 @@ import {
   poseImage,
   battleForm,
 } from './themes.js';
-import { currentRound } from './battle.js';
+import { canUseStar, currentRound } from './battle.js';
+import { chargePanel, starVolley } from './charge-view.js';
 import { beamFX } from './beam.js';
 import { face, shapeNames, targetText } from './tasks.js';
 import { icon, esc, attr, button, illustration, heroImg } from './ui.js';
@@ -156,17 +159,19 @@ function combatView(catalog, track, s) {
     controls = `<div class="stage-label ribbon dark">${s.result.tier} 级 · 格挡 ${b.blocks} 次</div>
       <h2>${esc(catalog.text(s.rules.grades.find((g) => g.tier === s.result.tier).title))}</h2><p>${esc(catalog.text(l.title))} · 已通关</p><p>${esc(clearLine(catalog, l))}</p>
       <div class="actions">${button('map', '回到地图')}${next ? button('play', '进入下一关', next.level_id, 'primary') : button('collection', '打开收藏柜', '', 'primary')}</div>`;
+  } else if (s.phase === 'charge') {
+    controls = chargePanel(s);
   } else if (ready) {
     controls = `<div class="stage-label">必杀时刻</div><h2>${esc(catalog.text(s.rules.ready))}</h2>
-      ${button('finish', `释放必杀技<strong>${esc(skill)}</strong>`, '', 'ultimate')}`;
+      ${button('finish', `释放必杀技<strong>${esc(skill)}</strong>${s.stars ? `<small>★ 星光追击 ×${s.stars}</small>` : ''}`, '', 'ultimate')}`;
   } else {
-    const hint = s.tier === 'B' || blocked;
+    const hint = s.tier === 'B' || blocked || b.hinted;
     const choices = round.options
       .map((o) => {
         const highlight = hint && o.word === round.answer;
         const mark =
-          (b.charge === 0 || highlight) && o.icon
-            ? `<span aria-hidden="true">${esc(o.icon)}</span>`
+          (b.charge === 0 || highlight) && (o.icon || o.pips)
+            ? o.pips ? `<span class="pip-face pips-${o.pips}" aria-hidden="true">${'<i></i>'.repeat(o.pips)}</span>` : `<span aria-hidden="true">${esc(o.icon)}</span>`
             : '';
         return button(
           'answer',
@@ -176,27 +181,30 @@ function combatView(catalog, track, s) {
         );
       })
       .join('');
-    controls = `<div class="round-line"><span class="stage-label">第 ${b.charge + 1} 击 · ${esc(catalog.text(s.rules.round_labels[b.charge]))}</span><h2>${esc(catalog.text(round.prompt))}</h2>${button('review', icon('book') + '复习', '', 'battle-tool')}</div>${round.picture ? `<div class="question-picture">${esc(s.task.kind === 'load' ? round.picture.replaceAll(s.task.objects[0].icon, catalog.style.cargo.icon) : round.picture)}</div>` : ''}
+    const clue = canUseStar(s) ? button('star-clue', '★ 用 1 星提示', '', 'battle-tool star-clue') : '';
+    controls = `<div class="round-line"><span class="stage-label">第 ${b.charge + 1} 击 · ${esc(catalog.text(s.rules.round_labels[b.charge]))}</span><h2>${esc(catalog.text(round.prompt))}</h2><div class="round-tools">${clue}${button('review', icon('book') + '复习', '', 'battle-tool')}</div></div>${round.picture ? `<div class="question-picture">${esc(s.task.kind === 'load' ? round.picture.replaceAll(s.task.objects[0].icon, catalog.style.cargo.icon) : round.picture)}</div>` : ''}
       ${s.coopMode === 'family' && !s.shieldReady ? button('support', '请家长点亮护盾', '', 'primary') : `<div class="attack-grid" data-count="${round.options.length}" style="--choices:${round.options.length}">${choices}</div>`}`;
   }
-  let feedback = b.combo > 0 ? `${b.combo} 连击` : '';
+  let feedback = showRay && b.starHit ? '★ +1，留到最后能追击' : b.combo > 0 ? `${b.combo} 连击` : '';
   if (blocked) feedback = '光盾格挡 · 试试发光的答案';
-  if (won) feedback = skill;
+  if (s.phase === 'fight' && b.hinted && !blocked) feedback = '星星点亮了答案';
+  if (won) feedback = s.stars ? `${skill} · ${s.stars} 星追击` : skill;
   return `<section class="stage fight-screen" data-effect="${won ? 'ultimate' : b.effect}" style="--scene:url('${sceneForLevel(catalog, l)}');--attack-time:${s.rules.attack_ms}ms;--finish-time:${s.rules.finish_ms}ms">
     ${arenaWorld}<div class="stage-top">${button(won ? 'map' : 'back', icon('map') + '地图', '', 'arena-back')}<strong>${esc(catalog.text(l.title))}</strong>
-      <div class="battle-hud"><div class="hero-meter"><span>${esc(hero)}${form ? ` · ${esc(form.name)}` : ''}</span><b><i class="timer-lamp"></i>能量 ${b.charge}/${b.rounds.length}</b>${meter(b.charge)}</div><div class="enemy-meter"><span>${esc(enemyName)}</span><b>敌盾 ${b.rounds.length - b.charge}/${b.rounds.length}</b>${meter(b.rounds.length - b.charge)}</div></div>
-      ${s.phase === 'fight' ? button('listen', icon('sound') + '听题', '', 'arena-back listen-round') : ''}</div>
+      <div class="battle-hud"><div class="hero-meter"><span>${esc(hero)}${form ? ` · ${esc(form.name)}` : ''}</span><b><i class="timer-lamp"></i>能量 ${b.charge}/${b.rounds.length}${s.stars ? `<small class="hud-stars" aria-label="已攒 ${s.stars} 星">★ ${s.stars}</small>` : ''}</b>${meter(b.charge)}</div><div class="enemy-meter"><span>${esc(enemyName)}</span><b>敌盾 ${b.rounds.length - b.charge}/${b.rounds.length}</b>${meter(b.rounds.length - b.charge)}</div></div>
+      ${s.phase === 'fight' || s.phase === 'charge' ? button('listen', icon('sound') + (s.phase === 'charge' ? '听玩法' : '听题'), '', 'arena-back listen-round') : ''}</div>
     <div class="arena">
-      <div class="duel"><figure class="fighter player${form?.tint ? ' tinted' : ''}"${form?.tint ? ` style="--form-tint:${form.tint}"` : ''}>${combatPortrait(track, blocked ? 'guard' : showRay ? 'cast' : 'ready')}<figcaption>${esc(hero)}</figcaption></figure>
+      <div class="duel"><figure class="fighter player${form?.tint ? ' tinted' : ''}"${form?.tint ? ` style="--form-tint:${form.tint}"` : ''}>${combatPortrait(track, blocked ? 'guard' : showRay || s.pulse ? 'cast' : 'ready')}<figcaption>${esc(hero)}</figcaption></figure>
         ${showRay ? `<div class="ray-path">${beamFX(track.actor.effect, b.charge, won)}</div>` : ''}
         <figure class="fighter enemy">${enemyArt}<figcaption>${esc(enemyName)}</figcaption></figure></div>
-      <div class="impact-caption" role="status">${esc(catalog.text(feedback))}</div>
+      ${won ? starVolley(s.stars) : ''}<div class="impact-caption" role="status">${esc(catalog.text(feedback))}</div>
     </div>
     <div class="stage-panel battle-controls">${controls}</div></section>`;
 }
 
 export function playView(catalog, track, s) {
-  if (['fight', 'ready', 'result'].includes(s.phase))
+  if (s.scene && s.phase !== 'trace') return sceneView(catalog, track, s);
+  if (['fight', 'charge', 'ready', 'result'].includes(s.phase))
     return combatView(catalog, track, s);
   const l = s.level,
     coop = l.gameplay_mode.startsWith('coop_');
@@ -207,17 +215,17 @@ export function playView(catalog, track, s) {
     act: '战前练习',
     model: '伙伴示范',
   };
-  const beginText = s.battle ? '回到战斗' : '动手练习';
+  const beginText = s.scene ? '回到场景' : s.battle ? '回到战斗' : '动手练习';
   let content = '';
   if (s.phase === 'teach') {
     const intro = levelIntro(catalog, l);
     content = `<h2>${esc(catalog.text(l.title))}</h2><p>${esc(intro)}</p><div class="teach-target">${esc(s.task.kind === 'load' ? catalog.style.cargo.icon.repeat(s.task.goal) : teachingExample(s.task))}</div><div class="actions">
-      ${button('listen', icon('sound') + '听一听')}${l.tracing_policy.target_glyph ? button('trace', '描一描') : ''}${button('begin', beginText, '', 'primary')}</div>`;
+      ${button('listen', icon('sound') + '听一听')}${canTrace(l) ? button('trace', '描一描') : ''}${button('begin', beginText, '', 'primary')}</div>`;
   } else if (s.phase === 'trace') {
     const glyph = l.tracing_policy.target_glyph;
     const hasGuide = l.tracing_policy.mode === 'guided_stroke' && catalog.strokes?.[glyph];
     const guided = hasGuide && !s.freeTrace;
-    content = `<h2>${guided ? '跟着笔顺描一描' : '跟着轮廓描一描'}</h2><div class="trace-pad">${guided ? '' : `<span>${esc(glyph)}</span>`}<canvas width="256" height="256" aria-label="${guided ? '笔顺描画区' : '自由描画区'}"></canvas></div><p role="status"></p><div class="actions">${button('trace', '重画')}${hasGuide ? button('trace-mode', guided ? '自由描画' : '笔顺引导') : ''}${button('begin', beginText, '', 'primary')}</div>`;
+    content = `<h2>${guided ? '跟着笔顺描一描' : '跟着轮廓描一描'}</h2><div class="trace-pad">${guided ? '' : `<span>${esc(glyph)}</span>`}<canvas width="256" height="256" aria-label="${guided ? '笔顺描画区' : '自由描画区'}"></canvas></div><p role="status"></p><div class="actions">${s.scene?.trace_voice ? button('listen', icon('sound') + '听提示') : ''}${button('trace', '重画')}${hasGuide ? button('trace-mode', guided ? '自由描画' : '笔顺引导') : ''}${button('begin', (s.scene?.trace_voice ? icon('play') : '') + beginText, '', 'primary')}</div>`;
   } else if (s.phase === 'model') {
     content = `<h2>和伙伴一起做</h2><p>${esc(catalog.text(l.task_prompt))}</p><div class="teach-target">${esc(s.task.kind === 'load' ? catalog.style.cargo.icon.repeat(s.task.goal) : teachingExample(s.task))}</div>${button('fight', '变身出战', '', 'primary')}`;
   } else if (s.phase === 'act') {

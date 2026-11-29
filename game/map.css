@@ -618,3 +618,6 @@
     padding-top: 3px;
   }
 }
+
+.story-bubble .launch { min-height: 54px; min-width: 78px; }
+.story-bubble .launch .icon { width: 29px; height: 29px; }

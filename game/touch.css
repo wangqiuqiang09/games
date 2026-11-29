@@ -844,10 +844,10 @@ dialog button,
 .chapter-trigger .icon:last-child { width: 16px; }
 .route-caption .chapter-trigger { font-size: 1.05rem; }
 .map-route::-webkit-scrollbar { display: none; }
-@media (max-width: 560px) {
+@media (max-width: 740px) {
   .map-hud .track-switch { display: grid; grid-auto-columns: minmax(0, 1fr); grid-auto-flow: column; flex: 1; }
   .map-hud .track-switch button { display: grid; place-content: center; padding: 1px 4px; font-size: 16px; line-height: 1.18; }
-  .map-hud .track-hero-name { font-size: 12px; }
+  .map-hud .track-hero-name { max-width: 100%; overflow: hidden; text-overflow: ellipsis; font-size: 12px; }
   .map-destinations { gap: 4px; }
   .map-hud .map-destination { display: grid; justify-items: center; align-content: center; gap: 1px; width: 48px; min-height: 48px; padding: 2px; font-size: 15px; }
   .map-hud .track-switch button { min-width: 0; }
@@ -930,4 +930,45 @@ dialog:has(.station-panel)::backdrop, dialog:has(.chapter-panel)::backdrop {
   .chapter-cell { min-height: 44px; }
   .panel-head { margin-bottom: 6px; }
   .chapter-grid { gap: 4px; }
+}
+
+/* The moving light and its scoring area share the same coordinate system. */
+.light-console { width: min(100%, 780px); margin-inline: auto; color: #f5fbff; }
+.quest-footer .light-console { background: #142e42f5; border: 1px solid #84a9af; border-radius: 20px; padding: 12px 16px; }
+.light-heading, .light-deck, .round-tools { display: flex; align-items: center; gap: 10px; }
+.light-heading { justify-content: space-between; margin-bottom: 9px; }
+.light-heading h2, .battle-controls .light-heading h2 { margin: 0; color: inherit; font-size: clamp(18px, 3.1vmin, 28px); text-align: left; }
+.star-bank { flex: none; display: inline-flex; align-items: center; gap: 4px; font-weight: 800; font-size: clamp(14px, 2.2vmin, 18px); color: #ffe395; }
+.star-bank .icon { fill: #ffd061; width: 1em; }
+.hud-stars { margin-inline-start: auto; color: #ffdc82; white-space: nowrap; font-size: 14px; }
+.light-deck button { touch-action: manipulation; }
+.light-deck .light-catcher { flex: 1; min-width: 0; display: flex; align-items: center; gap: 14px; padding: 5px 6px 5px 18px; min-height: 54px; border: 1px solid #77bdc9; border-radius: 16px; background: #102538; color: #fff; }
+.light-catcher strong { display: inline-flex; align-items: center; justify-content: center; gap: 2px; align-self: stretch; border-radius: 10px; padding: 0 10px; font-size: 19px; white-space: nowrap; background: #ffda76; color: #352714; }
+.light-catcher strong .icon { width: 20px; }
+.light-track { flex: 1; position: relative; height: 30px; display: block; margin-inline: 4px; }
+.light-track::before { content: ''; position: absolute; inset: calc(50% - 3px) 0 auto; height: 6px; border-radius: 4px; background: repeating-linear-gradient(90deg, #4c8593 0 2px, #2b5667 2px 11px); }
+.light-gate { position: absolute; inset: 0 auto 0 var(--gate-left); width: var(--gate-width); border: 3px solid #ffcf62; border-radius: 15px; background: #f4b73d41; box-shadow: inset 0 0 9px #ffc14d5c; }
+.light-orb { position: absolute; top: 50%; left: 0; width: 17px; height: 17px; transform: translate(-50%, -50%) rotate(45deg); border-radius: 5px; border: 2px solid #ecffff; background: #88f4ff; box-shadow: 0 0 6px 3px #67ddff80; animation: sweep-light var(--sweep) linear infinite alternate; }
+@keyframes sweep-light { from { left: 0; } to { left: 100%; } }
+body[data-inactive] .light-orb, body:has(dialog[open]) .light-orb { animation-play-state: paused; }
+.light-deck .steady-cast { flex: none; min-height: 46px; padding-inline: 12px; color: #e5f5f8; border: 1px solid #8fa9b3; border-radius: 12px; background: #254255; font-size: 16px; }
+.light-deck button:focus-visible { outline: 3px solid #fff1af; outline-offset: 2px; }
+[data-effect='focus'] .fighter.player::after, .scene-quest[data-phase='charge'] .cast-hand::after { content: ''; position: absolute; width: clamp(22px, 5vmin, 48px); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, #ffffed 20%, #ffdf82 42%, #ffc34f66 60%, transparent 74%); pointer-events: none; }
+[data-effect='focus'] .fighter.player::after { right: 13%; top: 43%; }
+.scene-quest[data-phase='charge'] .cast-hand::after { left: 29%; top: 46%; }
+.round-tools { justify-content: flex-end; flex-wrap: wrap; gap: 4px; }
+.battle-controls .star-clue { color: #ffe297; }
+.ultimate small { display: block; margin-top: 3px; font-size: 16px; }
+.star-volley { position: absolute; z-index: 2; top: 31%; left: 22%; width: 55%; height: 43%; pointer-events: none; }
+.star-volley i { position: absolute; font: bold clamp(24px, 6vmin, 56px)/1 sans-serif; color: #fff6ad; text-shadow: 0 0 6px #ffd24a, 0 0 14px #ffad20; animation: star-chase calc(var(--finish-time, 1400ms) * .43) ease-in calc(var(--finish-time, 1400ms) * var(--delay)) both; }
+@keyframes star-chase { 0% { left: 0; top: 70%; opacity: 0; } 16% { opacity: 1; } 55% { top: calc(12% + var(--arc)); } 90% { opacity: 1; } 100% { left: 100%; top: 48%; opacity: 0; transform: scale(1.4); } }
+@media (max-width: 520px) and (orientation: portrait) {
+  .light-deck { flex-wrap: wrap; justify-content: flex-end; gap: 5px; }
+  .light-deck .light-catcher { flex-basis: 100%; }
+  .light-heading { flex-wrap: wrap; gap: 4px; }
+  .round-tools .battle-tool { font-size: 15px; padding-inline: 7px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .light-orb { animation: none; left: var(--gate-center); }
+  .star-volley i { animation: none; left: calc(80% * var(--delay)); top: 35%; }
 }

@@ -32,7 +32,9 @@ export function parentView(catalog, records) {
         ? `<div class="report">${entries
             .map((l) => {
               const r = records[l.level_id];
-              return `<article><b>${l.level_id} · ${esc(catalog.text(l.title))}</b><span>${masteryLabel[r.best]} · ${r.cleared ? '剧情已通关' : '已开始学习'}</span></article>`;
+              const obs = r.lastObservation;
+              const evidence = typeof obs?.context === 'string' ? `<small>最近一次 · ${esc(catalog.text(obs.context))} · ${masteryLabel[r.lastMastery]}${Number.isSafeInteger(obs.replays) && obs.replays > 0 ? ` · 重听 ${obs.replays} 次` : ''}${Number.isSafeInteger(obs.removals) && obs.removals > 0 ? ` · 取回 ${obs.removals} 次` : ''}${obs.hints ? ' · 使用了伙伴线索' : ''}${obs.demo ? ' · 看过示范' : ''}${obs.visualCue ? ' · 图词辨认' : l.subject === 'english' ? ' · 听辨' : ''}</small>` : '';
+              return `<article><b>${l.level_id} · ${esc(catalog.text(l.title))}</b><span>${masteryLabel[r.best] || '已进入关卡'} · ${r.cleared ? '剧情已通关' : '已开始学习'}</span>${evidence}</article>`;
             })
             .join('')}</div>`
         : '<p>孩子开始第一个任务后，这里会显示学习记录。</p>'

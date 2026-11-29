@@ -77,14 +77,17 @@ test('只添加第三个剧情包就能选择、进关、出招、结算和收�
   assert.match(playView(catalog, track, s), /出发吧！/);
   assert.equal(levelIntro(catalog, l), '出发吧！');
   respond(s, 'begin');
-  for (const o of s.task.objects.slice(0, s.task.goal))
-    respond(s, 'object', o.id);
+  for (const o of s.task.objects.slice(0, s.task.goal)) respond(s, 'drop', 'goal', o.id);
   respond(s, 'check');
-  assert.match(playView(catalog, track, s), /🚀/);
-  for (const r of s.battle.rounds) respond(s, 'answer', r.answer);
-  assert.match(playView(catalog, track, s), /流星雨/);
-  respond(s, 'finish');
+  assert.equal(s.phase, 'result');
   assert.match(playView(catalog, track, s), /抵达空间站！/);
+  const {scene_activity, ...legacy} = l;
+  const duel = startSession(legacy,catalog.battle); respond(duel,'begin');
+  for (const o of duel.task.objects.slice(0,duel.task.goal)) respond(duel,'object',o.id);
+  respond(duel,'check');
+  assert.match(playView(catalog,track,duel), /🚀/);
+  for (const r of duel.battle.rounds) { respond(duel,'answer',r.answer); respond(duel,'cast-steady'); }
+  assert.match(playView(catalog,track,duel), /流星雨/);
   assert.equal(clearLine(catalog, l), '抵达空间站！');
   assert.match(collectionView(catalog, {}), /魔法树叶手杖/);
 });

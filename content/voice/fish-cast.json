@@ -1,0 +1,10 @@
+{
+  "tiga":      { "reference_id": "b7bc5f92fe614451b488954f129020bf", "direction": "沉稳温暖，陪孩子发现线索", "guide": "calm" },
+  "zero":      { "reference_id": "65267a5fd76f4cc19b6093febfe7d5c5", "direction": "自信爽朗，像在邀请队友出发", "guide": "confident" },
+  "trigger":   { "reference_id": "6e8ec58d410f41a1be252ac2aa54f6cf", "direction": "明亮亲切，给孩子留出跟读的时间", "guide": "friendly" },
+  "geed":      { "reference_id": "f36929759cdd45f2bad77318b64a522b", "direction": "认真亲切，韵母和声调读清楚", "guide": "warm" },
+  "clementine":{ "reference_id": "160b945d403745b6a56efa84eac4087d", "direction": "轻柔好奇，像和孩子一起找宝藏", "guide": "warm" },
+  "skippy":    { "reference_id": "257a4a6348244d21bbe13701bf929e37", "direction": "轻快有节奏，每次报数都清楚", "guide": "cheerful" },
+  "chirpy":    { "reference_id": "3b4039c795914c69bb6a24f45c89d521", "direction": "明快清晰，示范单词后稍停", "guide": "friendly" },
+  "dingdong":  { "reference_id": "4ce5b0ee016f49eeadded7a31a834452", "direction": "柔和细致，鼓励孩子慢慢试", "guide": "gentle" }
+}

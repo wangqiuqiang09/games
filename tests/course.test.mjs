@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { playable } from '../game/src/course.js';
 import { startSession, resultFor } from '../game/src/session.js';
-import { battleRounds, strike, currentRound } from '../game/src/battle.js';
+import { battleRounds, strike, currentRound, pulseWindow } from '../game/src/battle.js';
 
 const data = JSON.parse(
   await readFile(new URL('../game/assets/levels.json', import.meta.url)),
@@ -41,6 +41,8 @@ for (const { subject_id, levels } of subjects) {
           assert.equal(r.options.filter((o) => o.word === r.answer).length, 1);
           assert.ok(r.options.length >= 2);
           strike(s, r.answer);
+          assert.equal(s.phase, 'charge');
+          respond(s, 'cast-steady');
         }
         assert.equal(s.phase, 'ready');
         assert.deepEqual(resultFor(s), {
@@ -54,7 +56,7 @@ for (const { subject_id, levels } of subjects) {
 import { respond, nextHintDelay } from '../game/src/session.js';
 import { enterLevel, learned, recordResult } from '../game/src/progress.js';
 
-test('所有开放关从真实练习进入战斗、复习再结算，旧最佳记录永久保留', () => {
+test('800 关均按实际场景或战斗流程结算，旧最佳记录永久保留', () => {
   for (const { levels } of subjects)
     for (const level of levels.filter(playable)) {
       const records = { [level.level_id]: { best: 'transfer', cleared: true } };
@@ -62,9 +64,18 @@ test('所有开放关从真实练习进入战斗、复习再结算，旧最佳�
       const act = (name, value, objectId) => respond(s, name, value, objectId);
       const t = s.task;
       act('begin');
-      assert.ok(nextHintDelay(s) > 0);
+      if (s.scene) { assert.equal(nextHintDelay(s), null); if (!s.discovered) act('discover'); }
+      else assert.ok(nextHintDelay(s) > 0);
       if (s.coopMode === 'family') act('support');
-      switch (t.kind) {
+      if (s.mini) {
+        for (const stage of s.mini.game.stages) {
+          if (stage.quantity) {
+            for (let i = 1; i <= stage.quantity; i++) act('mini-object', `food-${i}`);
+            act('mini-check');
+          } else act('mini-object', stage.answer);
+        }
+        if (s.mini.preview) act('mini-continue');
+      } else switch (t.kind) {
         case 'practice':
           for (const stage of t.stages) {
             if (stage.order) for (const word of stage.order) act('object', word);
@@ -91,7 +102,7 @@ test('所有开放关从真实练习进入战斗、复习再结算，旧最佳�
           break;
         case 'count':
         case 'load':
-          for (const o of t.objects.slice(0, t.goal)) act('object', o.id);
+          for (const o of t.objects.slice(0, t.goal)) { act('object', o.id); if (s.scene && t.kind === 'load') act('drop','goal'); }
           if (t.kind === 'load') act('check');
           break;
         case 'shield':
@@ -107,21 +118,29 @@ test('所有开放关从真实练习进入战斗、复习再结算，旧最佳�
         default:
           assert.fail(t.kind);
       }
-      assert.equal(s.phase, 'fight', level.level_id);
-      act('review');
-      act('begin');
-      for (const r of s.battle.rounds) act('answer', r.answer);
-      act('finish');
+      if (s.scene) {
+        if (s.mini ? s.mini.game.charge : level.rhythm_type === 'tokusatsu_climax') {
+          assert.equal(s.phase, 'charge'); act('cast-steady');
+          assert.equal(s.phase, 'scene-ready'); act('finish'); assert.equal(s.phase, 'scene-ready');
+          act('arm'); act('finish'); assert.equal(s.result.tier, 'S');
+        } else assert.equal(s.result.tier, undefined);
+      } else {
+        assert.equal(s.phase, 'fight', level.level_id);
+        act('review'); act('begin');
+        for (const r of s.battle.rounds) { act('answer', r.answer); act('cast-steady'); }
+        act('finish');
+      }
       recordResult(records, s);
       assert.equal(s.phase, 'result');
-      assert.equal(s.result.mastery, 'prompted');
+      assert.equal(s.result.mastery, s.scene ? 'independent' : 'prompted');
       assert.equal(records[level.level_id].best, 'transfer');
       assert.equal(learned(records), 1);
     }
 });
 
 test('亲子护盾、三级提示和示范可推进剧情并保留援助记录', () => {
-  const s = startSession(subjects[0].levels[2], data.battle);
+  const { scene_activity, ...legacy } = subjects[0].levels[2];
+  const s = startSession(legacy, data.battle);
   respond(s, 'begin');
   respond(s, 'coop');
   respond(s, 'object', s.task.target.id);
@@ -137,9 +156,40 @@ test('亲子护盾、三级提示和示范可推进剧情并保留援助记录',
   const wrong = round.options.find((o) => o.word !== round.answer).word;
   respond(s, 'answer', wrong);
   respond(s, 'answer', wrong);
-  for (const r of s.battle.rounds) respond(s, 'answer', r.answer);
+  for (const r of s.battle.rounds) { respond(s, 'answer', r.answer); respond(s, 'cast-steady'); }
   respond(s, 'finish');
   assert.deepEqual(s.result, { tier: 'B', mastery: 'seen_demo' });
+});
+
+test('接光按金圈实际范围命中，失手放宽窗口，攒星和用星都由玩家决定', () => {
+  const level = subjects[0].levels[10];
+  const s = startSession(level, data.battle);
+  respond(s, 'begin');
+  respond(s, 'drop', 'goal', s.task.target.id);
+  respond(s, 'answer', currentRound(s).answer);
+  const first = pulseWindow(s);
+  respond(s, 'finish');
+  respond(s, 'catch-light', NaN);
+  assert.equal(s.pulse.misses, 0);
+  respond(s, 'catch-light', first.left - 0.01);
+  assert.equal(s.phase, 'charge');
+  assert.ok(pulseWindow(s).left < first.left && pulseWindow(s).duration > first.duration);
+  assert.deepEqual([s.battle.charge, s.battle.blocks, s.stars], [0, 0, 0]);
+  respond(s, 'catch-light', pulseWindow(s).right);
+  respond(s, 'catch-light', 0.5);
+  assert.deepEqual([s.battle.charge, s.stars], [1, 1]);
+  respond(s, 'star-clue'); respond(s, 'star-clue');
+  assert.deepEqual([s.battle.hinted, s.stars, s.highestHint], [true, 0, 1]);
+  respond(s, 'answer', currentRound(s).answer);
+  assert.notEqual(pulseWindow(s).left, first.left);
+  respond(s, 'cast-steady');
+  assert.equal(s.battle.hinted, false);
+  respond(s, 'answer', currentRound(s).answer);
+  respond(s, 'catch-light', s.pulse.center);
+  assert.equal(s.phase, 'ready');
+  respond(s, 'finish');
+  assert.equal(s.stars, 1);
+  assert.deepEqual(s.result, { tier: 'S', mastery: 'prompted' });
 });
 
 test('分装允许不同分法，空仓和提前检查不能过关，取回后可修正', () => {
