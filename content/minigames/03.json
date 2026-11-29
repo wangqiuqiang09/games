@@ -1,0 +1,465 @@
+{
+  "T-025": {
+    "game": "PG-03",
+    "prerequisites": [
+      "T-013",
+      "T-014"
+    ],
+    "stages": [
+      {
+        "prompt": "把两块木送到合成台。",
+        "cards": [
+          {
+            "id": "wood",
+            "label": "木",
+            "icon": "🪵"
+          },
+          {
+            "id": "forest",
+            "label": "林",
+            "icon": "🌳"
+          },
+          {
+            "id": "stone",
+            "label": "石",
+            "icon": "🪨"
+          }
+        ],
+        "answer": "wood",
+        "sequence": [
+          "wood",
+          "wood"
+        ]
+      },
+      {
+        "prompt": "两块木靠在一起了。现在是哪一个字？",
+        "cards": [
+          {
+            "id": "wood",
+            "label": "木",
+            "icon": "🪵"
+          },
+          {
+            "id": "forest",
+            "label": "林",
+            "icon": "🌳"
+          },
+          {
+            "id": "stone",
+            "label": "石",
+            "icon": "🪨"
+          }
+        ],
+        "answer": "forest"
+      }
+    ],
+    "win": "两木成林，合成台亮起来啦！"
+  },
+  "Z-025": {
+    "game": "PG-03",
+    "prerequisites": [
+      "Z-013",
+      "Z-021"
+    ],
+    "stages": [
+      {
+        "prompt": "把两件和两件合在一起。",
+        "cards": [
+          {
+            "id": "two",
+            "label": "两点",
+            "icon": "●●"
+          },
+          {
+            "id": "four",
+            "label": "四点",
+            "icon": "⚃"
+          },
+          {
+            "id": "three",
+            "label": "三点",
+            "icon": "⚂"
+          }
+        ],
+        "answer": "two",
+        "sequence": [
+          "two",
+          "two"
+        ]
+      },
+      {
+        "prompt": "合起来一共有几件？点对应的盒子。",
+        "cards": [
+          {
+            "id": "two",
+            "label": "两点",
+            "icon": "●●"
+          },
+          {
+            "id": "four",
+            "label": "四点",
+            "icon": "⚃"
+          },
+          {
+            "id": "three",
+            "label": "三点",
+            "icon": "⚂"
+          }
+        ],
+        "answer": "four"
+      }
+    ],
+    "win": "两件和两件合成四件，正好装在这里！"
+  },
+  "TR-025": {
+    "game": "PG-03",
+    "prerequisites": [
+      "TR-022",
+      "TR-023"
+    ],
+    "stages": [
+      {
+        "prompt": "先听颜色。",
+        "cards": [
+          {
+            "id": "blue",
+            "label": "Blue",
+            "icon": "🔵"
+          },
+          {
+            "id": "sheep",
+            "label": "Sheep",
+            "icon": "🐑"
+          },
+          {
+            "id": "red",
+            "label": "Red",
+            "icon": "🟥"
+          }
+        ],
+        "answer": "blue",
+        "voice": "Blue",
+        "lang": "en-US"
+      },
+      {
+        "prompt": "再听动物，把它送到合成台。",
+        "cards": [
+          {
+            "id": "red",
+            "label": "Red",
+            "icon": "🟥"
+          },
+          {
+            "id": "sheep",
+            "label": "Sheep",
+            "icon": "🐑"
+          },
+          {
+            "id": "blue",
+            "label": "Blue",
+            "icon": "🔵"
+          }
+        ],
+        "answer": "sheep",
+        "voice": "Sheep",
+        "lang": "en-US"
+      }
+    ],
+    "win": "蓝色小羊的徽章做好啦！"
+  },
+  "G-025": {
+    "game": "PG-03",
+    "prerequisites": [
+      "G-021"
+    ],
+    "stages": [
+      {
+        "prompt": "先拿口形卡，再加上扬声调。",
+        "cards": [
+          {
+            "id": "plain",
+            "label": "a",
+            "icon": "😮"
+          },
+          {
+            "id": "rise",
+            "label": "二声",
+            "icon": "↗"
+          },
+          {
+            "id": "flat",
+            "label": "一声",
+            "icon": "→"
+          }
+        ],
+        "answer": "rise",
+        "sequence": [
+          "plain",
+          "rise"
+        ]
+      },
+      {
+        "prompt": "听合起来的声音。选上扬的声音卡。",
+        "cards": [
+          {
+            "id": "flat",
+            "label": "一声",
+            "icon": "→"
+          },
+          {
+            "id": "rise",
+            "label": "二声",
+            "icon": "↗"
+          },
+          {
+            "id": "plain",
+            "label": "a",
+            "icon": "😮"
+          }
+        ],
+        "answer": "rise",
+        "voice": "跟我听，á。"
+      }
+    ],
+    "win": "韵母加上上扬的第二声，读 á。你合成啦！"
+  },
+  "T-030": {
+    "game": "PG-13",
+    "prerequisites": [
+      "T-026",
+      "T-027"
+    ],
+    "stages": [
+      {
+        "prompt": "听到月亮的月，就点一下它。",
+        "cards": [
+          {
+            "id": "moon",
+            "label": "月",
+            "icon": "🌙"
+          },
+          {
+            "id": "cloud",
+            "label": "云",
+            "icon": "☁️"
+          },
+          {
+            "id": "star",
+            "label": "星",
+            "icon": "⭐"
+          },
+          {
+            "id": "rain",
+            "label": "雨",
+            "icon": "🌧️"
+          }
+        ],
+        "answer": "moon",
+        "reference": "moon"
+      },
+      {
+        "prompt": "目标换地方了。再找一次月。",
+        "cards": [
+          {
+            "id": "cloud",
+            "label": "云",
+            "icon": "☁️"
+          },
+          {
+            "id": "star",
+            "label": "星",
+            "icon": "⭐"
+          },
+          {
+            "id": "rain",
+            "label": "雨",
+            "icon": "🌧️"
+          },
+          {
+            "id": "moon",
+            "label": "月",
+            "icon": "🌙"
+          }
+        ],
+        "answer": "moon"
+      }
+    ],
+    "win": "月牌找回来啦，天空亮了！",
+    "charge": true
+  },
+  "Z-030": {
+    "game": "PG-13",
+    "prerequisites": [
+      "Z-026",
+      "Z-027"
+    ],
+    "stages": [
+      {
+        "prompt": "点亮三个点的洞口。",
+        "cards": [
+          {
+            "id": "two",
+            "label": "两点",
+            "icon": "●●"
+          },
+          {
+            "id": "four",
+            "label": "四点",
+            "icon": "⚃"
+          },
+          {
+            "id": "three",
+            "label": "三点",
+            "icon": "⚂"
+          }
+        ],
+        "answer": "three"
+      },
+      {
+        "prompt": "洞口换了位置。听好，还是三个点。",
+        "cards": [
+          {
+            "id": "three",
+            "label": "三点",
+            "icon": "⚂"
+          },
+          {
+            "id": "four",
+            "label": "四点",
+            "icon": "⚃"
+          },
+          {
+            "id": "two",
+            "label": "两点",
+            "icon": "●●"
+          }
+        ],
+        "answer": "three"
+      }
+    ],
+    "win": "换了位置，你还是找到了三点！",
+    "charge": true
+  },
+  "TR-030": {
+    "game": "PG-13",
+    "prerequisites": [
+      "TR-027",
+      "TR-029"
+    ],
+    "stages": [
+      {
+        "prompt": "听声音，等它举起牌再点。",
+        "cards": [
+          {
+            "id": "bear",
+            "label": "Bear",
+            "icon": "🐻"
+          },
+          {
+            "id": "fish",
+            "label": "Fish",
+            "icon": "🐟"
+          },
+          {
+            "id": "fox",
+            "label": "Fox",
+            "icon": "🦊"
+          },
+          {
+            "id": "whale",
+            "label": "Whale",
+            "icon": "🐋"
+          }
+        ],
+        "answer": "bear",
+        "voice": "Bear",
+        "lang": "en-US"
+      },
+      {
+        "prompt": "再听第二个动物。",
+        "cards": [
+          {
+            "id": "whale",
+            "label": "Whale",
+            "icon": "🐋"
+          },
+          {
+            "id": "fox",
+            "label": "Fox",
+            "icon": "🦊"
+          },
+          {
+            "id": "fish",
+            "label": "Fish",
+            "icon": "🐟"
+          },
+          {
+            "id": "bear",
+            "label": "Bear",
+            "icon": "🐻"
+          }
+        ],
+        "answer": "fish",
+        "voice": "Fish",
+        "lang": "en-US"
+      }
+    ],
+    "win": "熊和鱼都来找你啦，做到了！",
+    "charge": true
+  },
+  "G-030": {
+    "game": "PG-13",
+    "prerequisites": [
+      "G-026",
+      "G-027"
+    ],
+    "stages": [
+      {
+        "prompt": "听口形和调子，点对应的洞口。",
+        "cards": [
+          {
+            "id": "u-two",
+            "label": "ǘ",
+            "icon": "ü↗"
+          },
+          {
+            "id": "a-four",
+            "label": "à",
+            "icon": "a↘"
+          },
+          {
+            "id": "u-three",
+            "label": "ǚ",
+            "icon": "ü↘↗"
+          }
+        ],
+        "answer": "u-two",
+        "voice": "听二声，ǘ。"
+      },
+      {
+        "prompt": "再听另一个韵母和声调。",
+        "cards": [
+          {
+            "id": "u-three",
+            "label": "ǚ",
+            "icon": "ü↘↗"
+          },
+          {
+            "id": "a-four",
+            "label": "à",
+            "icon": "a↘"
+          },
+          {
+            "id": "u-two",
+            "label": "ǘ",
+            "icon": "ü↗"
+          }
+        ],
+        "answer": "a-four",
+        "voice": "听四声，à。"
+      }
+    ],
+    "win": "两个发声口都打开啦！",
+    "charge": true
+  }
+}

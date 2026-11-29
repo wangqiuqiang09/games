@@ -4,10 +4,12 @@ export const miniLines = {
   extra: '装多了一点。点盘里的点心，可以拿回。',
   hint: '看，伙伴点亮了可以试的一件。',
   balance: '看看两边的数量。可以拿回一件，放到另一边。',
+  pair: '找到了相配的一对！',
+  memory: '这两件还配不成一对。记住它们，再翻两件。',
 };
 
 export function newMini(game) {
-  return { game, index: 0, loaded: new Map(), cursor: null, preview: false, finished: false };
+  return { game, index: 0, loaded: new Map(), cursor: null, sequence: [], found: new Set(), shown: [], preview: false, finished: false };
 }
 
 export function miniStage(s) {
@@ -20,6 +22,9 @@ function complete(s) {
     m.index++;
     m.loaded.clear();
     m.cursor = null;
+    m.sequence.length = 0;
+    m.found.clear();
+    m.shown.length = 0;
     s.selected = null;
     s.hint = 0;
     return 'next';
@@ -42,6 +47,19 @@ export function miniAction(s, name, value, dragged) {
     s.highestHint = Math.max(s.highestHint, 1);
     s.hint = 1;
     return 'hint';
+  }
+  if (stage.pairs) {
+    const card = stage.cards.find(card => card.id === value);
+    if (name !== 'mini-object' || !card || m.found.has(value)) return;
+    if (m.shown.length === 2) m.shown.length = 0;
+    if (m.shown[0] === value) return;
+    const previous = stage.cards.find(card => card.id === m.shown[0]);
+    m.shown.push(value);
+    if (!previous) return;
+    if (previous.pair !== card.pair) { s.errors++; return 'memory'; }
+    for (const id of m.shown) m.found.add(id);
+    m.shown.length = 0;
+    return m.found.size === stage.cards.length ? complete(s) : 'pair';
   }
   if (stage.distribution) {
     const slots = stage.distribution;
@@ -86,6 +104,14 @@ export function miniAction(s, name, value, dragged) {
     return;
   }
   if (name !== 'mini-object' || !stage.cards.some(card => card.id === value)) return;
+  if (stage.sequence) {
+    if (value === stage.sequence[m.sequence.length]) {
+      m.sequence.push(value);
+      return m.sequence.length === stage.sequence.length ? complete(s) : undefined;
+    }
+    s.errors++;
+    return 'retry';
+  }
   if (value === stage.answer) return complete(s);
   s.errors++;
   return 'retry';

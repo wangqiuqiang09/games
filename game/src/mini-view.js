@@ -59,11 +59,23 @@ export function miniBoard(catalog, s) {
   if (stage.distribution) return distributionBoard(s,skin);
   if (stage.quantity) return quantityBoard(s, skin);
   const preset = catalog.miniGames[m.game.game];
-  const swipe = preset.engine === 'target' && !stage.grab;
+  if (stage.pairs) {
+    const matching = m.shown.length === 1 && stage.cards.find(card => card.id === m.shown[0])?.pair;
+    const tiles = stage.cards.map((card, i) => {
+      const found = m.found.has(card.id), shown = found || m.shown.includes(card.id);
+      const guided = s.hint && !found && (!matching || (matching === card.pair && !shown));
+      return `<button type="button" class="mini-piece mini-flip" ${attr('mini-object',card.id)} ${found?'disabled':''}${guided?' data-guide':''} aria-label="${shown ? esc(card.label) : `翻开第${i+1}张`}">${shown?cardFace(card):'<span aria-hidden="true">✦</span>'}${shown?`<b>${esc(card.label)}</b>`:''}</button>`;
+    }).join('');
+    return `<div class="mini-board mini-memory"><div class="mini-stock">${tiles}</div></div>`;
+  }
+  const pop = preset.interaction === 'pop';
+  const swipe = preset.engine === 'target' && !stage.grab && !pop;
   const ids = Array.isArray(stage.reference) ? stage.reference : stage.reference ? [stage.reference] : [];
   const ref = ids.length ? `<div class="mini-order" aria-hidden="true">${ids.map(id => cardFace(stage.cards.find(card => card.id === id))).join('')}</div>` : '';
-  const choices = stage.cards.map(card => `<button type="button" class="mini-piece${swipe ? ' balloon' : ''}" ${attr('mini-object',card.id)} ${swipe ? 'data-swipe-action' : stage.grab ? `aria-pressed="${s.mini.cursor === card.id}"` : 'data-movable'}${s.hint && card.id === stage.answer ? ' data-guide' : ''} aria-label="${esc(card.label)}">${swipe && skin.target ? `<img class="mini-texture" src="${esc(skin.target)}" alt="">` : ''}${stage.grab && s.mini.cursor === card.id ? '<span class="mini-claw" aria-hidden="true">⤓</span>' : ''}${cardFace(card)}<b>${esc(card.label)}</b></button>`).join('');
+  const answer = stage.sequence?.[m.sequence.length] ?? stage.answer;
+  const choices = stage.cards.map(card => `<button type="button" class="mini-piece${swipe ? ' balloon' : pop ? ' pop-target' : ''}" ${attr('mini-object',card.id)} ${swipe ? 'data-swipe-action' : stage.grab ? `aria-pressed="${s.mini.cursor === card.id}"` : preset.engine === 'container' ? 'data-movable' : ''}${s.hint && card.id === answer ? ' data-guide' : ''} aria-label="${esc(card.label)}">${(swipe || pop) && skin.target ? `<img class="mini-texture" src="${esc(skin.target)}" alt="">` : ''}${stage.grab && s.mini.cursor === card.id ? '<span class="mini-claw" aria-hidden="true">⤓</span>' : ''}${cardFace(card)}<b>${esc(card.label)}</b></button>`).join('');
+  const collected = stage.sequence ? `<div class="mini-combine" aria-label="已合成${m.sequence.length}件">${stage.sequence.map((id,i) => `<span>${m.sequence[i] ? cardFace(stage.cards.find(card=>card.id===id)) : '＋'}</span>`).join('')}</div>` : '';
   return `<div class="mini-board" ${swipe ? 'data-swipe-field' : ''}>
-    <div class="mini-order-row" ${swipe || stage.grab ? '' : 'data-slot="mini-goal"'}>${!swipe && skin.target ? `<img src="${esc(skin.target)}" alt="">` : ''}${ref}</div>
+    <div class="mini-order-row" ${preset.engine === 'container' ? 'data-slot="mini-goal"' : ''}>${!swipe && !pop && skin.target ? `<img src="${esc(skin.target)}" alt="">` : ''}${ref}${collected}</div>
     <div class="mini-stock">${choices}</div></div>`;
 }

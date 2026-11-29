@@ -78,7 +78,7 @@ test('800 关均按实际场景或战斗流程结算，旧最佳记录永久保�
             for (let i = 1; i <= stage.quantity; i++) act('mini-object', `food-${i}`);
             act('mini-check');
           } else {
-            act('mini-object', stage.answer);
+            for (const choice of stage.sequence ?? [stage.answer]) act('mini-object', choice);
             if (stage.grab) act('mini-grab');
           }
         }

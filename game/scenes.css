@@ -1606,3 +1606,11 @@
   .mini-bins { width: min(60%, 440px); }
   .mini-bins .mini-stored { width: 52px; min-height: 50px; }
 }
+.mini-piece.pop-target { width: clamp(63px, 20vmin, 125px); min-height: clamp(70px, 23vmin, 108px); animation: mini-pop .36s ease-out both; }
+.mini-piece.pop-target > :not(.mini-texture) { z-index: 1; }
+.mini-combine { display: flex; gap: 5px; }
+.mini-combine > span { display: grid; place-items: center; width: 53px; height: 53px; border: 2px dashed #1e6771; border-radius: 14px; background: #fff4d6; color: #12394b; font-size: 30px; }
+.mini-combine img { width: 39px; }
+.mini-board .mini-flip { width: clamp(60px, 19vmin, 99px); }
+@keyframes mini-pop { from { transform: translateY(12px); opacity: .5; } to { transform: translateY(0); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .mini-piece.pop-target { animation: none; } }

@@ -68,5 +68,37 @@
         "piece": "./art/learning/minigames/forest-food.webp"
       }
     }
+  },
+  "PG-03": {
+    "engine": "container",
+    "interaction": "fusion",
+    "themes": {
+      "ultraman_bay_v1": {
+        "name": "能量球碰碰合成台",
+        "scene": "scene_04",
+        "target": "./art/learning/minigames/bay-fusion.webp"
+      },
+      "forest_squad_v1": {
+        "name": "魔法露珠合成台",
+        "scene": "scene_04",
+        "target": "./art/learning/minigames/forest-fusion.webp"
+      }
+    }
+  },
+  "PG-13": {
+    "engine": "target",
+    "interaction": "pop",
+    "themes": {
+      "ultraman_bay_v1": {
+        "name": "控制台打地鼠",
+        "scene": "scene_01",
+        "target": "./art/learning/minigames/bay-pop.webp"
+      },
+      "forest_squad_v1": {
+        "name": "树洞敲敲小地鼠",
+        "scene": "scene_01",
+        "target": "./art/learning/minigames/forest-pop.webp"
+      }
+    }
   }
 }

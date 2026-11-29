@@ -174,7 +174,13 @@ def prepare_course(release):
                 for stage in entry['stages']:
                     if not stage.get('prompt'):
                         raise ValueError(f'{key}: minigame stage needs spoken directions')
-                    if 'distribution' in stage:
+                    if stage.get('pairs'):
+                        cards = stage.get('cards', ())
+                        ids = [card['id'] for card in cards]
+                        pairs = [card['pair'] for card in cards]
+                        if len(ids) < 4 or len(ids) != len(set(ids)) or any(pairs.count(pair) != 2 for pair in pairs):
+                            raise ValueError(f'{key}: invalid memory pairs')
+                    elif 'distribution' in stage:
                         slots = stage['distribution']
                         if set(slots) != {'left', 'right'} or not all(1 <= n <= 6 for n in slots.values()) or not sum(slots.values()) <= stage.get('supply', 0) <= 10:
                             raise ValueError(f'{key}: invalid distribution task')
@@ -187,7 +193,8 @@ def prepare_course(release):
                         reference = stage.get('reference', [])
                         if isinstance(reference, str):
                             reference = [reference]
-                        if len(cards) != len(set(cards)) or stage.get('answer') not in cards or not set(reference) <= set(cards):
+                        if (len(cards) != len(set(cards)) or stage.get('answer') not in cards
+                                or not set(reference) <= set(cards) or not set(stage.get('sequence', [])) <= set(cards)):
                             raise ValueError(f'{key}: invalid minigame cards')
                 level['mini_game'] = entry
         data['minigames'] = prototypes
