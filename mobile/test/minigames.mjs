@@ -10,7 +10,19 @@ const gameButton = (page, action, value) => page.locator(
 export async function finishMini(page, plan, tap, { beforeStage, checkMistakes } = {}) {
   for (const [index, stage] of plan.stages.entries()) {
     if (beforeStage) await beforeStage(stage, index);
-    if (stage.quantity) {
+    if (stage.distribution) {
+      const bins = Object.entries(stage.distribution);
+      if (checkMistakes) {
+        await tap('mini-check');
+        await page.getByText('看看两边的数量。可以拿回一件，放到另一边。',{exact:true}).waitFor();
+      }
+      let item=0;
+      for (const [bin, count] of bins) for (let i=0; i<count;i++) {
+        await tap('mini-object',`food-${++item}`);
+        await tap('drop',bin);
+      }
+      await tap('mini-check');
+    } else if (stage.quantity) {
       if (checkMistakes) {
         await tap('mini-check');
         await page.getByText('还没装够，再放一些吧。', { exact: true }).waitFor();
@@ -27,9 +39,11 @@ export async function finishMini(page, plan, tap, { beforeStage, checkMistakes }
     } else {
       if (checkMistakes) {
         await tap('mini-object', stage.cards.find(card => card.id !== stage.answer).id);
+        if (stage.grab) await tap('mini-grab');
         await page.getByText('这件还不合适。再听一遍，试试另一件。', { exact: true }).waitFor();
       }
       await tap('mini-object', stage.answer);
+      if (stage.grab) await tap('mini-grab');
     }
   }
   if (plan.preview) await tap('mini-continue');

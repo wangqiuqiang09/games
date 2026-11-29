@@ -1,0 +1,420 @@
+{
+  "T-015": {
+    "game": "PG-02",
+    "prerequisites": [
+      "T-013",
+      "T-014"
+    ],
+    "stages": [
+      {
+        "prompt": "货仓要两块木。先送一块去左边。",
+        "cards": [
+          {
+            "id": "wood",
+            "label": "木",
+            "icon": "🪵"
+          },
+          {
+            "id": "moon",
+            "label": "月",
+            "icon": "🌙"
+          },
+          {
+            "id": "sun",
+            "label": "日",
+            "icon": "☀️"
+          }
+        ],
+        "answer": "wood"
+      },
+      {
+        "prompt": "再把一块木送过去。两块木，合成林！",
+        "cards": [
+          {
+            "id": "sun",
+            "label": "日",
+            "icon": "☀️"
+          },
+          {
+            "id": "moon",
+            "label": "月",
+            "icon": "🌙"
+          },
+          {
+            "id": "wood",
+            "label": "木",
+            "icon": "🪵"
+          }
+        ],
+        "answer": "wood"
+      }
+    ],
+    "win": "两块木都送到了。货仓准备启航！"
+  },
+  "Z-015": {
+    "game": "PG-02",
+    "prerequisites": [
+      "Z-012",
+      "Z-013"
+    ],
+    "stages": [
+      {
+        "prompt": "有四件货。左舱放两件，右舱也放两件。",
+        "distribution": {
+          "left": 2,
+          "right": 2
+        },
+        "supply": 4
+      },
+      {
+        "prompt": "试试另一种装法。左边一件，右边三件。",
+        "distribution": {
+          "left": 1,
+          "right": 3
+        },
+        "supply": 4
+      }
+    ],
+    "win": "二和二、一和三，都是四件。出发啦！"
+  },
+  "TR-015": {
+    "game": "PG-02",
+    "prerequisites": [
+      "TR-011",
+      "TR-013"
+    ],
+    "stages": [
+      {
+        "prompt": "听听左舱需要什么。",
+        "cards": [
+          {
+            "id": "fish",
+            "label": "Fish",
+            "icon": "🐟"
+          },
+          {
+            "id": "rain",
+            "label": "Rain",
+            "icon": "🌧️"
+          },
+          {
+            "id": "tree",
+            "label": "Tree",
+            "icon": "🌳"
+          }
+        ],
+        "answer": "fish",
+        "voice": "Fish",
+        "lang": "en-US"
+      },
+      {
+        "prompt": "听听另一舱还需要什么。",
+        "cards": [
+          {
+            "id": "tree",
+            "label": "Tree",
+            "icon": "🌳"
+          },
+          {
+            "id": "rain",
+            "label": "Rain",
+            "icon": "🌧️"
+          },
+          {
+            "id": "fish",
+            "label": "Fish",
+            "icon": "🐟"
+          }
+        ],
+        "answer": "rain",
+        "voice": "Rain",
+        "lang": "en-US"
+      }
+    ],
+    "win": "鱼箱和雨具送齐了。两边都准备好啦！"
+  },
+  "G-015": {
+    "game": "PG-02",
+    "prerequisites": [
+      "G-012",
+      "G-014"
+    ],
+    "stages": [
+      {
+        "prompt": "上扬的路和下降的路，听听要走哪条。",
+        "cards": [
+          {
+            "id": "rise",
+            "label": "ó",
+            "icon": "↗"
+          },
+          {
+            "id": "drop",
+            "label": "ò",
+            "icon": "↘"
+          },
+          {
+            "id": "flat",
+            "label": "ō",
+            "icon": "→"
+          }
+        ],
+        "answer": "rise",
+        "voice": "听二声，ó。"
+      },
+      {
+        "prompt": "再放一件货。听这个声调。",
+        "cards": [
+          {
+            "id": "flat",
+            "label": "ō",
+            "icon": "→"
+          },
+          {
+            "id": "drop",
+            "label": "ò",
+            "icon": "↘"
+          },
+          {
+            "id": "rise",
+            "label": "ó",
+            "icon": "↗"
+          }
+        ],
+        "answer": "drop",
+        "voice": "听四声，ò。"
+      }
+    ],
+    "win": "两件声调货物都装好了。启航！"
+  },
+  "T-020": {
+    "game": "PG-12",
+    "prerequisites": [
+      "T-017",
+      "T-018"
+    ],
+    "stages": [
+      {
+        "prompt": "听我说，耳朵的耳。移到它上面，再点抓取。",
+        "cards": [
+          {
+            "id": "ear",
+            "label": "耳",
+            "icon": "👂"
+          },
+          {
+            "id": "mouth",
+            "label": "口",
+            "icon": "👄"
+          },
+          {
+            "id": "foot",
+            "label": "足",
+            "icon": "🦶"
+          }
+        ],
+        "answer": "ear",
+        "grab": true
+      },
+      {
+        "prompt": "这次抓走路用的足。",
+        "cards": [
+          {
+            "id": "foot",
+            "label": "足",
+            "icon": "🦶"
+          },
+          {
+            "id": "mouth",
+            "label": "口",
+            "icon": "👄"
+          },
+          {
+            "id": "ear",
+            "label": "耳",
+            "icon": "👂"
+          }
+        ],
+        "answer": "foot",
+        "grab": true
+      }
+    ],
+    "win": "耳和足都找到了，抓手小队来了！",
+    "charge": true
+  },
+  "Z-020": {
+    "game": "PG-12",
+    "prerequisites": [
+      "Z-016",
+      "Z-019"
+    ],
+    "stages": [
+      {
+        "prompt": "看，原来有五个。抓走两个之后，还剩几个？",
+        "cards": [
+          {
+            "id": "2",
+            "label": "两点",
+            "icon": "●●"
+          },
+          {
+            "id": "3",
+            "label": "三点",
+            "icon": "●●●"
+          },
+          {
+            "id": "5",
+            "label": "五点",
+            "icon": "●●●●●"
+          }
+        ],
+        "answer": "3",
+        "grab": true,
+        "reference": [
+          "5",
+          "2"
+        ]
+      },
+      {
+        "prompt": "三个再拿掉一个，选剩下的点。",
+        "cards": [
+          {
+            "id": "5",
+            "label": "五点",
+            "icon": "●●●●●"
+          },
+          {
+            "id": "3",
+            "label": "三点",
+            "icon": "●●●"
+          },
+          {
+            "id": "2",
+            "label": "两点",
+            "icon": "●●"
+          }
+        ],
+        "answer": "2",
+        "grab": true
+      }
+    ],
+    "win": "你算清了留下多少。货物送到啦！",
+    "charge": true
+  },
+  "TR-020": {
+    "game": "PG-12",
+    "prerequisites": [
+      "TR-017",
+      "TR-018"
+    ],
+    "stages": [
+      {
+        "prompt": "听完先移动抓手，再点抓取。",
+        "cards": [
+          {
+            "id": "bus",
+            "label": "Bus",
+            "icon": "🚌"
+          },
+          {
+            "id": "milk",
+            "label": "Milk",
+            "icon": "🥛"
+          },
+          {
+            "id": "car",
+            "label": "Car",
+            "icon": "🚗"
+          }
+        ],
+        "answer": "bus",
+        "voice": "Bus",
+        "lang": "en-US",
+        "grab": true
+      },
+      {
+        "prompt": "再听一次订单。",
+        "cards": [
+          {
+            "id": "car",
+            "label": "Car",
+            "icon": "🚗"
+          },
+          {
+            "id": "milk",
+            "label": "Milk",
+            "icon": "🥛"
+          },
+          {
+            "id": "bus",
+            "label": "Bus",
+            "icon": "🚌"
+          }
+        ],
+        "answer": "milk",
+        "voice": "Milk",
+        "lang": "en-US",
+        "grab": true
+      }
+    ],
+    "win": "巴士和牛奶都找到了。真会听！",
+    "charge": true
+  },
+  "G-020": {
+    "game": "PG-12",
+    "prerequisites": [
+      "G-017",
+      "G-018"
+    ],
+    "stages": [
+      {
+        "prompt": "听目标音，移动抓手再下抓。",
+        "cards": [
+          {
+            "id": "i",
+            "label": "ī",
+            "icon": "i"
+          },
+          {
+            "id": "u",
+            "label": "ǖ",
+            "icon": "ü"
+          },
+          {
+            "id": "o",
+            "label": "ō",
+            "icon": "o"
+          }
+        ],
+        "answer": "i",
+        "voice": "跟我听，ī。",
+        "grab": true
+      },
+      {
+        "prompt": "再听一个声音，找它的牌。",
+        "cards": [
+          {
+            "id": "o",
+            "label": "ō",
+            "icon": "o"
+          },
+          {
+            "id": "u",
+            "label": "ǖ",
+            "icon": "ü"
+          },
+          {
+            "id": "i",
+            "label": "ī",
+            "icon": "i"
+          }
+        ],
+        "answer": "u",
+        "voice": "跟我听，ǖ。",
+        "grab": true
+      }
+    ],
+    "win": "两个发声牌都回来了，可以送出守护光啦！",
+    "charge": true
+  }
+}

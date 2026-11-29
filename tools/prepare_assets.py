@@ -174,7 +174,11 @@ def prepare_course(release):
                 for stage in entry['stages']:
                     if not stage.get('prompt'):
                         raise ValueError(f'{key}: minigame stage needs spoken directions')
-                    if 'quantity' in stage:
+                    if 'distribution' in stage:
+                        slots = stage['distribution']
+                        if set(slots) != {'left', 'right'} or not all(1 <= n <= 6 for n in slots.values()) or not sum(slots.values()) <= stage.get('supply', 0) <= 10:
+                            raise ValueError(f'{key}: invalid distribution task')
+                    elif 'quantity' in stage:
                         quantity, supply = stage['quantity'], stage.get('supply', 0)
                         if not 1 <= quantity <= supply <= 10:
                             raise ValueError(f'{key}: invalid quantity task')

@@ -32,5 +32,41 @@
         "target": "./art/learning/minigames/forest-balloon.webp"
       }
     }
+  },
+  "PG-02": {
+    "engine": "container",
+    "interaction": "load",
+    "themes": {
+      "ultraman_bay_v1": {
+        "name": "飞船货仓装填员",
+        "scene": "scene_02",
+        "target": "./art/learning/minigames/bay-cargo.webp",
+        "piece": "./art/learning/minigames/bay-food.webp"
+      },
+      "forest_squad_v1": {
+        "name": "飞艇橡果装填员",
+        "scene": "scene_02",
+        "target": "./art/learning/minigames/forest-cargo.webp",
+        "piece": "./art/learning/minigames/forest-food.webp"
+      }
+    }
+  },
+  "PG-12": {
+    "engine": "target",
+    "interaction": "claw",
+    "themes": {
+      "ultraman_bay_v1": {
+        "name": "奥特抓娃娃机",
+        "scene": "scene_05",
+        "target": "./art/learning/minigames/bay-claw.webp",
+        "piece": "./art/learning/minigames/bay-food.webp"
+      },
+      "forest_squad_v1": {
+        "name": "森林树爪抓松果",
+        "scene": "scene_05",
+        "target": "./art/learning/minigames/forest-claw.webp",
+        "piece": "./art/learning/minigames/forest-food.webp"
+      }
+    }
   }
 }

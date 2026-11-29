@@ -69,10 +69,18 @@ test('800 关均按实际场景或战斗流程结算，旧最佳记录永久保�
       if (s.coopMode === 'family') act('support');
       if (s.mini) {
         for (const stage of s.mini.game.stages) {
-          if (stage.quantity) {
+          if (stage.distribution) {
+            let index = 0;
+            for (const [slot,count] of Object.entries(stage.distribution))
+              for (let i=0;i<count;i++) act('drop', slot, `food-${++index}`);
+            act('mini-check');
+          } else if (stage.quantity) {
             for (let i = 1; i <= stage.quantity; i++) act('mini-object', `food-${i}`);
             act('mini-check');
-          } else act('mini-object', stage.answer);
+          } else {
+            act('mini-object', stage.answer);
+            if (stage.grab) act('mini-grab');
+          }
         }
         if (s.mini.preview) act('mini-continue');
       } else switch (t.kind) {

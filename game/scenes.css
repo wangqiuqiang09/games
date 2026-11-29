@@ -1596,3 +1596,13 @@
   .mini-order-row > img { height: 54px; }
 }
 .mini-order i:not(.filled) { background: #fffdf0; }
+.mini-bins { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; width: min(100%,540px); padding: 7px; background: var(--mini-cargo) center / contain no-repeat; }
+.mini-bins .mini-tray { min-width: 0; width: 100%; background: #def8eced; }
+.mini-bin { min-height: 56px; touch-action: none; }
+.mini-bin > b { margin-right: 4px; }
+.mini-piece[aria-pressed="true"] { border-color: #f1af40; background: #ffeeae; }
+.mini-piece > .mini-claw { position: absolute; top: -27px; inset-inline: 0; color: #ffd46f; font-size: 34px; filter: drop-shadow(1px 2px 2px #183342); line-height: 1; pointer-events: none; }
+@media (max-height: 440px) and (orientation: landscape) {
+  .mini-bins { width: min(60%, 440px); }
+  .mini-bins .mini-stored { width: 52px; min-height: 50px; }
+}
