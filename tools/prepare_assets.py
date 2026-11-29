@@ -145,10 +145,10 @@ def prepare_course(release):
 
 def art_references(course):
     """Enumerate exactly what the two renderers may request, including preview levels."""
-    for book in course.get('books', []):
-        for page in book['pages']:
-            yield 'direct', page['scene']
-            yield 'direct', page['prop']
+    if image := course['brand'].get('welcome_image'):
+        yield 'direct', image
+    for scene in course.get('book_scenes', {}).values():
+        yield 'direct', scene['image']
     for pack in course['theme_packs'].values():
         style = pack['presentation']
         for entry in [style['boss'], *style['rewards']]:
@@ -246,17 +246,21 @@ def game_page(brand, *, packaged):
                 imports[url] = f'{url}?v={digest}'
         entry = imports[entry]
         module_map = '<script type="importmap">' + json.dumps({'imports': imports}) + '</script>'
+    title, _, subtitle = brand['title'].partition(' · ')
+    welcome_title = html.escape(title) + (f'<span>{html.escape(subtitle)}</span>' if subtitle else '')
+    image = brand.get('welcome_image')
+    art = f'<img class="welcome-art" data-src="{html.escape(image, quote=True)}" alt="" decoding="async" />' if image else ''
     fields = {'title': html.escape(brand['title']), 'loading': html.escape(brand['loading']),
-              'entry': entry, 'module_map': module_map}
+              'welcome_title': welcome_title, 'welcome_art': art, 'entry': entry, 'module_map': module_map}
     template = (game / 'index.template.html').read_text(encoding='utf-8')
-    return re.sub(r'{{(title|loading|entry|module_map)}}', lambda match: fields[match[1]], template)
+    return re.sub(r'{{(title|loading|welcome_title|welcome_art|entry|module_map)}}', lambda match: fields[match[1]], template)
 
 
 def prepare_assets(output=OUTPUT, *, package=None):
     release = release_profile()
     course = prepare_course(release)
     content = ROOT / relative_path(release['content_dir'])
-    course['books'] = prepare_books(content, output, write_if_changed)
+    course['books'], course['book_scenes'] = prepare_books(content, output, write_if_changed, course)
     voices = content / 'voice'
     for key, pack in course['theme_packs'].items():
         manifest = voices / relative_path(f'{key}.json')
@@ -268,6 +272,17 @@ def prepare_assets(output=OUTPUT, *, package=None):
                     write_if_changed(output / 'voice' / path, (voices / path).read_bytes())
                     lines[text] = f'./assets/voice/{path}'
             pack['voice_clips'] = clips
+    # A recording sheet names new game takes by language and spoken text, shared by both themes.
+    recordings = {}
+    for take in sorted((voices / 'recordings').glob('game-*.mp3')):
+        if not re.fullmatch(r'game-(zh-CN|en-US)-[0-9a-f]{16}\.mp3', take.name):
+            continue
+        audio = take.read_bytes()
+        name = f'{take.stem}-{hashlib.sha256(audio).hexdigest()[:16]}.mp3'
+        write_if_changed(output / 'voice' / 'recordings' / name, audio)
+        recordings[take.name] = f'./assets/voice/recordings/{name}'
+    if recordings:
+        course['game_recordings'] = recordings
     index = prepare_art(release, course, output, package)
     for name, data in [('art-index.json', index), ('levels.json', course)]:
         write_if_changed(output / name, json.dumps(data, ensure_ascii=False).encode())

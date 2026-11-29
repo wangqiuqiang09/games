@@ -1,0 +1,292 @@
+{
+  "wordWin": {
+    "tone": "earned",
+    "zh-CN": [
+      "你认出了「{answer}」！",
+      "你把线索和汉字对上了，收下一颗识字星。"
+    ],
+    "en-US": [
+      "The clue led you to the right character!",
+      "You earned the word star."
+    ],
+    "kind": "word"
+  },
+  "wordHint": {
+    "tone": "hint",
+    "zh-CN": [
+      "再当一回找字侦探吧。",
+      "{prompt}"
+    ],
+    "en-US": [
+      "Let’s try that clue again.",
+      "{prompt}"
+    ],
+    "kind": "word"
+  },
+  "numberWin": {
+    "tone": "earned",
+    "zh-CN": [
+      "你算出来啦，答案是{answer}！",
+      "这颗数字星，是你算出来的。"
+    ],
+    "en-US": [
+      "You worked it out! The answer is {answer}.",
+      "You earned the number star."
+    ],
+    "kind": "number"
+  },
+  "addHint": {
+    "tone": "hint",
+    "zh-CN": [
+      "换个办法数数看。",
+      "从第一个数开始，再把后面的数一个个加上去。"
+    ],
+    "en-US": [
+      "Let’s count on together.",
+      "Start with the first number and count the next group onto it."
+    ]
+  },
+  "subtractHint": {
+    "tone": "hint",
+    "zh-CN": [
+      "咱们画几个小点试试。",
+      "从原来的数量里划掉拿走的，再数一数还剩几个。"
+    ],
+    "en-US": [
+      "Try it with little dots.",
+      "Cross out the ones that went away, then count what is left."
+    ]
+  },
+  "missingHint": {
+    "tone": "hint",
+    "zh-CN": [
+      "试试从小数往大数数。",
+      "数到目标时，一共往前走了几步？"
+    ],
+    "en-US": [
+      "Try counting up.",
+      "How many steps take you from the smaller number to the target?"
+    ]
+  },
+  "patternHint": {
+    "tone": "hint",
+    "zh-CN": [
+      "听一听这些数的脚步。",
+      "前两个数相差多少？照着这个规律再走一步。"
+    ],
+    "en-US": [
+      "Listen for the pattern.",
+      "How far apart are the first two numbers? Take one more step like that."
+    ]
+  },
+  "compareHint": {
+    "tone": "hint",
+    "zh-CN": [
+      "一起比比这几个数。",
+      "把选项放到数线上，哪个数在目标的右边？"
+    ],
+    "en-US": [
+      "Let’s compare the numbers.",
+      "Which choice comes after the target when you count?"
+    ]
+  },
+  "groupHint": {
+    "tone": "hint",
+    "zh-CN": [
+      "把它们摆成小堆试试。",
+      "每堆一样多，再看看问题想让你数什么。"
+    ],
+    "en-US": [
+      "Try making little groups.",
+      "Make the groups equal, then look at what the question asks you to count."
+    ]
+  },
+  "habitWin": {
+    "tone": "earned",
+    "zh-CN": [
+      "这个好办法让你找到了！",
+      "你的选择是「{answer}」。收好这颗习惯星吧。"
+    ],
+    "en-US": [
+      "You spotted a good habit!",
+      "Your idea was “{answer}.” That earns a habit star."
+    ],
+    "kind": "habit"
+  },
+  "habitHint": {
+    "tone": "hint",
+    "zh-CN": [
+      "咱们换个角度想想。",
+      "看看另外两张卡，哪个做法更能照顾好自己和身边的人？"
+    ],
+    "en-US": [
+      "Let’s look at the other two cards.",
+      "Which idea would take better care of you or someone nearby?"
+    ]
+  },
+  "step1": {
+    "tone": "progress",
+    "zh-CN": [
+      "第一步，稳稳的！",
+      "接下来要做什么？找找第二张卡。"
+    ],
+    "en-US": [
+      "You have the first step!",
+      "What comes next? Look for the second card."
+    ]
+  },
+  "step2": {
+    "tone": "progress",
+    "zh-CN": [
+      "两步连起来啦！",
+      "只剩最后一步，你来收尾吧。"
+    ],
+    "en-US": [
+      "Two steps in order!",
+      "One more and the whole plan will be yours."
+    ]
+  },
+  "step3": {
+    "tone": "earned",
+    "zh-CN": [
+      "三步都被你排好啦！",
+      "你记住了先后顺序，这颗顺序星送给你。"
+    ],
+    "en-US": [
+      "You put all three steps in order!",
+      "You remembered what came next and earned the sequence star."
+    ]
+  },
+  "stepHint1": {
+    "tone": "hint",
+    "zh-CN": [
+      "我们接着往下走。",
+      "看看标着“一”的那张卡，现在轮到它啦。"
+    ],
+    "en-US": [
+      "Let’s pick up where you left off.",
+      "Look for the first card. It is that step’s turn."
+    ]
+  },
+  "stepHint2": {
+    "tone": "hint",
+    "zh-CN": [
+      "我们接着往下走。",
+      "看看标着“二”的那张卡，现在轮到它啦。"
+    ],
+    "en-US": [
+      "Let’s pick up where you left off.",
+      "Look for the second card. It is that step’s turn."
+    ]
+  },
+  "stepHint3": {
+    "tone": "hint",
+    "zh-CN": [
+      "我们接着往下走。",
+      "看看标着“三”的那张卡，现在轮到它啦。"
+    ],
+    "en-US": [
+      "Let’s pick up where you left off.",
+      "Look for the third card. It is that step’s turn."
+    ]
+  },
+  "turnMore": {
+    "tone": "progress",
+    "zh-CN": [
+      "形状转了一个方向！",
+      "盯住一个角，再转一下，看看它会落在哪里。"
+    ],
+    "en-US": [
+      "You turned the piece!",
+      "Watch one corner as you turn it again."
+    ]
+  },
+  "turnLast": {
+    "tone": "progress",
+    "zh-CN": [
+      "就差一转啦！",
+      "再点一下，让边边贴上虚线。"
+    ],
+    "en-US": [
+      "One more turn!",
+      "Tap once more to line up the edges."
+    ]
+  },
+  "turnWin": {
+    "tone": "earned",
+    "zh-CN": [
+      "严丝合缝，拼上啦！",
+      "你转对了方向，拿到一颗拼图星。"
+    ],
+    "en-US": [
+      "It fits edge to edge!",
+      "You found the right turn and earned the puzzle star."
+    ]
+  },
+  "light1": {
+    "tone": "progress",
+    "zh-CN": [
+      "第一颗星被你点亮了！",
+      "再轻轻点一下，看下一颗。"
+    ],
+    "en-US": [
+      "You lit your first star!",
+      "Tap gently to wake the next one."
+    ]
+  },
+  "light2": {
+    "tone": "progress",
+    "zh-CN": [
+      "两颗星在闪啦！",
+      "一下一颗，你找到节奏了。"
+    ],
+    "en-US": [
+      "Two stars are shining!",
+      "One star for each tap. You found the rhythm."
+    ]
+  },
+  "light3": {
+    "tone": "progress",
+    "zh-CN": [
+      "你已经点亮三颗了！",
+      "再点两下，就能把星星连起来。"
+    ],
+    "en-US": [
+      "Three stars are glowing!",
+      "Two more taps will join them all together."
+    ]
+  },
+  "light4": {
+    "tone": "progress",
+    "zh-CN": [
+      "只差最后一颗啦！",
+      "这最后一道光，交给你了。"
+    ],
+    "en-US": [
+      "Just one star to go!",
+      "The last bit of light is up to you."
+    ]
+  },
+  "rainbowWin": {
+    "tone": "earned",
+    "zh-CN": [
+      "是你点亮了整座彩虹塔！",
+      "五次轻点，五颗星。翻一页，去看看你的冒险勋章吧！"
+    ],
+    "en-US": [
+      "You lit the whole rainbow tower!",
+      "Five taps, five bright stars. Turn the page to see your adventure badge!"
+    ]
+  },
+  "homeWin": {
+    "tone": "earned",
+    "zh-CN": [
+      "五颗星，全是你点亮的！",
+      "带上这颗练习星，让今天的好习惯在家里也亮起来。"
+    ],
+    "en-US": [
+      "You lit every one of those five stars!",
+      "Take your practice star home and try today’s habit for real."
+    ]
+  }
+}

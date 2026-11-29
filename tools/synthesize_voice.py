@@ -14,8 +14,9 @@ def spoken_parts(text, language):
     if language != 'zh-CN':
         yield language, text
         return
-    # Read the missing-word box aloud and pronounce the Mandarin teaching vowel.
-    text = text.replace('□', '空格')
+    if '□' in text:
+        raise ValueError(f'请为填空题填写口头问法：{text}')
+    # Pronounce the Mandarin teaching vowel.
     text = re.sub(r'\ba\b', '啊', text)
     for part in re.split(r'([A-Za-z]+)', text):
         if part.strip() and any(ch.isalnum() for ch in part):

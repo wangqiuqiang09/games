@@ -89,7 +89,7 @@ export function mapView(catalog, progress, trackId, chapter, level) {
   const title = esc(catalog.text(level.title));
   const index = levelNumber(level);
   return `<section class="adventure-map" aria-label="${esc(place)}冒险地图" style="--scene:url('${photo}')">
-    <div class="map-hud">${trackBar(catalog, trackId)}<div class="map-destinations">${catalog.books.length ? button('books', icon('book') + '绘本', '', 'map-books') : ''}${button('menu', icon('base') + '基地', '', 'map-parent')}</div></div>
+    <div class="map-hud">${trackBar(catalog, trackId)}<div class="map-destinations">${catalog.books.length ? button('books', icon('book') + '绘本', '', 'map-destination map-books') : ''}${button('menu', icon('base') + '基地', '', 'map-destination map-parent')}</div></div>
     <div class="field"><div class="field-hero">${heroImg(track)}</div>
       <div class="story-bubble"><div><small>${hero} · 第 ${index} 关 · ${missionType(level)}</small><h2>${title}</h2></div>
       ${playable(level) ? button('play', icon('play') + (progress.records[level.level_id]?.cleared ? '再玩一次' : '出发'), level.level_id, 'launch') : '<span class="preview-only">待开放</span>'}</div>

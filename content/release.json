@@ -6,6 +6,7 @@
   "brand": {
     "title": "光之启蒙 · 海湾守护日",
     "loading": "正在打开海湾地图…",
+    "welcome_image": "./art/books/scenes/finale.webp",
     "base": "守护基地",
     "collection": "光之收藏柜"
   },

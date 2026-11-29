@@ -37,37 +37,88 @@ export function saveProgress(data) {
     );
   return writeQueue;
 }
-let player, narrationId = 0;
+let player, utterance, voiceTimer, narrationId = 0;
 export function silence() {
   narrationId++;
+  clearTimeout(voiceTimer);
   if (player) {
-    player.onerror = null;
+    player.onended = player.onerror = null;
     player.pause();
   }
+  if (utterance) utterance.onstart = utterance.onend = utterance.onerror = null;
+  utterance = null;
   window.speechSynthesis?.cancel();
 }
-export function narrate(text, lang, clip, unavailable) {
+export function narrate(text, lang, clip, unavailable, finished) {
   silence();
   const id = narrationId;
-  let triedSpeech = false;
-  function systemVoice() {
-    if (id !== narrationId || triedSpeech) return;
-    triedSpeech = true;
-    if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) {
-      unavailable();
-      return;
+  const segments = Array.isArray(clip) ? clip : [{ text, clip }];
+  let index = 0;
+  function next() {
+    if (id !== narrationId) return;
+    const part = segments[index++];
+    if (!part) { finished?.(); return; }
+    const current = index;
+    const live = () => id === narrationId && current === index;
+    function playFile(url, failed) {
+      player ||= new Audio();
+      let handled = false;
+      const once = fn => () => {
+        if (handled || !live()) return;
+        handled = true;
+        player.onended = player.onerror = null;
+        fn();
+      };
+      player.src = url;
+      player.onended = once(next);
+      const onError = once(failed);
+      player.onerror = onError;
+      player.play().catch(onError);
     }
-    const voice = new SpeechSynthesisUtterance(text);
-    voice.lang = lang;
-    voice.rate = 0.85;
-    voice.onerror = () => { if (id === narrationId) unavailable(); };
-    window.speechSynthesis.speak(voice);
+    function systemVoice() {
+      let handled = false;
+      function fallback() {
+        if (handled || !live()) return;
+        handled = true;
+        clearTimeout(voiceTimer);
+        if (utterance) utterance.onstart = utterance.onend = utterance.onerror = null;
+        utterance = null;
+        if (part.fallback) {
+          window.speechSynthesis?.cancel();
+          playFile(part.fallback, unavailable);
+        } else unavailable();
+      }
+      const engine = window.speechSynthesis;
+      if (!engine || !window.SpeechSynthesisUtterance) { fallback(); return; }
+      const voices = engine.getVoices?.() || [];
+      const sameLanguage = v => v.lang.split(/[-_]/)[0].toLowerCase() === lang.split('-')[0].toLowerCase();
+      const matches = voices.filter(sameLanguage);
+      const exact = matches.filter(v => v.lang.replaceAll('_', '-').toLowerCase() === lang.toLowerCase());
+      const candidates = exact.length ? exact : matches;
+      const voice = candidates.find(v => v.localService && /natural|enhanced|premium|neural/i.test(v.name))
+        || candidates.find(v => v.localService) || candidates[0];
+      if (voices.length && !voice && part.fallback) { fallback(); return; }
+      utterance = new SpeechSynthesisUtterance(part.text);
+      utterance.lang = lang;
+      if (voice) utterance.voice = voice;
+      utterance.rate = part.rate ?? 0.85;
+      if (part.pitch !== undefined) utterance.pitch = part.pitch;
+      utterance.onstart = () => clearTimeout(voiceTimer);
+      utterance.onend = () => {
+        if (!live() || handled) return;
+        handled = true;
+        clearTimeout(voiceTimer);
+        utterance = null;
+        next();
+      };
+      utterance.onerror = fallback;
+      if (part.fallback) voiceTimer = setTimeout(fallback, 3500);
+      try { engine.speak(utterance); } catch { fallback(); }
+    }
+    if (part.clip) playFile(part.clip, systemVoice);
+    else systemVoice();
   }
-  if (!clip) return systemVoice();
-  player ||= new Audio();
-  player.src = clip;
-  player.onerror = systemVoice;
-  player.play().catch(systemVoice);
+  next();
 }
 export function connectControls({ back, activeChanged }) {
   let nativeActive = true,
@@ -103,12 +154,18 @@ const tones = {
   win: ['triangle', [523, 659, 784, 1046, 1318]],
 };
 export function combatTone(effect) {
+  if (tones[effect]) playNotes(...tones[effect], 0.06);
+}
+export function bookChime(step, earned) {
+  const scale = [523, 587, 659, 784, 880];
+  playNotes('sine', earned ? [659, 784, 988] : [scale[Math.max(0, Math.min(4, step - 1))]], 0.035);
+}
+function playNotes(type, notes, volume) {
   const Audio = window.AudioContext || window.webkitAudioContext;
   if (!Audio) return;
   try {
     audio ||= new Audio();
     if (audio.state === 'suspended') audio.resume().catch(() => {});
-    const [type, notes] = tones[effect];
     const oscillator = audio.createOscillator(),
       gain = audio.createGain();
     const start = audio.currentTime,
@@ -117,7 +174,7 @@ export function combatTone(effect) {
     notes.forEach((note, i) =>
       oscillator.frequency.setValueAtTime(note, start + i * 0.1),
     );
-    gain.gain.setValueAtTime(0.06, start);
+    gain.gain.setValueAtTime(volume, start);
     gain.gain.exponentialRampToValueAtTime(0.001, end);
     oscillator.connect(gain).connect(audio.destination);
     oscillator.start(start);

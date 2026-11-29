@@ -17,6 +17,8 @@
 
 在仓库根目录运行 `python3 tools/play.py`，用同一台电脑的浏览器打开 `http://127.0.0.1:8080/`。脚本按发行配置读取素材和课程，然后启动静态服务。运行时的图片、数据和代码都来自本机。奥特曼版 T-001～T-003、Z-001、TR-001、G-001 随包提供合成 MP3，其他台词使用系统朗读。剧情包的语音表在 `content/voice/<剧情包>.json`，按语言及实际朗读文本匹配，同名目录保存音频。局域网和 App 使用同一份配音。
 
+录音表里的每行对应一个 MP3。将「录音文字」交给配音工具，将「语气指导」填入风格设置，按「导出文件名」保存到 `content/voice/recordings/`。可逐批加入，重新执行 `python3 tools/prepare_assets.py` 后，预览会优先使用这些文件。`npm --prefix mobile run build` 会把它们一起收入离线包。游戏按两种主题共用相同台词，绘本按中英文及替换角色后的完整台词匹配。要更新录音清单，可在准备资源后运行 `node tools/recording_script.mjs <输出.json>`。
+
 重新合成样板需使用 `piper-tts`、FFmpeg 和本地普通话、英语模型，执行 `python3 tools/synthesize_voice.py content/voice/ultraman_bay_v1.json --model zh-CN=/path/zh_CN-huayan-medium.onnx --model en-US=/path/en_US-lessac-medium.onnx`。每个模型旁需要对应的 `.onnx.json`。
 
 ## 四科课程
@@ -52,15 +54,19 @@ node mobile/test/smoke.mjs --packed --course math 141-160
 
 本地存档键为 `bay-guardian.v1`。每关记录剧情通关、最近评级、最近一次表现和历史最佳掌握情况。独立完成关卡数驱动收藏柜，重复通关同一关只计一次。使用伙伴示范可以推进故事，家长记录保留“看过伙伴示范”。当前可观察的学习状态包括看过示范、提示后完成和独立完成。迁移掌握需要后续接入独立的换情境任务。
 
-## 动态绘本
+## 互动绘本
 
-地图右上角的「绘本」打开书架。每页可点道具、听朗读、切换中英文。书签按故事保存，切换主题后可以接着读。首次上线三本原创故事，共十五页。
+从地图右上角进入「绘本」。书架收录附件中的 50 本冒险故事和 100 本生活本领绘本，可按系列、主题、编号或中英文书名找书。冒险故事每本六页，包含识字、算数、旋转配形、点亮水晶和亲子讨论。识字页可以开关拼音。生活绘本每本四页，包含习惯选择、三步练习和家庭任务。书签、互动星星、阅读语言及角色选择随游戏进度在本机保存。
 
-`content/books/<故事>.json` 定义分镜、两种语言的正文、动作以及说话的角色。`cast` 把书中角色对应到剧情包里的学科主角，`actor.reading_image` 可指定阅读立绘。游戏静音时，点「听中文」或「听英文」可以单独播放当前页。
+在书架或阅读页点「换角色」，分别为主角、伙伴选形象。也可填写自定义角色的中英文名字，选一张本机图片。阅读器在书封、插画、正文和朗读中使用同一套角色。`content/books/adventures.json` 和 `life.json` 保存双语分镜，`scenes.json` 保存原图中人物的位置。剧情包中的 `actor.reading_image` 和 `actor.reading_english` 可指定绘本立绘及英文名。
 
-绘本使用两位女声。普通话采用 Kokoro v1.1-zh 的 `zf_001`，由 Misaki 按上下文处理多音字和变调。美式英语采用 Kokoro v1.0 的 Heart。游戏包自带逐页 MP3，录音更新后发布地址自动变化。
+点「中文」或「English」切换正文和旁白。普通话和美式英语均随包提供整句录音，内置角色的名字跟上下文一起录制。自定义名字由设备连同整句话读出。设备缺少相应语音时，随包的整句旁白会用「小队长」或「小伙伴」称呼自定义角色。游戏静音时可手动朗读，翻页、离开或切到后台会停止原来的声音。
 
-重制旁白需要 FFmpeg。在 Python 虚拟环境中安装 `pip install 'misaki[zh]==0.9.4' onnxruntime numpy sherpa-onnx`。从 sherpa-onnx 的 `tts-models` 发行版下载 `kokoro-multi-lang-v1_1.tar.bz2` 和 `kokoro-multi-lang-v1_0.tar.bz2`，解压到同一目录后运行 `python3 tools/synthesize_books.py --model-root /path/to/models content/books/*.json`。
+水晶塔的塔身和星星标签都可以点。每次轻点亮一颗星，快速连点只播最后停下时的鼓励。识字、算数、排序、旋转各有提示和完成语，两种语言的文案在 `content/books/feedback.json`。语音、书签和已获得的星星按当前页的实际状态播放或展示。
+
+绘本旁白用 EmotiVoice 离线合成。封面用邀请的口吻，问题带着好奇，重试给温和的提示，获得星星时用庆祝的语气。绘本分镜可用 `delivery` 指定表演方式。情绪提示和故事原文分别送入模型，提示词不会被朗读。自定义角色用系统语音读名字时，也会按场景调整语速和音高。
+
+重录需要 FFmpeg、Python 3.12、CPU 版 `torch==2.6.0`、`transformers==4.46.3`、`numpy<2`、`yacs`、`numba`、`scipy`、`jieba`、`pypinyin`、`pypinyin-dict`、`cn2an`、`inflect` 和 `cmudict`。准备网易有道 EmotiVoice 源码和官方模型，将 `g_00140000`、`checkpoint_163431` 保存在模型目录的 `outputs/prompt_tts_open_source_joint/ckpt/`、`outputs/style_encoder/ckpt/`，并将 SimBERT 的 `config.json`、`vocab.txt` 放入 `pretrained/WangZeJun/simbert-base-chinese/`。运行 `python3 tools/synthesize_books.py --upstream /path/to/EmotiVoice --models /path/to/models --cache /path/to/recordings`。Windows 构建机安装 `onnx` 和 `onnxruntime-directml` 后可加 `--directml` 加速声码器。`--language zh-CN` 或 `--language en-US` 可单独重录一种语言。已录片段可从缓存续录，日常运行和打包直接使用 ZIP 里的录音。
 
 ## 更换剧情 IP
 

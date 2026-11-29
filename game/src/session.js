@@ -64,7 +64,13 @@ function success(s, complete) {
   s.message = '做到了，继续！';
   if (complete) beginFight(s);
 }
-function retry(s, message = '护盾接住了，再试一次吧。') {
+export const retryLines = {
+  general: '护盾接住了，再试一次吧。',
+  shape: '看看窗片和窗口的形状。',
+  memory: '这两张还没有配成对，翻下一张再试。',
+  check: '再数一数，可以调整后再检查。',
+};
+function retry(s, message = retryLines.general) {
   s.errors++;
   s.message = message;
   return message;
@@ -101,7 +107,7 @@ function drop(s, slot, objectId = s.selected) {
       if (o.shape === slot) {
         s.used.add(o.id);
         success(s, s.used.size === task.goal);
-      } else return retry(s, '看看窗片和窗口的形状。');
+      } else return retry(s, retryLines.shape);
       break;
     case 'load':
       s.used.add(o.id);
@@ -138,7 +144,7 @@ function chooseObject(s, id) {
           s.open.forEach((card) => s.used.add(card));
           s.open = [];
           success(s, s.used.size === 2 * t.goal);
-        } else return retry(s, '这两张还没有配成对，翻下一张再试。');
+        } else return retry(s, retryLines.memory);
       }
       break;
     }
@@ -215,7 +221,7 @@ export function respond(s, name, value, objectId) {
               (o) => s.counts[o.id] === s.task.needs[o.shape],
             );
       if (okay) success(s, true);
-      else return retry(s, '再数一数，可以调整后再检查。');
+      else return retry(s, retryLines.check);
       break;
     }
     case 'remove':

@@ -1,6 +1,6 @@
 /* Map HUD and handbook share the indigo navigation and floating controls of the reference. */
 .file-link,
-.map-parent,
+.map-destination,
 .launch,
 .shortcut,
 .route-caption span,
@@ -99,7 +99,7 @@
 .track-switch button:hover:not([aria-pressed='true']) {
   background: #e9eafa;
 }
-.map-parent {
+.map-destination {
   border-radius: 12px;
   background: #17213edb;
   color: #ffde92;
@@ -469,12 +469,9 @@
     font-size: 0.78rem;
     padding: 8px 6px;
   }
-  .map-parent {
+  .map-destination {
     font-size: 0.76rem;
     padding: 8px;
-  }
-  .map-parent .icon {
-    display: none;
   }
   .story-bubble {
     gap: 7px;
@@ -536,7 +533,7 @@
     width: 100%;
     justify-content: space-around;
   }
-  .map-parent {
+  .map-destination {
     margin-top: 0;
   }
   .story-bubble {
@@ -594,7 +591,7 @@
     min-height: 26px;
   }
   .map-hud .track-switch button,
-  .map-parent {
+  .map-destination {
     padding: 5px 8px;
   }
   .story-bubble {

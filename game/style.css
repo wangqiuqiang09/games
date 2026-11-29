@@ -67,6 +67,7 @@ main {
   gap: 10px;
 }
 .secondary {
+  color: var(--ink);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -109,10 +110,6 @@ main {
 }
 .secondary {
   min-height: 44px;
-}
-.loading {
-  padding: 4rem;
-  text-align: center;
 }
 main {
   padding: 24px 0 40px;

@@ -41,10 +41,11 @@ export async function verifyAdaptiveSample(browser, url) {
       assert.ok(duel.height > 90 && tray.y >= duel.y + duel.height - 1 && card.height >= 56);
       assert.ok(await fits(), `${width}×${height} 的答题区无需滚动`);
     }
-    for (const clip of ['t-003-round-2', 't-003-round-3', 'finish-ready']) {
+    for (const [clip, count] of [['t-003-round-2', 1], ['t-003-round-1', 3], ['finish-ready', 1]]) {
       await tap('answer', '飞');
-      await heard(clip);
+      await heard(clip, count);
     }
+    assert.ok(await page.evaluate(() => window.played.every(url => !url.endsWith('/t-003-round-3.mp3'))));
     await tap('finish');
     await heard('t-003-win');
     await page.getByText('S 级 · 格挡 0 次').waitFor();

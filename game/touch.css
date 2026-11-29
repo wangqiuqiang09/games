@@ -71,7 +71,7 @@ button:active:not(:disabled) {
   min-width: 0;
 }
 .track-switch button,
-.map-parent,
+.map-destination,
 .launch,
 .shortcut,
 .file-link,
@@ -82,7 +82,7 @@ dialog .station-tile {
   min-height: 48px;
   min-width: 48px;
 }
-.map-parent {
+.map-destination {
   flex: none;
 }
 .field {
@@ -243,7 +243,7 @@ dialog .actions button {
   .map-hud .track-switch button {
     padding: 5px 8px;
   }
-  .map-hud .map-parent {
+  .map-hud .map-destination {
     padding: 7px 9px;
   }
 }
@@ -326,7 +326,7 @@ dialog .actions button {
   line-height: 1.3;
 }
 .track-switch button,
-.map-parent,
+.map-destination,
 .shortcut,
 .launch,
 .handbook-bar button,
@@ -813,7 +813,7 @@ dialog button,
 
 /* The chapter atlas opens from the route. Its tiles fit without a scrolling strip. */
 .map-hud .track-switch { max-width: 100%; }
-.map-hud .map-parent, .chapter-trigger, .resume-game, .station-sound, .panel-close {
+.map-hud .map-destination, .chapter-trigger, .resume-game, .station-sound, .panel-close {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -822,7 +822,7 @@ dialog button,
   white-space: nowrap;
   font-weight: 750;
 }
-.map-hud .map-parent {
+.map-hud .map-destination {
   color: #283249;
   background: #ffdfa0;
   border: 1px solid #ffefbf;
@@ -830,6 +830,8 @@ dialog button,
   padding: 0 14px;
   box-shadow: 0 3px 0 #856137, 0 5px 14px #161d3d44;
 }
+.map-destinations { display: flex; align-items: center; gap: 6px; margin-left: auto; flex: none; }
+.map-destination .icon { width: 21px; height: 21px; stroke-width: 1.9; }
 .route-chapter { display: flex; align-items: center; gap: 8px; }
 .chapter-trigger {
   background: #edf3ff;
@@ -846,7 +848,9 @@ dialog button,
   .map-hud .track-switch { display: grid; grid-auto-columns: minmax(0, 1fr); grid-auto-flow: column; flex: 1; }
   .map-hud .track-switch button { display: grid; place-content: center; padding: 1px 4px; font-size: 16px; line-height: 1.18; }
   .map-hud .track-hero-name { font-size: 12px; }
-  .map-hud .map-parent { gap: 4px; padding: 0 8px; }
+  .map-destinations { gap: 4px; }
+  .map-hud .map-destination { display: grid; justify-items: center; align-content: center; gap: 1px; width: 48px; min-height: 48px; padding: 2px; font-size: 15px; }
+  .map-hud .track-switch button { min-width: 0; }
   .route-caption { flex-wrap: wrap; gap: 4px; }
   .route-chapter { margin-left: auto; gap: 4px; }
   .route-caption span { padding: 4px 6px; font-size: 14px; }

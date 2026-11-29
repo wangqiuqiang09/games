@@ -46,6 +46,7 @@
     "tracks": {
       "chinese": {
         "actor": {
+          "reading_english": "Clementine",
           "symbol": "🦊",
           "reading_image": "./art/books/fox.webp",
           "effect": "rainbow",
@@ -55,6 +56,7 @@
       },
       "math": {
         "actor": {
+          "reading_english": "Skippy",
           "symbol": "🐿️",
           "reading_image": "./art/books/squirrel.webp",
           "effect": "rainbow"
@@ -63,6 +65,7 @@
       },
       "english": {
         "actor": {
+          "reading_english": "Chirpy",
           "symbol": "🐦",
           "effect": "rainbow"
         },
@@ -70,6 +73,7 @@
       },
       "pinyin": {
         "actor": {
+          "reading_english": "Dingdong",
           "symbol": "🦔",
           "effect": "rainbow"
         },

@@ -1,0 +1,272 @@
+{
+  "bathroom": {
+    "image": "./art/books/scenes/bathroom.webp",
+    "actors": [
+      [
+        58.7,
+        98.2,
+        90.6
+      ],
+      [
+        81.0,
+        68.8,
+        24.1
+      ]
+    ]
+  },
+  "canyon": {
+    "image": "./art/books/scenes/canyon.webp",
+    "actors": [
+      [
+        19.5,
+        65.2,
+        44.6
+      ],
+      [
+        35.5,
+        44.2,
+        15.2
+      ]
+    ]
+  },
+  "city": {
+    "image": "./art/books/scenes/city.webp",
+    "actors": [
+      [
+        34.5,
+        87.1,
+        60.7
+      ],
+      [
+        56.2,
+        78.1,
+        19.2
+      ]
+    ]
+  },
+  "dino": {
+    "image": "./art/books/scenes/dino.webp",
+    "actors": [
+      [
+        38.7,
+        80.8,
+        45.5
+      ],
+      [
+        58.7,
+        54.0,
+        17.4
+      ]
+    ]
+  },
+  "finale": {
+    "image": "./art/books/scenes/finale.webp",
+    "actors": [
+      [
+        35.0,
+        92.4,
+        55.8
+      ],
+      [
+        14.7,
+        83.0,
+        21.9
+      ]
+    ]
+  },
+  "forest": {
+    "image": "./art/books/scenes/forest.webp",
+    "actors": [
+      [
+        43.2,
+        82.6,
+        46.9
+      ],
+      [
+        61.3,
+        79.0,
+        20.5
+      ]
+    ]
+  },
+  "gate": {
+    "image": "./art/books/scenes/gate.webp",
+    "actors": [
+      [
+        39.0,
+        82.6,
+        41.1
+      ],
+      [
+        28.3,
+        72.3,
+        11.6
+      ]
+    ]
+  },
+  "hangar": {
+    "image": "./art/books/scenes/hangar.webp",
+    "actors": [
+      [
+        26.8,
+        83.5,
+        45.1
+      ],
+      [
+        44.2,
+        66.1,
+        14.7
+      ]
+    ]
+  },
+  "home": {
+    "image": "./art/books/scenes/home.webp",
+    "actors": [
+      [
+        56.7,
+        87.1,
+        62.9
+      ],
+      [
+        77.0,
+        72.8,
+        23.7
+      ]
+    ]
+  },
+  "ice": {
+    "image": "./art/books/scenes/ice.webp",
+    "actors": [
+      [
+        47.5,
+        73.2,
+        48.7
+      ],
+      [
+        31.5,
+        65.6,
+        17.0
+      ]
+    ]
+  },
+  "kitchen": {
+    "image": "./art/books/scenes/kitchen.webp",
+    "actors": [
+      [
+        61.2,
+        71.4,
+        60.7
+      ],
+      [
+        38.2,
+        49.6,
+        18.3
+      ]
+    ]
+  },
+  "ocean": {
+    "image": "./art/books/scenes/ocean.webp",
+    "actors": [
+      [
+        47.3,
+        66.5,
+        47.8
+      ],
+      [
+        67.7,
+        58.0,
+        18.3
+      ]
+    ]
+  },
+  "park": {
+    "image": "./art/books/scenes/park.webp",
+    "actors": [
+      [
+        41.8,
+        90.2,
+        53.6
+      ],
+      [
+        82.2,
+        65.2,
+        17.4
+      ]
+    ]
+  },
+  "school": {
+    "image": "./art/books/scenes/school.webp",
+    "actors": [
+      [
+        37.0,
+        90.6,
+        56.2
+      ],
+      [
+        58.7,
+        86.2,
+        19.2
+      ]
+    ]
+  },
+  "space": {
+    "image": "./art/books/scenes/space.webp",
+    "actors": [
+      [
+        60.2,
+        86.6,
+        70.5
+      ],
+      [
+        31.8,
+        72.3,
+        25.0
+      ]
+    ]
+  },
+  "street": {
+    "image": "./art/books/scenes/street.webp",
+    "actors": [
+      [
+        34.8,
+        89.3,
+        54.5
+      ],
+      [
+        18.3,
+        71.9,
+        18.7
+      ]
+    ]
+  },
+  "tidy": {
+    "image": "./art/books/scenes/tidy.webp",
+    "actors": [
+      [
+        63.2,
+        85.3,
+        71.4
+      ],
+      [
+        85.0,
+        67.0,
+        26.3
+      ]
+    ]
+  },
+  "volcano": {
+    "image": "./art/books/scenes/volcano.webp",
+    "actors": [
+      [
+        36.8,
+        83.9,
+        54.9
+      ],
+      [
+        75.2,
+        49.1,
+        21.4
+      ]
+    ]
+  }
+}

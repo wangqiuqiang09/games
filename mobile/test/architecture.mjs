@@ -15,20 +15,20 @@ const { metafile } = await build({
   write: false,
   metafile: true,
 });
-const domain = ['course', 'tasks', 'battle', 'session', 'progress', 'practice', 'tones'];
+const domain = ['course', 'tasks', 'battle', 'session', 'progress', 'practice', 'tones', 'books'];
 const view = ['ui', 'map-view', 'reports-view', 'play-view', 'beam', 'practice-board', 'books-view'];
 const services = ['platform', 'input', 'catalog', 'tracing'];
 const groups = {
   domain,
-  story: ['themes'],
+  story: ['themes', 'narration'],
   view,
   services,
   arena: ['arena'],
-  app: ['app'],
+  app: ['app', 'book-library'],
 };
 const permits = {
   domain: ['domain'],
-  story: ['domain'],
+  story: ['domain', 'story'],
   view: ['domain', 'story', 'view'],
   services: ['domain'],
   arena: ['story', 'domain'],

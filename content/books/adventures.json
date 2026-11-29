@@ -1,0 +1,4802 @@
+[
+  {
+    "id": "quest-001",
+    "category": "hero",
+    "title": {
+      "zh-CN": "失踪的彩虹能量核",
+      "en-US": "The Missing Rainbow Core"
+    },
+    "pages": [
+      {
+        "kind": "cover",
+        "scene": "city",
+        "text": {
+          "zh-CN": "{{hero}}和{{buddy}}都来啦。我们一起出发吧！",
+          "en-US": "{{hero}} and {{buddy}} are here. Ready to go?"
+        },
+        "prompt": {
+          "zh-CN": "重启光之防卫基地",
+          "en-US": "Bring the lights back to the base."
+        }
+      },
+      {
+        "kind": "word",
+        "scene": "gate",
+        "text": {
+          "zh-CN": "基地停电了！{{hero}}和{{buddy}}来到大门前。点亮「光」字，门就开了。",
+          "en-US": "The base is dark! {{hero}} and {{buddy}} reach the gate. The sign for light opens it."
+        },
+        "prompt": {
+          "zh-CN": "找一找：太阳照耀大地时发出的明亮光芒。",
+          "en-US": "Find the character for the light that shines from the sun."
+        },
+        "options": [
+          "木",
+          "光",
+          "水",
+          "山"
+        ],
+        "answer": 1,
+        "pinyin": [
+          "mù",
+          "guāng",
+          "shuǐ",
+          "shān"
+        ]
+      },
+      {
+        "kind": "number",
+        "scene": "hangar",
+        "text": {
+          "zh-CN": "大门打开了！救援飞船的电池现在只有 6 格能量，必须刚好凑满 10 格才能安全起飞。",
+          "en-US": "The gate swings open. Our rescue ship has six bars of power and needs ten to fly."
+        },
+        "prompt": {
+          "zh-CN": "6 格电池还需要补充几格才能凑满 10 格？",
+          "en-US": "How many more bars will make ten?"
+        },
+        "expression": "6 + ? = 10",
+        "options": [
+          3,
+          4,
+          5
+        ],
+        "answer": 1
+      },
+      {
+        "kind": "rotate",
+        "scene": "canyon",
+        "text": {
+          "zh-CN": "飞船抵达能量塔，能量核的插槽缺了一块 L 形晶石。快把能量块旋转到和发光轮廓完全一致的角度放进去！",
+          "en-US": "At the tower, an L-shaped crystal is missing. Turn it to fit the glowing outline."
+        },
+        "shape": "L",
+        "angle": 90
+      },
+      {
+        "kind": "charge",
+        "scene": "finale",
+        "text": {
+          "zh-CN": "瞧，彩虹塔在等我们呢！和{{buddy}}一起点五下，把彩虹送上天空吧。",
+          "en-US": "Look, the rainbow tower is waiting! Tap it five times with {{buddy}} and send a rainbow into the sky."
+        }
+      },
+      {
+        "kind": "badge",
+        "scene": "finale",
+        "text": {
+          "zh-CN": "光之基地守护星",
+          "en-US": "Keeper of the Light"
+        },
+        "prompt": {
+          "zh-CN": "如果基地能量需要 10 格，除了 6+4，还可以怎么凑成 10？",
+          "en-US": "Six and four make ten. What other pairs make ten?"
+        }
+      }
+    ]
+  },
+  {
+    "id": "quest-002",
+    "category": "hero",
+    "title": {
+      "zh-CN": "战机大改装出动",
+      "en-US": "Wings for the Rescue Plane"
+    },
+    "pages": [
+      {
+        "kind": "cover",
+        "scene": "hangar",
+        "text": {
+          "zh-CN": "{{hero}}和{{buddy}}都来啦。我们一起出发吧！",
+          "en-US": "{{hero}} and {{buddy}} are here. Ready to go?"
+        },
+        "prompt": {
+          "zh-CN": "为救援战机装配对称机翼",
+          "en-US": "Give the plane two matching wings."
+        }
+      },
+      {
+        "kind": "word",
+        "scene": "gate",
+        "text": {
+          "zh-CN": "暴风雨挡住了海岸线，{{hero}}准备驾驶战机起飞！起飞前要先检查机舱里的「左」翼按钮是否亮起。",
+          "en-US": "A storm is coming. Before takeoff, {{hero}} looks for the left-wing switch."
+        },
+        "prompt": {
+          "zh-CN": "找一找：和「右」相反的方向。",
+          "en-US": "Find the direction opposite to right."
+        },
+        "options": [
+          "上",
+          "下",
+          "左",
+          "右"
+        ],
+        "answer": 2,
+        "pinyin": [
+          "shàng",
+          "xià",
+          "zuǒ",
+          "yòu"
+        ]
+      },
+      {
+        "kind": "number",
+        "scene": "hangar",
+        "text": {
+          "zh-CN": "战机左翼挂了 5 箱救援物资，为了飞行平稳，右翼也必须挂同样重量的物资，两边加起来一共几箱？",
+          "en-US": "Five boxes hang under the left wing. The right wing needs the same load."
+        },
+        "prompt": {
+          "zh-CN": "左右两翼各 5 箱，战机一共载了多少箱物资？",
+          "en-US": "How many boxes are on both wings?"
+        },
+        "expression": "5 + 5 = ?",
+        "options": [
+          8,
+          10,
+          12
+        ],
+        "answer": 1
+      },
+      {
+        "kind": "rotate",
+        "scene": "canyon",
+        "text": {
+          "zh-CN": "最后一步！把三角形推进翼旋转到正确方向，才能让战机稳稳冲破云层。",
+          "en-US": "Turn the triangular wingtip to fit. Now the plane can climb through the clouds."
+        },
+        "shape": "tri",
+        "angle": 180
+      },
+      {
+        "kind": "charge",
+        "scene": "finale",
+        "text": {
+          "zh-CN": "瞧，彩虹塔在等我们呢！和{{buddy}}一起点五下，把彩虹送上天空吧。",
+          "en-US": "Look, the rainbow tower is waiting! Tap it five times with {{buddy}} and send a rainbow into the sky."
+        }
+      },
+      {
+        "kind": "badge",
+        "scene": "finale",
+        "text": {
+          "zh-CN": "王牌战机工程师",
+          "en-US": "Rescue Plane Engineer"
+        },
+        "prompt": {
+          "zh-CN": "为什么飞机的左右翅膀一定要长得一模一样、左右对称呢？",
+          "en-US": "Why do you think a plane needs matching wings?"
+        }
+      }
+    ]
+  },
+  {
+    "id": "quest-003",
+    "category": "hero",
+    "title": {
+      "zh-CN": "光之密码传送门",
+      "en-US": "The Secret Light Gate"
+    },
+    "pages": [
+      {
+        "kind": "cover",
+        "scene": "city",
+        "text": {
+          "zh-CN": "{{hero}}和{{buddy}}都来啦。我们一起出发吧！",
+          "en-US": "{{hero}} and {{buddy}} are here. Ready to go?"
+        },
+        "prompt": {
+          "zh-CN": "拼出正确词语穿越城市",
+          "en-US": "Put the signs back in order."
+        }
+      },
+      {
+        "kind": "word",
+        "scene": "gate",
+        "text": {
+          "zh-CN": "淘气的雾怪把城市路牌的字全吹乱了！{{hero}}必须找到「启」字组成“启动”，才能打开光之传送门。",
+          "en-US": "A fog monster has scrambled the signs. {{hero}} needs the start button to open the portal."
+        },
+        "prompt": {
+          "zh-CN": "找一找：按下开关让机器开始运转。",
+          "en-US": "Find the character that means to start a machine."
+        },
+        "options": [
+          "停",
+          "关",
+          "走",
+          "启"
+        ],
+        "answer": 3,
+        "pinyin": [
+          "tíng",
+          "guān",
+          "zǒu",
+          "qǐ"
+        ]
+      },
+      {
+        "kind": "number",
+        "scene": "hangar",
+        "text": {
+          "zh-CN": "传送门开始倒计时：10、9、8、7……但是中间漏掉了一个数字，{{buddy}}急得团团转！",
+          "en-US": "Ten, nine, eight, seven! A number is missing from the countdown. {{buddy}} is listening."
+        },
+        "prompt": {
+          "zh-CN": "倒数时，7 后面紧接着应该数几？",
+          "en-US": "What comes after seven when counting backwards?"
+        },
+        "expression": "10, 9, 8, 7, ?",
+        "options": [
+          5,
+          6,
+          8
+        ],
+        "answer": 1
+      },
+      {
+        "kind": "rotate",
+        "scene": "canyon",
+        "text": {
+          "zh-CN": "传送门内有三条岔路，快帮{{hero}}旋转箭头路标，指向上方的光之出口！",
+          "en-US": "Three paths lead out of the portal. Turn the arrow to point to the exit above."
+        },
+        "shape": "arrow",
+        "angle": 270
+      },
+      {
+        "kind": "charge",
+        "scene": "finale",
+        "text": {
+          "zh-CN": "瞧，彩虹塔在等我们呢！和{{buddy}}一起点五下，把彩虹送上天空吧。",
+          "en-US": "Look, the rainbow tower is waiting! Tap it five times with {{buddy}} and send a rainbow into the sky."
+        }
+      },
+      {
+        "kind": "badge",
+        "scene": "finale",
+        "text": {
+          "zh-CN": "密码破译小专家",
+          "en-US": "Code Cracker"
+        },
+        "prompt": {
+          "zh-CN": "你在马路上还见过哪些有趣的汉字指示牌？",
+          "en-US": "What interesting signs have you seen on your street?"
+        }
+      }
+    ]
+  },
+  {
+    "id": "quest-004",
+    "category": "hero",
+    "title": {
+      "zh-CN": "三路信号同时告急",
+      "en-US": "Three Signals for Help"
+    },
+    "pages": [
+      {
+        "kind": "cover",
+        "scene": "hangar",
+        "text": {
+          "zh-CN": "{{hero}}和{{buddy}}都来啦。我们一起出发吧！",
+          "en-US": "{{hero}} and {{buddy}} are here. Ready to go?"
+        },
+        "prompt": {
+          "zh-CN": "规划最短救援航线",
+          "en-US": "Plan a rescue route through the sky."
+        }
+      },
+      {
+        "kind": "word",
+        "scene": "gate",
+        "text": {
+          "zh-CN": "雷达同时闪起三道红光！第一个求救信号来自云雾缭绕的大山顶，快帮{{hero}}认出「山」字坐标。",
+          "en-US": "Three red lights blink on the radar. The first call is coming from a mountain. Help {{hero}} find its sign."
+        },
+        "prompt": {
+          "zh-CN": "找一找：像三座高高耸立的山峰。",
+          "en-US": "Look for a character shaped like three mountain peaks."
+        },
+        "options": [
+          "山",
+          "河",
+          "林",
+          "田"
+        ],
+        "answer": 0,
+        "pinyin": [
+          "shān",
+          "hé",
+          "lín",
+          "tián"
+        ]
+      },
+      {
+        "kind": "number",
+        "scene": "hangar",
+        "text": {
+          "zh-CN": "山顶需要 3 个急救包，海湾需要 4 个，高塔需要 2 个。{{buddy}}要一次性装进飞船。",
+          "en-US": "The mountain needs three first-aid kits, the bay needs four, and the tower needs two. {{buddy}} packs the ship."
+        },
+        "prompt": {
+          "zh-CN": "三处救援一共需要准备几个急救包？",
+          "en-US": "How many kits do the three places need altogether?"
+        },
+        "expression": "3 + 4 + 2 = ?",
+        "options": [
+          8,
+          9,
+          10
+        ],
+        "answer": 1
+      },
+      {
+        "kind": "rotate",
+        "scene": "canyon",
+        "text": {
+          "zh-CN": "要一次飞完三个点，把 T 形航线模块旋转对齐，就能接通最短空中走廊！",
+          "en-US": "Rotate the T-shaped route piece to link all three stops."
+        },
+        "shape": "T",
+        "angle": 90
+      },
+      {
+        "kind": "charge",
+        "scene": "finale",
+        "text": {
+          "zh-CN": "瞧，彩虹塔在等我们呢！和{{buddy}}一起点五下，把彩虹送上天空吧。",
+          "en-US": "Look, the rainbow tower is waiting! Tap it five times with {{buddy}} and send a rainbow into the sky."
+        }
+      },
+      {
+        "kind": "badge",
+        "scene": "finale",
+        "text": {
+          "zh-CN": "星际总指挥官",
+          "en-US": "Star Route Commander"
+        },
+        "prompt": {
+          "zh-CN": "同时有三件事要做时，你会先做哪一件？",
+          "en-US": "If you had three things to do, which would you do first?"
+        }
+      }
+    ]
+  },
+  {
+    "id": "quest-005",
+    "category": "hero",
+    "title": {
+      "zh-CN": "冰封大桥抢修队",
+      "en-US": "The Frozen Bridge"
+    },
+    "pages": [
+      {
+        "kind": "cover",
+        "scene": "ice",
+        "text": {
+          "zh-CN": "{{hero}}和{{buddy}}都来啦。我们一起出发吧！",
+          "en-US": "{{hero}} and {{buddy}} are here. Ready to go?"
+        },
+        "prompt": {
+          "zh-CN": "融化坚冰护送校车",
+          "en-US": "Clear a path for the school bus."
+        }
+      },
+      {
+        "kind": "word",
+        "scene": "gate",
+        "text": {
+          "zh-CN": "突然刮起冰霜寒流，跨海大桥结了厚厚的冰！{{hero}}要启动「火」焰暖风器把冰面融化。",
+          "en-US": "The bridge is covered in ice. {{hero}} looks for the fire sign to start the heater."
+        },
+        "prompt": {
+          "zh-CN": "找一找：温暖明亮、能把冰融化成水。",
+          "en-US": "Find the character for a flame that melts ice."
+        },
+        "options": [
+          "风",
+          "火",
+          "冰",
+          "雪"
+        ],
+        "answer": 1,
+        "pinyin": [
+          "fēng",
+          "huǒ",
+          "bīng",
+          "xuě"
+        ]
+      },
+      {
+        "kind": "number",
+        "scene": "hangar",
+        "text": {
+          "zh-CN": "大桥中间断了 8 米，每块修补桥板长 2 米，{{buddy}}已经搬来了 2 块（4 米）。",
+          "en-US": "The gap is eight metres long. Four boards will fill it, and {{buddy}} has brought two."
+        },
+        "prompt": {
+          "zh-CN": "总共需要 4 块桥板，已经搬了 2 块，还差几块？",
+          "en-US": "How many more boards do we need?"
+        },
+        "expression": "4 - 2 = ?",
+        "options": [
+          1,
+          2,
+          3
+        ],
+        "answer": 1
+      },
+      {
+        "kind": "rotate",
+        "scene": "canyon",
+        "text": {
+          "zh-CN": "最后一块桥墩是 L 形结构，把它旋转对准缺口，校车就能稳稳开过去啦！",
+          "en-US": "Turn the L-shaped support into its gap. The school bus can cross."
+        },
+        "shape": "L",
+        "angle": 180
+      },
+      {
+        "kind": "charge",
+        "scene": "finale",
+        "text": {
+          "zh-CN": "瞧，彩虹塔在等我们呢！和{{buddy}}一起点五下，把彩虹送上天空吧。",
+          "en-US": "Look, the rainbow tower is waiting! Tap it five times with {{buddy}} and send a rainbow into the sky."
+        }
+      },
+      {
+        "kind": "badge",
+        "scene": "finale",
+        "text": {
+          "zh-CN": "大桥抢修小英雄",
+          "en-US": "Bridge Rescue Hero"
+        },
+        "prompt": {
+          "zh-CN": "冰融化后会变成什么？再加热又会变成什么呢？",
+          "en-US": "What does ice turn into when it melts? What happens if the water gets hotter?"
+        }
+      }
+    ]
+  },
+  {
+    "id": "quest-006",
+    "category": "hero",
+    "title": {
+      "zh-CN": "镜面光束大反射",
+      "en-US": "A Beam in the Fog"
+    },
+    "pages": [
+      {
+        "kind": "cover",
+        "scene": "city",
+        "text": {
+          "zh-CN": "{{hero}}和{{buddy}}都来啦。我们一起出发吧！",
+          "en-US": "{{hero}} and {{buddy}} are here. Ready to go?"
+        },
+        "prompt": {
+          "zh-CN": "用折射阳光驱散黑雾",
+          "en-US": "Bounce sunlight across the square."
+        }
+      },
+      {
+        "kind": "word",
+        "scene": "gate",
+        "text": {
+          "zh-CN": "一团黑雾遮住了城市广场，{{hero}}决定借用太阳的能量。先点亮代表光明的「明」字开关！",
+          "en-US": "Dark fog covers the square. {{hero}} looks for the brightness switch to borrow sunlight."
+        },
+        "prompt": {
+          "zh-CN": "找一找：太阳和月亮在一起，非常明亮。",
+          "en-US": "Find the sun and moon side by side in one character."
+        },
+        "options": [
+          "黑",
+          "影",
+          "明",
+          "暗"
+        ],
+        "answer": 2,
+        "pinyin": [
+          "hēi",
+          "yǐng",
+          "míng",
+          "àn"
+        ]
+      },
+      {
+        "kind": "number",
+        "scene": "hangar",
+        "text": {
+          "zh-CN": "广场上原有 3 面反光镜，{{buddy}}又从基地运来了 4 面，大家一起把光反射到塔顶。",
+          "en-US": "There are three mirrors in the square. {{buddy}} brings four more to send light up the tower."
+        },
+        "prompt": {
+          "zh-CN": "现在广场上一共有几面反光镜？",
+          "en-US": "How many mirrors are there now?"
+        },
+        "expression": "3 + 4 = ?",
+        "options": [
+          6,
+          7,
+          8
+        ],
+        "answer": 1
+      },
+      {
+        "kind": "rotate",
+        "scene": "canyon",
+        "text": {
+          "zh-CN": "阳光从左边射过来，旋转三角棱镜的角度，把金色的光束准确反射到黑雾中心！",
+          "en-US": "Turn the triangular glass piece and send a golden beam into the fog."
+        },
+        "shape": "tri",
+        "angle": 90
+      },
+      {
+        "kind": "charge",
+        "scene": "finale",
+        "text": {
+          "zh-CN": "瞧，彩虹塔在等我们呢！和{{buddy}}一起点五下，把彩虹送上天空吧。",
+          "en-US": "Look, the rainbow tower is waiting! Tap it five times with {{buddy}} and send a rainbow into the sky."
+        }
+      },
+      {
+        "kind": "badge",
+        "scene": "finale",
+        "text": {
+          "zh-CN": "光影魔术师",
+          "en-US": "Light and Shadow Magician"
+        },
+        "prompt": {
+          "zh-CN": "在家里用手电筒照镜子，光线会往哪个方向跑呢？",
+          "en-US": "Where does a torch beam go when it hits a mirror?"
+        }
+      }
+    ]
+  },
+  {
+    "id": "quest-007",
+    "category": "hero",
+    "title": {
+      "zh-CN": "地下隧道大疏通",
+      "en-US": "Clear the Tunnel"
+    },
+    "pages": [
+      {
+        "kind": "cover",
+        "scene": "gate",
+        "text": {
+          "zh-CN": "{{hero}}和{{buddy}}都来啦。我们一起出发吧！",
+          "en-US": "{{hero}} and {{buddy}} are here. Ready to go?"
+        },
+        "prompt": {
+          "zh-CN": "工程车队协力清障",
+          "en-US": "Help the diggers move the rocks."
+        }
+      },
+      {
+        "kind": "word",
+        "scene": "gate",
+        "text": {
+          "zh-CN": "大雨把碎石冲进地铁隧道，列车停在了半路。{{hero}}指挥挖掘机清理前方的「石」块！",
+          "en-US": "Rain has washed stones into the train tunnel. {{hero}} shows the digger the stone sign."
+        },
+        "prompt": {
+          "zh-CN": "找一找：坚硬的岩石块。",
+          "en-US": "Look for the character that means rock."
+        },
+        "options": [
+          "土",
+          "木",
+          "草",
+          "石"
+        ],
+        "answer": 3,
+        "pinyin": [
+          "tǔ",
+          "mù",
+          "cǎo",
+          "shí"
+        ]
+      },
+      {
+        "kind": "number",
+        "scene": "hangar",
+        "text": {
+          "zh-CN": "隧道口一共堵了 12 块大石头，{{hero}}和挖掘机已经搬走了 5 块。",
+          "en-US": "Twelve rocks block the tunnel. The digger and {{hero}} have moved five."
+        },
+        "prompt": {
+          "zh-CN": "12 块石头搬走 5 块，还剩几块没搬？",
+          "en-US": "How many rocks are left?"
+        },
+        "expression": "12 - 5 = ?",
+        "options": [
+          6,
+          7,
+          8
+        ],
+        "answer": 1
+      },
+      {
+        "kind": "rotate",
+        "scene": "canyon",
+        "text": {
+          "zh-CN": "为了防止隧道顶塌下来，快把 T 形支撑架旋转立起来顶住隧道顶部！",
+          "en-US": "Turn the T-shaped support upright to hold the tunnel roof."
+        },
+        "shape": "T",
+        "angle": 0
+      },
+      {
+        "kind": "charge",
+        "scene": "finale",
+        "text": {
+          "zh-CN": "瞧，彩虹塔在等我们呢！和{{buddy}}一起点五下，把彩虹送上天空吧。",
+          "en-US": "Look, the rainbow tower is waiting! Tap it five times with {{buddy}} and send a rainbow into the sky."
+        }
+      },
+      {
+        "kind": "badge",
+        "scene": "finale",
+        "text": {
+          "zh-CN": "隧道疏通小队长",
+          "en-US": "Tunnel Team Leader"
+        },
+        "prompt": {
+          "zh-CN": "如果石头叠在一起，先搬下面还是先搬上面的才安全？",
+          "en-US": "If a grown-up takes apart a stack of blocks, where should they start?"
+        }
+      }
+    ]
+  },
+  {
+    "id": "quest-008",
+    "category": "hero",
+    "title": {
+      "zh-CN": "变身器能量校准",
+      "en-US": "Inside the Power Core"
+    },
+    "pages": [
+      {
+        "kind": "cover",
+        "scene": "city",
+        "text": {
+          "zh-CN": "{{hero}}和{{buddy}}都来啦。我们一起出发吧！",
+          "en-US": "{{hero}} and {{buddy}} are here. Ready to go?"
+        },
+        "prompt": {
+          "zh-CN": "深入微缩电路修齿轮",
+          "en-US": "Fix the tiny gears."
+        }
+      },
+      {
+        "kind": "word",
+        "scene": "gate",
+        "text": {
+          "zh-CN": "糟了！{{hero}}的能量核心卡住了，缩小钻进电路里一看，要先按下「快」字按钮加速齿轮。",
+          "en-US": "The power core has jammed. {{hero}} shrinks to visit the gears and finds the fast button."
+        },
+        "prompt": {
+          "zh-CN": "找一找：跑得像闪电一样迅速。",
+          "en-US": "Find the character for moving as quickly as lightning."
+        },
+        "options": [
+          "快",
+          "慢",
+          "大",
+          "小"
+        ],
+        "answer": 0,
+        "pinyin": [
+          "kuài",
+          "màn",
+          "dà",
+          "xiǎo"
+        ]
+      },
+      {
+        "kind": "number",
+        "scene": "hangar",
+        "text": {
+          "zh-CN": "电路板上亮起一排数字：2、4、6、?，只有按双数规律点亮下一颗电池才能通电。",
+          "en-US": "The lights blink two, four, six. The next even number will turn the power on."
+        },
+        "prompt": {
+          "zh-CN": "2、4、6 后面的下一个双数是几？",
+          "en-US": "Which even number comes next?"
+        },
+        "expression": "2, 4, 6, ?",
+        "options": [
+          7,
+          8,
+          9
+        ],
+        "answer": 1
+      },
+      {
+        "kind": "rotate",
+        "scene": "canyon",
+        "text": {
+          "zh-CN": "最后一个 L 形导电片歪了，把它旋转回正确位置，变身器就会重新闪光！",
+          "en-US": "Rotate the L-shaped contact into its slot. The power core glows again."
+        },
+        "shape": "L",
+        "angle": 270
+      },
+      {
+        "kind": "charge",
+        "scene": "finale",
+        "text": {
+          "zh-CN": "瞧，彩虹塔在等我们呢！和{{buddy}}一起点五下，把彩虹送上天空吧。",
+          "en-US": "Look, the rainbow tower is waiting! Tap it five times with {{buddy}} and send a rainbow into the sky."
+        }
+      },
+      {
+        "kind": "badge",
+        "scene": "finale",
+        "text": {
+          "zh-CN": "微缩电路维修师",
+          "en-US": "Tiny Circuit Engineer"
+        },
+        "prompt": {
+          "zh-CN": "生活里还有哪些东西是两个两个成双成对的？",
+          "en-US": "Which things at home come in pairs?"
+        }
+      }
+    ]
+  },
+  {
+    "id": "quest-009",
+    "category": "hero",
+    "title": {
+      "zh-CN": "摩天大楼高空营救",
+      "en-US": "Kitten Above the Clouds"
+    },
+    "pages": [
+      {
+        "kind": "cover",
+        "scene": "city",
+        "text": {
+          "zh-CN": "{{hero}}和{{buddy}}都来啦。我们一起出发吧！",
+          "en-US": "{{hero}} and {{buddy}} are here. Ready to go?"
+        },
+        "prompt": {
+          "zh-CN": "云梯升空救下小花猫",
+          "en-US": "Raise a ladder to a little cat."
+        }
+      },
+      {
+        "kind": "word",
+        "scene": "gate",
+        "text": {
+          "zh-CN": "一只调皮的小花猫爬上了摩天大楼的观景台下不来了！{{hero}}看着风向牌，等风「停」下来就升云梯。",
+          "en-US": "A kitten is stuck high on a building. {{hero}} watches for the wind to stop before raising the ladder."
+        },
+        "prompt": {
+          "zh-CN": "找一找：不再移动，安静地停下来。",
+          "en-US": "Find the character that means stop."
+        },
+        "options": [
+          "跳",
+          "停",
+          "跑",
+          "飞"
+        ],
+        "answer": 1,
+        "pinyin": [
+          "tiào",
+          "tíng",
+          "pǎo",
+          "fēi"
+        ]
+      },
+      {
+        "kind": "number",
+        "scene": "hangar",
+        "text": {
+          "zh-CN": "云梯现在停在 3 楼，小花猫在 11 楼的阳台上喵喵叫。",
+          "en-US": "The ladder is at floor three. The kitten is meowing on floor eleven."
+        },
+        "prompt": {
+          "zh-CN": "云梯从 3 楼升到 11 楼，一共要向上升几层？",
+          "en-US": "How many floors must the ladder rise?"
+        },
+        "expression": "11 - 3 = ?",
+        "options": [
+          7,
+          8,
+          9
+        ],
+        "answer": 1
+      },
+      {
+        "kind": "rotate",
+        "scene": "canyon",
+        "text": {
+          "zh-CN": "把云梯的方向箭头旋转对准右上方的安全阳台，就能把小花猫稳稳接下来！",
+          "en-US": "Turn the ladder arrow towards the safe balcony to bring the kitten down."
+        },
+        "shape": "arrow",
+        "angle": 0
+      },
+      {
+        "kind": "charge",
+        "scene": "finale",
+        "text": {
+          "zh-CN": "瞧，彩虹塔在等我们呢！和{{buddy}}一起点五下，把彩虹送上天空吧。",
+          "en-US": "Look, the rainbow tower is waiting! Tap it five times with {{buddy}} and send a rainbow into the sky."
+        }
+      },
+      {
+        "kind": "badge",
+        "scene": "finale",
+        "text": {
+          "zh-CN": "高空救援小勇士",
+          "en-US": "Sky Rescue Star"
+        },
+        "prompt": {
+          "zh-CN": "在高处时，为什么不能探出身体往下看？",
+          "en-US": "Why should you keep your body behind a balcony rail?"
+        }
+      }
+    ]
+  },
+  {
+    "id": "quest-010",
+    "category": "hero",
+    "title": {
+      "zh-CN": "失控扫地机器人",
+      "en-US": "The Mixed-Up Robot"
+    },
+    "pages": [
+      {
+        "kind": "cover",
+        "scene": "city",
+        "text": {
+          "zh-CN": "{{hero}}和{{buddy}}都来啦。我们一起出发吧！",
+          "en-US": "{{hero}} and {{buddy}} are here. Ready to go?"
+        },
+        "prompt": {
+          "zh-CN": "编写方向口令带它回家",
+          "en-US": "Guide the little sweeper home."
+        }
+      },
+      {
+        "kind": "word",
+        "scene": "gate",
+        "text": {
+          "zh-CN": "基地里的扫地机器人喝错了机油，在走廊里滴溜溜乱转！{{hero}}举起「回」字指令牌叫它回充电座。",
+          "en-US": "A cleaning robot spins down the hall. {{hero}} holds up a sign to send it back to its charger."
+        },
+        "prompt": {
+          "zh-CN": "找一找：外面一个大口，里面一个小口，表示回家。",
+          "en-US": "Find a small square inside a big one. It means return."
+        },
+        "options": [
+          "来",
+          "出",
+          "回",
+          "去"
+        ],
+        "answer": 2,
+        "pinyin": [
+          "lái",
+          "chū",
+          "huí",
+          "qù"
+        ]
+      },
+      {
+        "kind": "number",
+        "scene": "hangar",
+        "text": {
+          "zh-CN": "机器人刚才撞倒了 9 个积木桶，{{buddy}}扶起了 6 个。",
+          "en-US": "The robot knocked over nine tubs of blocks. {{buddy}} stood six back up."
+        },
+        "prompt": {
+          "zh-CN": "9 个积木桶扶起 6 个，还有几个倒在地上？",
+          "en-US": "How many tubs are still on the floor?"
+        },
+        "expression": "9 - 6 = ?",
+        "options": [
+          2,
+          3,
+          4
+        ],
+        "answer": 1
+      },
+      {
+        "kind": "rotate",
+        "scene": "canyon",
+        "text": {
+          "zh-CN": "帮扫地机器人把导航箭头转到正确的充电方向，它就会乖乖自动归位啦！",
+          "en-US": "Turn the robot's arrow towards its charger. Home it goes!"
+        },
+        "shape": "arrow",
+        "angle": 90
+      },
+      {
+        "kind": "charge",
+        "scene": "finale",
+        "text": {
+          "zh-CN": "瞧，彩虹塔在等我们呢！和{{buddy}}一起点五下，把彩虹送上天空吧。",
+          "en-US": "Look, the rainbow tower is waiting! Tap it five times with {{buddy}} and send a rainbow into the sky."
+        }
+      },
+      {
+        "kind": "badge",
+        "scene": "finale",
+        "text": {
+          "zh-CN": "小小编程指挥官",
+          "en-US": "Robot Guide"
+        },
+        "prompt": {
+          "zh-CN": "如果让你给家里的机器人下三个指令，你会让它先做什么？",
+          "en-US": "What three instructions would you give a helpful robot?"
+        }
+      }
+    ]
+  },
+  {
+    "id": "quest-011",
+    "category": "hero",
+    "title": {
+      "zh-CN": "火山口降温行动",
+      "en-US": "Cool the Volcano"
+    },
+    "pages": [
+      {
+        "kind": "cover",
+        "scene": "volcano",
+        "text": {
+          "zh-CN": "{{hero}}和{{buddy}}都来啦。我们一起出发吧！",
+          "en-US": "{{hero}} and {{buddy}} are here. Ready to go?"
+        },
+        "prompt": {
+          "zh-CN": "调配冷却水弹守护山村",
+          "en-US": "Help the village at the foot of the mountain."
+        }
+      },
+      {
+        "kind": "word",
+        "scene": "gate",
+        "text": {
+          "zh-CN": "沉睡的大火山开始冒出滚烫的浓烟！{{hero}}迅速调出「冷」却水炮，准备给火山降降温。",
+          "en-US": "The sleepy volcano is smoking. {{hero}} looks for the cold sign on the cooling machine."
+        },
+        "prompt": {
+          "zh-CN": "找一找：冰凉清凉的感觉。",
+          "en-US": "Find the character for feeling chilly."
+        },
+        "options": [
+          "热",
+          "暖",
+          "炎",
+          "冷"
+        ],
+        "answer": 3,
+        "pinyin": [
+          "rè",
+          "nuǎn",
+          "yán",
+          "lěng"
+        ]
+      },
+      {
+        "kind": "number",
+        "scene": "hangar",
+        "text": {
+          "zh-CN": "火山口的温度表现在是 18 度，发射冷却水弹后下降了 9 度！",
+          "en-US": "The pretend volcano's gauge reads eighteen. A splash of cooling water lowers it by nine."
+        },
+        "prompt": {
+          "zh-CN": "18 减去 9，现在火山温度降到了几度？",
+          "en-US": "What number does the gauge show now?"
+        },
+        "expression": "18 - 9 = ?",
+        "options": [
+          8,
+          9,
+          10
+        ],
+        "answer": 1
+      },
+      {
+        "kind": "rotate",
+        "scene": "canyon",
+        "text": {
+          "zh-CN": "最后在山脚摆好三角形挡流板，把多余的水流引回小河里。",
+          "en-US": "Turn the triangular barrier to guide the water back to the river."
+        },
+        "shape": "tri",
+        "angle": 270
+      },
+      {
+        "kind": "charge",
+        "scene": "finale",
+        "text": {
+          "zh-CN": "瞧，彩虹塔在等我们呢！和{{buddy}}一起点五下，把彩虹送上天空吧。",
+          "en-US": "Look, the rainbow tower is waiting! Tap it five times with {{buddy}} and send a rainbow into the sky."
+        }
+      },
+      {
+        "kind": "badge",
+        "scene": "finale",
+        "text": {
+          "zh-CN": "火山降温小卫士",
+          "en-US": "Volcano Helper"
+        },
+        "prompt": {
+          "zh-CN": "夏天天气很热的时候，你有哪些给自己降温的好办法？",
+          "en-US": "What helps you cool down on a hot day?"
+        }
+      }
+    ]
+  },
+  {
+    "id": "quest-012",
+    "category": "hero",
+    "title": {
+      "zh-CN": "巨型机甲合体日",
+      "en-US": "The Giant Robot Team"
+    },
+    "pages": [
+      {
+        "kind": "cover",
+        "scene": "city",
+        "text": {
+          "zh-CN": "{{hero}}和{{buddy}}都来啦。我们一起出发吧！",
+          "en-US": "{{hero}} and {{buddy}} are here. Ready to go?"
+        },
+        "prompt": {
+          "zh-CN": "按图纸拼装超级守护机甲",
+          "en-US": "Build one big robot from four little vehicles."
+        }
+      },
+      {
+        "kind": "word",
+        "scene": "gate",
+        "text": {
+          "zh-CN": "四台迷你战车集合完毕！{{hero}}对照图纸，要先接好机甲灵活的「手」臂模块。",
+          "en-US": "Four little vehicles roll in. {{hero}} checks the plan and finds the module for the robot's hand."
+        },
+        "prompt": {
+          "zh-CN": "找一找：我们用来写字、画画和拥抱的部位。",
+          "en-US": "Look for the part we use to draw and give hugs."
+        },
+        "options": [
+          "手",
+          "足",
+          "头",
+          "耳"
+        ],
+        "answer": 0,
+        "pinyin": [
+          "shǒu",
+          "zú",
+          "tóu",
+          "ěr"
+        ]
+      },
+      {
+        "kind": "number",
+        "scene": "hangar",
+        "text": {
+          "zh-CN": "每台迷你战车有 2 个大轮子，一共有 4 台战车开进组装车间。",
+          "en-US": "Four vehicles roll into the workshop. Each one has two big wheels."
+        },
+        "prompt": {
+          "zh-CN": "4 台战车，每台 2 个轮子，一共有多少个轮子？",
+          "en-US": "How many wheels are there in all?"
+        },
+        "expression": "2 + 2 + 2 + 2 = ?",
+        "options": [
+          6,
+          8,
+          10
+        ],
+        "answer": 1
+      },
+      {
+        "kind": "rotate",
+        "scene": "canyon",
+        "text": {
+          "zh-CN": "把机甲胸口的 T 形核心模块旋转嵌合，超级守护机甲就完成合体啦！",
+          "en-US": "Turn the T-shaped core into the robot's chest. The team is ready!"
+        },
+        "shape": "T",
+        "angle": 180
+      },
+      {
+        "kind": "charge",
+        "scene": "finale",
+        "text": {
+          "zh-CN": "瞧，彩虹塔在等我们呢！和{{buddy}}一起点五下，把彩虹送上天空吧。",
+          "en-US": "Look, the rainbow tower is waiting! Tap it five times with {{buddy}} and send a rainbow into the sky."
+        }
+      },
+      {
+        "kind": "badge",
+        "scene": "finale",
+        "text": {
+          "zh-CN": "机甲合体总设计师",
+          "en-US": "Robot Designer"
+        },
+        "prompt": {
+          "zh-CN": "如果你能设计一台机甲，你最想给它加上什么神奇功能？",
+          "en-US": "What special ability would you give a robot of your own?"
+        }
+      }
+    ]
+  },
+  {
+    "id": "quest-013",
+    "category": "hero",
+    "title": {
+      "zh-CN": "守护港口大灯塔",
+      "en-US": "Light for the Harbour"
+    },
+    "pages": [
+      {
+        "kind": "cover",
+        "scene": "ocean",
+        "text": {
+          "zh-CN": "{{hero}}和{{buddy}}都来啦。我们一起出发吧！",
+          "en-US": "{{hero}} and {{buddy}} are here. Ready to go?"
+        },
+        "prompt": {
+          "zh-CN": "浓雾中为迷航货轮指路",
+          "en-US": "Help the ships find their way home."
+        }
+      },
+      {
+        "kind": "word",
+        "scene": "gate",
+        "text": {
+          "zh-CN": "海面上飘起白茫茫的大雾，远处的货「船」找不到回港的路！{{hero}}立刻登上高高的灯塔。",
+          "en-US": "Thick fog hides the harbour. A cargo ship cannot find the way in. {{hero}} climbs the lighthouse."
+        },
+        "prompt": {
+          "zh-CN": "找一找：带有舟字旁，在大海和河流里行驶。",
+          "en-US": "Find the character for a boat that sails on water."
+        },
+        "options": [
+          "桥",
+          "船",
+          "车",
+          "机"
+        ],
+        "answer": 1,
+        "pinyin": [
+          "qiáo",
+          "chuán",
+          "chē",
+          "jī"
+        ]
+      },
+      {
+        "kind": "number",
+        "scene": "hangar",
+        "text": {
+          "zh-CN": "海面上共有 7 艘小渔船和 6 艘大货船在等灯塔亮起。",
+          "en-US": "Seven fishing boats and six cargo ships are waiting for the light."
+        },
+        "prompt": {
+          "zh-CN": "7 艘加 6 艘，海面上一共有多少艘船？",
+          "en-US": "How many boats and ships are waiting?"
+        },
+        "expression": "7 + 6 = ?",
+        "options": [
+          12,
+          13,
+          14
+        ],
+        "answer": 1
+      },
+      {
+        "kind": "rotate",
+        "scene": "canyon",
+        "text": {
+          "zh-CN": "转动灯塔顶部的光束方向，让探照灯准确照亮迷路的货船！",
+          "en-US": "Turn the lighthouse beam towards the lost cargo ship."
+        },
+        "shape": "arrow",
+        "angle": 180
+      },
+      {
+        "kind": "charge",
+        "scene": "finale",
+        "text": {
+          "zh-CN": "瞧，彩虹塔在等我们呢！和{{buddy}}一起点五下，把彩虹送上天空吧。",
+          "en-US": "Look, the rainbow tower is waiting! Tap it five times with {{buddy}} and send a rainbow into the sky."
+        }
+      },
+      {
+        "kind": "badge",
+        "scene": "finale",
+        "text": {
+          "zh-CN": "海港灯塔守望者",
+          "en-US": "Lighthouse Keeper"
+        },
+        "prompt": {
+          "zh-CN": "除了灯塔，大海里的船还可以靠什么辨别方向？",
+          "en-US": "What else can help a ship find its way at sea?"
+        }
+      }
+    ]
+  },
+  {
+    "id": "quest-014",
+    "category": "hero",
+    "title": {
+      "zh-CN": "电磁风暴护盾战",
+      "en-US": "The Storm Shield"
+    },
+    "pages": [
+      {
+        "kind": "cover",
+        "scene": "hangar",
+        "text": {
+          "zh-CN": "{{hero}}和{{buddy}}都来啦。我们一起出发吧！",
+          "en-US": "{{hero}} and {{buddy}} are here. Ready to go?"
+        },
+        "prompt": {
+          "zh-CN": "架设能量护盾挡住雷电",
+          "en-US": "Build a shield for the thunderstorm."
+        }
+      },
+      {
+        "kind": "word",
+        "scene": "gate",
+        "text": {
+          "zh-CN": "乌云密布，天上响起了「雷」声。{{hero}}和{{buddy}}在控制室里展开护盾。",
+          "en-US": "Thunder booms over the base. {{hero}} and {{buddy}} open the storm shield from the control room."
+        },
+        "prompt": {
+          "zh-CN": "找一找：上面是雨，下面是田，下雨天隆隆响。",
+          "en-US": "Find the thunder character. Rain is on top and a field is below."
+        },
+        "options": [
+          "风",
+          "虹",
+          "雷",
+          "晴"
+        ],
+        "answer": 2,
+        "pinyin": [
+          "fēng",
+          "hóng",
+          "léi",
+          "qíng"
+        ]
+      },
+      {
+        "kind": "number",
+        "scene": "hangar",
+        "text": {
+          "zh-CN": "护盾由三角形能量板组成，每块三角形有 3 条边，现在要拼 3 块。",
+          "en-US": "Each shield panel has three sides. We have three separate panels."
+        },
+        "prompt": {
+          "zh-CN": "3 块三角形，每块 3 条边，一共多少条边？",
+          "en-US": "How many sides do the three panels have altogether?"
+        },
+        "expression": "3 + 3 + 3 = ?",
+        "options": [
+          6,
+          9,
+          12
+        ],
+        "answer": 1
+      },
+      {
+        "kind": "rotate",
+        "scene": "canyon",
+        "text": {
+          "zh-CN": "把最后一块三角形护盾板旋转到位，能量防护罩就密不透风啦！",
+          "en-US": "Rotate the final triangle into the shield. It fits snugly!"
+        },
+        "shape": "tri",
+        "angle": 0
+      },
+      {
+        "kind": "charge",
+        "scene": "finale",
+        "text": {
+          "zh-CN": "瞧，彩虹塔在等我们呢！和{{buddy}}一起点五下，把彩虹送上天空吧。",
+          "en-US": "Look, the rainbow tower is waiting! Tap it five times with {{buddy}} and send a rainbow into the sky."
+        }
+      },
+      {
+        "kind": "badge",
+        "scene": "finale",
+        "text": {
+          "zh-CN": "雷电防护小专家",
+          "en-US": "Storm Shield Expert"
+        },
+        "prompt": {
+          "zh-CN": "听见雷声时，你可以和大人一起去哪里避雨？",
+          "en-US": "Where can you go indoors when you hear thunder?"
+        }
+      }
+    ]
+  },
+  {
+    "id": "quest-015",
+    "category": "hero",
+    "title": {
+      "zh-CN": "反重力训练舱",
+      "en-US": "The Floating Room"
+    },
+    "pages": [
+      {
+        "kind": "cover",
+        "scene": "space",
+        "text": {
+          "zh-CN": "{{hero}}和{{buddy}}都来啦。我们一起出发吧！",
+          "en-US": "{{hero}} and {{buddy}} are here. Ready to go?"
+        },
+        "prompt": {
+          "zh-CN": "在漂浮房间里找回方向感",
+          "en-US": "Find your way in a room without gravity."
+        }
+      },
+      {
+        "kind": "word",
+        "scene": "gate",
+        "text": {
+          "zh-CN": "新队员第一次进入反重力舱，水杯和书本全飘起来了！{{hero}}提醒大家抓稳「轻」飘飘的工具包。",
+          "en-US": "Books and cups float through the air! {{hero}} reaches for a tool bag that feels light as a feather."
+        },
+        "prompt": {
+          "zh-CN": "找一找：像羽毛一样几乎没有重量。",
+          "en-US": "Find the character for something that is light to lift."
+        },
+        "options": [
+          "重",
+          "高",
+          "矮",
+          "轻"
+        ],
+        "answer": 3,
+        "pinyin": [
+          "zhòng",
+          "gāo",
+          "ǎi",
+          "qīng"
+        ]
+      },
+      {
+        "kind": "number",
+        "scene": "hangar",
+        "text": {
+          "zh-CN": "舱里飘着 15 个小球，{{buddy}}用网兜先接住了 8 个。",
+          "en-US": "Fifteen balls float around the room. {{buddy}} catches eight in a net."
+        },
+        "prompt": {
+          "zh-CN": "15 个小球接住 8 个，空中还飘着几个？",
+          "en-US": "How many balls are still floating?"
+        },
+        "expression": "15 - 8 = ?",
+        "options": [
+          6,
+          7,
+          8
+        ],
+        "answer": 1
+      },
+      {
+        "kind": "rotate",
+        "scene": "canyon",
+        "text": {
+          "zh-CN": "房间上下颠倒了！把 L 形扶手旋转回正，大家就能稳稳踩回地板上。",
+          "en-US": "The room looks upside down. Turn the L-shaped handrail the right way up."
+        },
+        "shape": "L",
+        "angle": 0
+      },
+      {
+        "kind": "charge",
+        "scene": "finale",
+        "text": {
+          "zh-CN": "瞧，彩虹塔在等我们呢！和{{buddy}}一起点五下，把彩虹送上天空吧。",
+          "en-US": "Look, the rainbow tower is waiting! Tap it five times with {{buddy}} and send a rainbow into the sky."
+        }
+      },
+      {
+        "kind": "badge",
+        "scene": "finale",
+        "text": {
+          "zh-CN": "失重空间适应王",
+          "en-US": "Space Training Star"
+        },
+        "prompt": {
+          "zh-CN": "如果家里突然没有了重力，你最想飘到哪里玩？",
+          "en-US": "Where would you float if gravity took a break at home?"
+        }
+      }
+    ]
+  },
+  {
+    "id": "quest-016",
+    "category": "hero",
+    "title": {
+      "zh-CN": "极速磁悬浮补给线",
+      "en-US": "The Speedy Supply Train"
+    },
+    "pages": [
+      {
+        "kind": "cover",
+        "scene": "gate",
+        "text": {
+          "zh-CN": "{{hero}}和{{buddy}}都来啦。我们一起出发吧！",
+          "en-US": "{{hero}} and {{buddy}} are here. Ready to go?"
+        },
+        "prompt": {
+          "zh-CN": "铺设弯道护送山村药箱",
+          "en-US": "Carry medicine safely around the bend."
+        }
+      },
+      {
+        "kind": "word",
+        "scene": "gate",
+        "text": {
+          "zh-CN": "山村急需退烧药箱！{{hero}}启动磁悬浮列车，经过弯道时要看清「弯」字减速牌。",
+          "en-US": "The village needs medicine. {{hero}} starts the train and spots the sign for a bend ahead."
+        },
+        "prompt": {
+          "zh-CN": "找一找：像彩虹和月亮一样曲曲折折的形状。",
+          "en-US": "Find the character for a curve like a rainbow."
+        },
+        "options": [
+          "弯",
+          "直",
+          "长",
+          "短"
+        ],
+        "answer": 0,
+        "pinyin": [
+          "wān",
+          "zhí",
+          "cháng",
+          "duǎn"
+        ]
+      },
+      {
+        "kind": "number",
+        "scene": "hangar",
+        "text": {
+          "zh-CN": "补给站每箱装 5 盒药，列车一共装了 4 箱准备出发。",
+          "en-US": "Four crates are ready to go. Each crate holds five little boxes of medicine."
+        },
+        "prompt": {
+          "zh-CN": "5 个 5 个数，4 箱一共是多少盒药？",
+          "en-US": "Count in fives. How many little boxes are on the train?"
+        },
+        "expression": "5 + 5 + 5 + 5 = ?",
+        "options": [
+          15,
+          20,
+          25
+        ],
+        "answer": 1
+      },
+      {
+        "kind": "rotate",
+        "scene": "canyon",
+        "text": {
+          "zh-CN": "前面有一截弯轨方向装反了！快把它旋转接通，列车就能飞驰过去！",
+          "en-US": "A curved rail is facing the wrong way. Turn it to join the tracks."
+        },
+        "shape": "L",
+        "angle": 90
+      },
+      {
+        "kind": "charge",
+        "scene": "finale",
+        "text": {
+          "zh-CN": "瞧，彩虹塔在等我们呢！和{{buddy}}一起点五下，把彩虹送上天空吧。",
+          "en-US": "Look, the rainbow tower is waiting! Tap it five times with {{buddy}} and send a rainbow into the sky."
+        }
+      },
+      {
+        "kind": "badge",
+        "scene": "finale",
+        "text": {
+          "zh-CN": "极速轨道调度员",
+          "en-US": "Track Controller"
+        },
+        "prompt": {
+          "zh-CN": "为什么火车和汽车在转弯的时候都要减速慢行？",
+          "en-US": "Why do trains and cars slow down for a bend?"
+        }
+      }
+    ]
+  },
+  {
+    "id": "quest-017",
+    "category": "hero",
+    "title": {
+      "zh-CN": "小小英雄徽章工厂",
+      "en-US": "The Shiny Badge Factory"
+    },
+    "pages": [
+      {
+        "kind": "cover",
+        "scene": "city",
+        "text": {
+          "zh-CN": "{{hero}}和{{buddy}}都来啦。我们一起出发吧！",
+          "en-US": "{{hero}} and {{buddy}} are here. Ready to go?"
+        },
+        "prompt": {
+          "zh-CN": "分类打包庆典纪念章",
+          "en-US": "Pack the badges for the celebration."
+        }
+      },
+      {
+        "kind": "word",
+        "scene": "gate",
+        "text": {
+          "zh-CN": "英雄节快到了，工厂要给小队员打包闪亮的「金」色勋章！{{hero}}来帮忙贴标签。",
+          "en-US": "The hero festival needs shiny gold badges. {{hero}} comes to help with the labels."
+        },
+        "prompt": {
+          "zh-CN": "找一找：像太阳光和奖牌一样闪耀的颜色。",
+          "en-US": "Find the character for gold, the colour of a shining medal."
+        },
+        "options": [
+          "土",
+          "金",
+          "木",
+          "水"
+        ],
+        "answer": 1,
+        "pinyin": [
+          "tǔ",
+          "jīn",
+          "mù",
+          "shuǐ"
+        ]
+      },
+      {
+        "kind": "number",
+        "scene": "hangar",
+        "text": {
+          "zh-CN": "传送带上共有 12 枚徽章，要平均分装进 3 个礼盒里，每个礼盒放几枚？",
+          "en-US": "Twelve badges roll along the belt. Three gift boxes are waiting."
+        },
+        "prompt": {
+          "zh-CN": "12 枚徽章平均分给 3 个盒子，每盒几枚？",
+          "en-US": "How many badges go in each box if we share them equally?"
+        },
+        "expression": "12 ÷ 3 = ?",
+        "options": [
+          3,
+          4,
+          5
+        ],
+        "answer": 1
+      },
+      {
+        "kind": "rotate",
+        "scene": "canyon",
+        "text": {
+          "zh-CN": "把 T 形礼盒盖板旋转对准卡扣，就能把纪念徽章漂漂亮亮封好啦！",
+          "en-US": "Turn the T-shaped lid to fasten the gift box."
+        },
+        "shape": "T",
+        "angle": 270
+      },
+      {
+        "kind": "charge",
+        "scene": "finale",
+        "text": {
+          "zh-CN": "瞧，彩虹塔在等我们呢！和{{buddy}}一起点五下，把彩虹送上天空吧。",
+          "en-US": "Look, the rainbow tower is waiting! Tap it five times with {{buddy}} and send a rainbow into the sky."
+        }
+      },
+      {
+        "kind": "badge",
+        "scene": "finale",
+        "text": {
+          "zh-CN": "金牌分拣小厂长",
+          "en-US": "Badge Factory Chief"
+        },
+        "prompt": {
+          "zh-CN": "如果把 12 块饼干平均分给 4 个好朋友，每人能拿几块？",
+          "en-US": "If four friends share twelve biscuits equally, how many does each get?"
+        }
+      }
+    ]
+  },
+  {
+    "id": "quest-018",
+    "category": "hero",
+    "title": {
+      "zh-CN": "合击！光之彩虹桥",
+      "en-US": "Build a Rainbow Bridge"
+    },
+    "pages": [
+      {
+        "kind": "cover",
+        "scene": "hangar",
+        "text": {
+          "zh-CN": "{{hero}}和{{buddy}}都来啦。我们一起出发吧！",
+          "en-US": "{{hero}} and {{buddy}} are here. Ready to go?"
+        },
+        "prompt": {
+          "zh-CN": "双人齐心架起能量桥",
+          "en-US": "Two friends join their beams of light."
+        }
+      },
+      {
+        "kind": "word",
+        "scene": "gate",
+        "text": {
+          "zh-CN": "大峡谷把{{hero}}和{{buddy}}隔在两岸，必须一起按下「合」字按钮，才能汇合两股光芒！",
+          "en-US": "{{hero}} and {{buddy}} stand on opposite sides of a canyon. The join button will bring their lights together."
+        },
+        "prompt": {
+          "zh-CN": "找一找：大家聚在一起齐心协力。",
+          "en-US": "Find the character for joining together."
+        },
+        "options": [
+          "开",
+          "离",
+          "合",
+          "分"
+        ],
+        "answer": 2,
+        "pinyin": [
+          "kāi",
+          "lí",
+          "hé",
+          "fēn"
+        ]
+      },
+      {
+        "kind": "number",
+        "scene": "hangar",
+        "text": {
+          "zh-CN": "彩虹桥需要 16 格双人能量，左边已经充好 8 格，右边需要充几格才能对称？",
+          "en-US": "The bridge needs sixteen bars of power. One side already has eight."
+        },
+        "prompt": {
+          "zh-CN": "8 加几等于 16？",
+          "en-US": "Eight plus how many more makes sixteen?"
+        },
+        "expression": "8 + ? = 16",
+        "options": [
+          6,
+          8,
+          10
+        ],
+        "answer": 1
+      },
+      {
+        "kind": "rotate",
+        "scene": "canyon",
+        "text": {
+          "zh-CN": "把对岸的发光箭头转到指向彼此的方向，彩虹合击桥就瞬间连通啦！",
+          "en-US": "Turn the bright arrow to face the other side. The rainbow bridge joins up!"
+        },
+        "shape": "arrow",
+        "angle": 90
+      },
+      {
+        "kind": "charge",
+        "scene": "finale",
+        "text": {
+          "zh-CN": "瞧，彩虹塔在等我们呢！和{{buddy}}一起点五下，把彩虹送上天空吧。",
+          "en-US": "Look, the rainbow tower is waiting! Tap it five times with {{buddy}} and send a rainbow into the sky."
+        }
+      },
+      {
+        "kind": "badge",
+        "scene": "finale",
+        "text": {
+          "zh-CN": "双人合击大英雄",
+          "en-US": "Rainbow Bridge Partners"
+        },
+        "prompt": {
+          "zh-CN": "有哪些事情是一个人做不好、但和好朋友合作就很容易成功的？",
+          "en-US": "What is easier to do with a friend than on your own?"
+        }
+      }
+    ]
+  },
+  {
+    "id": "quest-019",
+    "category": "nature",
+    "title": {
+      "zh-CN": "谁搬走了恐龙蛋",
+      "en-US": "Who Moved the Dinosaur Eggs?"
+    },
+    "pages": [
+      {
+        "kind": "cover",
+        "scene": "dino",
+        "text": {
+          "zh-CN": "{{hero}}和{{buddy}}都来啦。我们一起出发吧！",
+          "en-US": "{{hero}} and {{buddy}} are here. Ready to go?"
+        },
+        "prompt": {
+          "zh-CN": "追踪脚印帮三角龙找蛋",
+          "en-US": "Follow the tracks to help a triceratops."
+        }
+      },
+      {
+        "kind": "word",
+        "scene": "gate",
+        "text": {
+          "zh-CN": "时空门打开，{{hero}}来到白垩纪森林！三角龙妈妈很着急，她的恐龙「蛋」滚不见了。",
+          "en-US": "{{hero}} steps into a prehistoric forest. A mother triceratops is searching for her missing eggs."
+        },
+        "prompt": {
+          "zh-CN": "找一找：小恐龙就是从里面破壳而出的。",
+          "en-US": "Find what a baby dinosaur hatches from."
+        },
+        "options": [
+          "草",
+          "肉",
+          "叶",
+          "蛋"
+        ],
+        "answer": 3,
+        "pinyin": [
+          "cǎo",
+          "ròu",
+          "yè",
+          "dàn"
+        ]
+      },
+      {
+        "kind": "number",
+        "scene": "hangar",
+        "text": {
+          "zh-CN": "巢里原本有 8 颗恐龙蛋，现在数一数只剩下 5 颗了！",
+          "en-US": "There were eight eggs in the nest. Now there are only five."
+        },
+        "prompt": {
+          "zh-CN": "8 颗少了之后剩 5 颗，一共滚走了几颗蛋？",
+          "en-US": "How many eggs rolled away?"
+        },
+        "expression": "8 - 5 = ?",
+        "options": [
+          2,
+          3,
+          4
+        ],
+        "answer": 1
+      },
+      {
+        "kind": "rotate",
+        "scene": "canyon",
+        "text": {
+          "zh-CN": "草丛里留下一串大脚印，快旋转三角路标指向脚印延伸的方向找到蛋窝！",
+          "en-US": "Turn the triangular sign to follow the footprints to the eggs."
+        },
+        "shape": "tri",
+        "angle": 90
+      },
+      {
+        "kind": "charge",
+        "scene": "finale",
+        "text": {
+          "zh-CN": "瞧，彩虹塔在等我们呢！和{{buddy}}一起点五下，把彩虹送上天空吧。",
+          "en-US": "Look, the rainbow tower is waiting! Tap it five times with {{buddy}} and send a rainbow into the sky."
+        }
+      },
+      {
+        "kind": "badge",
+        "scene": "finale",
+        "text": {
+          "zh-CN": "白垩纪小侦探",
+          "en-US": "Dinosaur Detective"
+        },
+        "prompt": {
+          "zh-CN": "你还知道哪些恐龙是吃草的，哪些恐龙是吃肉的？",
+          "en-US": "Which dinosaurs ate plants, and which ate meat?"
+        }
+      }
+    ]
+  },
+  {
+    "id": "quest-020",
+    "category": "nature",
+    "title": {
+      "zh-CN": "流星地图寻星记",
+      "en-US": "The Scattered Star Map"
+    },
+    "pages": [
+      {
+        "kind": "cover",
+        "scene": "space",
+        "text": {
+          "zh-CN": "{{hero}}和{{buddy}}都来啦。我们一起出发吧！",
+          "en-US": "{{hero}} and {{buddy}} are here. Ready to go?"
+        },
+        "prompt": {
+          "zh-CN": "修复宇宙导航星图",
+          "en-US": "Mend the map for a trip through space."
+        }
+      },
+      {
+        "kind": "word",
+        "scene": "gate",
+        "text": {
+          "zh-CN": "{{hero}}和{{buddy}}降落在紫色星球，流星把天空的「星」图吹散了，需要重新点亮坐标。",
+          "en-US": "{{hero}} and {{buddy}} land on a purple planet. A meteor shower has scattered the star map."
+        },
+        "prompt": {
+          "zh-CN": "找一找：上面是日，下面是生，晚上挂满天空。",
+          "en-US": "Find what twinkles in the night sky."
+        },
+        "options": [
+          "星",
+          "日",
+          "月",
+          "云"
+        ],
+        "answer": 0,
+        "pinyin": [
+          "xīng",
+          "rì",
+          "yuè",
+          "yún"
+        ]
+      },
+      {
+        "kind": "number",
+        "scene": "hangar",
+        "text": {
+          "zh-CN": "陨石谷里有 3 堆发光晶体，每堆正好有 4 颗。",
+          "en-US": "Three piles of crystals glow in the valley. There are four crystals in each pile."
+        },
+        "prompt": {
+          "zh-CN": "3 堆晶体每堆 4 颗，一共收集到几颗？",
+          "en-US": "How many crystals are there altogether?"
+        },
+        "expression": "4 + 4 + 4 = ?",
+        "options": [
+          10,
+          12,
+          14
+        ],
+        "answer": 1
+      },
+      {
+        "kind": "rotate",
+        "scene": "canyon",
+        "text": {
+          "zh-CN": "把 L 形星图碎片旋转嵌进控制台，北斗七星导航图立刻亮起来！",
+          "en-US": "Turn the L-shaped map piece into the console. The stars light up again."
+        },
+        "shape": "L",
+        "angle": 180
+      },
+      {
+        "kind": "charge",
+        "scene": "finale",
+        "text": {
+          "zh-CN": "瞧，彩虹塔在等我们呢！和{{buddy}}一起点五下，把彩虹送上天空吧。",
+          "en-US": "Look, the rainbow tower is waiting! Tap it five times with {{buddy}} and send a rainbow into the sky."
+        }
+      },
+      {
+        "kind": "badge",
+        "scene": "finale",
+        "text": {
+          "zh-CN": "银河领航小船长",
+          "en-US": "Galaxy Navigator"
+        },
+        "prompt": {
+          "zh-CN": "如果让你给一颗新发现的星星起名字，你会叫它什么？",
+          "en-US": "What would you name a star that you discovered?"
+        }
+      }
+    ]
+  },
+  {
+    "id": "quest-021",
+    "category": "nature",
+    "title": {
+      "zh-CN": "深海发光贝壳舞会",
+      "en-US": "The Glowing Shell Ball"
+    },
+    "pages": [
+      {
+        "kind": "cover",
+        "scene": "ocean",
+        "text": {
+          "zh-CN": "{{hero}}和{{buddy}}都来啦。我们一起出发吧！",
+          "en-US": "{{hero}} and {{buddy}} are here. Ready to go?"
+        },
+        "prompt": {
+          "zh-CN": "集齐珍珠点亮珊瑚舞台",
+          "en-US": "Light up a stage under the sea."
+        }
+      },
+      {
+        "kind": "word",
+        "scene": "gate",
+        "text": {
+          "zh-CN": "深海珊瑚舞会快开场啦！{{hero}}潜入蓝色海底，看到五彩小「鱼」正在帮忙挂灯笼。",
+          "en-US": "The coral ball is about to start. {{hero}} spots colourful fish hanging lanterns."
+        },
+        "prompt": {
+          "zh-CN": "找一找：有尾巴有鳞片，生活在水里。",
+          "en-US": "Find the animal with fins and scales that lives in water."
+        },
+        "options": [
+          "马",
+          "鱼",
+          "鸟",
+          "虫"
+        ],
+        "answer": 1,
+        "pinyin": [
+          "mǎ",
+          "yú",
+          "niǎo",
+          "chóng"
+        ]
+      },
+      {
+        "kind": "number",
+        "scene": "hangar",
+        "text": {
+          "zh-CN": "点亮大贝壳需要 10 颗珍珠，{{buddy}}已经从沙子里捡到了 7 颗。",
+          "en-US": "A giant shell needs ten pearls. {{buddy}} has found seven in the sand."
+        },
+        "prompt": {
+          "zh-CN": "已有 7 颗珍珠，还差几颗凑满 10 颗？",
+          "en-US": "How many more pearls make ten?"
+        },
+        "expression": "7 + ? = 10",
+        "options": [
+          2,
+          3,
+          4
+        ],
+        "answer": 1
+      },
+      {
+        "kind": "rotate",
+        "scene": "canyon",
+        "text": {
+          "zh-CN": "把 T 形珊瑚灯架旋转放稳，大贝壳舞会就能准时开场啦！",
+          "en-US": "Turn the T-shaped coral lamp into place. The dance can begin."
+        },
+        "shape": "T",
+        "angle": 0
+      },
+      {
+        "kind": "charge",
+        "scene": "finale",
+        "text": {
+          "zh-CN": "瞧，彩虹塔在等我们呢！和{{buddy}}一起点五下，把彩虹送上天空吧。",
+          "en-US": "Look, the rainbow tower is waiting! Tap it five times with {{buddy}} and send a rainbow into the sky."
+        }
+      },
+      {
+        "kind": "badge",
+        "scene": "finale",
+        "text": {
+          "zh-CN": "深海舞会之星",
+          "en-US": "Star of the Shell Ball"
+        },
+        "prompt": {
+          "zh-CN": "你最喜欢哪种海洋动物？它有什么特别本领？",
+          "en-US": "Which sea creature do you like most? What can it do?"
+        }
+      }
+    ]
+  },
+  {
+    "id": "quest-022",
+    "category": "nature",
+    "title": {
+      "zh-CN": "太阳系快递大冒险",
+      "en-US": "The Planet Parcel Run"
+    },
+    "pages": [
+      {
+        "kind": "cover",
+        "scene": "space",
+        "text": {
+          "zh-CN": "{{hero}}和{{buddy}}都来啦。我们一起出发吧！",
+          "en-US": "{{hero}} and {{buddy}} are here. Ready to go?"
+        },
+        "prompt": {
+          "zh-CN": "给八大行星准时送礼物",
+          "en-US": "Deliver gifts to eight planets."
+        }
+      },
+      {
+        "kind": "word",
+        "scene": "gate",
+        "text": {
+          "zh-CN": "{{hero}}变身宇宙快递员！第一站要飞去红彤彤的「火」星，把太空蛋糕送给火星车。",
+          "en-US": "{{hero}} is a space courier today. The first cake goes to the rover on red Mars."
+        },
+        "prompt": {
+          "zh-CN": "找一找：红彤彤、暖洋洋的五行汉字。",
+          "en-US": "Find the character for fire in the Chinese name for Mars."
+        },
+        "options": [
+          "水",
+          "火",
+          "金",
+          "木"
+        ],
+        "answer": 1,
+        "pinyin": [
+          "shuǐ",
+          "huǒ",
+          "jīn",
+          "mù"
+        ]
+      },
+      {
+        "kind": "number",
+        "scene": "hangar",
+        "text": {
+          "zh-CN": "太阳系共有 8 颗大行星，{{hero}}已经送完了前 3 颗行星的快递。",
+          "en-US": "There are eight planets on the route. {{hero}} has delivered parcels to three."
+        },
+        "prompt": {
+          "zh-CN": "8 颗行星送完 3 颗，还有几颗行星没送？",
+          "en-US": "How many planets still need a parcel?"
+        },
+        "expression": "8 - 3 = ?",
+        "options": [
+          4,
+          5,
+          6
+        ],
+        "answer": 1
+      },
+      {
+        "kind": "rotate",
+        "scene": "canyon",
+        "text": {
+          "zh-CN": "调整飞船航向箭头，就能顺着外圈轨道飞向带着光环的土星！",
+          "en-US": "Turn the ship's arrow towards Saturn and its rings."
+        },
+        "shape": "arrow",
+        "angle": 270
+      },
+      {
+        "kind": "charge",
+        "scene": "finale",
+        "text": {
+          "zh-CN": "瞧，彩虹塔在等我们呢！和{{buddy}}一起点五下，把彩虹送上天空吧。",
+          "en-US": "Look, the rainbow tower is waiting! Tap it five times with {{buddy}} and send a rainbow into the sky."
+        }
+      },
+      {
+        "kind": "badge",
+        "scene": "finale",
+        "text": {
+          "zh-CN": "太阳系金牌快递员",
+          "en-US": "Space Delivery Star"
+        },
+        "prompt": {
+          "zh-CN": "地球排在太阳系的第几颗？为什么地球最适合我们居住？",
+          "en-US": "Which planet is Earth from the sun? What makes it a home for us?"
+        }
+      }
+    ]
+  },
+  {
+    "id": "quest-023",
+    "category": "nature",
+    "title": {
+      "zh-CN": "昆虫王国微缩记",
+      "en-US": "Tiny in the Insect Kingdom"
+    },
+    "pages": [
+      {
+        "kind": "cover",
+        "scene": "forest",
+        "text": {
+          "zh-CN": "{{hero}}和{{buddy}}都来啦。我们一起出发吧！",
+          "en-US": "{{hero}} and {{buddy}} are here. Ready to go?"
+        },
+        "prompt": {
+          "zh-CN": "穿过草叶帮甲虫找花蜜",
+          "en-US": "Help a beetle find some nectar."
+        }
+      },
+      {
+        "kind": "word",
+        "scene": "gate",
+        "text": {
+          "zh-CN": "叮！{{hero}}缩小成蚂蚁一样大，走进草叶森林，发现一只迷路的小甲「虫」正在哭鼻子。",
+          "en-US": "{{hero}} shrinks to the size of an ant. A lost beetle is crying in the tall grass."
+        },
+        "prompt": {
+          "zh-CN": "找一找：蚂蚁、蝴蝶和蜜蜂名字里都有这个偏旁。",
+          "en-US": "Find the character for insect."
+        },
+        "options": [
+          "花",
+          "草",
+          "树",
+          "虫"
+        ],
+        "answer": 3,
+        "pinyin": [
+          "huā",
+          "cǎo",
+          "shù",
+          "chóng"
+        ]
+      },
+      {
+        "kind": "number",
+        "scene": "hangar",
+        "text": {
+          "zh-CN": "小甲虫有 6 条腿，旁边的小蜘蛛有 8 条腿，它们一起在叶子上赛跑。",
+          "en-US": "The beetle has six legs. A spider racing beside it has eight."
+        },
+        "prompt": {
+          "zh-CN": "蜘蛛 8 条腿比甲虫 6 条腿多几条？",
+          "en-US": "How many more legs does the spider have?"
+        },
+        "expression": "8 - 6 = ?",
+        "options": [
+          1,
+          2,
+          3
+        ],
+        "answer": 1
+      },
+      {
+        "kind": "rotate",
+        "scene": "canyon",
+        "text": {
+          "zh-CN": "把三角形树叶小船旋转对准露珠滑道，就能快速滑到花蜜仓库！",
+          "en-US": "Turn the triangular leaf boat towards the dew slide and sail to the nectar store."
+        },
+        "shape": "tri",
+        "angle": 180
+      },
+      {
+        "kind": "charge",
+        "scene": "finale",
+        "text": {
+          "zh-CN": "瞧，彩虹塔在等我们呢！和{{buddy}}一起点五下，把彩虹送上天空吧。",
+          "en-US": "Look, the rainbow tower is waiting! Tap it five times with {{buddy}} and send a rainbow into the sky."
+        }
+      },
+      {
+        "kind": "badge",
+        "scene": "finale",
+        "text": {
+          "zh-CN": "微缩森林探险家",
+          "en-US": "Tiny Forest Explorer"
+        },
+        "prompt": {
+          "zh-CN": "如果你变小到和蚂蚁一样大，最想在草坪上做什么？",
+          "en-US": "If you were as small as an ant, what would you explore?"
+        }
+      }
+    ]
+  },
+  {
+    "id": "quest-024",
+    "category": "nature",
+    "title": {
+      "zh-CN": "暴风雨气象站",
+      "en-US": "The Cloud Weather Station"
+    },
+    "pages": [
+      {
+        "kind": "cover",
+        "scene": "hangar",
+        "text": {
+          "zh-CN": "{{hero}}和{{buddy}}都来啦。我们一起出发吧！",
+          "en-US": "{{hero}} and {{buddy}} are here. Ready to go?"
+        },
+        "prompt": {
+          "zh-CN": "修好云端天气预报机",
+          "en-US": "Repair the weather machine."
+        }
+      },
+      {
+        "kind": "word",
+        "scene": "gate",
+        "text": {
+          "zh-CN": "云端气象站乱套了，太阳公公还没下班就下起雨！{{hero}}赶紧按下「晴」字键校准蓝天。",
+          "en-US": "The weather machine is muddled. Rain falls in the sunshine! {{hero}} looks for the sunny button."
+        },
+        "prompt": {
+          "zh-CN": "找一找：左边是太阳「日」，表示阳光明媚。",
+          "en-US": "Look for the sunny character with a sun on its left."
+        },
+        "options": [
+          "晴",
+          "阴",
+          "雨",
+          "雪"
+        ],
+        "answer": 0,
+        "pinyin": [
+          "qíng",
+          "yīn",
+          "yǔ",
+          "xuě"
+        ]
+      },
+      {
+        "kind": "number",
+        "scene": "hangar",
+        "text": {
+          "zh-CN": "周一雨量收集了 4 格，周二收集了 5 格，周三收集了 3 格。",
+          "en-US": "The rain gauge collected four units on Monday, five on Tuesday and three on Wednesday."
+        },
+        "prompt": {
+          "zh-CN": "这三天一共收集了多少格雨水？",
+          "en-US": "How much rain fell over the three days?"
+        },
+        "expression": "4 + 5 + 3 = ?",
+        "options": [
+          11,
+          12,
+          13
+        ],
+        "answer": 1
+      },
+      {
+        "kind": "rotate",
+        "scene": "canyon",
+        "text": {
+          "zh-CN": "旋转屋顶的风向标箭头，让它准确指向东方吹来的微风！",
+          "en-US": "Turn the rooftop weather vane towards the breeze from the east."
+        },
+        "shape": "arrow",
+        "angle": 0
+      },
+      {
+        "kind": "charge",
+        "scene": "finale",
+        "text": {
+          "zh-CN": "瞧，彩虹塔在等我们呢！和{{buddy}}一起点五下，把彩虹送上天空吧。",
+          "en-US": "Look, the rainbow tower is waiting! Tap it five times with {{buddy}} and send a rainbow into the sky."
+        }
+      },
+      {
+        "kind": "badge",
+        "scene": "finale",
+        "text": {
+          "zh-CN": "云端小小气象员",
+          "en-US": "Cloud Weather Watcher"
+        },
+        "prompt": {
+          "zh-CN": "出门前看到天空乌云密布，你应该提前准备什么？",
+          "en-US": "What would you take with you if dark clouds filled the sky?"
+        }
+      }
+    ]
+  },
+  {
+    "id": "quest-025",
+    "category": "nature",
+    "title": {
+      "zh-CN": "冰川企鹅回家路",
+      "en-US": "Home Across the Ice"
+    },
+    "pages": [
+      {
+        "kind": "cover",
+        "scene": "ice",
+        "text": {
+          "zh-CN": "{{hero}}和{{buddy}}都来啦。我们一起出发吧！",
+          "en-US": "{{hero}} and {{buddy}} are here. Ready to go?"
+        },
+        "prompt": {
+          "zh-CN": "拼好浮冰送小企鹅回家",
+          "en-US": "Build an ice path for a little penguin."
+        }
+      },
+      {
+        "kind": "word",
+        "scene": "gate",
+        "text": {
+          "zh-CN": "一块浮冰飘远了，小企鹅回不了家！{{hero}}踩着洁白的「雪」地一路追到海边。",
+          "en-US": "An ice floe drifts away with a penguin. {{hero}} follows the snowy path to the sea."
+        },
+        "prompt": {
+          "zh-CN": "找一找：白花花、冰凉凉，可以堆雪人。",
+          "en-US": "Find what is white and cold and can make a snowman."
+        },
+        "options": [
+          "风",
+          "雪",
+          "雨",
+          "云"
+        ],
+        "answer": 1,
+        "pinyin": [
+          "fēng",
+          "xuě",
+          "yǔ",
+          "yún"
+        ]
+      },
+      {
+        "kind": "number",
+        "scene": "hangar",
+        "text": {
+          "zh-CN": "小企鹅家一共有 11 只企鹅，现在岸边站着 9 只在焦急地招手。",
+          "en-US": "The family has eleven penguins. Nine are waving from the shore."
+        },
+        "prompt": {
+          "zh-CN": "11 只企鹅有 9 只在岸边，浮冰上还有几只？",
+          "en-US": "How many penguins are on the ice?"
+        },
+        "expression": "11 - 9 = ?",
+        "options": [
+          1,
+          2,
+          3
+        ],
+        "answer": 1
+      },
+      {
+        "kind": "rotate",
+        "scene": "canyon",
+        "text": {
+          "zh-CN": "把 L 形浮冰块旋转卡进冰缝里，小企鹅摇摇摆摆走回家啦！",
+          "en-US": "Turn the L-shaped ice block into the gap. The penguins waddle home."
+        },
+        "shape": "L",
+        "angle": 270
+      },
+      {
+        "kind": "charge",
+        "scene": "finale",
+        "text": {
+          "zh-CN": "瞧，彩虹塔在等我们呢！和{{buddy}}一起点五下，把彩虹送上天空吧。",
+          "en-US": "Look, the rainbow tower is waiting! Tap it five times with {{buddy}} and send a rainbow into the sky."
+        }
+      },
+      {
+        "kind": "badge",
+        "scene": "finale",
+        "text": {
+          "zh-CN": "南极暖心守护者",
+          "en-US": "Penguin Helper"
+        },
+        "prompt": {
+          "zh-CN": "企鹅虽然有翅膀不会飞，但它在水里特别擅长做什么？",
+          "en-US": "Penguins cannot fly. What are they good at doing in the water?"
+        }
+      }
+    ]
+  },
+  {
+    "id": "quest-026",
+    "category": "nature",
+    "title": {
+      "zh-CN": "翼龙峡谷滑翔赛",
+      "en-US": "Gliding Through the Canyon"
+    },
+    "pages": [
+      {
+        "kind": "cover",
+        "scene": "dino",
+        "text": {
+          "zh-CN": "{{hero}}和{{buddy}}都来啦。我们一起出发吧！",
+          "en-US": "{{hero}} and {{buddy}} are here. Ready to go?"
+        },
+        "prompt": {
+          "zh-CN": "寻找热气流学会飞翔",
+          "en-US": "Find a warm current for the little pterosaur."
+        }
+      },
+      {
+        "kind": "word",
+        "scene": "gate",
+        "text": {
+          "zh-CN": "小翼龙不敢从山崖跳下去，{{hero}}在旁边给它打气：“展开翅膀，勇敢往高处「飞」！”",
+          "en-US": "A pterosaur is nervous about its first glide. {{hero}} cheers as it spreads its wings to fly."
+        },
+        "prompt": {
+          "zh-CN": "找一找：在蓝天白云间自由翱翔。",
+          "en-US": "Find the character for flying through the sky."
+        },
+        "options": [
+          "跑",
+          "爬",
+          "飞",
+          "走"
+        ],
+        "answer": 2,
+        "pinyin": [
+          "pǎo",
+          "pá",
+          "fēi",
+          "zǒu"
+        ]
+      },
+      {
+        "kind": "number",
+        "scene": "hangar",
+        "text": {
+          "zh-CN": "第一座山高 6 米，第二座山比第一座高 5 米，那里风力最舒服。",
+          "en-US": "One hill is six metres high. The second hill is five metres taller."
+        },
+        "prompt": {
+          "zh-CN": "第二座山一共高多少米？",
+          "en-US": "How high is the second hill?"
+        },
+        "expression": "6 + 5 = ?",
+        "options": [
+          10,
+          11,
+          12
+        ],
+        "answer": 1
+      },
+      {
+        "kind": "rotate",
+        "scene": "canyon",
+        "text": {
+          "zh-CN": "旋转三角滑翔翼对准上升气流，小翼龙呼地一下飞上蓝天啦！",
+          "en-US": "Turn the triangular wing towards the rising air. Up the little glider goes!"
+        },
+        "shape": "tri",
+        "angle": 0
+      },
+      {
+        "kind": "charge",
+        "scene": "finale",
+        "text": {
+          "zh-CN": "瞧，彩虹塔在等我们呢！和{{buddy}}一起点五下，把彩虹送上天空吧。",
+          "en-US": "Look, the rainbow tower is waiting! Tap it five times with {{buddy}} and send a rainbow into the sky."
+        }
+      },
+      {
+        "kind": "badge",
+        "scene": "finale",
+        "text": {
+          "zh-CN": "天空滑翔小教练",
+          "en-US": "Sky Gliding Coach"
+        },
+        "prompt": {
+          "zh-CN": "当你第一次学骑车或游泳有点害怕时，怎样给自己鼓劲？",
+          "en-US": "What can you tell yourself when trying something new feels scary?"
+        }
+      }
+    ]
+  },
+  {
+    "id": "quest-027",
+    "category": "nature",
+    "title": {
+      "zh-CN": "地心水晶大探秘",
+      "en-US": "Crystals Under the Earth"
+    },
+    "pages": [
+      {
+        "kind": "cover",
+        "scene": "gate",
+        "text": {
+          "zh-CN": "{{hero}}和{{buddy}}都来啦。我们一起出发吧！",
+          "en-US": "{{hero}} and {{buddy}} are here. Ready to go?"
+        },
+        "prompt": {
+          "zh-CN": "乘坐钻地舱寻找发光水晶",
+          "en-US": "Ride a tiny drill down to the crystals."
+        }
+      },
+      {
+        "kind": "word",
+        "scene": "gate",
+        "text": {
+          "zh-CN": "地面传来轻微晃动，{{hero}}和{{buddy}}坐上钻地舱穿过厚厚的泥「土」层向地心出发！",
+          "en-US": "{{hero}} and {{buddy}} climb into a drilling pod. Down they go through the soil."
+        },
+        "prompt": {
+          "zh-CN": "找一找：小树和小草都扎根在里面。",
+          "en-US": "Find the earth where a tree puts down its roots."
+        },
+        "options": [
+          "木",
+          "火",
+          "金",
+          "土"
+        ],
+        "answer": 3,
+        "pinyin": [
+          "mù",
+          "huǒ",
+          "jīn",
+          "tǔ"
+        ]
+      },
+      {
+        "kind": "number",
+        "scene": "hangar",
+        "text": {
+          "zh-CN": "第一层挖到 5 块水晶，第二层挖到 4 块，第三层挖到 6 块。",
+          "en-US": "The team finds five crystals in the first layer, four in the next and six in the last."
+        },
+        "prompt": {
+          "zh-CN": "三层地心一共找到多少块稳定水晶？",
+          "en-US": "How many crystals did the team find?"
+        },
+        "expression": "5 + 4 + 6 = ?",
+        "options": [
+          14,
+          15,
+          16
+        ],
+        "answer": 1
+      },
+      {
+        "kind": "rotate",
+        "scene": "canyon",
+        "text": {
+          "zh-CN": "钻地舱遇到坚硬岩层，旋转 T 形钻头对准裂缝就能稳稳穿过！",
+          "en-US": "Turn the T-shaped drill towards the crack in the hard rock."
+        },
+        "shape": "T",
+        "angle": 90
+      },
+      {
+        "kind": "charge",
+        "scene": "finale",
+        "text": {
+          "zh-CN": "瞧，彩虹塔在等我们呢！和{{buddy}}一起点五下，把彩虹送上天空吧。",
+          "en-US": "Look, the rainbow tower is waiting! Tap it five times with {{buddy}} and send a rainbow into the sky."
+        }
+      },
+      {
+        "kind": "badge",
+        "scene": "finale",
+        "text": {
+          "zh-CN": "地心探秘科学家",
+          "en-US": "Underground Scientist"
+        },
+        "prompt": {
+          "zh-CN": "你猜地球最里面是冷冰冰的还是热乎乎的？",
+          "en-US": "Do you think the centre of the Earth is cold or hot?"
+        }
+      }
+    ]
+  },
+  {
+    "id": "quest-028",
+    "category": "nature",
+    "title": {
+      "zh-CN": "雨林树冠桥梁师",
+      "en-US": "A Bridge in the Treetops"
+    },
+    "pages": [
+      {
+        "kind": "cover",
+        "scene": "forest",
+        "text": {
+          "zh-CN": "{{hero}}和{{buddy}}都来啦。我们一起出发吧！",
+          "en-US": "{{hero}} and {{buddy}} are here. Ready to go?"
+        },
+        "prompt": {
+          "zh-CN": "用树枝搭起空中吊桥",
+          "en-US": "Build a path for the rainforest monkeys."
+        }
+      },
+      {
+        "kind": "word",
+        "scene": "gate",
+        "text": {
+          "zh-CN": "大风吹断了树顶藤蔓，小猴子过不去摘香蕉。{{hero}}收集结实的「木」头来搭新吊桥。",
+          "en-US": "A vine has snapped. A monkey cannot reach the bananas. {{hero}} gathers wood for a bridge."
+        },
+        "prompt": {
+          "zh-CN": "找一找：像一棵大树的树干和树枝。",
+          "en-US": "Find the character that looks like a tree trunk and branches."
+        },
+        "options": [
+          "木",
+          "禾",
+          "竹",
+          "米"
+        ],
+        "answer": 0,
+        "pinyin": [
+          "mù",
+          "hé",
+          "zhú",
+          "mǐ"
+        ]
+      },
+      {
+        "kind": "number",
+        "scene": "hangar",
+        "text": {
+          "zh-CN": "吊桥一共需要 14 根木板，{{buddy}}已经捆好了 8 根。",
+          "en-US": "The bridge needs fourteen boards. {{buddy}} has tied eight together."
+        },
+        "prompt": {
+          "zh-CN": "14 根木板已经捆好 8 根，还差几根？",
+          "en-US": "How many boards are still needed?"
+        },
+        "expression": "14 - 8 = ?",
+        "options": [
+          5,
+          6,
+          7
+        ],
+        "answer": 1
+      },
+      {
+        "kind": "rotate",
+        "scene": "canyon",
+        "text": {
+          "zh-CN": "把 L 形树枝支架旋转挂在树杈上，空中吊桥就稳如泰山啦！",
+          "en-US": "Turn the L-shaped branch onto the fork of the tree to support the bridge."
+        },
+        "shape": "L",
+        "angle": 90
+      },
+      {
+        "kind": "charge",
+        "scene": "finale",
+        "text": {
+          "zh-CN": "瞧，彩虹塔在等我们呢！和{{buddy}}一起点五下，把彩虹送上天空吧。",
+          "en-US": "Look, the rainbow tower is waiting! Tap it five times with {{buddy}} and send a rainbow into the sky."
+        }
+      },
+      {
+        "kind": "badge",
+        "scene": "finale",
+        "text": {
+          "zh-CN": "雨林小小桥梁师",
+          "en-US": "Rainforest Bridge Builder"
+        },
+        "prompt": {
+          "zh-CN": "“木、林、森”这三个字长得有什么规律？",
+          "en-US": "What pattern can you see in the characters for tree, woods and forest?"
+        }
+      }
+    ]
+  },
+  {
+    "id": "quest-029",
+    "category": "nature",
+    "title": {
+      "zh-CN": "火星温室种土豆",
+      "en-US": "Potatoes on Mars"
+    },
+    "pages": [
+      {
+        "kind": "cover",
+        "scene": "space",
+        "text": {
+          "zh-CN": "{{hero}}和{{buddy}}都来啦。我们一起出发吧！",
+          "en-US": "{{hero}} and {{buddy}} are here. Ready to go?"
+        },
+        "prompt": {
+          "zh-CN": "在太空种出第一批蔬菜",
+          "en-US": "Grow fresh food in a space greenhouse."
+        }
+      },
+      {
+        "kind": "word",
+        "scene": "gate",
+        "text": {
+          "zh-CN": "火星基地的新鲜蔬菜快吃光啦！{{hero}}在温室里撒下种子，几天后钻出嫩绿的小「苗」。",
+          "en-US": "Fresh vegetables are running low. {{hero}} plants seeds. Soon a green seedling peeks out."
+        },
+        "prompt": {
+          "zh-CN": "找一找：上面是草字头，下面是田地。",
+          "en-US": "Find the young plant with a grass top and a field below."
+        },
+        "options": [
+          "叶",
+          "苗",
+          "花",
+          "果"
+        ],
+        "answer": 1,
+        "pinyin": [
+          "yè",
+          "miáo",
+          "huā",
+          "guǒ"
+        ]
+      },
+      {
+        "kind": "number",
+        "scene": "hangar",
+        "text": {
+          "zh-CN": "今天是播种第 3 天，说明书写着再过 5 天土豆苗就会长出第一片大叶子。",
+          "en-US": "Today is day three. In five more days the plant will have a big leaf."
+        },
+        "prompt": {
+          "zh-CN": "第 3 天再过 5 天，是第几天？",
+          "en-US": "What day will that be?"
+        },
+        "expression": "3 + 5 = ?",
+        "options": [
+          7,
+          8,
+          9
+        ],
+        "answer": 1
+      },
+      {
+        "kind": "rotate",
+        "scene": "canyon",
+        "text": {
+          "zh-CN": "把温室顶部的喷水箭头旋转对准花盆，小土豆苗喝饱水长高啦！",
+          "en-US": "Turn the watering nozzle towards the pot. The little seedling gets a drink."
+        },
+        "shape": "arrow",
+        "angle": 90
+      },
+      {
+        "kind": "charge",
+        "scene": "finale",
+        "text": {
+          "zh-CN": "瞧，彩虹塔在等我们呢！和{{buddy}}一起点五下，把彩虹送上天空吧。",
+          "en-US": "Look, the rainbow tower is waiting! Tap it five times with {{buddy}} and send a rainbow into the sky."
+        }
+      },
+      {
+        "kind": "badge",
+        "scene": "finale",
+        "text": {
+          "zh-CN": "火星太空小农夫",
+          "en-US": "Mars Gardener"
+        },
+        "prompt": {
+          "zh-CN": "植物长大除了需要水，还需要哪两样重要东西？",
+          "en-US": "Besides water, what else helps a plant grow?"
+        }
+      }
+    ]
+  },
+  {
+    "id": "quest-030",
+    "category": "nature",
+    "title": {
+      "zh-CN": "鲸鱼肚里的音乐盒",
+      "en-US": "The Whale's Music Box"
+    },
+    "pages": [
+      {
+        "kind": "cover",
+        "scene": "ocean",
+        "text": {
+          "zh-CN": "{{hero}}和{{buddy}}都来啦。我们一起出发吧！",
+          "en-US": "{{hero}} and {{buddy}} are here. Ready to go?"
+        },
+        "prompt": {
+          "zh-CN": "帮打嗝的大蓝鲸取回宝贝",
+          "en-US": "Find out why a whale has musical hiccups."
+        }
+      },
+      {
+        "kind": "word",
+        "scene": "gate",
+        "text": {
+          "zh-CN": "大蓝鲸一直“叮咚、叮咚”打嗝！原来它误吞了会「唱」歌的沉船音乐盒，{{hero}}潜进去帮它取出来。",
+          "en-US": "Ding-dong! A whale has swallowed a singing music box. {{hero}} dives down to help."
+        },
+        "prompt": {
+          "zh-CN": "找一找：张开嘴巴发出好听的歌声。",
+          "en-US": "Find what you do with your voice when you make music."
+        },
+        "options": [
+          "跑",
+          "游",
+          "唱",
+          "跳"
+        ],
+        "answer": 2,
+        "pinyin": [
+          "pǎo",
+          "yóu",
+          "chàng",
+          "tiào"
+        ]
+      },
+      {
+        "kind": "number",
+        "scene": "hangar",
+        "text": {
+          "zh-CN": "音乐盒按 1-2-3 的节拍响，大蓝鲸一共打了 3 组这样的嗝。",
+          "en-US": "The box rings in groups of three. The whale hiccups three groups."
+        },
+        "prompt": {
+          "zh-CN": "每组响 3 声，3 组一共响了多少声？",
+          "en-US": "How many sounds do you hear?"
+        },
+        "expression": "3 + 3 + 3 = ?",
+        "options": [
+          6,
+          9,
+          12
+        ],
+        "answer": 1
+      },
+      {
+        "kind": "rotate",
+        "scene": "canyon",
+        "text": {
+          "zh-CN": "把音乐盒里的三角形发条钥匙旋转归位，美妙的摇篮曲就飘满大海啦！",
+          "en-US": "Turn the triangular winding key into place. A lullaby fills the sea."
+        },
+        "shape": "tri",
+        "angle": 270
+      },
+      {
+        "kind": "charge",
+        "scene": "finale",
+        "text": {
+          "zh-CN": "瞧，彩虹塔在等我们呢！和{{buddy}}一起点五下，把彩虹送上天空吧。",
+          "en-US": "Look, the rainbow tower is waiting! Tap it five times with {{buddy}} and send a rainbow into the sky."
+        }
+      },
+      {
+        "kind": "badge",
+        "scene": "finale",
+        "text": {
+          "zh-CN": "海洋音乐守护者",
+          "en-US": "Ocean Music Keeper"
+        },
+        "prompt": {
+          "zh-CN": "为什么我们不能往大海里乱扔塑料瓶和垃圾？",
+          "en-US": "Why is it important to keep rubbish out of the sea?"
+        }
+      }
+    ]
+  },
+  {
+    "id": "quest-031",
+    "category": "nature",
+    "title": {
+      "zh-CN": "沙漠绿洲寻水记",
+      "en-US": "A Spring in the Desert"
+    },
+    "pages": [
+      {
+        "kind": "cover",
+        "scene": "volcano",
+        "text": {
+          "zh-CN": "{{hero}}和{{buddy}}都来啦。我们一起出发吧！",
+          "en-US": "{{hero}} and {{buddy}} are here. Ready to go?"
+        },
+        "prompt": {
+          "zh-CN": "靠星星和影子找到清泉",
+          "en-US": "Look for water beyond the sand dunes."
+        }
+      },
+      {
+        "kind": "word",
+        "scene": "gate",
+        "text": {
+          "zh-CN": "烈日炎炎，骆驼商队的水壶见底了！{{hero}}站在沙丘上眺望，终于在远处发现一汪清澈的「泉」水。",
+          "en-US": "The camel caravan is almost out of water. From a dune, {{hero}} spots a clear spring."
+        },
+        "prompt": {
+          "zh-CN": "找一找：从地下冒出来的清澈泉水。",
+          "en-US": "Find the place where fresh water flows out of the ground."
+        },
+        "options": [
+          "沙",
+          "干",
+          "热",
+          "泉"
+        ],
+        "answer": 3,
+        "pinyin": [
+          "shā",
+          "gān",
+          "rè",
+          "quán"
+        ]
+      },
+      {
+        "kind": "number",
+        "scene": "hangar",
+        "text": {
+          "zh-CN": "{{buddy}}拿来一个 3 升小水壶和一个 5 升大水壶，两壶都装满送给商队。",
+          "en-US": "{{buddy}} fills a three-litre jug and a five-litre jug for the caravan."
+        },
+        "prompt": {
+          "zh-CN": "3 升加 5 升，一共装了多少升清水？",
+          "en-US": "How many litres are in the two jugs?"
+        },
+        "expression": "3 + 5 = ?",
+        "options": [
+          7,
+          8,
+          9
+        ],
+        "answer": 1
+      },
+      {
+        "kind": "rotate",
+        "scene": "canyon",
+        "text": {
+          "zh-CN": "看太阳在左边，影子指向右边！旋转路标箭头朝绿洲方向出发吧。",
+          "en-US": "The sun is on the left and the shadow is on the right. Turn the sign towards the oasis."
+        },
+        "shape": "arrow",
+        "angle": 0
+      },
+      {
+        "kind": "charge",
+        "scene": "finale",
+        "text": {
+          "zh-CN": "瞧，彩虹塔在等我们呢！和{{buddy}}一起点五下，把彩虹送上天空吧。",
+          "en-US": "Look, the rainbow tower is waiting! Tap it five times with {{buddy}} and send a rainbow into the sky."
+        }
+      },
+      {
+        "kind": "badge",
+        "scene": "finale",
+        "text": {
+          "zh-CN": "沙漠绿洲向导",
+          "en-US": "Oasis Guide"
+        },
+        "prompt": {
+          "zh-CN": "骆驼背上的驼峰有什么神奇作用？",
+          "en-US": "What do you think a camel keeps in its hump?"
+        }
+      }
+    ]
+  },
+  {
+    "id": "quest-032",
+    "category": "nature",
+    "title": {
+      "zh-CN": "化石博物馆奇妙夜",
+      "en-US": "A Night at the Fossil Museum"
+    },
+    "pages": [
+      {
+        "kind": "cover",
+        "scene": "dino",
+        "text": {
+          "zh-CN": "{{hero}}和{{buddy}}都来啦。我们一起出发吧！",
+          "en-US": "{{hero}} and {{buddy}} are here. Ready to go?"
+        },
+        "prompt": {
+          "zh-CN": "天亮前拼回完整剑龙骨架",
+          "en-US": "Put a stegosaurus skeleton back together."
+        }
+      },
+      {
+        "kind": "word",
+        "scene": "gate",
+        "text": {
+          "zh-CN": "博物馆闭馆后，调皮的影子把剑龙化石弄散了！{{hero}}打着手电，先找回长长的「尾」巴化石。",
+          "en-US": "The stegosaurus fossils are scattered. {{hero}} shines a torch to find the long tail."
+        },
+        "prompt": {
+          "zh-CN": "找一找：长在动物身体最后面，可以保持平衡。",
+          "en-US": "Find the part at the back of an animal's body."
+        },
+        "options": [
+          "尾",
+          "头",
+          "牙",
+          "爪"
+        ],
+        "answer": 0,
+        "pinyin": [
+          "wěi",
+          "tóu",
+          "yá",
+          "zhǎo"
+        ]
+      },
+      {
+        "kind": "number",
+        "scene": "hangar",
+        "text": {
+          "zh-CN": "剑龙背上有 10 块大骨板，展台上已经装好了 6 块。",
+          "en-US": "The stegosaurus has ten back plates. Six are on the display."
+        },
+        "prompt": {
+          "zh-CN": "10 块骨板装好 6 块，地毯上还剩几块？",
+          "en-US": "How many plates are still on the carpet?"
+        },
+        "expression": "10 - 6 = ?",
+        "options": [
+          3,
+          4,
+          5
+        ],
+        "answer": 1
+      },
+      {
+        "kind": "rotate",
+        "scene": "canyon",
+        "text": {
+          "zh-CN": "把最后一块 L 形化石支架旋转拼回展台，剑龙骨架威风凛凛站起来啦！",
+          "en-US": "Turn the L-shaped fossil support into place. The stegosaurus stands tall again."
+        },
+        "shape": "L",
+        "angle": 0
+      },
+      {
+        "kind": "charge",
+        "scene": "finale",
+        "text": {
+          "zh-CN": "瞧，彩虹塔在等我们呢！和{{buddy}}一起点五下，把彩虹送上天空吧。",
+          "en-US": "Look, the rainbow tower is waiting! Tap it five times with {{buddy}} and send a rainbow into the sky."
+        }
+      },
+      {
+        "kind": "badge",
+        "scene": "finale",
+        "text": {
+          "zh-CN": "小小古生物学家",
+          "en-US": "Little Fossil Scientist"
+        },
+        "prompt": {
+          "zh-CN": "剑龙背上那一排大骨板，你觉得是用来干什么的？",
+          "en-US": "What might the big plates on a stegosaurus's back have been for?"
+        }
+      }
+    ]
+  },
+  {
+    "id": "quest-033",
+    "category": "nature",
+    "title": {
+      "zh-CN": "黑洞边缘救飞船",
+      "en-US": "Escape the Space Whirlpool"
+    },
+    "pages": [
+      {
+        "kind": "cover",
+        "scene": "space",
+        "text": {
+          "zh-CN": "{{hero}}和{{buddy}}都来啦。我们一起出发吧！",
+          "en-US": "{{hero}} and {{buddy}} are here. Ready to go?"
+        },
+        "prompt": {
+          "zh-CN": "算准反推力逃离漩涡",
+          "en-US": "Help the spaceship pull free."
+        }
+      },
+      {
+        "kind": "word",
+        "scene": "gate",
+        "text": {
+          "zh-CN": "探测船飞得太靠近太空漩涡了！{{hero}}紧紧握住光之绳索，大喊一声用力往回「拉」！",
+          "en-US": "A probe is too close to a space whirlpool. {{hero}} grabs the light rope and pulls."
+        },
+        "prompt": {
+          "zh-CN": "找一找：用力把东西往自己身边拽回来。",
+          "en-US": "Find the action that brings something closer to you."
+        },
+        "options": [
+          "扔",
+          "拉",
+          "推",
+          "拍"
+        ],
+        "answer": 1,
+        "pinyin": [
+          "rēng",
+          "lā",
+          "tuī",
+          "pāi"
+        ]
+      },
+      {
+        "kind": "number",
+        "scene": "hangar",
+        "text": {
+          "zh-CN": "漩涡的吸力是 11 格，只有反推力比 11 更大，飞船才能挣脱！",
+          "en-US": "The whirlpool pulls with eleven units of force. The ship needs a stronger push."
+        },
+        "prompt": {
+          "zh-CN": "下面哪一个推力数字比 11 更大？",
+          "en-US": "Which number is greater than eleven?"
+        },
+        "expression": "? > 11",
+        "options": [
+          9,
+          10,
+          14
+        ],
+        "answer": 2
+      },
+      {
+        "kind": "rotate",
+        "scene": "canyon",
+        "text": {
+          "zh-CN": "旋转飞船逃生箭头沿着切线方向冲刺，成功甩开引力漩涡啦！",
+          "en-US": "Turn the escape arrow to send the ship away from the whirlpool."
+        },
+        "shape": "arrow",
+        "angle": 270
+      },
+      {
+        "kind": "charge",
+        "scene": "finale",
+        "text": {
+          "zh-CN": "瞧，彩虹塔在等我们呢！和{{buddy}}一起点五下，把彩虹送上天空吧。",
+          "en-US": "Look, the rainbow tower is waiting! Tap it five times with {{buddy}} and send a rainbow into the sky."
+        }
+      },
+      {
+        "kind": "badge",
+        "scene": "finale",
+        "text": {
+          "zh-CN": "引力逃生大英雄",
+          "en-US": "Gravity Rescue Hero"
+        },
+        "prompt": {
+          "zh-CN": "拔河比赛时，哪边的人力量更大绳子就会往哪边走？",
+          "en-US": "Which way will a tug-of-war rope move when one team pulls harder?"
+        }
+      }
+    ]
+  },
+  {
+    "id": "quest-034",
+    "category": "nature",
+    "title": {
+      "zh-CN": "火山岛候鸟迁徙",
+      "en-US": "Birds Over Volcano Island"
+    },
+    "pages": [
+      {
+        "kind": "cover",
+        "scene": "hangar",
+        "text": {
+          "zh-CN": "{{hero}}和{{buddy}}都来啦。我们一起出发吧！",
+          "en-US": "{{hero}} and {{buddy}} are here. Ready to go?"
+        },
+        "prompt": {
+          "zh-CN": "点亮山脊灯标为鸟群引路",
+          "en-US": "Light the route for the migrating flock."
+        }
+      },
+      {
+        "kind": "word",
+        "scene": "gate",
+        "text": {
+          "zh-CN": "秋天到了，小候鸟要飞往温暖的「南」方过冬，可是火山烟雾遮住了天空，{{hero}}来点亮航标。",
+          "en-US": "The birds are flying south for winter. Smoke hides the sky, so {{hero}} lights a beacon."
+        },
+        "prompt": {
+          "zh-CN": "找一找：和北方相反，冬天暖和的方向。",
+          "en-US": "Find the direction opposite to north."
+        },
+        "options": [
+          "西",
+          "北",
+          "东",
+          "南"
+        ],
+        "answer": 3,
+        "pinyin": [
+          "xī",
+          "běi",
+          "dōng",
+          "nán"
+        ]
+      },
+      {
+        "kind": "number",
+        "scene": "hangar",
+        "text": {
+          "zh-CN": "人字形鸟群左边飞着 6 只，右边飞着 6 只，最前面还有 1 只领头鸟。",
+          "en-US": "Six birds fly on each side of the flock. One more leads the way."
+        },
+        "prompt": {
+          "zh-CN": "6 加 6 再加 1，鸟群一共有多少只小鸟？",
+          "en-US": "How many birds are flying altogether?"
+        },
+        "expression": "6 + 6 + 1 = ?",
+        "options": [
+          12,
+          13,
+          14
+        ],
+        "answer": 1
+      },
+      {
+        "kind": "rotate",
+        "scene": "canyon",
+        "text": {
+          "zh-CN": "把山脊上的 T 形航标灯旋转对准南方航道，小鸟们排着队安心南飞啦！",
+          "en-US": "Turn the T-shaped beacon towards the southern route."
+        },
+        "shape": "T",
+        "angle": 180
+      },
+      {
+        "kind": "charge",
+        "scene": "finale",
+        "text": {
+          "zh-CN": "瞧，彩虹塔在等我们呢！和{{buddy}}一起点五下，把彩虹送上天空吧。",
+          "en-US": "Look, the rainbow tower is waiting! Tap it five times with {{buddy}} and send a rainbow into the sky."
+        }
+      },
+      {
+        "kind": "badge",
+        "scene": "finale",
+        "text": {
+          "zh-CN": "候鸟迁徙护航员",
+          "en-US": "Migration Guide"
+        },
+        "prompt": {
+          "zh-CN": "为什么大雁南飞时总爱排成“人”字形或“一”字形？",
+          "en-US": "Why might geese fly in a V shape or a line?"
+        }
+      }
+    ]
+  },
+  {
+    "id": "quest-035",
+    "category": "nature",
+    "title": {
+      "zh-CN": "神奇种子时间舱",
+      "en-US": "The Seed Time Machine"
+    },
+    "pages": [
+      {
+        "kind": "cover",
+        "scene": "forest",
+        "text": {
+          "zh-CN": "{{hero}}和{{buddy}}都来啦。我们一起出发吧！",
+          "en-US": "{{hero}} and {{buddy}} are here. Ready to go?"
+        },
+        "prompt": {
+          "zh-CN": "找回错乱的春夏秋冬",
+          "en-US": "Help four mixed-up seasons find their places."
+        }
+      },
+      {
+        "kind": "word",
+        "scene": "gate",
+        "text": {
+          "zh-CN": "魔法森林的季节转盘卡住了，树上同时开着花又下着雪！{{hero}}先转动代表发芽开花的「春」字键。",
+          "en-US": "Snow falls on blossoms in the magic forest. {{hero}} looks for the spring button on the stuck dial."
+        },
+        "prompt": {
+          "zh-CN": "找一找：一年里的第一个季节，温暖又生机勃勃。",
+          "en-US": "Find the season when new leaves and flowers appear."
+        },
+        "options": [
+          "夏",
+          "秋",
+          "冬",
+          "春"
+        ],
+        "answer": 3,
+        "pinyin": [
+          "xià",
+          "qiū",
+          "dōng",
+          "chūn"
+        ]
+      },
+      {
+        "kind": "number",
+        "scene": "hangar",
+        "text": {
+          "zh-CN": "一年有春夏秋冬 4 个季节，每个季节正好有 3 个月。",
+          "en-US": "There are four seasons. Each season has three months."
+        },
+        "prompt": {
+          "zh-CN": "4 个季节，每个季节 3 个月，一年共几个月？",
+          "en-US": "How many months are there in a year?"
+        },
+        "expression": "3 + 3 + 3 + 3 = ?",
+        "options": [
+          10,
+          12,
+          14
+        ],
+        "answer": 1
+      },
+      {
+        "kind": "rotate",
+        "scene": "canyon",
+        "text": {
+          "zh-CN": "旋转三角形季节指针回到春天起点，魔法大树重新按四季绽放啦！",
+          "en-US": "Turn the triangular pointer to spring. The seasons can begin again."
+        },
+        "shape": "tri",
+        "angle": 90
+      },
+      {
+        "kind": "charge",
+        "scene": "finale",
+        "text": {
+          "zh-CN": "瞧，彩虹塔在等我们呢！和{{buddy}}一起点五下，把彩虹送上天空吧。",
+          "en-US": "Look, the rainbow tower is waiting! Tap it five times with {{buddy}} and send a rainbow into the sky."
+        }
+      },
+      {
+        "kind": "badge",
+        "scene": "finale",
+        "text": {
+          "zh-CN": "四季时间守护者",
+          "en-US": "Keeper of the Seasons"
+        },
+        "prompt": {
+          "zh-CN": "春夏秋冬四个季节里，你最喜欢哪一个？为什么？",
+          "en-US": "Which season do you like best, and why?"
+        }
+      }
+    ]
+  },
+  {
+    "id": "quest-036",
+    "category": "growth",
+    "title": {
+      "zh-CN": "爱生气的熔岩小怪兽",
+      "en-US": "The Cross Little Lava Monster"
+    },
+    "pages": [
+      {
+        "kind": "cover",
+        "scene": "volcano",
+        "text": {
+          "zh-CN": "{{hero}}和{{buddy}}都来啦。我们一起出发吧！",
+          "en-US": "{{hero}} and {{buddy}} are here. Ready to go?"
+        },
+        "prompt": {
+          "zh-CN": "学会深呼吸管理小脾气",
+          "en-US": "Help a monster cool its temper."
+        }
+      },
+      {
+        "kind": "word",
+        "scene": "gate",
+        "text": {
+          "zh-CN": "火山脚下的小怪兽因为搭积木倒了，气得直喷小火花！{{hero}}没有打它，而是教它认出「乐」字，找回好心情。",
+          "en-US": "A block tower falls and the monster spits sparks. {{hero}} helps it find the sign for happy."
+        },
+        "prompt": {
+          "zh-CN": "找一找：哈哈大笑、心情很棒的感觉。",
+          "en-US": "Find the feeling you have when you laugh with delight."
+        },
+        "options": [
+          "乐",
+          "怒",
+          "哭",
+          "怕"
+        ],
+        "answer": 0,
+        "pinyin": [
+          "lè",
+          "nù",
+          "kū",
+          "pà"
+        ]
+      },
+      {
+        "kind": "number",
+        "scene": "hangar",
+        "text": {
+          "zh-CN": "{{hero}}教小怪兽做“凑十深呼吸”：慢慢吸气 4 秒，再轻轻呼气 6 秒。",
+          "en-US": "{{hero}} counts four seconds breathing in and six breathing out."
+        },
+        "prompt": {
+          "zh-CN": "吸气 4 秒加呼气 6 秒，一次深呼吸一共几秒？",
+          "en-US": "How many seconds does the whole breath take?"
+        },
+        "expression": "4 + 6 = ?",
+        "options": [
+          8,
+          10,
+          12
+        ],
+        "answer": 1
+      },
+      {
+        "kind": "rotate",
+        "scene": "canyon",
+        "text": {
+          "zh-CN": "帮小怪兽把倒掉的 L 形积木旋转摆稳，它立刻破涕为笑啦！",
+          "en-US": "Rotate the fallen L-shaped block. The tower stands and the little monster smiles."
+        },
+        "shape": "L",
+        "angle": 0
+      },
+      {
+        "kind": "charge",
+        "scene": "finale",
+        "text": {
+          "zh-CN": "瞧，彩虹塔在等我们呢！和{{buddy}}一起点五下，把彩虹送上天空吧。",
+          "en-US": "Look, the rainbow tower is waiting! Tap it five times with {{buddy}} and send a rainbow into the sky."
+        }
+      },
+      {
+        "kind": "badge",
+        "scene": "finale",
+        "text": {
+          "zh-CN": "情绪降温大师",
+          "en-US": "Calm Breathing Star"
+        },
+        "prompt": {
+          "zh-CN": "当你生气想发脾气的时候，除了深呼吸还可以做什么让自己平静下来？",
+          "en-US": "What else helps you feel calm when you are cross?"
+        }
+      }
+    ]
+  },
+  {
+    "id": "quest-037",
+    "category": "growth",
+    "title": {
+      "zh-CN": "怪兽医院的忙碌一天",
+      "en-US": "A Busy Day at Monster Hospital"
+    },
+    "pages": [
+      {
+        "kind": "cover",
+        "scene": "home",
+        "text": {
+          "zh-CN": "{{hero}}和{{buddy}}都来啦。我们一起出发吧！",
+          "en-US": "{{hero}} and {{buddy}} are here. Ready to go?"
+        },
+        "prompt": {
+          "zh-CN": "帮牙疼小怪兽养成刷牙习惯",
+          "en-US": "Help a monster look after its teeth."
+        }
+      },
+      {
+        "kind": "word",
+        "scene": "gate",
+        "text": {
+          "zh-CN": "大怪兽捂着腮帮子直哼哼，原来是爱吃糖又不刷「牙」长了蛀牙！{{hero}}穿上白大褂来帮它检查。",
+          "en-US": "A monster holds its sore cheek. {{hero}} puts on a white coat to look at its aching tooth."
+        },
+        "prompt": {
+          "zh-CN": "找一找：长在嘴巴里帮我们咬碎食物。",
+          "en-US": "Find what you use to bite and chew."
+        },
+        "options": [
+          "鼻",
+          "牙",
+          "耳",
+          "目"
+        ],
+        "answer": 1,
+        "pinyin": [
+          "bí",
+          "yá",
+          "ěr",
+          "mù"
+        ]
+      },
+      {
+        "kind": "number",
+        "scene": "hangar",
+        "text": {
+          "zh-CN": "医生叮嘱小怪兽：早上刷 2 分钟，晚上刷 2 分钟，每天一共要刷几分钟？",
+          "en-US": "The monster brushes for two minutes in the morning and two at night."
+        },
+        "prompt": {
+          "zh-CN": "早晚各刷 2 分钟，每天一共刷几分钟？",
+          "en-US": "How many minutes of brushing is that each day?"
+        },
+        "expression": "2 + 2 = ?",
+        "options": [
+          2,
+          4,
+          6
+        ],
+        "answer": 1
+      },
+      {
+        "kind": "rotate",
+        "scene": "canyon",
+        "text": {
+          "zh-CN": "旋转箭头把护牙小镜子对准最里面的大臼齿，把糖果细菌全都扫光光！",
+          "en-US": "Turn the mirror towards the teeth at the back. Now the dentist can see them."
+        },
+        "shape": "arrow",
+        "angle": 180
+      },
+      {
+        "kind": "charge",
+        "scene": "finale",
+        "text": {
+          "zh-CN": "瞧，彩虹塔在等我们呢！和{{buddy}}一起点五下，把彩虹送上天空吧。",
+          "en-US": "Look, the rainbow tower is waiting! Tap it five times with {{buddy}} and send a rainbow into the sky."
+        }
+      },
+      {
+        "kind": "badge",
+        "scene": "finale",
+        "text": {
+          "zh-CN": "护牙小医生",
+          "en-US": "Tooth Care Helper"
+        },
+        "prompt": {
+          "zh-CN": "睡前刷完牙之后，还能再吃糖果或喝甜牛奶吗？",
+          "en-US": "After brushing before bed, what would you do if someone offered you sweets?"
+        }
+      }
+    ]
+  },
+  {
+    "id": "quest-038",
+    "category": "growth",
+    "title": {
+      "zh-CN": "关灯后的影子怪兽",
+      "en-US": "The Shadow After Dark"
+    },
+    "pages": [
+      {
+        "kind": "cover",
+        "scene": "home",
+        "text": {
+          "zh-CN": "{{hero}}和{{buddy}}都来啦。我们一起出发吧！",
+          "en-US": "{{hero}} and {{buddy}} are here. Ready to go?"
+        },
+        "prompt": {
+          "zh-CN": "用手电筒发现影子的秘密",
+          "en-US": "Use a torch to explore the shadows."
+        }
+      },
+      {
+        "kind": "word",
+        "scene": "gate",
+        "text": {
+          "zh-CN": "晚上关灯后，墙上出现一个张牙舞爪的大「影」子！{{hero}}打开勇气手电一照，原来是小恐龙玩具和衣架！",
+          "en-US": "A huge shadow stretches across the wall. {{hero}} shines a torch. It is a toy dinosaur and a coat hanger!"
+        },
+        "prompt": {
+          "zh-CN": "找一找：有光的地方就会跟着你的影子。",
+          "en-US": "Find the shape made when something blocks the light."
+        },
+        "options": [
+          "灯",
+          "星",
+          "影",
+          "光"
+        ],
+        "answer": 2,
+        "pinyin": [
+          "dēng",
+          "xīng",
+          "yǐng",
+          "guāng"
+        ]
+      },
+      {
+        "kind": "number",
+        "scene": "hangar",
+        "text": {
+          "zh-CN": "房间里原来藏着 5 个会投出怪影子的玩具，{{buddy}}已经收进玩具箱 3 个。",
+          "en-US": "Five toys make funny shadows. {{buddy}} puts three toys away."
+        },
+        "prompt": {
+          "zh-CN": "5 个玩具收走 3 个，桌上还剩几个？",
+          "en-US": "How many toys are still on the table?"
+        },
+        "expression": "5 - 3 = ?",
+        "options": [
+          1,
+          2,
+          3
+        ],
+        "answer": 1
+      },
+      {
+        "kind": "rotate",
+        "scene": "canyon",
+        "text": {
+          "zh-CN": "把三角形小夜灯旋转立在床头，柔和的暖光照亮房间，安心睡觉啦！",
+          "en-US": "Turn the triangular night light upright. Its warm glow fills the bedroom."
+        },
+        "shape": "tri",
+        "angle": 0
+      },
+      {
+        "kind": "charge",
+        "scene": "finale",
+        "text": {
+          "zh-CN": "瞧，彩虹塔在等我们呢！和{{buddy}}一起点五下，把彩虹送上天空吧。",
+          "en-US": "Look, the rainbow tower is waiting! Tap it five times with {{buddy}} and send a rainbow into the sky."
+        }
+      },
+      {
+        "kind": "badge",
+        "scene": "finale",
+        "text": {
+          "zh-CN": "夜间勇气小战士",
+          "en-US": "Brave Shadow Explorer"
+        },
+        "prompt": {
+          "zh-CN": "为什么把手放到手电筒前面，墙上的影子会变大呢？",
+          "en-US": "What happens to your shadow when you move your hand closer to the torch?"
+        }
+      }
+    ]
+  },
+  {
+    "id": "quest-039",
+    "category": "growth",
+    "title": {
+      "zh-CN": "小学第一天秘密任务",
+      "en-US": "A Secret First-Day Mission"
+    },
+    "pages": [
+      {
+        "kind": "cover",
+        "scene": "school",
+        "text": {
+          "zh-CN": "{{hero}}和{{buddy}}都来啦。我们一起出发吧！",
+          "en-US": "{{hero}} and {{buddy}} are here. Ready to go?"
+        },
+        "prompt": {
+          "zh-CN": "光之新兵自己整理书包",
+          "en-US": "Pack a school bag for the first day."
+        }
+      },
+      {
+        "kind": "word",
+        "scene": "gate",
+        "text": {
+          "zh-CN": "背上新书包，今天是小学报到第一天！{{hero}}拿出任务清单，先检查有没有装好课「书」。",
+          "en-US": "The first school day is here. {{hero}} looks for a book to put in the new bag."
+        },
+        "prompt": {
+          "zh-CN": "找一找：里面写满故事和知识。",
+          "en-US": "Find the thing full of stories and words."
+        },
+        "options": [
+          "笔",
+          "尺",
+          "本",
+          "书"
+        ],
+        "answer": 3,
+        "pinyin": [
+          "bǐ",
+          "chǐ",
+          "běn",
+          "shū"
+        ]
+      },
+      {
+        "kind": "number",
+        "scene": "hangar",
+        "text": {
+          "zh-CN": "铅笔盒里放了 4 支红蓝铅笔和 3 支黑铅笔，准备画第一幅自我介绍画。",
+          "en-US": "There are four coloured pencils and three black pencils in the case."
+        },
+        "prompt": {
+          "zh-CN": "4 支加 3 支，铅笔盒里一共有几支笔？",
+          "en-US": "How many pencils are there altogether?"
+        },
+        "expression": "4 + 3 = ?",
+        "options": [
+          6,
+          7,
+          8
+        ],
+        "answer": 1
+      },
+      {
+        "kind": "rotate",
+        "scene": "canyon",
+        "text": {
+          "zh-CN": "教室黑板在前面，把 T 形课桌摆正，和旁边的新同桌打声招呼吧！",
+          "en-US": "Turn the T-shaped desk to face the board and say hello to your new classmate."
+        },
+        "shape": "T",
+        "angle": 0
+      },
+      {
+        "kind": "charge",
+        "scene": "finale",
+        "text": {
+          "zh-CN": "瞧，彩虹塔在等我们呢！和{{buddy}}一起点五下，把彩虹送上天空吧。",
+          "en-US": "Look, the rainbow tower is waiting! Tap it five times with {{buddy}} and send a rainbow into the sky."
+        }
+      },
+      {
+        "kind": "badge",
+        "scene": "finale",
+        "text": {
+          "zh-CN": "一年级闪亮新星",
+          "en-US": "First-Day Star"
+        },
+        "prompt": {
+          "zh-CN": "上小学第一天，你想怎样向新同桌介绍自己？",
+          "en-US": "How would you introduce yourself to the person sitting next to you?"
+        }
+      }
+    ]
+  },
+  {
+    "id": "quest-040",
+    "category": "growth",
+    "title": {
+      "zh-CN": "失踪的生日蛋糕案",
+      "en-US": "The Missing Birthday Cake"
+    },
+    "pages": [
+      {
+        "kind": "cover",
+        "scene": "home",
+        "text": {
+          "zh-CN": "{{hero}}和{{buddy}}都来啦。我们一起出发吧！",
+          "en-US": "{{hero}} and {{buddy}} are here. Ready to go?"
+        },
+        "prompt": {
+          "zh-CN": "比对线索找出小贪吃鬼",
+          "en-US": "Follow the trail of creamy footprints."
+        }
+      },
+      {
+        "kind": "word",
+        "scene": "gate",
+        "text": {
+          "zh-CN": "庆功大蛋糕少了一角，地上留下一串奶油脚印！{{hero}}戴上侦探帽，问大家：“是「谁」偷尝了一口？”",
+          "en-US": "A slice of cake is missing. {{hero}} puts on a detective hat and asks who tasted it."
+        },
+        "prompt": {
+          "zh-CN": "找一找：左边是言字旁，用来问是谁做的。",
+          "en-US": "Find the character you use to ask who someone is."
+        },
+        "options": [
+          "谁",
+          "哪",
+          "什",
+          "么"
+        ],
+        "answer": 0,
+        "pinyin": [
+          "shuí",
+          "nǎ",
+          "shén",
+          "me"
+        ]
+      },
+      {
+        "kind": "number",
+        "scene": "hangar",
+        "text": {
+          "zh-CN": "现场有 5 位小伙伴，排除了 4 位手干干净净的队友，剩下的那位嘴角粘着奶油！",
+          "en-US": "There were five possible visitors. Four have clean hands."
+        },
+        "prompt": {
+          "zh-CN": "5 位小伙伴排除 4 位，还剩几位嫌疑人？",
+          "en-US": "How many visitors are left to check?"
+        },
+        "expression": "5 - 4 = ?",
+        "options": [
+          1,
+          2,
+          3
+        ],
+        "answer": 0
+      },
+      {
+        "kind": "rotate",
+        "scene": "canyon",
+        "text": {
+          "zh-CN": "旋转放大镜，对准桌角的小脚印。原来是嘴边沾着奶油的小花狗！",
+          "en-US": "Turn the magnifier towards the tiny footprints. A little dog has cream on its nose!"
+        },
+        "shape": "arrow",
+        "angle": 90
+      },
+      {
+        "kind": "charge",
+        "scene": "finale",
+        "text": {
+          "zh-CN": "瞧，彩虹塔在等我们呢！和{{buddy}}一起点五下，把彩虹送上天空吧。",
+          "en-US": "Look, the rainbow tower is waiting! Tap it five times with {{buddy}} and send a rainbow into the sky."
+        }
+      },
+      {
+        "kind": "badge",
+        "scene": "finale",
+        "text": {
+          "zh-CN": "金牌小神探",
+          "en-US": "Cake Detective"
+        },
+        "prompt": {
+          "zh-CN": "如果发现自己不小心做错了事，是藏起来好还是勇敢承认好？",
+          "en-US": "What can you say when you make a mistake?"
+        }
+      }
+    ]
+  },
+  {
+    "id": "quest-041",
+    "category": "growth",
+    "title": {
+      "zh-CN": "时间暂停的游乐园",
+      "en-US": "The Funfair Where Time Stopped"
+    },
+    "pages": [
+      {
+        "kind": "cover",
+        "scene": "school",
+        "text": {
+          "zh-CN": "{{hero}}和{{buddy}}都来啦。我们一起出发吧！",
+          "en-US": "{{hero}} and {{buddy}} are here. Ready to go?"
+        },
+        "prompt": {
+          "zh-CN": "修好钟楼齿轮重启摩天轮",
+          "en-US": "Mend the clock and restart the big wheel."
+        }
+      },
+      {
+        "kind": "word",
+        "scene": "gate",
+        "text": {
+          "zh-CN": "游乐园的大钟停摆了，摩天轮也一动不动！{{hero}}爬上钟楼，先确认现在是「午」后的阳光时间。",
+          "en-US": "The clock and the big wheel have stopped. {{hero}} climbs the tower in the afternoon sun."
+        },
+        "prompt": {
+          "zh-CN": "找一找：太阳升到头顶正上方的时候。",
+          "en-US": "Find the character for noon, when the sun is high."
+        },
+        "options": [
+          "夜",
+          "早",
+          "午",
+          "晚"
+        ],
+        "answer": 2,
+        "pinyin": [
+          "yè",
+          "zǎo",
+          "wǔ",
+          "wǎn"
+        ]
+      },
+      {
+        "kind": "number",
+        "scene": "hangar",
+        "text": {
+          "zh-CN": "大钟停在 2 点，再过 3 小时游乐园就要放烟花了。",
+          "en-US": "The clock says two. The fireworks begin three hours later."
+        },
+        "prompt": {
+          "zh-CN": "2 点再过 3 小时，是几点钟放烟花？",
+          "en-US": "At what time will the fireworks start?"
+        },
+        "expression": "2 + 3 = ?",
+        "options": [
+          4,
+          5,
+          6
+        ],
+        "answer": 1
+      },
+      {
+        "kind": "rotate",
+        "scene": "canyon",
+        "text": {
+          "zh-CN": "把钟楼里歪掉的 L 形发条拨杆旋转归位，摩天轮又欢快地转起来啦！",
+          "en-US": "Turn the L-shaped lever back into place. The big wheel turns again."
+        },
+        "shape": "L",
+        "angle": 180
+      },
+      {
+        "kind": "charge",
+        "scene": "finale",
+        "text": {
+          "zh-CN": "瞧，彩虹塔在等我们呢！和{{buddy}}一起点五下，把彩虹送上天空吧。",
+          "en-US": "Look, the rainbow tower is waiting! Tap it five times with {{buddy}} and send a rainbow into the sky."
+        }
+      },
+      {
+        "kind": "badge",
+        "scene": "finale",
+        "text": {
+          "zh-CN": "时间守护小钟表匠",
+          "en-US": "Clock Tower Keeper"
+        },
+        "prompt": {
+          "zh-CN": "你每天晚上几点睡觉？早晨几点起床？",
+          "en-US": "What time do you go to bed and get up?"
+        }
+      }
+    ]
+  },
+  {
+    "id": "quest-042",
+    "category": "growth",
+    "title": {
+      "zh-CN": "积木王国的立体迷城",
+      "en-US": "The Block-Castle Maze"
+    },
+    "pages": [
+      {
+        "kind": "cover",
+        "scene": "school",
+        "text": {
+          "zh-CN": "{{hero}}和{{buddy}}都来啦。我们一起出发吧！",
+          "en-US": "{{hero}} and {{buddy}} are here. Ready to go?"
+        },
+        "prompt": {
+          "zh-CN": "数清方块搭楼梯救小伙伴",
+          "en-US": "Build stairs to help a friend."
+        }
+      },
+      {
+        "kind": "word",
+        "scene": "gate",
+        "text": {
+          "zh-CN": "积木高塔被风吹散了，{{buddy}}被困在顶层！{{hero}}挑出最稳当的「方」块积木重新搭楼梯。",
+          "en-US": "Wind scattered the tower. {{buddy}} is stuck at the top. {{hero}} picks square blocks for stairs."
+        },
+        "prompt": {
+          "zh-CN": "找一找：正方体和长方体都有这个字。",
+          "en-US": "Find the character for a square."
+        },
+        "options": [
+          "尖",
+          "弯",
+          "方",
+          "圆"
+        ],
+        "answer": 2,
+        "pinyin": [
+          "jiān",
+          "wān",
+          "fāng",
+          "yuán"
+        ]
+      },
+      {
+        "kind": "number",
+        "scene": "hangar",
+        "text": {
+          "zh-CN": "第一层铺了 6 块积木，第二层叠了 4 块，第三层叠了 2 块。",
+          "en-US": "The bottom step uses six blocks, the next uses four, and the top uses two."
+        },
+        "prompt": {
+          "zh-CN": "三层楼梯一共用了多少块积木？",
+          "en-US": "How many blocks are in the stairs?"
+        },
+        "expression": "6 + 4 + 2 = ?",
+        "options": [
+          10,
+          12,
+          14
+        ],
+        "answer": 1
+      },
+      {
+        "kind": "rotate",
+        "scene": "canyon",
+        "text": {
+          "zh-CN": "把最后一块三角形塔尖旋转摆正，积木城堡稳稳完工啦！",
+          "en-US": "Turn the triangular roof the right way up to finish the castle."
+        },
+        "shape": "tri",
+        "angle": 0
+      },
+      {
+        "kind": "charge",
+        "scene": "finale",
+        "text": {
+          "zh-CN": "瞧，彩虹塔在等我们呢！和{{buddy}}一起点五下，把彩虹送上天空吧。",
+          "en-US": "Look, the rainbow tower is waiting! Tap it five times with {{buddy}} and send a rainbow into the sky."
+        }
+      },
+      {
+        "kind": "badge",
+        "scene": "finale",
+        "text": {
+          "zh-CN": "立体建筑小天才",
+          "en-US": "Block Castle Builder"
+        },
+        "prompt": {
+          "zh-CN": "搭高塔时，大积木放下面稳，还是放上面稳？",
+          "en-US": "Where should the biggest blocks go to keep a tower steady?"
+        }
+      }
+    ]
+  },
+  {
+    "id": "quest-043",
+    "category": "growth",
+    "title": {
+      "zh-CN": "会说话的蔬菜战队",
+      "en-US": "The Talking Vegetable Team"
+    },
+    "pages": [
+      {
+        "kind": "cover",
+        "scene": "home",
+        "text": {
+          "zh-CN": "{{hero}}和{{buddy}}都来啦。我们一起出发吧！",
+          "en-US": "{{hero}} and {{buddy}} are here. Ready to go?"
+        },
+        "prompt": {
+          "zh-CN": "均衡营养打败疲惫怪",
+          "en-US": "Fill a plate with a rainbow of vegetables."
+        }
+      },
+      {
+        "kind": "word",
+        "scene": "gate",
+        "text": {
+          "zh-CN": "只吃炸鸡不吃青菜，英雄能量条变红啦！{{hero}}请来翠绿的蔬「菜」战队补充维生素。",
+          "en-US": "Our hero needs a colourful lunch. {{hero}} calls in the green vegetable team."
+        },
+        "prompt": {
+          "zh-CN": "找一找：西兰花、菠菜和白菜都是它。",
+          "en-US": "Find what broccoli, carrots and greens have in common."
+        },
+        "options": [
+          "肉",
+          "米",
+          "面",
+          "菜"
+        ],
+        "answer": 3,
+        "pinyin": [
+          "ròu",
+          "mǐ",
+          "miàn",
+          "cài"
+        ]
+      },
+      {
+        "kind": "number",
+        "scene": "hangar",
+        "text": {
+          "zh-CN": "营养餐盘里有 3 朵西兰花、3 块胡萝卜和 3 颗圣女果。",
+          "en-US": "The plate has three broccoli pieces, three carrot pieces and three little tomatoes."
+        },
+        "prompt": {
+          "zh-CN": "三种彩虹蔬菜合起来一共几份能量？",
+          "en-US": "How many pieces are on the plate altogether?"
+        },
+        "expression": "3 + 3 + 3 = ?",
+        "options": [
+          6,
+          9,
+          12
+        ],
+        "answer": 1
+      },
+      {
+        "kind": "rotate",
+        "scene": "canyon",
+        "text": {
+          "zh-CN": "把 T 形餐盘隔板旋转放好，主食、蔬菜和肉肉各有各的漂亮小房间！",
+          "en-US": "Turn the T-shaped divider so each food has a place on the plate."
+        },
+        "shape": "T",
+        "angle": 90
+      },
+      {
+        "kind": "charge",
+        "scene": "finale",
+        "text": {
+          "zh-CN": "瞧，彩虹塔在等我们呢！和{{buddy}}一起点五下，把彩虹送上天空吧。",
+          "en-US": "Look, the rainbow tower is waiting! Tap it five times with {{buddy}} and send a rainbow into the sky."
+        }
+      },
+      {
+        "kind": "badge",
+        "scene": "finale",
+        "text": {
+          "zh-CN": "光盘营养小超人",
+          "en-US": "Rainbow Plate Hero"
+        },
+        "prompt": {
+          "zh-CN": "今天晚饭你打算多吃哪一种颜色的蔬菜来充能？",
+          "en-US": "Which colour of vegetable would you like with dinner?"
+        }
+      }
+    ]
+  },
+  {
+    "id": "quest-044",
+    "category": "growth",
+    "title": {
+      "zh-CN": "彩虹颜料大失踪",
+      "en-US": "Where Did the Paint Go?"
+    },
+    "pages": [
+      {
+        "kind": "cover",
+        "scene": "forest",
+        "text": {
+          "zh-CN": "{{hero}}和{{buddy}}都来啦。我们一起出发吧！",
+          "en-US": "{{hero}} and {{buddy}} are here. Ready to go?"
+        },
+        "prompt": {
+          "zh-CN": "用三原色调出七色彩虹",
+          "en-US": "Mix the colours to bring back the rainbow."
+        }
+      },
+      {
+        "kind": "word",
+        "scene": "gate",
+        "text": {
+          "zh-CN": "灰雾偷走了小镇的颜色，树叶都变成灰白色！{{hero}}拿出画笔，先找回温暖的「红」色颜料。",
+          "en-US": "Grey fog has stolen the town's colours. {{hero}} picks up a brush to find the red paint."
+        },
+        "prompt": {
+          "zh-CN": "找一找：鲜艳温暖的三原色之一。",
+          "en-US": "Find the colour of a bright red apple."
+        },
+        "options": [
+          "红",
+          "黄",
+          "蓝",
+          "绿"
+        ],
+        "answer": 0,
+        "pinyin": [
+          "hóng",
+          "huáng",
+          "lán",
+          "lǜ"
+        ]
+      },
+      {
+        "kind": "number",
+        "scene": "hangar",
+        "text": {
+          "zh-CN": "彩虹一共有 7 种颜色，{{buddy}}已经涂亮了 4 种颜色。",
+          "en-US": "The rainbow needs seven colours. {{buddy}} has painted four."
+        },
+        "prompt": {
+          "zh-CN": "7 种颜色涂亮 4 种，还剩几种没涂？",
+          "en-US": "How many colours are still missing?"
+        },
+        "expression": "7 - 4 = ?",
+        "options": [
+          2,
+          3,
+          4
+        ],
+        "answer": 1
+      },
+      {
+        "kind": "rotate",
+        "scene": "canyon",
+        "text": {
+          "zh-CN": "旋转三角形调色盘对齐画架，红加黄变橙、黄加蓝变绿，七色彩虹回来了！",
+          "en-US": "Turn the triangular palette into place. Mix the paints and the rainbow returns."
+        },
+        "shape": "tri",
+        "angle": 180
+      },
+      {
+        "kind": "charge",
+        "scene": "finale",
+        "text": {
+          "zh-CN": "瞧，彩虹塔在等我们呢！和{{buddy}}一起点五下，把彩虹送上天空吧。",
+          "en-US": "Look, the rainbow tower is waiting! Tap it five times with {{buddy}} and send a rainbow into the sky."
+        }
+      },
+      {
+        "kind": "badge",
+        "scene": "finale",
+        "text": {
+          "zh-CN": "彩虹色彩魔法师",
+          "en-US": "Rainbow Paint Magician"
+        },
+        "prompt": {
+          "zh-CN": "红色颜料和蓝色颜料混在一起，会变成什么神奇颜色？",
+          "en-US": "What colour do red and blue paint make together?"
+        }
+      }
+    ]
+  },
+  {
+    "id": "quest-045",
+    "category": "growth",
+    "title": {
+      "zh-CN": "森林超市小掌柜",
+      "en-US": "The Forest Shopkeeper"
+    },
+    "pages": [
+      {
+        "kind": "cover",
+        "scene": "home",
+        "text": {
+          "zh-CN": "{{hero}}和{{buddy}}都来啦。我们一起出发吧！",
+          "en-US": "{{hero}} and {{buddy}} are here. Ready to go?"
+        },
+        "prompt": {
+          "zh-CN": "当一天店长学会算账找零",
+          "en-US": "Spend a day at the till."
+        }
+      },
+      {
+        "kind": "word",
+        "scene": "gate",
+        "text": {
+          "zh-CN": "补给站长休假啦，{{hero}}当一天小掌柜！顾客小熊拿着购物篮来「买」蜂蜜和面包。",
+          "en-US": "{{hero}} is looking after the shop. A bear comes in to buy honey and bread."
+        },
+        "prompt": {
+          "zh-CN": "找一找：没有十在上面，表示买东西回家。",
+          "en-US": "Find the character for buying something."
+        },
+        "options": [
+          "少",
+          "买",
+          "卖",
+          "多"
+        ],
+        "answer": 1,
+        "pinyin": [
+          "shǎo",
+          "mǎi",
+          "mài",
+          "duō"
+        ]
+      },
+      {
+        "kind": "number",
+        "scene": "hangar",
+        "text": {
+          "zh-CN": "小熊买了 6 元的蜂蜜面包，递给{{hero}}一张 10 元能量币。",
+          "en-US": "The honey bread costs six yuan. The bear pays {{hero}} ten yuan."
+        },
+        "prompt": {
+          "zh-CN": "付了 10 元买 6 元面包，应该找回几元？",
+          "en-US": "How much change should the bear get?"
+        },
+        "expression": "10 - 6 = ?",
+        "options": [
+          3,
+          4,
+          5
+        ],
+        "answer": 1
+      },
+      {
+        "kind": "rotate",
+        "scene": "canyon",
+        "text": {
+          "zh-CN": "把 L 形货架摆正，大箱子放下面、小零食放上面，超市整齐极了！",
+          "en-US": "Turn the L-shaped shelf upright. Big boxes go below the small snacks."
+        },
+        "shape": "L",
+        "angle": 270
+      },
+      {
+        "kind": "charge",
+        "scene": "finale",
+        "text": {
+          "zh-CN": "瞧，彩虹塔在等我们呢！和{{buddy}}一起点五下，把彩虹送上天空吧。",
+          "en-US": "Look, the rainbow tower is waiting! Tap it five times with {{buddy}} and send a rainbow into the sky."
+        }
+      },
+      {
+        "kind": "badge",
+        "scene": "finale",
+        "text": {
+          "zh-CN": "金牌超市小掌柜",
+          "en-US": "Forest Shop Star"
+        },
+        "prompt": {
+          "zh-CN": "如果你有 10 元零花钱，最想买什么？会剩下多少钱？",
+          "en-US": "What would you buy with ten yuan, and how much would be left?"
+        }
+      }
+    ]
+  },
+  {
+    "id": "quest-046",
+    "category": "growth",
+    "title": {
+      "zh-CN": "镜子里的双胞胎世界",
+      "en-US": "The Mirror Twin Maze"
+    },
+    "pages": [
+      {
+        "kind": "cover",
+        "scene": "school",
+        "text": {
+          "zh-CN": "{{hero}}和{{buddy}}都来啦。我们一起出发吧！",
+          "en-US": "{{hero}} and {{buddy}} are here. Ready to go?"
+        },
+        "prompt": {
+          "zh-CN": "破解镜像机关走出迷宫",
+          "en-US": "Find the way out of a world of reflections."
+        }
+      },
+      {
+        "kind": "word",
+        "scene": "gate",
+        "text": {
+          "zh-CN": "{{hero}}闯进一座神奇镜子城，里面的字全都左右颠倒！只有找准「正」字按钮才能恢复正常。",
+          "en-US": "{{hero}} enters a mirror city. Every sign is backwards. The button for right side up will fix it."
+        },
+        "prompt": {
+          "zh-CN": "找一找：不歪不斜、刚刚好。",
+          "en-US": "Find the character for straight and the right way up."
+        },
+        "options": [
+          "左",
+          "右",
+          "正",
+          "反"
+        ],
+        "answer": 2,
+        "pinyin": [
+          "zuǒ",
+          "yòu",
+          "zhèng",
+          "fǎn"
+        ]
+      },
+      {
+        "kind": "number",
+        "scene": "hangar",
+        "text": {
+          "zh-CN": "镜子外面站着 6 位小队员，镜子里面也映出 6 位一模一样的影子。",
+          "en-US": "Six team members stand by a mirror. Six reflections look back."
+        },
+        "prompt": {
+          "zh-CN": "镜里镜外合起来一共看到多少位队员？",
+          "en-US": "How many figures can you see altogether?"
+        },
+        "expression": "6 + 6 = ?",
+        "options": [
+          10,
+          12,
+          14
+        ],
+        "answer": 1
+      },
+      {
+        "kind": "rotate",
+        "scene": "canyon",
+        "text": {
+          "zh-CN": "把镜门上的箭头转到正确出口方向，镜子迷宫的大门咔哒一声打开啦！",
+          "en-US": "Turn the arrow towards the exit. The mirror gate clicks open."
+        },
+        "shape": "arrow",
+        "angle": 0
+      },
+      {
+        "kind": "charge",
+        "scene": "finale",
+        "text": {
+          "zh-CN": "瞧，彩虹塔在等我们呢！和{{buddy}}一起点五下，把彩虹送上天空吧。",
+          "en-US": "Look, the rainbow tower is waiting! Tap it five times with {{buddy}} and send a rainbow into the sky."
+        }
+      },
+      {
+        "kind": "badge",
+        "scene": "finale",
+        "text": {
+          "zh-CN": "镜像破译大师",
+          "en-US": "Mirror Maze Solver"
+        },
+        "prompt": {
+          "zh-CN": "照镜子时你举起右手，镜子里的你看起来举的是哪只手？",
+          "en-US": "When you lift your right hand, which hand seems to rise in the mirror?"
+        }
+      }
+    ]
+  },
+  {
+    "id": "quest-047",
+    "category": "growth",
+    "title": {
+      "zh-CN": "云端纸飞机锦标赛",
+      "en-US": "The Cloud Paper Plane Race"
+    },
+    "pages": [
+      {
+        "kind": "cover",
+        "scene": "hangar",
+        "text": {
+          "zh-CN": "{{hero}}和{{buddy}}都来啦。我们一起出发吧！",
+          "en-US": "{{hero}} and {{buddy}} are here. Ready to go?"
+        },
+        "prompt": {
+          "zh-CN": "折好机翼飞过彩虹圈",
+          "en-US": "Fold the wings and fly through a rainbow ring."
+        }
+      },
+      {
+        "kind": "word",
+        "scene": "gate",
+        "text": {
+          "zh-CN": "草坪上要举办纸飞机大赛！{{hero}}拿出一张彩纸，照着说明书先把两边对齐「折」起来。",
+          "en-US": "The paper plane race is about to start. {{hero}} lines up the edges of the paper and folds."
+        },
+        "prompt": {
+          "zh-CN": "找一找：提手旁加斤，用手把纸折出折痕。",
+          "en-US": "Find what you do to make a crease in paper."
+        },
+        "options": [
+          "剪",
+          "贴",
+          "画",
+          "折"
+        ],
+        "answer": 3,
+        "pinyin": [
+          "jiǎn",
+          "tiē",
+          "huà",
+          "zhé"
+        ]
+      },
+      {
+        "kind": "number",
+        "scene": "hangar",
+        "text": {
+          "zh-CN": "第一架纸飞机飞了 7 米，改良机翼后第二架飞了 12 米！",
+          "en-US": "The first plane flew seven metres. A new wing helped the next fly twelve."
+        },
+        "prompt": {
+          "zh-CN": "12 米比 7 米多飞了多少米？",
+          "en-US": "How much farther did the second plane fly?"
+        },
+        "expression": "12 - 7 = ?",
+        "options": [
+          4,
+          5,
+          6
+        ],
+        "answer": 1
+      },
+      {
+        "kind": "rotate",
+        "scene": "canyon",
+        "text": {
+          "zh-CN": "把三角形纸飞机尖头朝前摆正，用力一掷，稳稳穿过云端彩虹圈！",
+          "en-US": "Turn the triangular nose forwards and send the plane through the rainbow ring."
+        },
+        "shape": "tri",
+        "angle": 90
+      },
+      {
+        "kind": "charge",
+        "scene": "finale",
+        "text": {
+          "zh-CN": "瞧，彩虹塔在等我们呢！和{{buddy}}一起点五下，把彩虹送上天空吧。",
+          "en-US": "Look, the rainbow tower is waiting! Tap it five times with {{buddy}} and send a rainbow into the sky."
+        }
+      },
+      {
+        "kind": "badge",
+        "scene": "finale",
+        "text": {
+          "zh-CN": "纸飞机飞行冠军",
+          "en-US": "Paper Plane Champion"
+        },
+        "prompt": {
+          "zh-CN": "如果纸飞机总爱往地上栽，你觉得可以怎么调整它的尾巴？",
+          "en-US": "How might you adjust the tail of a plane that keeps diving?"
+        }
+      }
+    ]
+  },
+  {
+    "id": "quest-048",
+    "category": "growth",
+    "title": {
+      "zh-CN": "图书塔的逃跑汉字",
+      "en-US": "The Runaway Characters"
+    },
+    "pages": [
+      {
+        "kind": "cover",
+        "scene": "school",
+        "text": {
+          "zh-CN": "{{hero}}和{{buddy}}都来啦。我们一起出发吧！",
+          "en-US": "{{hero}} and {{buddy}} are here. Ready to go?"
+        },
+        "prompt": {
+          "zh-CN": "把偏旁部首配回原位",
+          "en-US": "Bring the pieces of the characters back together."
+        }
+      },
+      {
+        "kind": "word",
+        "scene": "gate",
+        "text": {
+          "zh-CN": "图书塔里的偏旁部首偷偷跑出来玩捉迷藏！{{hero}}发现「女」和「子」手拉手就能变回「好」字。",
+          "en-US": "Pieces of Chinese characters are playing hide-and-seek. {{hero}} joins the woman and child parts to make the word good."
+        },
+        "prompt": {
+          "zh-CN": "找一找：妈妈抱着宝宝，非常美好。",
+          "en-US": "Find the character made from the woman and child parts."
+        },
+        "options": [
+          "好",
+          "明",
+          "林",
+          "休"
+        ],
+        "answer": 0,
+        "pinyin": [
+          "hǎo",
+          "míng",
+          "lín",
+          "xiū"
+        ]
+      },
+      {
+        "kind": "number",
+        "scene": "hangar",
+        "text": {
+          "zh-CN": "绘本被风吹散了 12 页，{{buddy}}已经按页码顺序收好了 9 页。",
+          "en-US": "The wind scattered twelve pages. {{buddy}} has put nine back in order."
+        },
+        "prompt": {
+          "zh-CN": "12 页收好了 9 页，还有几页藏在书架下？",
+          "en-US": "How many pages are still under the shelf?"
+        },
+        "expression": "12 - 9 = ?",
+        "options": [
+          2,
+          3,
+          4
+        ],
+        "answer": 1
+      },
+      {
+        "kind": "rotate",
+        "scene": "canyon",
+        "text": {
+          "zh-CN": "把散落的 T 形书立旋转摆好，整排绘本稳稳站回书架上啦！",
+          "en-US": "Turn the T-shaped bookend upright and stand the books in a row."
+        },
+        "shape": "T",
+        "angle": 270
+      },
+      {
+        "kind": "charge",
+        "scene": "finale",
+        "text": {
+          "zh-CN": "瞧，彩虹塔在等我们呢！和{{buddy}}一起点五下，把彩虹送上天空吧。",
+          "en-US": "Look, the rainbow tower is waiting! Tap it five times with {{buddy}} and send a rainbow into the sky."
+        }
+      },
+      {
+        "kind": "badge",
+        "scene": "finale",
+        "text": {
+          "zh-CN": "汉字拼装小魔术师",
+          "en-US": "Character Puzzle Wizard"
+        },
+        "prompt": {
+          "zh-CN": "“人”靠在“木”旁边会组成什么字呢？（提示：休息的休！）",
+          "en-US": "What Chinese character do you get when a person leans against a tree?"
+        }
+      }
+    ]
+  },
+  {
+    "id": "quest-049",
+    "category": "growth",
+    "title": {
+      "zh-CN": "谁才是真队长",
+      "en-US": "Who Gets to Be Captain?"
+    },
+    "pages": [
+      {
+        "kind": "cover",
+        "scene": "school",
+        "text": {
+          "zh-CN": "{{hero}}和{{buddy}}都来啦。我们一起出发吧！",
+          "en-US": "{{hero}} and {{buddy}} are here. Ready to go?"
+        },
+        "prompt": {
+          "zh-CN": "发现彼此长处学会合作",
+          "en-US": "Discover what each teammate does well."
+        }
+      },
+      {
+        "kind": "word",
+        "scene": "gate",
+        "text": {
+          "zh-CN": "两个小伙伴抢着当队长红了脸！{{hero}}走过去笑着递上「请」字卡片：“先说礼貌话，大家轮流当队长！”",
+          "en-US": "Two friends both want to lead. {{hero}} offers the please card and suggests taking turns."
+        },
+        "prompt": {
+          "zh-CN": "找一找：左边言字旁，请别人帮忙时要说它。",
+          "en-US": "Find the polite word you say when you ask for help."
+        },
+        "options": [
+          "好",
+          "请",
+          "谢",
+          "对"
+        ],
+        "answer": 1,
+        "pinyin": [
+          "hǎo",
+          "qǐng",
+          "xiè",
+          "duì"
+        ]
+      },
+      {
+        "kind": "number",
+        "scene": "hangar",
+        "text": {
+          "zh-CN": "合作闯关需要拿到 15 分，第一位队友得了 8 分，第二位队友得了 7 分。",
+          "en-US": "One teammate scores eight points and the other scores seven. The team needs fifteen."
+        },
+        "prompt": {
+          "zh-CN": "8 分加 7 分，两人合作一共得了多少分？",
+          "en-US": "How many points do they earn together?"
+        },
+        "expression": "8 + 7 = ?",
+        "options": [
+          14,
+          15,
+          16
+        ],
+        "answer": 1
+      },
+      {
+        "kind": "rotate",
+        "scene": "canyon",
+        "text": {
+          "zh-CN": "把 L 形接力跑道旋转拼在一起，两位小伙伴击掌接力冲过终点线！",
+          "en-US": "Turn the L-shaped track to join the relay. The friends high-five at the finish."
+        },
+        "shape": "L",
+        "angle": 90
+      },
+      {
+        "kind": "charge",
+        "scene": "finale",
+        "text": {
+          "zh-CN": "瞧，彩虹塔在等我们呢！和{{buddy}}一起点五下，把彩虹送上天空吧。",
+          "en-US": "Look, the rainbow tower is waiting! Tap it five times with {{buddy}} and send a rainbow into the sky."
+        }
+      },
+      {
+        "kind": "badge",
+        "scene": "finale",
+        "text": {
+          "zh-CN": "最佳团队伙伴",
+          "en-US": "Teamwork Star"
+        },
+        "prompt": {
+          "zh-CN": "你觉得一个好队长最重要的是声音最大，还是懂得倾听大家？",
+          "en-US": "What matters more in a captain, a loud voice or careful listening?"
+        }
+      }
+    ]
+  },
+  {
+    "id": "quest-050",
+    "category": "growth",
+    "title": {
+      "zh-CN": "我的专属英雄创造营",
+      "en-US": "My Own Hero Workshop"
+    },
+    "pages": [
+      {
+        "kind": "cover",
+        "scene": "school",
+        "text": {
+          "zh-CN": "{{hero}}和{{buddy}}都来啦。我们一起出发吧！",
+          "en-US": "{{hero}} and {{buddy}} are here. Ready to go?"
+        },
+        "prompt": {
+          "zh-CN": "亲手打造你的终极冒险",
+          "en-US": "Invent a new adventure of your own."
+        }
+      },
+      {
+        "kind": "word",
+        "scene": "gate",
+        "text": {
+          "zh-CN": "终极庆典开始啦！走过 50 场冒险，{{hero}}把闪闪发光的「勇」气勋章别在你的胸前。",
+          "en-US": "It is celebration time. {{hero}} pins on a shining badge for courage after fifty adventures."
+        },
+        "prompt": {
+          "zh-CN": "找一找：面对困难不退缩，下面有个力字。",
+          "en-US": "Find the character for being brave when things are hard."
+        },
+        "options": [
+          "爱",
+          "光",
+          "勇",
+          "智"
+        ],
+        "answer": 2,
+        "pinyin": [
+          "ài",
+          "guāng",
+          "yǒng",
+          "zhì"
+        ]
+      },
+      {
+        "kind": "number",
+        "scene": "hangar",
+        "text": {
+          "zh-CN": "你有 20 枚英雄能量币，买披风花了 12 枚，还能剩几枚买光之徽章？",
+          "en-US": "You have twenty coins. A hero cape costs twelve."
+        },
+        "prompt": {
+          "zh-CN": "20 减去 12，还剩下多少枚能量币？",
+          "en-US": "How many coins will you have left?"
+        },
+        "expression": "20 - 12 = ?",
+        "options": [
+          6,
+          8,
+          10
+        ],
+        "answer": 1
+      },
+      {
+        "kind": "rotate",
+        "scene": "canyon",
+        "text": {
+          "zh-CN": "旋转最后一块三角形徽章宝石镶嵌在盾牌正中央，50 本冒险全通关！",
+          "en-US": "Turn the triangular gem into the centre of the shield. Your final badge is ready!"
+        },
+        "shape": "tri",
+        "angle": 0
+      },
+      {
+        "kind": "charge",
+        "scene": "finale",
+        "text": {
+          "zh-CN": "瞧，彩虹塔在等我们呢！和{{buddy}}一起点五下，把彩虹送上天空吧。",
+          "en-US": "Look, the rainbow tower is waiting! Tap it five times with {{buddy}} and send a rainbow into the sky."
+        }
+      },
+      {
+        "kind": "badge",
+        "scene": "finale",
+        "text": {
+          "zh-CN": "50本全能超级小英雄",
+          "en-US": "Hero of Fifty Adventures"
+        },
+        "prompt": {
+          "zh-CN": "在这 50 个故事里，你最喜欢哪一本？还想自己编一个什么新故事？",
+          "en-US": "Which adventure was your favourite? What story would you invent next?"
+        }
+      }
+    ]
+  }
+]

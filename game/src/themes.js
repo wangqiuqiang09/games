@@ -67,9 +67,13 @@ export function selectTheme(source, requested) {
     },
     brand: { ...data.brand, ...style.brand },
     battle: data.battle,
+    recordings: data.game_recordings,
+    defaultClips: data.theme_packs[data.default_theme].voice_clips,
     strokes: data.strokes,
     rewards,
     books: data.books ?? [],
+    bookScenes: data.book_scenes ?? {},
+    bookNarrator: data.book_narrator,
     scenes: art.scenes,
     text: (value) =>
       pattern ? value.replace(pattern, (word) => words[word]) : value,
@@ -84,13 +88,14 @@ function escapePattern(key) {
   return key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
 
-export function levelIntro(catalog, level) {
+export function levelIntro(catalog, level, formatLine) {
   const battle = catalog.subjects[level.subject].arcBattles[levelNumber(level)];
   const intro = (
     catalog.theme.level_dialogue_overrides?.[level.level_id]?.intro ??
     catalog.text(level.task_prompt)
   );
-  return battle ? `${battle.title}。${battle.boss}发起挑战！${intro}` : intro;
+  const line = formatLine ? formatLine(intro) : intro;
+  return battle ? `${battle.title}。${battle.boss}发起挑战！${line}` : line;
 }
 
 export function clearLine(catalog, level) {

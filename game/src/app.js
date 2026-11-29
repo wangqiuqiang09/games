@@ -1,5 +1,4 @@
 import { enableTracing } from './tracing.js';
-import { currentStage } from './practice.js';
 import { loadCatalog } from './catalog.js';
 import { playable, nextPlayable } from './course.js';
 import {
@@ -10,16 +9,16 @@ import {
   connectControls,
   combatTone,
 } from './platform.js';
-import { selectTheme, levelIntro, clearLine, sceneForLevel } from './themes.js';
+import { selectTheme, clearLine, sceneForLevel } from './themes.js';
 import { startSession, respond, nextHintDelay } from './session.js';
 import { enterLevel, recordResult } from './progress.js';
 import { currentRound } from './battle.js';
 import { baseView, chaptersView, mapView, levelsView, shortcutsView } from './map-view.js';
 import { branchesView, parentView, collectionView } from './reports-view.js';
-import { shelfView, readerView } from './books-view.js';
+import { createBookLibrary } from './book-library.js';
 import { playView } from './play-view.js';
 import { button, esc } from './ui.js';
-import { spokenTarget } from './tasks.js';
+import { blockLine, gameClip, hintLine, lessonSpeech, openingLine, practiceLine, roundLine, teachingLine } from './narration.js';
 import { connectInput } from './input.js';
 
 const app = document.querySelector('#app');
@@ -27,7 +26,7 @@ const dialog = document.querySelector('dialog');
 const progress = await loadProgress();
 let lockedUntil = 0;
 let source, catalog, selected, session, gateAnswer;
-let book, bookIndex = 0, bookLang = 'zh-CN';
+const library = createBookLibrary({ app, dialog, progress, persist, navigate, active: () => isActive, notice });
 let arenaOwner, arenaHost, arena;
 function syncArena() {
   const slot = app.querySelector('.arena-world');
@@ -82,10 +81,15 @@ async function persist() {
   if (!(await saveProgress(progress)))
     notice('当前浏览器无法保存，进度仅在本次试玩中保留。');
 }
-function speak(text, lang = 'zh-CN') {
+function speak(text, lang = 'zh-CN', fallbackText) {
   if (!progress.sound || !text) return;
-  narrate(text, lang, catalog.theme.voice_clips?.[lang]?.[text],
-    () => notice('本句暂时无法播放，可以看图继续。'));
+  const words = lessonSpeech(text, lang);
+  const clip = gameClip(catalog, lang, words);
+  const fallback = fallbackText && (gameClip(catalog, lang, fallbackText) ?? catalog.defaultClips?.[lang]?.[fallbackText]);
+  narrate(words, lang, [{ text: words, clip, fallback }], () => notice('本句暂时无法播放，可以看图继续。'));
+}
+function speakLine({ text, lang, fallback }) {
+  speak(text, lang, fallback);
 }
 function render() {
   const track = catalog.subjects[progress.track];
@@ -98,8 +102,7 @@ function render() {
       chapter,
       selected,
     );
-  if (page === 'books') app.innerHTML = shelfView(catalog, progress.bookmarks);
-  if (page === 'reader') app.innerHTML = readerView(catalog, book, bookIndex, bookLang);
+  if (page === 'books' || page === 'reader') library.render(catalog, page);
   if (page === 'levels')
     app.innerHTML = levelsView(catalog, progress, progress.track, chapter);
   if (page === 'branches')
@@ -127,7 +130,7 @@ function render() {
 }
 function navigate(to) {
   clearTimeout(hintTimer);
-  silence();
+  library.stopVoice();
   clearDrag();
   page = to;
   if (to !== 'play') session = null;
@@ -158,41 +161,20 @@ function openLevel(id) {
   session = startSession(level, catalog.battle, tier);
   navigate('play');
   persist();
-  speak(levelIntro(catalog, level));
+  speak(openingLine(catalog, level));
 }
 function listenRound(s) {
-  const round = currentRound(s);
-  speak(round.voice ?? catalog.text(round.prompt), round.lang ?? 'zh-CN');
+  speakLine(roundLine(catalog, currentRound(s)));
 }
 function listen() {
   const s = session;
-  if (s.phase === 'fight') {
-    listenRound(s);
-    return;
-  }
-  if (s.phase === 'act') {
-    respond(s, 'listen');
-    if (s.task.kind === 'practice') return listenTaskCue();
-  }
-  const term = spokenTarget(s.task);
-  if (s.level.subject === 'english' && s.task.target) speak(term, 'en-US');
-  else if (s.phase === 'teach' && s.task.target)
-    speak(`${levelIntro(catalog, s.level)} ${term}`);
-  else
-    speak(
-      s.phase === 'teach'
-        ? levelIntro(catalog, s.level)
-        : catalog.text(s.level.task_prompt),
-    );
+  if (s.phase === 'fight') return listenRound(s);
+  if (s.phase === 'act') respond(s, 'listen');
+  speakLine(s.phase === 'teach' ? teachingLine(catalog, s) : practiceLine(catalog, s));
 }
 function setHint() {
   const s = session;
-  const text =
-    s.hint === 0
-      ? catalog.text(s.level.task_prompt)
-      : s.hint === 1
-        ? `一起找一找：${spokenTarget(s.task)}`
-        : '可以和伙伴一起完成，也可以自己再试试。';
+  const text = hintLine(catalog, s);
   respond(s, 'hint', text);
   speak(text);
   render();
@@ -259,7 +241,7 @@ function setActive(active) {
   if (!active) {
     clearTimeout(hintTimer);
     clearDrag();
-    silence();
+    library.stopVoice();
     return;
   }
   scheduleHint();
@@ -286,54 +268,12 @@ function back() {
 }
 connectControls({ back, activeChanged: setActive });
 
-function readAloud({ replay = false } = {}) {
-  if (!isActive || (!progress.sound && !replay)) {
-    silence();
-    return;
-  }
-  const spread = book.pages[bookIndex];
-  narrate(spread.text[bookLang], bookLang, spread.audio[bookLang],
-    () => notice('本页暂时无法朗读。'));
-}
-function bookmark(index) {
-  progress.bookmarks = { ...progress.bookmarks, [book.id]: index };
-  persist();
-}
 function action(name, value, objectId) {
   if (!catalog) return;
+  if ((page === 'books' || page === 'reader') && library.handle(name, value)) return;
   switch (name) {
     case 'books':
       navigate('books');
-      return;
-    case 'read-book': {
-      book = catalog.books.find((item) => item.id === value);
-      if (!book) return;
-      const saved = progress.bookmarks?.[book.id];
-      bookIndex = Number.isInteger(saved) && saved >= 0 && saved < book.pages.length ? saved : 0;
-      navigate('reader');
-      readAloud();
-      return;
-    }
-    case 'turn-book':
-      if (page !== 'reader') return;
-      bookIndex = Math.max(0, Math.min(book.pages.length - 1, bookIndex + Number(value)));
-      bookmark(bookIndex);
-      render();
-      readAloud();
-      return;
-    case 'finish-book':
-      if (page === 'reader') { bookmark(book.pages.length); navigate('books'); }
-      return;
-    case 'book-lang':
-      bookLang = bookLang === 'zh-CN' ? 'en-US' : 'zh-CN';
-      render();
-      readAloud();
-      return;
-    case 'book-listen':
-      readAloud({ replay: true });
-      return;
-    case 'animate-book':
-      app.querySelector('.book-spread')?.classList.toggle('explored');
       return;
     case 'leave':
       dialog.close();
@@ -420,12 +360,12 @@ function action(name, value, objectId) {
   }
   const s = session;
   if (!s || page !== 'play' || !isActive || dialog.open) return;
-  if (performance.now() < lockedUntil) return;
   if (name === 'listen') {
     listen();
     scheduleHint();
     return;
   }
+  if (performance.now() < lockedUntil) return;
   if (name === 'hint' && s.phase === 'act') {
     setHint();
     scheduleHint();
@@ -448,16 +388,16 @@ function action(name, value, objectId) {
   ) {
     const blocked = s.battle.effect === 'shield';
     if (progress.sound) combatTone(blocked ? 'shield' : 'beam');
-    if (blocked) speak(`光盾挡住了，试试发光的「${currentRound(s).answer}」。`);
+    if (blocked) speak(blockLine(currentRound(s).answer));
     else if (s.phase === 'ready') speak(catalog.text(s.rules.ready_voice));
     else listenRound(s);
     showAttack(s.rules.attack_ms);
     return;
   }
   render();
-  if (s.phase === 'act' && s.task.kind === 'practice' && (previousStep !== s.step || previousStage !== s.stageIndex)) listenTaskCue();
+  if (s.phase === 'act' && s.task.kind === 'practice' && (previousStep !== s.step || previousStage !== s.stageIndex)) speakLine(practiceLine(catalog, s));
   if (previousPhase !== s.phase) {
-    if (s.phase === 'act') listenTaskCue();
+    if (s.phase === 'act') speakLine(practiceLine(catalog, s));
     if (s.phase === 'teach') listen();
     if (s.phase === 'fight') {
       if (progress.sound && ['act', 'model'].includes(previousPhase))
@@ -467,27 +407,16 @@ function action(name, value, objectId) {
   }
   scheduleHint();
 }
-function listenTaskCue() {
-  const s = session;
-  if (s.task.kind === 'practice') {
-    const stage = currentStage(s);
-    if (stage.voice?.[s.step]) speak(stage.voice[s.step], stage.lang ?? 'zh-CN');
-    else speak(catalog.text(stage.cues?.[s.step] ?? stage.prompt));
-    return;
-  }
-  if (s.level.subject === 'english' && s.task.target)
-    speak(spokenTarget(s.task), 'en-US');
-  else speak(catalog.text(s.level.task_prompt));
-}
 
 try {
-  source = await loadCatalog();
+  const [loaded, styles] = await Promise.all([loadCatalog(), window.welcomeStyles]);
+  if (styles?.some(ok => !ok)) throw new Error('Game stylesheet could not load');
+  source = loaded;
   catalog = selectTheme(source, progress.theme);
   if (!catalog.subjects[progress.track]) progress.track = Object.keys(catalog.subjects)[0];
   chooseChapter(1);
   render();
 } catch (error) {
   console.error(error);
-  app.innerHTML =
-    '<p class="loading">关卡资料未能载入。请在仓库运行 <code>python3 tools/play.py</code> 后刷新页面。</p>';
+  window.showWelcomeError();
 }

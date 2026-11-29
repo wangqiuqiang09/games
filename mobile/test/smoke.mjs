@@ -70,7 +70,42 @@ try {
         return type === 'webgl2' ? null : get.call(this, type, ...args);
       };
     });
-  await page.goto(`http://127.0.0.1:${port}/`);
+  const url = `http://127.0.0.1:${port}/`;
+  if (!fixture && !process.argv.includes('--course')) {
+    const boot = await browser.newPage({
+      viewport: packed ? { width: 844, height: 390 } : { width: 320, height: 568 }, reducedMotion: 'reduce',
+    });
+    try {
+      let releaseCss;
+      const cssGate = new Promise(resolve => { releaseCss = resolve; });
+      await boot.route('**/*.css', async route => { await cssGate; await route.continue(); });
+      let releaseCatalog;
+      const catalogGate = new Promise(resolve => { releaseCatalog = resolve; });
+      await boot.route('**/assets/levels.json', async route => {
+        await catalogGate;
+        await route.fulfill({ status: 503, body: 'offline' });
+      }, { times: 1 });
+      await boot.goto(url, { waitUntil: 'commit' });
+      const welcome = boot.locator('.welcome');
+      await welcome.locator('h1').waitFor();
+      const view = await welcome.evaluate(el => {
+        const title = el.querySelector('h1').getBoundingClientRect();
+        const status = el.querySelector('[role=status]').getBoundingClientRect();
+        return { fits: title.width > 80 && title.top >= 0 && status.bottom <= innerHeight,
+          painted: getComputedStyle(el).backgroundImage !== 'none',
+          motion: getComputedStyle(el.querySelector('.welcome-lights i')).animationName };
+      });
+      assert.deepEqual(view, { fits: true, painted: true, motion: 'none' });
+      assert.ok(await welcome.getByRole('link', { name: '重新打开' }).isHidden());
+      if (await welcome.locator('.welcome-art').count()) await welcome.locator('.welcome-art.ready').waitFor();
+      releaseCss();
+      releaseCatalog();
+      await welcome.getByRole('link', { name: '重新打开' }).click();
+      await boot.locator('.adventure-map').waitFor();
+      assert.equal(await welcome.count(), 0);
+    } finally { await boot.close(); }
+  }
+  await page.goto(url);
   const button = (action, value) =>
     page
       .locator(
@@ -186,10 +221,29 @@ try {
       await tap('answer', '山');
       await shield.getByText(`敌盾 ${remaining}/3`, { exact: true }).waitFor();
       assert.equal(await shield.locator('.lit').count(), remaining);
+      if (remaining === 1) {
+        const line = '高高的山峰，可以用两个字来说。第一个字是“高”，第二个字是什么呢？';
+        assert.match(await page.locator('.round-line h2').innerText(), /高 □/);
+        const heard = () => page.evaluate(words => window.spoken.filter(text => text === words).length, line);
+        assert.equal(await heard(), 1, '自动播放口头问法');
+        await tap('listen');
+        assert.equal(await heard(), 2, '听题立即重播同一句');
+      }
     }
     await tap('finish');
     await page.getByText('A 级 · 格挡 1 次').waitFor();
-    await tap('map');
+    const returnButton = page.getByRole('button', { name: '回到地图', exact: true });
+    const contrast = await returnButton.evaluate(el => {
+      const luminance = rgb => rgb.match(/\d+/g).slice(0, 3).map(Number).reduce((sum, value, i) => {
+        const v = value / 255;
+        return sum + [0.2126, 0.7152, 0.0722][i] * (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
+      }, 0);
+      const style = getComputedStyle(el);
+      const [lo, hi] = [style.color, style.backgroundColor].map(luminance).sort((a,b) => a-b);
+      return (hi + 0.05) / (lo + 0.05);
+    });
+    assert.ok(contrast >= 4.5, '结算页返回按钮文字清晰');
+    await returnButton.tap();
     await tap('menu');
     await tap('parent');
     const label = await page.locator('dialog label').innerText();

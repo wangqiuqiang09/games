@@ -17,6 +17,7 @@
     "tracks": {
       "chinese": {
         "actor": {
+          "reading_english": "Tiga",
           "idle": "tiga_idle",
           "combat": "./art/combat/tiga",
           "effect": "plasma",
@@ -62,6 +63,7 @@
       },
       "math": {
         "actor": {
+          "reading_english": "Zero",
           "idle": "zero_idle",
           "combat": "./art/combat/zero",
           "effect": "blades",
@@ -99,6 +101,7 @@
       },
       "english": {
         "actor": {
+          "reading_english": "Trigger",
           "idle": "trigger_idle",
           "combat": "./art/combat/trigger",
           "effect": "rings",
@@ -147,6 +150,7 @@
       },
       "pinyin": {
         "actor": {
+          "reading_english": "Geed",
           "idle": "geed_idle",
           "combat": "./art/combat/geed",
           "effect": "cross",

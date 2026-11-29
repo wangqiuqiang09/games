@@ -10,7 +10,7 @@ import {
 } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { resolve } from 'node:path';
+import { relative, resolve, sep } from 'node:path';
 import { build } from 'esbuild';
 
 const root = fileURLToPath(new URL('.', import.meta.url));
@@ -30,11 +30,11 @@ try {
   execFileSync(
     'python3',
     [
-      resolve(root, '../tools/prepare_assets.py'),
+      '../tools/prepare_assets.py',
       '--package',
-      out,
+      relative(root, out).split(sep).join('/'),
     ],
-    { stdio: 'inherit' },
+    { cwd: root, stdio: 'inherit' },
   );
   const html = await readFile(resolve(out, 'index.html'), 'utf8');
   for (const [, file] of html.matchAll(/href="\.\/([^"?]+\.css)"/g))
@@ -71,7 +71,7 @@ try {
 }
 if (platform) {
   const cli = resolve(root, 'node_modules/@capacitor/cli/bin/capacitor');
-  execFileSync('python3', [resolve(root, '../tools/prepare_native.py'), platform], { stdio: 'inherit' });
+  execFileSync('python3', ['../tools/prepare_native.py', platform], { cwd: root, stdio: 'inherit' });
   execFileSync(process.execPath, [cli, 'sync', platform], {
     cwd: root,
     stdio: 'inherit',
