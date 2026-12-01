@@ -6,6 +6,7 @@ import { readFile } from 'node:fs/promises';
 import { createInterface } from 'node:readline/promises';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright-core';
+import { verifyHome } from './home.mjs';
 import { verifyPictureBooks } from './books.mjs';
 import { verifyMiniChapter } from './minigames.mjs';
 import { observePlayback, sceneAudio, verifyAdaptiveSample } from './adaptive.mjs';
@@ -85,6 +86,10 @@ try {
     await verifyMiniChapter(browser, url, Number(process.argv[process.argv.indexOf('--chapter-minis') + 1]));
     process.argv.push('--minis-only');
   }
+  if (process.argv.includes('--home-only')) {
+    await verifyHome(browser, url);
+    process.argv.push('--minis-only');
+  }
   if (!process.argv.includes('--minis-only')) {
   if (!fixture && !process.argv.includes('--course')) {
     const boot = await browser.newPage({
@@ -119,6 +124,13 @@ try {
       await boot.locator('.adventure-map').waitFor();
       assert.equal(await welcome.count(), 0);
     } finally { await boot.close(); }
+    await verifyHome(browser, url);
+    await page.addInitScript(() => {
+      if (localStorage.getItem('bay-guardian.v1')) return;
+      localStorage.setItem('bay-guardian.v1', JSON.stringify({
+        version: 1, dailyCap: 0, records: { 'T-010': { cleared: true }, 'Z-001': { cleared: true } },
+      }));
+    });
   }
   await page.goto(url);
   const button = (action, value) =>
@@ -167,12 +179,13 @@ try {
     console.log(`独立 IP 离线包 ${lightweight ? '轻量' : 'WebGL'} 两击、变身、评级和重载通过`);
   } else {
     await tap('chapters');
-    assert.equal(await page.locator('dialog [data-action=chap]').count(), 20);
+    assert.equal(await page.locator('dialog [data-action=chap]').count(), 2);
     const fits = () => page.locator('dialog').evaluate((el) =>
       el.scrollWidth <= el.clientWidth + 1 && el.scrollHeight <= el.clientHeight + 1);
     assert.ok(await fits(), '章节网格在一屏内完整显示');
-    await tap('chap', '20');
-    await button('select', 'T-200').waitFor();
+    assert.match(await page.locator('.chapter-locked').innerText(), /第三章/);
+    await tap('chap', '2');
+    await button('select', 'T-011').waitFor();
     await tap('menu');
     assert.ok(await fits(), '基地完整显示');
     await tap('sound');
@@ -298,7 +311,6 @@ try {
     assert.equal(await page.locator('#notice').textContent(), '');
     await tap('map');
     await page.emulateMedia({ reducedMotion: 'no-preference' });
-    await tap('menu');
     await tap('parent');
     const label = await page.locator('dialog label').innerText();
     const [a, b] = label.match(/\d+/g).map(Number);

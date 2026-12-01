@@ -261,7 +261,7 @@ def art_references(course):
                 yield 'direct', actor['reading_image']
             enemy = track.get('enemy') or style['enemy']
             for figure, moves in [(actor, ('ready', 'guard', 'cast')), (enemy, ('ready', 'recoil', 'counter'))]:
-                for field, group in [('image','direct'), ('portrait','direct'), ('idle','heroes'), ('item','items')]:
+                for field, group in [('image','direct'), ('portrait','direct'), ('home_portrait','direct'), ('idle','heroes'), ('item','items')]:
                     if figure.get(field):
                         yield group, figure[field]
                 if figure.get('combat'):

@@ -1,6 +1,6 @@
 import { enableTracing } from './tracing.js';
 import { loadCatalog } from './catalog.js';
-import { playable, nextPlayable } from './course.js';
+import { levelNumber, levelOpen, nextPlayable, unlockedChapter } from './course.js';
 import {
   loadProgress,
   saveProgress,
@@ -11,9 +11,9 @@ import {
 } from './platform.js';
 import { selectTheme, clearLine, sceneForLevel, activityBackdrop } from './themes.js';
 import { startSession, respond, nextHintDelay, sceneFeedback } from './session.js';
-import { enterLevel, recordResult } from './progress.js';
+import { allowOneMore, dailyEnergy, enterLevel, markDailyCompletion, recordResult } from './progress.js';
 import { chargeLines, currentRound } from './battle.js';
-import { baseView, chaptersView, mapView, levelsView, shortcutsView } from './map-view.js';
+import { baseView, chaptersView, energyView, mapView, levelsView, shortcutsView } from './map-view.js';
 import { branchesView, parentView, collectionView } from './reports-view.js';
 import { createBookLibrary } from './book-library.js';
 import { positionSceneEffects } from './scene-view.js';
@@ -26,7 +26,7 @@ const app = document.querySelector('#app');
 const dialog = document.querySelector('dialog');
 const progress = await loadProgress();
 let lockedUntil = 0;
-let source, catalog, selected, session, gateAnswer;
+let source, catalog, selected, session, gateAnswer, gatePurpose;
 const library = createBookLibrary({ app, dialog, progress, persist, navigate, active: () => isActive, notice });
 let arenaOwner, arenaHost, arena;
 let warmBackdrop;
@@ -133,20 +133,14 @@ function render() {
   if (page === 'branches')
     app.innerHTML = branchesView(catalog, track, progress.records);
   if (page === 'battle' || page === 'partners')
-    app.innerHTML = shortcutsView(catalog, progress.track, page);
-  if (page === 'map') {
-    const route = app.querySelector('.map-route'),
-      current = route.querySelector('.current');
-    if (selected?.scene_activity) {
-      const url = activityBackdrop(catalog, selected);
-      if (warmBackdrop?.getAttribute('src') !== url) {
-        warmBackdrop = new Image();
-        warmBackdrop.decoding = 'async';
-        warmBackdrop.src = url;
-      }
+    app.innerHTML = shortcutsView(catalog, progress.track, page, progress.records);
+  if (page === 'map' && selected?.scene_activity) {
+    const url = activityBackdrop(catalog, selected);
+    if (warmBackdrop?.getAttribute('src') !== url) {
+      warmBackdrop = new Image();
+      warmBackdrop.decoding = 'async';
+      warmBackdrop.src = url;
     }
-    route.scrollLeft =
-      current.offsetLeft - (route.clientWidth - current.offsetWidth) / 2;
   }
   if (page === 'play') {
     app.innerHTML = playView(catalog, track, session);
@@ -157,12 +151,13 @@ function render() {
       enableTracing(app.querySelector('.trace-pad canvas'), guide);
     }
   }
-  if (page === 'parent') app.innerHTML = parentView(catalog, progress.records);
+  if (page === 'parent') app.innerHTML = parentView(catalog, progress.records, dailyEnergy(progress).cap);
   if (page === 'collection')
     app.innerHTML = collectionView(catalog, progress.records);
   syncArena();
 }
 function navigate(to) {
+  const returningFromResult = page === 'play' && session?.phase === 'result';
   clearTimeout(hintTimer);
   library.stopVoice();
   clearDrag();
@@ -170,14 +165,20 @@ function navigate(to) {
   if (to !== 'play') session = null;
   render();
   app.scrollTop = 0;
+  if (to === 'map' && returningFromResult && dailyEnergy(progress).full) openEnergy();
 }
 function chooseChapter(number) {
   const track = catalog.subjects[progress.track];
+  const unlocked = unlockedChapter(track.levels, progress.records);
+  number ??= unlocked;
+  if (number > unlocked) return;
+  const available = track.levels.filter((l) => l.chapter === number);
+  if (!available.length) return;
   chapter = number;
-  const list = track.levels.filter((l) => l.chapter === chapter);
   selected =
-    list.find((l) => playable(l) && !progress.records[l.level_id]?.cleared) ||
-    list[0];
+    available.find((l) => !progress.records[l.level_id]?.cleared && levelOpen(track.levels, l, progress.records)) ||
+    available.find((l) => levelOpen(track.levels, l, progress.records)) ||
+    available[0];
 }
 function openLevel(id, alternate = false) {
   const owner = Object.entries(catalog.subjects).find(([, t]) =>
@@ -186,7 +187,14 @@ function openLevel(id, alternate = false) {
   if (!owner) return;
   const [trackId, subject] = owner;
   const level = subject.levels.find((l) => l.level_id === id);
-  if (!playable(level)) return;
+  if (!levelOpen(subject.levels, level, progress.records)) {
+    notice('先完成前面的守护任务，再来解锁这一关。');
+    return;
+  }
+  if (dailyEnergy(progress).full) {
+    openEnergy();
+    return;
+  }
   progress.track = trackId;
   selected = level;
   chapter = level.chapter;
@@ -250,11 +258,15 @@ function showAttack(duration) {
 }
 function finish(count) {
   const s = session;
+  const wasCleared = progress.records[s.level.level_id]?.cleared;
   recordResult(progress.records, s);
+  markDailyCompletion(progress);
   const levels = catalog.subjects[s.level.subject].levels;
   selected = nextPlayable(levels, s.level) ?? s.level;
   chapter = selected.chapter;
   persist();
+  if (!wasCleared && levelNumber(s.level) % 10 === 5) notice('能量宝箱已开启！到守护基地看看新徽章。');
+  if (!wasCleared && levelNumber(s.level) % 10 === 0) notice('章末闪卡已点亮！到守护基地看看吧。');
   if (progress.sound) combatTone('win');
   if (!s.scene) { speak(clearLine(catalog, s.level)); return; }
   if (!progress.sound) return;
@@ -262,25 +274,40 @@ function finish(count) {
   const lines = count ? [count, words] : [words];
   narrate(words, 'zh-CN', lines.map(text => currentLine('zh-CN', text)), voiceUnavailable);
 }
-function openGate() {
+function openPanel(content) {
+  dialog.innerHTML = content;
+  dialog.setAttribute('aria-labelledby', 'panel-title');
+  dialog.showModal();
+}
+function openEnergy() {
+  silence();
+  openPanel(energyView(catalog.subjects[progress.track], dailyEnergy(progress)));
+  arena?.setActive(false);
+}
+function openGate(purpose) {
   clearTimeout(hintTimer);
   const a = 6 + Math.floor(Math.random() * 4),
     b = 6 + Math.floor(Math.random() * 4);
   gateAnswer = a * b;
-  dialog.removeAttribute('aria-labelledby');
-  dialog.innerHTML = `<form method="dialog"><h2>请家长解锁</h2><label>${a} × ${b} 等于多少？<input name="answer" inputmode="numeric" required autocomplete="off" autofocus></label><p role="status"></p><div class="actions">${button('cancel', '返回')}<button class="primary">进入家长中心</button></div></form>`;
-  dialog.showModal();
+  gatePurpose = purpose;
+  openPanel(`<form method="dialog"><h2 id="panel-title">请家长解锁</h2><label>${a} × ${b} 等于多少？<input name="answer" inputmode="numeric" required autocomplete="off" autofocus></label><p role="status"></p><div class="actions">${button('cancel', '返回')}<button class="primary">${purpose === 'extra' ? '再玩一关' : '进入家长中心'}</button></div></form>`);
 }
 dialog.addEventListener('submit', (e) => {
   e.preventDefault();
-  const input = dialog.querySelector('input');
+  const input = dialog.querySelector('[name=answer]');
+  if (!input) return;
   if (Number(input.value) !== gateAnswer) {
     dialog.querySelector('[role=status]').textContent = '请再算一次。';
     input.select();
     return;
   }
   dialog.close();
-  navigate('parent');
+  if (gatePurpose === 'extra') {
+    allowOneMore(progress);
+    persist();
+    if (page === 'map') render();
+    notice('可以再完成一关。');
+  } else navigate('parent');
 });
 dialog.addEventListener('close', () => {
   arena?.setActive(isActive);
@@ -297,6 +324,7 @@ function setActive(active) {
     library.stopVoice();
     return;
   }
+  if (page === 'map' && catalog && !dialog.open) render();
   scheduleHint();
 }
 function back() {
@@ -326,6 +354,7 @@ function action(name, value, objectId) {
   if ((page === 'books' || page === 'reader') && library.handle(name, value)) return;
   switch (name) {
     case 'books':
+      if (dialog.open) dialog.close();
       navigate('books');
       return;
     case 'leave':
@@ -336,14 +365,10 @@ function action(name, value, objectId) {
       back();
       return;
     case 'menu':
-      dialog.innerHTML = baseView(catalog, catalog.subjects[progress.track], chapter, progress.sound);
-      dialog.setAttribute('aria-labelledby', 'panel-title');
-      dialog.showModal();
+      openPanel(baseView(catalog, progress.sound));
       return;
     case 'chapters':
-      dialog.innerHTML = chaptersView(catalog.subjects[progress.track], chapter);
-      dialog.setAttribute('aria-labelledby', 'panel-title');
-      dialog.showModal();
+      openPanel(chaptersView(catalog.subjects[progress.track], chapter, progress.records));
       dialog.querySelector('[aria-pressed=true]')?.focus({ preventScroll: true });
       return;
     case 'cancel':
@@ -354,8 +379,34 @@ function action(name, value, objectId) {
       return;
     case 'parent':
       if (dialog.open) dialog.close();
-      if (page !== 'parent') openGate();
+      if (page !== 'parent') openGate('parent');
       return;
+    case 'energy':
+      openEnergy();
+      return;
+    case 'home-listen': {
+      const text = openingLine(catalog, selected);
+      const voice = catalog.subjects[progress.track].actor.voice_id;
+      narrate(text, 'zh-CN', [{ text, clip: gameClip(catalog, 'zh-CN', text, voice) }], voiceUnavailable);
+      return;
+    }
+    case 'allow-extra':
+      dialog.close();
+      openGate('extra');
+      return;
+    case 'daily-cap': {
+      const cap = Number(value);
+      if (page !== 'parent' || ![0, 3, 5].includes(cap)) return;
+      const energy = dailyEnergy(progress);
+      if (cap !== energy.cap) {
+        progress.dailyCap = cap;
+        progress.daily = { date: energy.date, count: energy.count, extra: 0 };
+        persist();
+        render();
+        app.querySelector('[data-action="daily-cap"][aria-pressed=true]')?.focus();
+      }
+      return;
+    }
     case 'collection':
     case 'levels':
     case 'partners':
@@ -383,10 +434,12 @@ function action(name, value, objectId) {
       render();
       return;
     case 'track':
+      if (!catalog.subjects[value]) return;
       progress.track = value;
-      chooseChapter(1);
+      chooseChapter();
       persist();
       render();
+      app.querySelector('[data-action=track][aria-pressed=true]')?.focus({ preventScroll: true });
       return;
     case 'chap':
       if (dialog.open) dialog.close();
@@ -394,19 +447,19 @@ function action(name, value, objectId) {
       render();
       app.querySelector('[data-action=chapters]')?.focus({ preventScroll: true });
       return;
-    case 'locate':
-      selected = catalog.subjects[progress.track].levels.find(
-        (l) => l.level_id === value,
-      );
-      navigate('map');
-      return;
-    case 'select':
-      selected = catalog.subjects[progress.track].levels.find(
-        (l) => l.level_id === value,
-      );
+    case 'select': {
+      const { levels } = catalog.subjects[progress.track];
+      const level = levels.find((l) => l.level_id === value && l.chapter === chapter);
+      if (!level || !levelOpen(levels, level, progress.records)) {
+        notice('先完成前面的守护任务，再来解锁这一关。');
+        return;
+      }
+      const keyboard = document.activeElement?.matches(':focus-visible');
+      selected = level;
       render();
-      app.querySelector('.node.current')?.focus({ preventScroll: true });
+      if (keyboard) app.querySelector('.home-node.current')?.focus();
       return;
+    }
     case 'transfer':
       if (session?.phase === 'result' && session.level.level_id === value && session.scene?.transfer) openLevel(value, true);
       return;
@@ -505,7 +558,7 @@ try {
   source = loaded;
   catalog = selectTheme(source, progress.theme);
   if (!catalog.subjects[progress.track]) progress.track = Object.keys(catalog.subjects)[0];
-  chooseChapter(1);
+  chooseChapter();
   render();
 } catch (error) {
   console.error(error);

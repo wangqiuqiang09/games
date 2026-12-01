@@ -11,3 +11,22 @@ export function nextPlayable(levels, level) {
 export function levelNumber(level) {
   return Number(level.level_id.split('-')[1]);
 }
+
+// Preserve access to chapters reached in older saves, including non-sequential play.
+export function unlockedChapter(levels, records) {
+  let unlocked = 1;
+  for (const [index, level] of levels.entries()) {
+    if (!records[level.level_id]?.cleared) continue;
+    const next = levels[index + 1];
+    unlocked = Math.max(unlocked, next?.chapter ?? level.chapter);
+  }
+  return unlocked;
+}
+
+export function levelOpen(levels, level, records) {
+  if (!playable(level)) return false;
+  if (records[level.level_id]?.cleared) return true;
+  const previous = levels[levels.indexOf(level) - 1];
+  return !previous || records[previous.level_id]?.cleared ||
+    (previous.chapter !== level.chapter && level.chapter <= unlockedChapter(levels, records));
+}

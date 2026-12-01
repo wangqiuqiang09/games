@@ -74,10 +74,13 @@ export async function verifyMiniChapter(browser, url, chapter) {
     page.on('response', response => { if (response.status() >= 400) errors.push(response.url()); });
     try {
       await page.addInitScript(observePlayback);
-      await page.addInitScript(theme => {
-        if (!localStorage.getItem('bay-guardian.v1')) localStorage.setItem('bay-guardian.v1', JSON.stringify({version:1,records:{},theme,sound:true}));
+      const records = Object.fromEntries(Object.values(catalog.subjects).flatMap(({ levels }) =>
+        levels.filter((level, index) => levels[index + 1]?.chapter === chapter && levels[index + 1].mini_game)
+          .map((level) => [level.level_id, { cleared: true }])));
+      await page.addInitScript(({ theme, records }) => {
+        if (!localStorage.getItem('bay-guardian.v1')) localStorage.setItem('bay-guardian.v1', JSON.stringify({ version: 1, records, theme, sound: true, dailyCap: 0 }));
         Object.defineProperty(window,'speechSynthesis',{value:undefined});
-      }, theme);
+      }, { theme, records });
       const tap = (action,value) => gameButton(page, action, value).tap({timeout:6000});
       await page.goto(url);
       for (const [subject, track] of Object.entries(catalog.subjects)) {

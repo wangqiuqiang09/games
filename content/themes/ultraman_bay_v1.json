@@ -21,6 +21,7 @@
       "chinese": {
         "actor": {
           "voice_id": "tiga",
+          "home_portrait": "./art/map/tiga-home.webp",
           "reading_english": "Tiga",
           "idle": "tiga_idle",
           "combat": "./art/combat/tiga",
@@ -68,6 +69,7 @@
       "math": {
         "actor": {
           "voice_id": "zero",
+          "home_portrait": "./art/map/zero-home.webp",
           "reading_english": "Zero",
           "idle": "zero_idle",
           "combat": "./art/combat/zero",
@@ -107,6 +109,7 @@
       "english": {
         "actor": {
           "voice_id": "trigger",
+          "home_portrait": "./art/map/trigger-home.webp",
           "reading_english": "Trigger",
           "idle": "trigger_idle",
           "combat": "./art/combat/trigger",
@@ -157,6 +160,7 @@
       "pinyin": {
         "actor": {
           "voice_id": "geed",
+          "home_portrait": "./art/map/geed-home.webp",
           "reading_english": "Geed",
           "idle": "geed_idle",
           "combat": "./art/combat/geed",

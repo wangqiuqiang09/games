@@ -23,6 +23,7 @@ export async function verifyPictureBooks(browser, url) {
     });
     await page.goto(url);
     const tap = (action, value) => page.locator(`button[data-action="${action}"]${value === undefined ? '' : `[data-value="${value}"]`}`).first().tap();
+    const openBooks = async () => { await tap('menu'); await tap('books'); };
     const feedbackVisible = () => page.locator('.story-response').evaluate(el => {
       const card = el.getBoundingClientRect();
       const area = el.closest('.reader-body').getBoundingClientRect();
@@ -57,17 +58,13 @@ export async function verifyPictureBooks(browser, url) {
     }
     for (const [width,height] of [[320,568], [844,390], [1024,768]]) {
       await page.setViewportSize({width,height});
-      await page.locator('.map-destinations button').first().waitFor();
-      const controls = await page.locator('.map-destinations button').evaluateAll(buttons => buttons.map(button => {
-        const rect = button.getBoundingClientRect(), css = getComputedStyle(button);
-        const icon = button.querySelector('svg').getBoundingClientRect();
-        return [Math.round(rect.width), Math.round(rect.height), css.fontSize, css.fontWeight, css.backgroundColor, css.borderRadius, icon.width, icon.height];
-      }));
-      assert.deepEqual(controls[0], controls[1]);
-      assert.ok(controls[0][1] >= 44 && controls[0][6] >= 18, 'matching visible icons and touch targets');
+      await tap('menu');
+      const rect = await page.locator('dialog [data-action=books]').boundingBox();
+      assert.ok(rect && rect.height >= 44 && rect.x >= 0 && rect.x + rect.width <= width);
+      await tap('cancel');
     }
     await page.setViewportSize({width:390,height:844});
-    await tap('books');
+    await openBooks();
     await tap('book-collection', 'life');
     await page.locator('[data-book-category]').selectOption('chores');
     await page.locator('[data-book-search]').fill('Hundred-Day');
@@ -151,7 +148,7 @@ export async function verifyPictureBooks(browser, url) {
     assert.equal((await readState()).bookActivities[life.id].steps || 0, 0);
     await tap('book-try', 0);
     await page.reload();
-    await tap('books'); await tap('read-book', life.id);
+    await openBooks(); await tap('read-book', life.id);
     await page.locator('.story-text').getByText(/捷德/).waitFor();
     assert.equal(await page.locator('.reader-paper .story-option[data-done]').count(), 1);
     await tap('book-try', 1); await tap('book-try', 2);
@@ -185,10 +182,10 @@ export async function verifyPictureBooks(browser, url) {
       const picture = await page.locator('.story-frame').boundingBox();
       assert.ok(next.height >= 44 && next.y + next.height <= height + 1 && picture.width > 180 && picture.height > 130);
     }
-    await page.reload(); await tap('books'); await tap('read-book', life.id);
+    await page.reload(); await openBooks(); await tap('read-book', life.id);
     await page.getByText('Cloud and Geed are here. Ready to go?').waitFor();
     await tap('books'); await tap('map'); await tap('menu'); await tap('sound'); await tap('cancel');
-    await tap('books');
+    await openBooks();
     const before = await page.evaluate(() => window.heard.length);
     await tap('read-book', life.id); await tap('book-lang','zh-CN');
     assert.equal(await page.evaluate(() => window.heard.length), before);
@@ -196,14 +193,14 @@ export async function verifyPictureBooks(browser, url) {
     await page.waitForFunction(n => window.heard.length > n, before);
     await page.getByRole('button', {name:'停止朗读'}).tap();
     await page.getByRole('button', {name:'听中文'}).waitFor();
-    await tap('books'); await tap('map'); await tap('menu'); await tap('parent');
+    await tap('books'); await tap('map'); await tap('parent');
     const [a,b] = (await page.locator('dialog label').innerText()).match(/\d+/g).map(Number);
     await page.locator('dialog input').fill(String(a*b)); await page.locator('dialog input').press('Enter');
-    await tap('theme','forest_squad_v1'); await tap('map'); await tap('books'); await tap('read-book', life.id);
+    await tap('theme','forest_squad_v1'); await tap('map'); await openBooks(); await tap('read-book', life.id);
     await page.locator('.story-figure[data-role=hero] img[src$="fox.webp"]').waitFor();
     await page.locator('.story-figure[data-role=buddy] img[src$="squirrel.webp"]').waitFor();
     await page.getByText('小狐狸阿橘和小松鼠跳跳都来啦。我们一起出发吧！').waitFor();
     assert.deepEqual(errors, []);
-    console.log('150 本、700 页整句双语旁白、换角与语音回退、双入口图标、逐次鼓励、勋章和横竖屏通过');
+    console.log('150 本、700 页整句双语旁白、基地入口、换角与语音回退、逐次鼓励、勋章和横竖屏通过');
   } finally { await page.close(); }
 }

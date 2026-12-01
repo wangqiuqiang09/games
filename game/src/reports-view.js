@@ -1,5 +1,6 @@
+import { levelNumber } from './course.js';
 import { learned } from './progress.js';
-import { button, esc, illustration } from './ui.js';
+import { button, esc, heroImg, icon, illustration } from './ui.js';
 
 const masteryLabel = {
   seen_demo: '看过伙伴示范',
@@ -21,12 +22,25 @@ export function branchesView(catalog, track, records) {
 export function collectionView(catalog, records) {
   const count = learned(records);
   const { rewards } = catalog;
-  return `<section class="sheet"><div class="section-head"><h1>${esc(catalog.brand.collection)}</h1>${button('map', '返回地图')}</div><p>已独立完成 ${count} 个关卡，收集了 ${rewards.filter((r) => count >= r.need).length} / ${rewards.length} 件藏品。</p><div class="rewards">${rewards.map((r) => `<article class="reward ${count >= r.need ? '' : 'locked'}">${illustration(r, '', 'reward-symbol')}<h2>${esc(r.name)}</h2><span>${count >= r.need ? '已收藏' : `独立完成 ${r.need} 关解锁`}</span></article>`).join('')}</div></section>`;
+  const milestones = Object.values(catalog.subjects).flatMap((track) =>
+    track.levels.filter((level) => records[level.level_id]?.cleared && levelNumber(level) % 5 === 0).map((level) => {
+      const boss = levelNumber(level) % 10 === 0;
+      const face = track.actor.home_portrait
+        ? illustration({ image: track.actor.home_portrait })
+        : heroImg(track, 'reward-symbol');
+      return `<article class="reward">${boss ? face : icon('gift')}<h2>${esc(track.shortName)}${boss ? '守护闪卡' : '能量徽章'}</h2><span>${esc(track.subjectName)} · 第 ${level.chapter} 章</span></article>`;
+    }),
+  );
+  return `<section class="sheet"><div class="section-head"><h1>${esc(catalog.brand.collection)}</h1>${button('map', '返回地图')}</div><p>已独立完成 ${count} 个关卡，收集了 ${rewards.filter((r) => count >= r.need).length} / ${rewards.length} 件藏品。</p>
+    ${milestones.length ? `<div class="rewards milestone-rewards" aria-label="宝箱徽章与章末闪卡">${milestones.join('')}</div>` : ''}
+    <div class="rewards">${rewards.map((r) => `<article class="reward ${count >= r.need ? '' : 'locked'}">${illustration(r, '', 'reward-symbol')}<h2>${esc(r.name)}</h2><span>${count >= r.need ? '已收藏' : `独立完成 ${r.need} 关解锁`}</span></article>`).join('')}</div></section>`;
 }
-export function parentView(catalog, records) {
+export function parentView(catalog, records, cap = 3) {
   const all = Object.values(catalog.subjects).flatMap((t) => t.levels);
   const entries = all.filter((l) => records[l.level_id]);
-  return `<section class="sheet"><div class="section-head"><h1>家长中心</h1>${button('map', '返回地图')}</div><div class="theme-control"><strong>故事主题</strong><div class="switch">${catalog.choices.map(({ id, label }) => button('theme', esc(label), id, catalog.id === id ? 'selected' : '')).join('')}</div></div><p>剧情已通关 ${entries.filter((l) => records[l.level_id].cleared).length} 关，独立完成 ${learned(records)} 关。</p>
+  return `<section class="sheet"><div class="section-head"><h1>家长中心</h1>${button('map', '返回地图')}</div><div class="theme-control"><strong>故事主题</strong><div class="switch">${catalog.choices.map(({ id, label }) => button('theme', esc(label), id, catalog.id === id ? 'selected' : '')).join('')}</div></div>
+    <div class="theme-control"><strong>每日护眼推荐关数</strong><div class="switch">${[3, 5, 0].map((n) => `<button type="button" data-action="daily-cap" data-value="${n}" aria-pressed="${n === cap}" class="${n === cap ? 'selected' : ''}">${n ? n + ' 关' : '不限'}</button>`).join('')}</div></div>
+    <p>剧情已通关 ${entries.filter((l) => records[l.level_id].cleared).length} 关，独立完成 ${learned(records)} 关。</p>
     ${
       entries.length
         ? `<div class="report">${entries

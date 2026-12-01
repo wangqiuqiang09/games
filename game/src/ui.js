@@ -13,6 +13,8 @@ const paths = {
   pencil: '<path d="m4 16-1 5 5-1L20 8l-4-4zM13 7l4 4"/>',
   map: '<path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15"/>',
   lock: '<rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/>',
+  battery: '<rect x="2" y="6" width="17" height="12" rx="3"/><path d="M22 10v4m-15-4v4m4-4v4m4-4v4"/>',
+  gift: '<rect x="3" y="8" width="18" height="5" rx="1"/><path d="M5 13v7h14v-7M12 8v12m0-12H8a2.5 2.5 0 1 1 2-4zm0 0h4a2.5 2.5 0 1 0-2-4z"/>',
   sound:
     '<path d="M3 9h4l5-4v14l-5-4H3zM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/>',
   play: '<path d="m8 4 12 8-12 8z" fill="currentColor" stroke-linejoin="round"/>',

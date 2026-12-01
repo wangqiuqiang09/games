@@ -437,6 +437,7 @@ dialog input {
 }
 #notice:not(:empty) {
   position: fixed;
+  pointer-events: none;
   z-index: 5;
   bottom: 20px;
   left: 50%;

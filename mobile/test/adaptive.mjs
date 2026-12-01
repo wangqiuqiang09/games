@@ -133,12 +133,19 @@ export async function verifyAdaptiveSample(browser, url) {
   try {
     await page.addInitScript(() => {
       Object.defineProperty(window, 'speechSynthesis', { value: undefined });
+      localStorage.setItem('bay-guardian.v1', JSON.stringify({
+        version: 1, dailyCap: 0, records: {
+          'T-002': { cleared: true }, 'T-003': { cleared: true }, 'T-009': { cleared: true },
+          'Z-002': { cleared: true },
+        },
+      }));
     });
     await page.addInitScript(observePlayback);
     const tap = (action, value) => page.locator(
       `button[data-action="${action}"]${value ? `[data-value="${value}"]` : ''}`,
     ).first().tap();
     await page.goto(url);
+    await tap('select', 'T-001');
     await verifyFirstMission(page, tap);
     await verifyOrchard(page, tap);
     const signal = await sceneAudio(page, 'T-003');
@@ -164,6 +171,7 @@ export async function verifyAdaptiveSample(browser, url) {
     await verifyArmorPictures(page, tap);
     await tap('track', 'math');
     const stars = await sceneAudio(page, 'Z-001');
+    await tap('select', 'Z-001');
     await stars.hear(stars.scene.prompt, () => tap('play', 'Z-001'));
     await stars.hear('一颗星亮了。', () => tap('object', 'star_1'));
     await stars.hear('两颗星亮了。', () => tap('object', 'star_2'));
