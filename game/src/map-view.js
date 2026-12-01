@@ -41,21 +41,23 @@ export function chaptersView(track, chapter, records) {
 function closePanel() {
   return `<button type="button" class="panel-close" aria-label="关闭" ${attr('cancel')}>${icon('close')}</button>`;
 }
-export function baseView(catalog, records, sound, active) {
+export function baseCards(catalog, records, active) {
   const tile = (action, glyph, title) => button(action, icon(glyph) + `<strong>${esc(title)}</strong>`, '', 'station-tile');
+  if (active === 'collection') return `<h3>${esc(catalog.brand.collection)}</h3>${collectionCards(catalog, records)}`;
+  return active === 'books' ? `<div class="station-grid">${tile('books', 'book', '打开绘本角')}</div>`
+    : `<div class="station-grid">${tile('battle', 'bolt', '战斗充能')}${tile('partners', 'team', '携手合作')}</div>`;
+}
+export function baseView(catalog, records, sound, active) {
   const sections = [
     ['collection', '闪卡收藏'],
     ...(catalog.books.length ? [['books', '绘本角']] : []),
     ['challenges', '特别挑战'],
   ];
   const tabs = sections.map(([id, title]) => `<button type="button" ${attr('base-tab', id)} aria-pressed="${id === active}">${title}</button>`).join('');
-  const cards = active === 'collection' ? `<h3>${esc(catalog.brand.collection)}</h3>${collectionCards(catalog, records)}`
-    : active === 'books' ? `<div class="station-grid">${tile('books', 'book', '打开绘本角')}</div>`
-      : `<div class="station-grid">${tile('battle', 'bolt', '战斗充能')}${tile('partners', 'team', '携手合作')}</div>`;
   return `<section class="station-panel home-panel"><header class="panel-head"><h2 id="panel-title">${esc(catalog.brand.base)}</h2>
     <div class="station-tools"><button type="button" class="station-sound" ${attr('sound')} aria-label="游戏声音" aria-pressed="${sound}">${icon('sound')}</button>${closePanel()}</div></header>
     <div class="base-tabs" role="group" aria-label="守护基地分类">${tabs}</div>
-    <div class="base-cards">${cards}</div></section>`;
+    <div class="base-cards">${baseCards(catalog, records, active)}</div></section>`;
 }
 export function energyView(track, energy) {
   const { count, limit, full } = energy;

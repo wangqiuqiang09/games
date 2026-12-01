@@ -37,7 +37,7 @@ try {
     { cwd: root, stdio: 'inherit' },
   );
   const html = await readFile(resolve(out, 'index.html'), 'utf8');
-  for (const [, file] of html.matchAll(/href="\.\/([^"?]+\.css)"/g))
+  for (const [, file] of html.matchAll(/href="\.\/([^"?]+\.css)(?:\?[^"]*)?"/g))
     await cp(resolve(game, file), resolve(out, file));
   await cp(
     resolve(game, 'vendor/three-LICENSE.txt'),

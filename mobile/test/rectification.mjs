@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { observePlayback, sceneAudio } from './adaptive.mjs';
 
 export async function verifyRectification(browser, url) {
@@ -42,6 +43,15 @@ export async function verifyRectification(browser, url) {
     await page.route('**/art/learning/fire.png', async route => { await fire; await route.continue(); });
     await page.goto(url);
     await tap('play', 'T-001');
+    const styles = await page.locator('link[rel="stylesheet"]').evaluateAll(links =>
+      links.map(link => link.href).filter(href => /\/(home|scenes)\.css\b/.test(href)));
+    assert.equal(styles.length, 2);
+    for (const href of styles) {
+      const response = await page.request.get(href);
+      assert.ok(response.ok());
+      const digest = createHash('sha256').update(await response.body()).digest('hex').slice(0, 16);
+      assert.equal(new URL(href).searchParams.get('v'), digest);
+    }
     assert.equal(await page.locator('.mountain-discovery').count(), 0);
     unblockFire();
     await page.locator('.mountain-discovery img.stone-picture').waitFor();
@@ -71,11 +81,25 @@ export async function verifyRectification(browser, url) {
     assert.equal(await wild.locator('[data-choice-dimmed]').count(), 1);
     assert.equal(await wild.locator('[data-choice-highlight]').count(), 0);
     await pilotLock.waitFor({ state: 'detached' });
-    await tap('object', 'btn_tian');
+    await tap('object', 'btn_yun');
     await pilotLock.waitFor();
     assert.equal(await wild.locator('[data-choice-dimmed]').count(), 2);
     assert.equal(await control('object', 'btn_fei').getAttribute('data-choice-highlight'), '');
     await pilotLock.waitFor({ state: 'detached' });
+    const cardStyle = id => control('object', id).evaluate(card => ({
+      opacity: Number(getComputedStyle(card).opacity),
+      filter: getComputedStyle(card).filter,
+      fill: getComputedStyle(card.querySelector('b')).backgroundColor,
+    }));
+    const untouched = await cardStyle('btn_tian');
+    for (const id of ['btn_niao', 'btn_yun']) {
+      const dimmed = await cardStyle(id);
+      assert.equal(dimmed.opacity, .45);
+      assert.equal(dimmed.filter, 'saturate(0.35)');
+      assert.notEqual(dimmed.fill, untouched.fill);
+      assert.ok(await control('object', id).isDisabled());
+    }
+    assert.equal(untouched.opacity, 1);
     await tap('object', 'btn_fei');
     await won.waitFor();
     assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem('bay-guardian.v1')).records['T-003'].best), 'prompted');
@@ -95,15 +119,32 @@ export async function verifyRectification(browser, url) {
     assert.equal(await page.locator('.mini-intro').count(), 0);
     await page.locator('.quest-footer [data-action=map]').tap();
 
-    await tap('menu');
-    const dialogHeight = () => page.locator('dialog').evaluate(el => el.getBoundingClientRect().height);
-    const height = await dialogHeight();
-    await page.waitForFunction(() => [...document.querySelectorAll('.base-cards .reward img')].every(img => img.complete && img.naturalWidth > 0));
-    await tap('base-tab', 'books');
-    assert.equal(await dialogHeight(), height);
-    await tap('base-tab', 'challenges');
-    assert.equal(await dialogHeight(), height);
-    await tap('cancel');
+    for (const [width, height] of [[320, 568], [390, 844], [568, 320]]) {
+      await page.setViewportSize({ width, height });
+      await tap('menu');
+      await tap('base-tab', 'collection');
+      const tabs = await page.locator('.base-tabs').elementHandle();
+      const measure = () => page.locator('dialog').evaluate(el => {
+        const position = el.getBoundingClientRect();
+        const tabPosition = el.querySelector('.base-tabs').getBoundingClientRect();
+        const cards = el.querySelector('.base-cards');
+        return {
+          top: position.top, height: position.height, tabsTop: tabPosition.top,
+          cardsHeight: cards.clientHeight, outsideScroll: el.scrollHeight > el.clientHeight,
+        };
+      });
+      const before = await measure();
+      assert.equal(before.outsideScroll, false);
+      assert.ok(before.cardsHeight > 100);
+      await page.waitForFunction(() => [...document.querySelectorAll('.base-cards .reward img')].every(img => img.complete && img.naturalWidth > 0));
+      for (const tab of ['books', 'challenges', 'collection']) {
+        await tap('base-tab', tab);
+        assert.deepEqual(await measure(), before, `${width}×${height} ${tab}`);
+        assert.ok(await tabs.evaluate(el => el.isConnected));
+      }
+      await tap('cancel');
+    }
+    await page.setViewportSize({ width: 390, height: 844 });
 
     assert.equal(await control('select', 'T-007').getAttribute('aria-disabled'), 'true');
     await parent();

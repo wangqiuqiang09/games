@@ -13,7 +13,7 @@ import { selectTheme, clearLine, sceneForLevel, activityBackdrop } from './theme
 import { startSession, respond, nextHintDelay, sceneFeedback } from './session.js';
 import { allowOneMore, dailyEnergy, enterLevel, markDailyCompletion, recordResult } from './progress.js';
 import { chargeLines, currentRound } from './battle.js';
-import { baseView, chaptersView, energyView, mapView, shortcutsView } from './map-view.js';
+import { baseCards, baseView, chaptersView, energyView, mapView, shortcutsView } from './map-view.js';
 import { parentView, collectionView } from './reports-view.js';
 import { createBookLibrary } from './book-library.js';
 import { positionSceneEffects } from './scene-view.js';
@@ -415,13 +415,17 @@ function action(name, value, objectId) {
     case 'menu':
       openPanel(baseView(catalog, progress.records, progress.sound, baseTab));
       return;
-    case 'base-tab':
-      if (!dialog.open || !dialog.querySelector('.station-panel')) return;
+    case 'base-tab': {
+      const cards = dialog.querySelector('.base-cards');
+      if (!dialog.open || !cards || value === baseTab) return;
       baseTab = value;
-      dialog.innerHTML = baseView(catalog, progress.records, progress.sound, baseTab);
-      dialog.scrollTop = 0;
-      dialog.querySelector('[data-action=base-tab][aria-pressed=true]')?.focus({ preventScroll: true });
+      for (const tab of dialog.querySelectorAll('[data-action=base-tab]')) {
+        tab.setAttribute('aria-pressed', String(tab.dataset.value === baseTab));
+      }
+      cards.innerHTML = baseCards(catalog, progress.records, baseTab);
+      cards.scrollTop = 0;
       return;
+    }
     case 'parent-tab':
       if (page !== 'parent') return;
       handbook = value === 'handbook' ? { track: progress.track, chapter } : null;

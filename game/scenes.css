@@ -1615,7 +1615,12 @@
 @media (orientation: landscape) {
   .picture-lesson .glyph-stone { grid-template-columns: minmax(0, 72px) auto; justify-content: center; }
 }
-[data-choice-dimmed] { opacity: .45; }
+button[data-choice-dimmed] { opacity: .45; filter: saturate(.35); }
+.wild-piece[data-choice-dimmed] b {
+  background: #e1e4e3;
+  color: #46545c;
+  box-shadow: 0 3px 0 #888f90;
+}
 [data-choice-highlight] { outline: 4px solid #ffc449; outline-offset: 4px; }
 [data-choice-wait] :is(.wild-field, .stone-bed, .mini-stock, .practice-board .choices) { cursor: wait; }
 .choice-cooldown {

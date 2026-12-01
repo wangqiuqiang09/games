@@ -249,13 +249,17 @@
 .home-node .home-current { font-size: .64rem; }
 
 dialog:has(.home-panel), dialog:has(.chapter-panel) { --panel-width: 480px; background: #fffdfb; }
+dialog:has(.station-panel.home-panel) {
+  height: min(502px, calc(100dvh - var(--top) - var(--bottom)));
+  overflow: hidden;
+}
 .home-panel, .chapter-panel { padding: clamp(14px, 3vw, 24px); }
 .station-panel.home-panel {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto auto minmax(0, 1fr);
   gap: 12px;
-  height: min(500px, calc(100dvh - var(--top) - var(--bottom) - 2px));
+  height: 100%;
 }
 .home-panel .panel-head { margin: 0; }
 .home-panel .panel-close { position: static; }
@@ -281,7 +285,7 @@ dialog:has(.home-panel), dialog:has(.chapter-panel) { --panel-width: 480px; back
   color: #4936a2;
   box-shadow: 0 2px 5px #32205324;
 }
-.base-cards { min-height: 0; overflow: auto; }
+.base-cards { min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
 .base-cards h3 { margin: 0 0 10px; font-size: 1rem; }
 .base-cards .rewards { grid-template-columns: repeat(auto-fit, minmax(min(100%, 112px), 1fr)); }
 .base-cards .reward { padding: 10px; }

@@ -368,6 +368,11 @@ def game_page(brand, *, packaged):
     fields = {'title': html.escape(brand['title']), 'loading': html.escape(brand['loading']),
               'welcome_title': welcome_title, 'welcome_art': art, 'entry': entry, 'module_map': module_map}
     template = (game / 'index.template.html').read_text(encoding='utf-8')
+    def version_style(match):
+        url = match[1]
+        digest = hashlib.sha256((game / url).read_bytes()).hexdigest()[:16]
+        return f'href="{url}?v={digest}"'
+    template = re.sub(r'href="(\./[^"?#]+\.css)"', version_style, template)
     return re.sub(r'{{(title|loading|welcome_title|welcome_art|entry|module_map)}}', lambda match: fields[match[1]], template)
 
 

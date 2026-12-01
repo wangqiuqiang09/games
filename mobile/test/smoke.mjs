@@ -103,7 +103,7 @@ try {
     try {
       let releaseCss;
       const cssGate = new Promise(resolve => { releaseCss = resolve; });
-      await boot.route('**/*.css', async route => { await cssGate; await route.continue(); });
+      await boot.route(/\.css(?:\?|$)/, async route => { await cssGate; await route.continue(); });
       let releaseCatalog;
       const catalogGate = new Promise(resolve => { releaseCatalog = resolve; });
       await boot.route('**/assets/levels.json', async route => {
