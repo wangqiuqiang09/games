@@ -255,7 +255,7 @@ dialog:has(.home-panel), dialog:has(.chapter-panel) { --panel-width: 480px; back
   grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto auto minmax(0, 1fr);
   gap: 12px;
-  max-height: calc(100dvh - var(--top) - var(--bottom) - 2px);
+  height: min(500px, calc(100dvh - var(--top) - var(--bottom) - 2px));
 }
 .home-panel .panel-head { margin: 0; }
 .home-panel .panel-close { position: static; }

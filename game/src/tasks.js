@@ -93,9 +93,10 @@ export function mission(level, tier) {
     key ? o.id === key : o.label === (c.selected_label || c.target_match),
   );
   if (!target) throw new Error(`缺少关卡判定 ${level.level_id}`);
-  const options = choiceLimit[tier];
+  const fixed = level.recognition?.choices;
+  const options = fixed?.length ?? choiceLimit[tier];
   const others = shuffled(
-    objects.filter((o) => o !== target && (o.label || o.items)),
+    objects.filter((o) => o !== target && (o.label || o.items) && (!fixed || fixed.includes(o.id))),
   ).slice(0, options - 1);
   return {
     kind: mode.startsWith('drag_') || c.placed_object_id ? 'place' : 'pick',

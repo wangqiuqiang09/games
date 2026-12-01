@@ -1,6 +1,7 @@
 {
   "T-005": {
     "game": "PG-01",
+    "backdrop": "./art/books/scenes/kitchen.webp",
     "target_skill": "认读山、火",
     "prerequisites": [
       "T-001",
@@ -42,14 +43,7 @@
         "reference": "fire"
       }
     ],
-    "win": "山形和火形米饼都送到了。客人开饭啦！",
-    "preview": {
-      "prompt": "这是大盘，这是小盘。下一关还能用到大和小。",
-      "labels": [
-        "大盘",
-        "小盘"
-      ]
-    }
+    "win": "山形和火形米饼都送到了。客人开饭啦！"
   },
   "Z-005": {
     "game": "PG-01",

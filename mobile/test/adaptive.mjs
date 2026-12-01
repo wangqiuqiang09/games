@@ -55,6 +55,7 @@ async function verifyFirstMission(page, tap) {
   const other = page.locator('.glyph-stone:not([data-value="stone_shan"])').first();
   await hear(scene.on_pick[await other.getAttribute('aria-label')], () => other.tap());
   await hear(scene.retry, () => tap('drop', 'goal'));
+  await page.locator('[data-choice-wait]').waitFor({ state: 'detached' });
   const selected = scene.on_pick['山'];
   await hear(selected, () => tap('object', 'stone_shan'));
   await hear(selected, () => tap('listen'));
@@ -163,6 +164,7 @@ export async function verifyAdaptiveSample(browser, url) {
     const retry = '再看一眼，试试另一个。';
     const wrongSignal = page.locator('button[data-action="object"]:not([data-value="btn_fei"])').first();
     const tiga = await signal.hear(retry, () => wrongSignal.tap());
+    await page.locator('[data-choice-wait]').waitFor({ state: 'detached' });
     await tap('object','btn_fei');
     await page.locator('.scene-quest[data-won="true"]').waitFor();
     assert.equal(await page.locator('[data-action="answer"]').count(),0);

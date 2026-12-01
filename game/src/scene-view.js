@@ -7,6 +7,7 @@ import { face } from './tasks.js';
 import { attr, button, esc, icon, illustration } from './ui.js';
 import { miniBoard, miniSkin, miniSubmit } from './mini-view.js';
 import { miniStage } from './minigame.js';
+import { activeRecognition, choiceFeedback, showChoiceArt } from './recognition.js';
 
 function hotspot(action, value, css, label, body, extra = '') {
   return `<button type="button" class="${css}" aria-label="${esc(label)}" ${attr(action, value)} ${extra}>${body}</button>`;
@@ -110,16 +111,16 @@ function placeScene(c, s) {
       targetPicture ? `${targetPicture}${finger}` : '<i></i><i></i><i></i><span>摸摸山峰</span>', guide(s, true));
   }
   const won = s.phase === 'result';
-  const glyph = won || scene.discover ? target : scene.mark;
+  const glyph = won ? target : scene.discover ? '' : scene.mark;
   const awaiting = !won && !!s.selected && (scene.pictures || s.selected === task.target.id);
   const slot = hotspot('drop', 'goal', `relic-socket${awaiting ? ' awaiting' : ''}`, c.text(scene.landmark),
-    `<span class="inscription-glyph">${targetPicture}<b>${esc(glyph)}</b></span>${awaiting ? finger : ''}<strong>${esc(c.text(scene.landmark))}</strong>`,
+    `<span class="inscription-glyph">${glyph ? `${targetPicture}<b>${esc(glyph)}</b>` : icon('gem')}</span>${awaiting ? finger : ''}<strong>${esc(c.text(scene.landmark))}</strong>`,
     'data-slot="goal" data-demo-end');
   const stones = task.objects.map(stone => {
     const word = face(stone).word;
     const selected = s.selected === stone.id;
     return hotspot('object', stone.id, `glyph-stone${selected ? ' picked' : ''}`, word,
-      `${stonePicture(scene, word, stone.icon)}<b>${esc(word)}</b>`, `data-movable aria-pressed="${selected}"${guide(s, stone === task.target)}`);
+      `${stonePicture(scene, word, stone.icon)}<b>${esc(word)}</b>`, `data-movable aria-pressed="${selected}"${guide(s, stone === task.target)}${choiceFeedback(s, stone.id, stone === task.target)}`);
   }).join('');
   return `<div class="relic-site">${slot}</div>${won ? '' : `<div class="stone-bed" data-count="${task.objects.length}" style="--choices:${task.objects.length}">${stones}</div>`}`;
 }
@@ -201,14 +202,14 @@ function targetScene(s) {
       else if (kind === 'animals') body = `<span class="animal-shape">${esc(mark)}</span>`;
       else if (kind === 'greet')
         body = `<span class="greeting-face">${word === 'Hello' ? '😊<i class="waving-hand" aria-hidden="true">👋</i>' : word === 'Bye' ? '🚶' : esc(mark)}</span><b lang="en">${esc(word)}</b>`;
-      else body = `<span class="signal-mark">${esc(mark)}</span><b>${esc(word)}</b>`;
+      else body = `${showChoiceArt(s) && mark ? `<span class="signal-mark">${esc(mark)}</span>` : ''}<b>${esc(word)}</b>`;
       return hotspot(
         'object',
         o.id,
         `wild-piece ${won && o === s.task.target ? 'rescued' : ''}`,
         label,
         body,
-        `style="--i:${i}" ${kind === 'harvest' ? 'data-swipe-action' : ''}${guide(s, o === s.task.target)}`,
+        `style="--i:${i}" ${kind === 'harvest' ? 'data-swipe-action' : ''}${guide(s, o === s.task.target)}${choiceFeedback(s, o.id, o === s.task.target)}`,
       );
     })
     .join('');
@@ -251,7 +252,7 @@ export function sceneView(c, track, s) {
     ready = s.phase === 'scene-ready';
   const next = won && nextPlayable(track.levels, s.level);
   const skin = s.mini && miniSkin(c, s.level);
-  const backdrop = c.scenes[skin?.scene] || activityBackdrop(c, s.level, s.transfer);
+  const backdrop = activityBackdrop(c, s.level, s.transfer);
   const line = won
     ? s.mini?.game.win ?? sceneWin(c, s)
     : ready
@@ -286,9 +287,12 @@ export function sceneView(c, track, s) {
     controls.push(button('hint', icon('team') + '伙伴提示', '', 'quest-tool'));
     if (s.hint) controls.push(button('assist', icon('play') + '看示范', '', 'quest-tool'));
   }
-  return `<section class="scene-quest${s.scene.on_pick ? ' picture-lesson' : ''}" data-kind="${esc(s.scene.kind)}" ${s.transfer ? 'data-transfer' : ''} data-phase="${s.phase}" data-effect="${esc(s.level.success_condition.trigger_effect || '')}" data-won="${won}" data-warning="${s.message === sceneFeedback.short ? 'short' : ''}" style="--backdrop:url('${esc(backdrop)}')">
-    <header class="quest-bar">${button(won ? 'map' : 'back', icon('map') + '地图', '', 'quest-tool')}<div><small>${esc(s.level.level_id)} · ${esc(subtitle)}</small><h1>${esc(title)}</h1></div>${won ? '' : button('listen', icon('sound') + (s.audioUnavailable ? '重试朗读' : s.scene.on_pick ? '听提示' : '再听一次'), '', 'quest-tool')}</header>
-    <div class="quest-field" ${won ? 'inert' : ''}>${sceneField(c, track, s)}${s.assisted && s.phase === 'act' ? '<span class="demo-hand" aria-hidden="true">☝</span>' : ''}</div>
+  const listenClass = 'quest-tool' + (won ? ' quest-listen-placeholder' : '');
+  const recognition = activeRecognition(s);
+  const waiting = recognition?.waiting;
+  return `<section class="scene-quest${s.scene.on_pick ? ' picture-lesson' : ''}" data-kind="${esc(s.scene.kind)}" ${s.transfer ? 'data-transfer' : ''} ${recognition ? 'data-recognition' : ''} ${waiting ? 'data-choice-wait' : ''} data-phase="${s.phase}" data-effect="${esc(s.level.success_condition.trigger_effect || '')}" data-won="${won}" data-warning="${s.message === sceneFeedback.short ? 'short' : ''}" style="--backdrop:url('${esc(backdrop)}')">
+    <header class="quest-bar">${button(won ? 'map' : 'back', icon('map') + '地图', '', 'quest-tool')}<div><small>${esc(s.level.level_id)} · ${esc(subtitle)}</small><h1>${esc(title)}</h1></div>${button('listen', icon('sound') + (s.audioUnavailable ? '重试朗读' : s.scene.on_pick ? '听提示' : '再听一次'), '', listenClass)}</header>
+    <div class="quest-field" ${won ? 'inert' : ''}>${sceneField(c, track, s)}${waiting ? '<span class="choice-cooldown" role="status">等一下，再试试</span>' : ''}${s.assisted && s.phase === 'act' ? '<span class="demo-hand" aria-hidden="true">☝</span>' : ''}</div>
     <footer class="quest-footer">${charging ? chargePanel(s) : `<div class="quest-speech" role="status"><div class="quest-portrait">${avatar}</div><div><strong>${won ? (s.result.tier ? `${s.result.tier} 级 · 挑战完成` : '守护完成') : esc(track.shortName)}</strong><p>${esc(line)}</p></div></div><div class="quest-actions">${controls.join('')}</div>`}</footer></section>`;
 }
 

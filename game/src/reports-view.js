@@ -1,4 +1,4 @@
-import { levelNumber } from './course.js';
+import { levelNumber, levelStatus } from './course.js';
 import { learned, levelStars } from './progress.js';
 import { levelTitle, levelGoal } from './themes.js';
 import { button, esc, heroImg, icon, illustration } from './ui.js';
@@ -9,6 +9,13 @@ const masteryLabel = {
   independent: '独立完成',
   transfer: '换情境完成',
 };
+function learningStatus(levels, level, records) {
+  const record = records[level.level_id];
+  const state = levelStatus(levels, level, records);
+  if (record?.cleared) return masteryLabel[record.best] ?? '剧情已通关';
+  if (!record) return state;
+  return state === '待点亮' ? '已进入 · 尚未通关' : `曾进入 · 当前${state}`;
+}
 export function collectionCards(catalog, records) {
   const count = learned(records);
   const { rewards } = catalog;
@@ -35,12 +42,11 @@ function handbookView(catalog, records, { track, chapter }) {
     <label>学科<select data-handbook="track">${Object.entries(catalog.subjects).map(([id, subject]) => `<option value="${esc(id)}"${id === track ? ' selected' : ''}>${esc(subject.subjectName)}</option>`).join('')}</select></label>
     <label>章节<select data-handbook="chapter">${chapters.map(n => `<option value="${n}"${n === chapter ? ' selected' : ''}>第 ${n} 章</option>`).join('')}</select></label>
     </div><div class="report handbook-entries">${levels.filter(level => level.chapter === chapter).map(level => {
-      const r = records[level.level_id];
       const skill = level.mini_game ? level.mini_game.target_skill : level.target_skill;
-      return `<article><b>${esc(level.level_id)} · ${esc(levelTitle(catalog, level))}</b><span>${masteryLabel[r?.best] ?? (r?.cleared ? '已点亮' : r ? '已开始学习' : '尚未学习')}</span>${skill ? `<small>知识点 · ${esc(catalog.text(skill))}</small>` : ''}<small>${esc(levelGoal(catalog, level))}</small></article>`;
+      return `<article><b>${esc(level.level_id)} · ${esc(levelTitle(catalog, level))}</b><span>${learningStatus(levels, level, records)}</span>${skill ? `<small>知识点 · ${esc(catalog.text(skill))}</small>` : ''}<small>${esc(levelGoal(catalog, level))}</small></article>`;
     }).join('')}</div>`;
 }
-export function parentView(catalog, records, cap = 3, handbook = null) {
+export function parentView(catalog, records, cap = 3, handbook = null, fading = true) {
   const header = `<div class="section-head"><h1>家长中心</h1>${button('map', '返回地图')}</div>
     <div class="base-tabs parent-tabs" role="group" aria-label="家长中心分类">
       <button type="button" data-action="parent-tab" data-value="report" aria-pressed="${!handbook}">学习记录</button>
@@ -51,6 +57,7 @@ export function parentView(catalog, records, cap = 3, handbook = null) {
   const entries = all.filter((l) => records[l.level_id]);
   return `<section class="sheet">${header}<div class="theme-control"><strong>故事主题</strong><div class="switch">${catalog.choices.map(({ id, label }) => button('theme', esc(label), id, catalog.id === id ? 'selected' : '')).join('')}</div></div>
     <div class="theme-control"><strong>每日护眼推荐关数</strong><div class="switch">${[3, 5, 0].map((n) => `<button type="button" data-action="daily-cap" data-value="${n}" aria-pressed="${n === cap}" class="${n === cap ? 'selected' : ''}">${n ? n + ' 关' : '不限'}</button>`).join('')}</div></div>
+    <div class="theme-control"><strong>图文渐退</strong><button type="button" class="secondary" data-action="fading" aria-label="图文渐退" aria-pressed="${fading}">${fading ? '已开启' : '已关闭'}</button></div>
     <p>剧情已通关 ${entries.filter((l) => records[l.level_id].cleared).length} 关，独立完成 ${learned(records)} 关。</p>
     ${
       entries.length
@@ -59,7 +66,7 @@ export function parentView(catalog, records, cap = 3, handbook = null) {
               const r = records[l.level_id];
               const obs = r.lastObservation;
               const evidence = typeof obs?.context === 'string' ? `<small>最近一次 · ${esc(catalog.text(obs.context))} · ${masteryLabel[r.lastMastery]}${Number.isSafeInteger(obs.replays) && obs.replays > 0 ? ` · 重听 ${obs.replays} 次` : ''}${Number.isSafeInteger(obs.removals) && obs.removals > 0 ? ` · 取回 ${obs.removals} 次` : ''}${obs.hints ? ' · 使用了伙伴线索' : ''}${obs.demo ? ' · 看过示范' : ''}${obs.visualCue ? ' · 图词辨认' : l.subject === 'english' ? ' · 听辨' : ''}</small>` : '';
-              return `<article><b>${l.level_id} · ${esc(levelTitle(catalog, l))}</b><span>${masteryLabel[r.best] || '已进入关卡'} · ${r.cleared ? '剧情已通关' : '已开始学习'}</span>${evidence}</article>`;
+              return `<article><b>${l.level_id} · ${esc(levelTitle(catalog, l))}</b><span>${learningStatus(catalog.subjects[l.subject].levels, l, records)}</span>${evidence}</article>`;
             })
             .join('')}</div>`
         : '<p>孩子开始第一个任务后，这里会显示学习记录。</p>'

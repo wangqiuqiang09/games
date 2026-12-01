@@ -11,7 +11,7 @@ export function selectTheme(source, requested) {
   const subjects = {};
   const image = (group, key, fallback) => art[group][key] ?? (key?.startsWith('./') ? key : fallback);
   const subjectNames = {
-    chinese: '语文',
+    chinese: '汉字',
     math: '数学',
     english: '英语',
     pinyin: '拼音',
@@ -125,6 +125,10 @@ export function sceneForLevel(catalog, level) {
 }
 
 export function activityBackdrop(catalog, level, alternate = false) {
+  const mini = level.mini_game;
+  if (mini?.backdrop) return mini.backdrop;
+  const miniScene = mini && catalog.miniGames[mini.game].themes[catalog.id]?.scene;
+  if (miniScene && catalog.scenes[miniScene]) return catalog.scenes[miniScene];
   const scene = level.scene_activity;
   const override = alternate ? scene?.transfer?.backdrop : !catalog.subjects[level.subject].scene && scene?.backdrop;
   return catalog.scenes[override] || sceneForLevel(catalog, level);

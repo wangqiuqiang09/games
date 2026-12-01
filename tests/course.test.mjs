@@ -1,3 +1,4 @@
+import { activeRecognition } from '../game/src/recognition.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
@@ -65,6 +66,7 @@ test('800 关均按实际场景或战斗流程结算，旧最佳记录永久保�
       const t = s.task;
       act('begin');
       if (s.scene) { assert.equal(nextHintDelay(s), null); if (!s.discovered) act('discover'); }
+      else if (activeRecognition(s)) assert.equal(nextHintDelay(s), null);
       else assert.ok(nextHintDelay(s) > 0);
       if (s.coopMode === 'family') act('support');
       if (s.mini) {

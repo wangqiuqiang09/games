@@ -198,6 +198,26 @@ def prepare_course(release):
                             raise ValueError(f'{key}: invalid minigame cards')
                 level['mini_game'] = entry
         data['minigames'] = prototypes
+    pilot_file = content / 'recognition-pilot.json'
+    if pilot_file.is_file():
+        levels = {level['level_id']: level for subject in data['subjects'].values() for level in subject['levels']}
+        for key, pilot in read_json(pilot_file).items():
+            level = levels.get(key)
+            if not level or pilot.get('mode') not in ('always', 'on_hint', 'none', 'off'):
+                raise ValueError(f'Invalid recognition pilot: {key}')
+            if choices := pilot.get('choices'):
+                ids = {item['id'] for item in level['scene_objects']}
+                condition = level['success_condition']
+                target = condition.get('placed_object_id') or condition.get('selected_id')
+                if len(choices) < 2 or len(set(choices)) != len(choices) or not set(choices) <= ids or target not in choices:
+                    raise ValueError(f'Invalid recognition choices: {key}')
+            if stage := pilot.get('intro_stage'):
+                condition = level['success_condition']
+                if (not condition.get('stages') or len(set(stage['choices'])) != 2 or len(stage['order']) != 1
+                        or stage['order'][0] not in stage['choices'] or not stage['prompt']):
+                    raise ValueError(f'Invalid recognition stage: {key}')
+                condition['stages'].insert(0, {**stage, 'recognition': True})
+            level['recognition'] = {k: v for k, v in pilot.items() if k != 'intro_stage'}
     if scope := data.get('delivery_scope'):
         count = sum(len(s['levels']) for s in data['subjects'].values())
         playable = sum(bool(l.get('battle_lesson')) for s in data['subjects'].values() for l in s['levels'])
@@ -220,7 +240,10 @@ def art_references(course):
             for field in ('touch_image', 'picture_notice'):
                 if image := activity.get(field):
                     yield 'direct', image
-            for stage in level.get('mini_game', {}).get('stages', ()):
+            mini = level.get('mini_game', {})
+            if backdrop := mini.get('backdrop'):
+                yield 'direct', backdrop
+            for stage in mini.get('stages', ()):
                 for card in stage.get('cards', ()):
                     if picture := card.get('picture'):
                         yield 'direct', picture

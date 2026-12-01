@@ -21,6 +21,7 @@ import { playView } from './play-view.js';
 import { button, esc, icon } from './ui.js';
 import { blockLine, gameClip, hintLine, homeLine, lessonSpeech, miniVoice, openingLine, practiceLine, roundLine, teachingLine, sceneCount, sceneVoice, sceneWin } from './narration.js';
 import { connectInput } from './input.js';
+import { activeRecognition } from './recognition.js';
 
 const app = document.querySelector('#app');
 const dialog = document.querySelector('dialog');
@@ -30,7 +31,40 @@ let source, catalog, selected, session, gateAnswer, gatePurpose;
 let baseTab = 'collection', handbook = null;
 const library = createBookLibrary({ app, dialog, progress, persist, navigate, active: () => isActive, notice });
 let arenaOwner, arenaHost, arena;
-let warmBackdrop;
+let sceneArt = new Map(), collectionArt = new Map(), openingLevel;
+function preloadImages(previous, sources) {
+  const images = new Map();
+  for (const src of new Set(sources.filter(Boolean))) {
+    if (previous.has(src)) {
+      images.set(src, previous.get(src));
+      continue;
+    }
+    const img = new Image();
+    img.src = src;
+    images.set(src, { img, ready: img.decode().catch(() => {}) });
+  }
+  return images;
+}
+function warmLevel(level, transfer = false) {
+  const { actor } = catalog.subjects[level.subject];
+  const scene = level.scene_activity;
+  const mini = level.mini_game;
+  const skin = mini && catalog.miniGames[mini.game].themes[catalog.id];
+  sceneArt = preloadImages(sceneArt, [
+    activityBackdrop(catalog, level, transfer),
+    actor.portrait ?? actor.reading_image ?? actor.image,
+    ...Object.values(scene?.pictures ?? {}),
+    scene?.touch_image, skin?.target, skin?.piece,
+    ...(mini?.stages.flatMap(stage => (stage.cards ?? []).map(card => card.picture)) ?? []),
+  ]);
+  return Promise.all([...sceneArt.values()].map(entry => entry.ready));
+}
+function warmCollection() {
+  collectionArt = preloadImages(collectionArt, [
+    ...catalog.rewards.map(reward => reward.image),
+    ...Object.values(catalog.subjects).map(({ actor }) => actor.home_portrait ?? actor.image),
+  ]);
+}
 function syncArena() {
   const slot = app.querySelector('.arena-world');
   if (slot && arenaOwner === session) {
@@ -65,6 +99,7 @@ function syncArena() {
 let chapter = 1,
   page = 'map',
   hintTimer,
+  choiceTimer,
   noticeTimer;
 const clearDrag = connectInput({
   action,
@@ -131,14 +166,7 @@ function render() {
   if (page === 'books' || page === 'reader') library.render(catalog, page);
   if (page === 'battle' || page === 'partners')
     app.innerHTML = shortcutsView(catalog, progress.track, page, progress.records);
-  if (page === 'map' && selected?.scene_activity) {
-    const url = activityBackdrop(catalog, selected);
-    if (warmBackdrop?.getAttribute('src') !== url) {
-      warmBackdrop = new Image();
-      warmBackdrop.decoding = 'async';
-      warmBackdrop.src = url;
-    }
-  }
+  if (page === 'map' && selected) warmLevel(selected);
   if (page === 'play') {
     app.innerHTML = playView(catalog, track, session);
     if (session.scene && (session.assisted || session.phase === 'result')) positionSceneEffects(app);
@@ -148,7 +176,7 @@ function render() {
       enableTracing(app.querySelector('.trace-pad canvas'), guide);
     }
   }
-  if (page === 'parent') app.innerHTML = parentView(catalog, progress.records, dailyEnergy(progress).cap, handbook);
+  if (page === 'parent') app.innerHTML = parentView(catalog, progress.records, dailyEnergy(progress).cap, handbook, progress.fadingEnabled !== false);
   if (page === 'collection')
     app.innerHTML = collectionView(catalog, progress.records);
   syncArena();
@@ -156,6 +184,8 @@ function render() {
 function navigate(to) {
   const returningFromResult = page === 'play' && session?.phase === 'result';
   clearTimeout(hintTimer);
+  clearTimeout(choiceTimer);
+  openingLevel = null;
   library.stopVoice();
   clearDrag();
   page = to;
@@ -178,7 +208,7 @@ function chooseChapter(number) {
     available.find((l) => levelOpen(track.levels, l, progress.records)) ||
     available[0];
 }
-function openLevel(id, alternate = false) {
+async function openLevel(id, alternate = false) {
   const owner = Object.entries(catalog.subjects).find(([, t]) =>
     t.levels.some((l) => l.level_id === id),
   );
@@ -193,13 +223,20 @@ function openLevel(id, alternate = false) {
     openEnergy();
     return;
   }
+  if (openingLevel) return;
+  const request = { page, selected };
+  openingLevel = request;
+  const transfer = alternate && ['independent', 'transfer'].includes(progress.records[id]?.best);
+  await warmLevel(level, transfer);
+  if (openingLevel !== request) return;
+  openingLevel = null;
+  if (page !== request.page || selected !== request.selected || dialog.open) return;
   progress.track = trackId;
   selected = level;
   chapter = level.chapter;
   const tier = enterLevel(progress.records, subject.levels, level);
   lockedUntil = 0;
-  const transfer = alternate && ['independent', 'transfer'].includes(progress.records[id].best);
-  session = startSession(level, catalog.battle, tier, transfer);
+  session = startSession(level, catalog.battle, tier, transfer, progress.fadingEnabled !== false);
   if (!progress.sound && session.scene?.visual_cue) session.visualCue = true;
   navigate('play');
   persist();
@@ -228,7 +265,7 @@ function listen(requested = false) {
 }
 function setHint() {
   const s = session;
-  const text = hintLine(catalog, s);
+  const text = activeRecognition(s) ? practiceLine(catalog, s).text : hintLine(catalog, s);
   respond(s, 'hint', text);
   speak(text);
   render();
@@ -431,6 +468,13 @@ function action(name, value, objectId) {
       }
       return;
     }
+    case 'fading':
+      if (page !== 'parent') return;
+      progress.fadingEnabled = progress.fadingEnabled === false;
+      persist();
+      render();
+      app.querySelector('[data-action=fading]')?.focus({ preventScroll: true });
+      return;
     case 'collection':
     case 'partners':
     case 'battle':
@@ -450,6 +494,7 @@ function action(name, value, objectId) {
     case 'theme':
       if (page !== 'parent') return;
       catalog = selectTheme(source, value);
+      warmCollection();
       progress.theme = catalog.id;
       persist();
       render();
@@ -490,6 +535,8 @@ function action(name, value, objectId) {
   }
   const s = session;
   if (!s || page !== 'play' || !isActive || dialog.open) return;
+  const recognition = activeRecognition(s);
+  if (recognition?.waiting) return;
   if (name === 'hear-word' && s.phase === 'result' && ['greet','animals'].includes(s.scene?.kind)) {
     speakLine(sceneVoice(catalog, s), true);
     return;
@@ -516,6 +563,13 @@ function action(name, value, objectId) {
   }
   const keyboardCharge = document.activeElement?.matches('button:focus-visible');
   const response = respond(s, name, value, objectId);
+  if (recognition?.waiting) {
+    clearDrag();
+    choiceTimer = setTimeout(() => {
+      recognition.waiting = false;
+      if (s === session && page === 'play') render();
+    }, 1200);
+  }
   if (s.phase === 'mini' && previousPhase === 'mini') {
     s.message = response && !['next', 'preview'].includes(response) ? miniVoice(s, response).text : '';
     render();
@@ -578,6 +632,7 @@ try {
   if (styles?.some(ok => !ok)) throw new Error('Game stylesheet could not load');
   source = loaded;
   catalog = selectTheme(source, progress.theme);
+  warmCollection();
   if (!catalog.subjects[progress.track]) progress.track = Object.keys(catalog.subjects)[0];
   chooseChapter();
   render();

@@ -1,0 +1,21 @@
+{
+  "T-001": {
+    "mode": "always",
+    "choices": ["stone_shan", "stone_huo", "stone_shui"]
+  },
+  "T-003": {
+    "mode": "on_hint",
+    "choices": ["btn_fei", "btn_niao", "btn_tian", "btn_yun"]
+  },
+  "T-005": { "mode": "none" },
+  "Z-003": { "mode": "off" },
+  "G-008": {
+    "mode": "on_hint",
+    "intro_stage": {
+      "prompt": "给小鱼找出戴两点的 ü，圆起嘴唇跟读。",
+      "choices": ["u", "ü"],
+      "order": ["ü"],
+      "icons": { "u": "🐢", "ü": "🐟" }
+    }
+  }
+}

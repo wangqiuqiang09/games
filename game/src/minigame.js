@@ -1,3 +1,5 @@
+import { missedChoice, resetRecognition } from './recognition.js';
+
 export const miniLines = {
   retry: '这件还不合适。再听一遍，试试另一件。',
   short: '还没装够，再放一些吧。',
@@ -27,6 +29,7 @@ function complete(s) {
     m.shown.length = 0;
     s.selected = null;
     s.hint = 0;
+    resetRecognition(s);
     return 'next';
   }
   if (m.game.preview && !m.preview) {
@@ -113,6 +116,7 @@ export function miniAction(s, name, value, dragged) {
     return 'retry';
   }
   if (value === stage.answer) return complete(s);
+  missedChoice(s, value, stage.cards.length);
   s.errors++;
   return 'retry';
 }

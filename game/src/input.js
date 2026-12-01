@@ -29,6 +29,7 @@ export function connectInput({ action, pauseHints, resumeHints }) {
   document.addEventListener('pointerdown', (e) => {
     if (!e.isPrimary || e.button !== 0) return;
     consumed = false;
+    if (e.target.closest('[data-choice-wait]')) return;
     const el = e.target.closest(
       '[data-movable]:not(:disabled), [data-tone-pad], [data-swipe-action]:not(:disabled), [data-swipe-field]',
     );

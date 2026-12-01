@@ -109,6 +109,8 @@ GAME_RELEASE=content/my-release.json npm --prefix mobile run ios:prepare
 
 在 `mobile/` 执行 `npm ci`、`npx playwright-core install chromium`、`npm run verify`。Linux CI 使用 `npx playwright-core install --with-deps chromium`。本地可单独运行 `npm test` 检查课程、主题、存档和依赖边界。`npm run verify` 还构建离线包并实际操作源码 WebGL 与打包轻量战场。
 
+图文渐退和答错冷却先在 T-001、T-003、T-005、G-008 灰度，Z-003 用作数学教具对照。开关位于家长中心。运行 `node mobile/test/smoke.mjs --qa-batch2` 可用独立浏览器存档复测这五关和 T-009，添加 `--packed` 可测离线包。
+
 - 增加沿用现有玩法的课程时，在 `../content/lessons/<subject>.json` 补入对应的三击题目，核实关卡成功条件、干扰项、图片与答案，并更新开放范围的行为基线。
 - 增加剧情 IP 时，在 `../content/themes/<id>.json` 填入角色、技能槽、地图、收藏、词汇及台词。已有 IP 从 v3.1 交付文件继承原始字段。图片可放在 `game/art/` 并使用 `./art/...` 引用。沿用现有演出时，家长菜单和两个渲染器自动读取配置。
 - 模块接口、依赖方向和状态所有者见[架构地图](../docs/architecture.md)。验收证据、已处理的问题与开放事项见[治理记录](../docs/progress.md)。

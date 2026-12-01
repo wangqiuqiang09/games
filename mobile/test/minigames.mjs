@@ -41,6 +41,7 @@ export async function finishMini(page, plan, tap, { beforeStage, checkMistakes }
         await tap('mini-object', stage.cards.find(card => card.id !== (stage.sequence?.[0] ?? stage.answer)).id);
         if (stage.grab) await tap('mini-grab');
         await page.getByText('这件还不合适。再听一遍，试试另一件。', { exact: true }).waitFor();
+        await page.locator('[data-choice-wait]').waitFor({ state: 'detached' });
       }
       for (const choice of stage.sequence ?? [stage.answer]) await tap('mini-object', choice);
       if (stage.grab) await tap('mini-grab');

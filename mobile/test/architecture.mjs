@@ -15,7 +15,7 @@ const { metafile } = await build({
   write: false,
   metafile: true,
 });
-const domain = ['course', 'tasks', 'battle', 'session', 'progress', 'practice', 'tones', 'books', 'minigame'];
+const domain = ['course', 'tasks', 'battle', 'session', 'progress', 'practice', 'tones', 'books', 'minigame', 'recognition'];
 const view = ['ui', 'map-view', 'reports-view', 'play-view', 'beam', 'practice-board', 'books-view', 'scene-view', 'charge-view', 'mini-view'];
 const services = ['platform', 'input', 'catalog', 'tracing'];
 const groups = {

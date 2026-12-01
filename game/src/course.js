@@ -30,3 +30,9 @@ export function levelOpen(levels, level, records) {
   return !previous || records[previous.level_id]?.cleared ||
     (previous.chapter !== level.chapter && level.chapter <= unlockedChapter(levels, records));
 }
+
+export function levelStatus(levels, level, records) {
+  if (records[level.level_id]?.cleared) return '已点亮';
+  if (!playable(level)) return '待开放';
+  return levelOpen(levels, level, records) ? '待点亮' : '未解锁';
+}

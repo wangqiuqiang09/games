@@ -3,8 +3,9 @@ import { mission, stoneLine } from './tasks.js';
 import { battleRounds, beginCharge, canUseStar, chargeLines, releaseCharge, strike } from './battle.js';
 import { miniAction, newMini } from './minigame.js';
 import { levelNumber } from './course.js';
+import { activeRecognition, missedChoice, newRecognition, resetRecognition } from './recognition.js';
 
-export function startSession(level, rules, tier = 'A', alternate = false) {
+export function startSession(level, rules, tier = 'A', alternate = false, fading = true) {
   const game = level.mini_game;
   const base = game ? { kind: 'minigame' } : level.scene_activity;
   const transfer = !!(alternate && base?.transfer);
@@ -16,6 +17,7 @@ export function startSession(level, rules, tier = 'A', alternate = false) {
     task: mission(level, tier),
     phase: game ? 'mini' : scene ? 'act' : 'teach',
     mini: game ? newMini(game) : null,
+    recognition: newRecognition(level, fading),
     scene, transfer, discovered: !scene?.discover,
     replays: 0, removals: 0, castArmed: false, stars: 0,
     errors: 0,
@@ -37,7 +39,7 @@ export function startSession(level, rules, tier = 'A', alternate = false) {
 }
 
 export function nextHintDelay(s) {
-  if (s.scene || s.phase !== 'act' || s.hint >= 3) return null;
+  if (s.scene || s.phase !== 'act' || activeRecognition(s) || s.hint >= 3) return null;
   const delays = Object.values(s.level.hint_ladder).map(
     (h) => h.delay_sec_by_tier[s.tier],
   );
@@ -136,7 +138,10 @@ function drop(s, slot, objectId = s.selected) {
   switch (task.kind) {
     case 'place':
       if (o === task.target) success(s, true);
-      else return retry(s);
+      else {
+        missedChoice(s, o.id, task.objects.length);
+        return retry(s);
+      }
       break;
     case 'sequence':
       if (o.label === task.targets[s.step]) {
@@ -166,7 +171,10 @@ function chooseObject(s, id) {
   switch (t.kind) {
     case 'pick':
       if (o === t.target) success(s, true);
-      else return retry(s);
+      else {
+        missedChoice(s, o.id, t.objects.length);
+        return retry(s);
+      }
       break;
     case 'count':
       s.used.add(id);
@@ -211,6 +219,13 @@ function chooseObject(s, id) {
 }
 // A command changes only this session. Optional feedback is spoken by the host.
 export function respond(s, name, value, objectId) {
+  const recognition = activeRecognition(s);
+  if (recognition && ['object', 'mini-object', 'drop'].includes(name) &&
+      recognition.dimmed.has(name === 'drop' ? objectId ?? s.selected : value)) return;
+  if (recognition && name === 'hint') {
+    recognition.revealed = true;
+    s.highestHint = Math.max(s.highestHint, 1);
+  }
   if (s.phase === 'mini') {
     const event = miniAction(s, name, value, objectId);
     if (event === 'done') {
@@ -275,11 +290,18 @@ export function respond(s, name, value, objectId) {
   if (s.task.kind === 'practice' && ['object', 'drop', 'check', 'remove', 'tone'].includes(name)) {
     if (!familyReady(s)) return;
     const feedback = practiceAction(s, name, value, objectId);
-    if (feedback === 'retry') return retry(s);
+    if (feedback === 'retry') {
+      if (recognition) missedChoice(s, value, s.task.stages[s.stageIndex].choices.length);
+      return retry(s, recognition ? sceneFeedback.retry : undefined);
+    }
     if (feedback === 'advance') success(s, false);
     if (feedback === 'complete') {
       if (s.stageIndex + 1 === s.task.stages.length) return success(s, true);
       s.stageIndex++;
+      if (recognition) {
+        resetRecognition(s);
+        s.hint = 0;
+      }
       s.step = 0;
       s.used.clear();
       s.counts = {};

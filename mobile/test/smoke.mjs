@@ -7,6 +7,7 @@ import { createInterface } from 'node:readline/promises';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright-core';
 import { verifyHome } from './home.mjs';
+import { verifyRectification } from './rectification.mjs';
 import { verifyPictureBooks } from './books.mjs';
 import { verifyMiniChapter } from './minigames.mjs';
 import { observePlayback, sceneAudio, verifyAdaptiveSample } from './adaptive.mjs';
@@ -86,6 +87,10 @@ try {
     await verifyMiniChapter(browser, url, Number(process.argv[process.argv.indexOf('--chapter-minis') + 1]));
     process.argv.push('--minis-only');
   }
+  if (process.argv.includes('--qa-batch2')) {
+    await verifyRectification(browser, url);
+    process.argv.push('--minis-only');
+  }
   if (process.argv.includes('--home-only')) {
     await verifyHome(browser, url);
     process.argv.push('--minis-only');
@@ -125,6 +130,7 @@ try {
       assert.equal(await welcome.count(), 0);
     } finally { await boot.close(); }
     await verifyHome(browser, url);
+    await verifyRectification(browser, url);
     await page.addInitScript(() => {
       if (localStorage.getItem('bay-guardian.v1')) return;
       localStorage.setItem('bay-guardian.v1', JSON.stringify({

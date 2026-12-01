@@ -1,4 +1,4 @@
-import { playable, levelNumber, levelOpen, unlockedChapter } from './course.js';
+import { levelNumber, levelOpen, levelStatus, unlockedChapter } from './course.js';
 import { dailyEnergy, levelStars } from './progress.js';
 import { homeLine } from './narration.js';
 import { collectionCards } from './reports-view.js';
@@ -18,7 +18,7 @@ function portrait(track) {
 function trackBar(catalog, trackId) {
   return `<div class="track-switch" aria-label="选择学科">${Object.entries(catalog.subjects)
     .map(([id, track]) => {
-      const name = id === 'chinese' ? '汉字' : track.subjectName;
+      const name = track.subjectName;
       return `<button type="button" ${attr('track', id)} aria-label="${esc(track.shortName + name)}" aria-pressed="${id === trackId}"><span class="subject-portrait">${portrait(track)}</span><span>${esc(name)}</span></button>`;
     }).join('')}</div>`;
 }
@@ -72,11 +72,6 @@ function missionType(l) {
   if (l.gameplay_mode.startsWith('coop_')) return '伙伴合作';
   return '日常守护';
 }
-function statusOf(level, track, records) {
-  if (records[level.level_id]?.cleared) return '已点亮';
-  if (!playable(level)) return '待开放';
-  return levelOpen(track.levels, level, records) ? '待点亮' : '未解锁';
-}
 function starsOf(count, empty = false) {
   return `<span class="home-stars" aria-label="${count} 颗星"><span aria-hidden="true">${'★'.repeat(count)}<i>${empty ? '☆'.repeat(3 - count) : ''}</i></span></span>`;
 }
@@ -86,7 +81,7 @@ function mapNode(catalog, track, level, current, records) {
   const stars = levelStars(records[level.level_id]);
   const open = levelOpen(track.levels, level, records);
   const mark = n % 10 === 5 ? icon('gift') : n % 10 === 0 ? illustration(catalog.style.boss, 'home-boss') : n;
-  const status = statusOf(level, track, records);
+  const status = levelStatus(track.levels, level, records);
   return `<button type="button" class="home-node${selected ? ' current' : ''}${stars ? ' done' : ''}" ${attr('select', level.level_id)} aria-pressed="${selected}" aria-disabled="${!open}" aria-label="第${n}关 ${esc(levelTitle(catalog, level))}，${status}${stars ? `，${stars}颗星` : ''}">
     ${selected ? '<small class="home-current">当前</small>' : ''}<span class="home-node-mark">${mark}</span>
     ${stars ? starsOf(stars) : open ? '<small>待点亮</small>' : icon('lock')}</button>`;

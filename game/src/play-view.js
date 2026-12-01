@@ -1,4 +1,5 @@
 import { sceneView } from './scene-view.js';
+import { activeRecognition } from './recognition.js';
 import { canTrace } from './session.js';
 import { practiceBoard } from './practice-board.js';
 import { levelNumber, nextPlayable } from './course.js';
@@ -236,7 +237,7 @@ export function playView(catalog, track, s) {
     content = `<h2>${esc(catalog.text(l.task_prompt))}</h2>${partner}${board(s, catalog)}<p class="feedback" role="status">${esc(catalog.text(s.message))}</p><div class="actions">${button('listen', icon('sound') + '再听一次')}${button('hint', '伙伴提示')}${s.hint >= 3 ? button('assist', '和伙伴一起完成') : ''}</div>`;
   }
   const [enemyArt, enemyName] = monster(track);
-  return `<section class="stage" data-phase="${s.phase}" style="--scene:url('${scene}')">${arenaWorld}<div class="stage-top">${button('back', icon('map') + '返回地图')}<span>${l.level_id} · ${track.subjectName}</span></div>
+  return `<section class="stage" ${activeRecognition(s)?.waiting ? 'data-choice-wait' : ''} data-phase="${s.phase}" style="--scene:url('${scene}')">${arenaWorld}<div class="stage-top">${button('back', icon('map') + '返回地图')}<span>${l.level_id} · ${track.subjectName}</span></div>
     <div class="stage-art">${heroImg(track, 'stage-hero')}${s.phase === 'teach' ? `<figure class="opponent intro-enemy">${enemyArt}<figcaption>${esc(enemyName)}</figcaption></figure>` : ''}</div>
     <div class="stage-panel"><div class="stage-label">${esc(track.name)}　/　${phaseNames[s.phase]}</div>${content}</div></section>`;
 }

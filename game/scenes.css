@@ -1609,3 +1609,25 @@
 .mini-board .mini-flip { width: clamp(60px, 19vmin, 99px); }
 @keyframes mini-pop { from { transform: translateY(12px); opacity: .5; } to { transform: translateY(0); opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .mini-piece.pop-target { animation: none; } }
+
+.quest-listen-placeholder { visibility: hidden; }
+.picture-lesson .inscription-glyph > .icon { width: 52px; height: 52px; color: #bdebd9; }
+@media (orientation: landscape) {
+  .picture-lesson .glyph-stone { grid-template-columns: minmax(0, 72px) auto; justify-content: center; }
+}
+[data-choice-dimmed] { opacity: .45; }
+[data-choice-highlight] { outline: 4px solid #ffc449; outline-offset: 4px; }
+[data-choice-wait] :is(.wild-field, .stone-bed, .mini-stock, .practice-board .choices) { cursor: wait; }
+.choice-cooldown {
+  position: absolute;
+  z-index: 5;
+  inset: 8px auto auto 50%;
+  transform: translateX(-50%);
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #fff5d4;
+  color: #493812;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.scene-quest[data-recognition] .mini-piece > b { padding: 4px 0; line-height: 1.2; }

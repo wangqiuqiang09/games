@@ -1,4 +1,4 @@
-import { levelIntro } from './themes.js';
+import { levelGoal, levelIntro } from './themes.js';
 import { miniLines, miniStage } from './minigame.js';
 
 export function miniVoice(s, event) {
@@ -30,7 +30,7 @@ export function openingLine(catalog, level) {
 }
 
 export function homeLine(catalog, level) {
-  return level.mini_game ? lessonSpeech(level.mini_game.stages[0].prompt) : openingLine(catalog, level);
+  return level.mini_game || level.scene_activity ? lessonSpeech(levelGoal(catalog, level)) : openingLine(catalog, level);
 }
 
 function spokenDialogue(line, track) {

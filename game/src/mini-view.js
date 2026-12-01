@@ -1,4 +1,5 @@
 import { miniStage } from './minigame.js';
+import { activeRecognition, choiceFeedback, showChoiceArt } from './recognition.js';
 import { attr, button, esc, icon } from './ui.js';
 
 export function miniSkin(catalog, level) {
@@ -71,9 +72,10 @@ export function miniBoard(catalog, s) {
   const pop = preset.interaction === 'pop';
   const swipe = preset.engine === 'target' && !stage.grab && !pop;
   const ids = Array.isArray(stage.reference) ? stage.reference : stage.reference ? [stage.reference] : [];
-  const ref = ids.length ? `<div class="mini-order" aria-hidden="true">${ids.map(id => cardFace(stage.cards.find(card => card.id === id))).join('')}</div>` : '';
+  const ref = ids.length && !activeRecognition(s) ? `<div class="mini-order" aria-hidden="true">${ids.map(id => cardFace(stage.cards.find(card => card.id === id))).join('')}</div>` : '';
   const answer = stage.sequence?.[m.sequence.length] ?? stage.answer;
-  const choices = stage.cards.map(card => `<button type="button" class="mini-piece${swipe ? ' balloon' : pop ? ' pop-target' : ''}" ${attr('mini-object',card.id)} ${swipe ? 'data-swipe-action' : stage.grab ? `aria-pressed="${s.mini.cursor === card.id}"` : preset.engine === 'container' ? 'data-movable' : ''}${s.hint && card.id === answer ? ' data-guide' : ''} aria-label="${esc(card.label)}">${(swipe || pop) && skin.target ? `<img class="mini-texture" src="${esc(skin.target)}" alt="">` : ''}${stage.grab && s.mini.cursor === card.id ? '<span class="mini-claw" aria-hidden="true">⤓</span>' : ''}${cardFace(card)}<b>${esc(card.label)}</b></button>`).join('');
+  const art = showChoiceArt(s);
+  const choices = stage.cards.map(card => `<button type="button" class="mini-piece${swipe ? ' balloon' : pop ? ' pop-target' : ''}" ${attr('mini-object',card.id)} ${swipe ? 'data-swipe-action' : stage.grab ? `aria-pressed="${s.mini.cursor === card.id}"` : preset.engine === 'container' ? 'data-movable' : ''}${s.hint && card.id === answer ? ' data-guide' : ''}${choiceFeedback(s, card.id, card.id === answer)} aria-label="${esc(card.label)}">${(swipe || pop) && skin.target ? `<img class="mini-texture" src="${esc(skin.target)}" alt="">` : ''}${stage.grab && s.mini.cursor === card.id ? '<span class="mini-claw" aria-hidden="true">⤓</span>' : ''}${art ? cardFace(card) : ''}<b>${esc(card.label)}</b></button>`).join('');
   const collected = stage.sequence ? `<div class="mini-combine" aria-label="已合成${m.sequence.length}件">${stage.sequence.map((id,i) => `<span>${m.sequence[i] ? cardFace(stage.cards.find(card=>card.id===id)) : '＋'}</span>`).join('')}</div>` : '';
   return `<div class="mini-board" ${swipe ? 'data-swipe-field' : ''}>
     <div class="mini-order-row" ${preset.engine === 'container' ? 'data-slot="mini-goal"' : ''}>${!swipe && !pop && skin.target ? `<img src="${esc(skin.target)}" alt="">` : ''}${ref}${collected}</div>
