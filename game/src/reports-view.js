@@ -1,5 +1,5 @@
 import { levelNumber, levelStatus } from './course.js';
-import { learned, levelStars } from './progress.js';
+import { eyeBreakMinutes, eyeBreakOptions, learned, levelStars } from './progress.js';
 import { levelTitle, levelGoal } from './themes.js';
 import { button, esc, heroImg, icon, illustration } from './ui.js';
 
@@ -46,7 +46,8 @@ function handbookView(catalog, records, { track, chapter }) {
       return `<article><b>${esc(level.level_id)} · ${esc(levelTitle(catalog, level))}</b><span>${learningStatus(levels, level, records)}</span>${skill ? `<small>知识点 · ${esc(catalog.text(skill))}</small>` : ''}<small>${esc(levelGoal(catalog, level))}</small></article>`;
     }).join('')}</div>`;
 }
-export function parentView(catalog, records, cap = 3, handbook = null, fading = true) {
+export function parentView(catalog, progress, handbook = null) {
+  const { records } = progress;
   const header = `<div class="section-head"><h1>家长中心</h1>${button('map', '返回地图')}</div>
     <div class="base-tabs parent-tabs" role="group" aria-label="家长中心分类">
       <button type="button" data-action="parent-tab" data-value="report" aria-pressed="${!handbook}">学习记录</button>
@@ -55,8 +56,12 @@ export function parentView(catalog, records, cap = 3, handbook = null, fading = 
   if (handbook) return `<section class="sheet">${header}${handbookView(catalog, records, handbook)}</section>`;
   const all = Object.values(catalog.subjects).flatMap((t) => t.levels);
   const entries = all.filter((l) => records[l.level_id]);
+  const minutes = eyeBreakMinutes(progress);
+  const locked = progress.eyeBreakLocked === true;
+  const fading = progress.fadingEnabled !== false;
   return `<section class="sheet">${header}<div class="theme-control"><strong>故事主题</strong><div class="switch">${catalog.choices.map(({ id, label }) => button('theme', esc(label), id, catalog.id === id ? 'selected' : '')).join('')}</div></div>
-    <div class="theme-control"><strong>每日护眼推荐关数</strong><div class="switch">${[3, 5, 0].map((n) => `<button type="button" data-action="daily-cap" data-value="${n}" aria-pressed="${n === cap}" class="${n === cap ? 'selected' : ''}">${n ? n + ' 关' : '不限'}</button>`).join('')}</div></div>
+    <div class="theme-control"><strong>护眼提醒间隔</strong><div class="switch" role="group" aria-label="护眼提醒间隔">${eyeBreakOptions.map((n) => `<button type="button" data-action="eye-break-minutes" data-value="${n}" aria-pressed="${n === minutes}" class="${n === minutes ? 'selected' : ''}">${n ? n + ' 分钟' : '不限'}</button>`).join('')}</div></div>
+    <div class="theme-control"><strong>到点必须家长解锁</strong><button type="button" class="secondary" data-action="eye-break-lock" aria-label="到点必须家长解锁" aria-pressed="${locked}"${minutes ? '' : ' disabled'}>${locked ? '已开启' : '已关闭'}</button></div>
     <div class="theme-control"><strong>图文渐退</strong><button type="button" class="secondary" data-action="fading" aria-label="图文渐退" aria-pressed="${fading}">${fading ? '已开启' : '已关闭'}</button></div>
     <p>剧情已通关 ${entries.filter((l) => records[l.level_id].cleared).length} 关，独立完成 ${learned(records)} 关。</p>
     ${

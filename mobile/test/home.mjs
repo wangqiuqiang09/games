@@ -13,7 +13,7 @@ export async function verifyHome(browser, url) {
   );
   const tap = (action, value) => control(action, value).tap();
   try {
-    await page.clock.setFixedTime(new Date(2026, 9, 1, 12));
+    await page.clock.install({ time: new Date(2026, 9, 1, 12) });
     await page.addInitScript(observePlayback);
     await page.goto(url);
     for (const [width, height] of [[320, 568], [390, 844], [568, 320], [844, 390], [1024, 768], [1440, 900]]) {
@@ -55,13 +55,19 @@ export async function verifyHome(browser, url) {
     assert.match(await page.locator('.chapter-locked').innerText(), /第二章/);
     await tap('cancel');
 
-    async function playFirst() {
+    async function startFirst() {
       await tap('select', 'T-001');
       await tap('play', 'T-001');
+    }
+    async function finishFirst() {
       await tap('discover');
       await tap('object', 'stone_shan');
       await tap('drop', 'goal');
       await page.locator('.scene-quest[data-won=true]').waitFor();
+    }
+    async function playFirst() {
+      await startFirst();
+      await finishFirst();
       await page.locator('.quest-footer').getByRole('button', { name: '回到地图', exact: true }).tap();
     }
     await playFirst();
@@ -69,24 +75,65 @@ export async function verifyHome(browser, url) {
     assert.match(await control('select', 'T-001').getAttribute('aria-label'), /3颗星/);
     await playFirst();
     await playFirst();
-    await page.getByRole('heading', { name: '今天守护得太棒啦！' }).waitFor();
+    await page.evaluate(() => {
+      const key = 'bay-guardian.v1';
+      const data = JSON.parse(localStorage.getItem(key));
+      data.dailyCap = 3;
+      data.daily.extra = 0;
+      localStorage.setItem(key, JSON.stringify(data));
+    });
+    await page.reload();
+    await page.getByText('3/5', { exact: true }).waitFor();
+    await playFirst();
+    await playFirst();
+    await page.getByText('5/5', { exact: true }).waitFor();
+    assert.equal(await page.locator('dialog[open]').count(), 0);
+    await playFirst();
+    await tap('energy');
+    await page.getByRole('heading', { name: '今日守护勋章已点亮！' }).waitFor();
+    await page.getByText(/^今天已完成 6 关/).waitFor();
     await tap('cancel');
-    await tap('play', 'T-002');
+
     async function unlock() {
       const [a, b] = (await page.locator('dialog label').innerText()).match(/\d+/g).map(Number);
       await page.locator('dialog input').fill(String(a * b));
       await page.locator('dialog input').press('Enter');
     }
-    await tap('allow-extra');
-    await unlock();
-    await page.getByText('3/4', { exact: true }).waitFor();
-    await playFirst();
-    await page.getByRole('heading', { name: '今天守护得太棒啦！' }).waitFor();
+    const rest = page.getByRole('heading', { name: '让眼睛休息一下' });
+    const minute = 60_000;
+    const setHidden = hidden => page.evaluate(hidden => {
+      Object.defineProperty(document, 'hidden', { configurable: true, value: hidden });
+      document.dispatchEvent(new Event('visibilitychange'));
+    }, hidden);
     await page.reload();
-    await page.getByText('4/4', { exact: true }).waitFor();
+    await page.getByText('5/5', { exact: true }).waitFor();
+    await page.clock.fastForward(14 * minute);
+    await setHidden(true);
+    await page.clock.fastForward(16 * minute);
+    await setHidden(false);
+    assert.equal(await page.locator('dialog[open]').count(), 0);
+    await startFirst();
+    await page.clock.fastForward(2 * minute);
+    assert.equal(await page.locator('dialog[open]').count(), 0);
+    await finishFirst();
+    await page.setViewportSize({ width: 568, height: 320 });
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await tap('play', 'T-002');
+    await rest.waitFor();
+    assert.equal(await page.locator('dialog input').count(), 0);
+    assert.equal(await page.locator('.eye-break-horizon').evaluate(el => getComputedStyle(el, '::before').animationDuration), '12s');
+    await tap('cancel');
+    await page.locator('.scene-quest[data-won=false]').waitFor();
+    await tap('back');
+    await tap('leave');
+    assert.equal(await page.locator('dialog[open]').count(), 0);
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+
+    await page.reload();
     await page.clock.setFixedTime(new Date(2026, 9, 2, 12));
     await page.reload();
-    await page.getByText('0/3', { exact: true }).waitFor();
+    await page.getByText('0/5', { exact: true }).waitFor();
     assert.equal(await control('play').getAttribute('data-value'), 'T-002');
 
     await page.evaluate(() => {
@@ -121,14 +168,40 @@ export async function verifyHome(browser, url) {
     await tap('parent');
     await unlock();
     await page.getByText('T-005 · 怪兽能量餐厅', { exact: true }).waitFor();
-    await tap('daily-cap', '5');
+    assert.equal(await control('eye-break-minutes', '15').getAttribute('aria-pressed'), 'true');
+    assert.equal(await control('eye-break-lock').getAttribute('aria-pressed'), 'false');
+    await tap('eye-break-minutes', '10');
+    await tap('eye-break-lock');
     await tap('parent-tab', 'handbook');
     await page.locator('.handbook-entries').getByText('T-005 · 怪兽能量餐厅', { exact: true }).waitFor();
     await page.locator('[data-handbook=chapter]').selectOption('20');
     await page.locator('.handbook-entries article').filter({ hasText: 'T-200' }).waitFor();
     assert.equal(await control('play').count(), 0);
+    await page.clock.fastForward(11 * minute);
     await tap('map');
     await page.getByText('0/5', { exact: true }).waitFor();
+    assert.equal(await page.locator('dialog[open]').count(), 0);
+    await page.clock.fastForward(11 * minute);
+    await rest.waitFor();
+    await page.keyboard.press('Escape');
+    assert.ok(await rest.isVisible());
+    await page.reload();
+    await rest.waitFor();
+    await page.locator('dialog input').fill('1');
+    await page.locator('dialog input').press('Enter');
+    await page.getByText('请再算一次。').waitFor();
+    await unlock();
+    await rest.waitFor({ state: 'hidden' });
+    await tap('parent');
+    await unlock();
+    assert.equal(await control('eye-break-minutes', '10').getAttribute('aria-pressed'), 'true');
+    assert.equal(await control('eye-break-lock').getAttribute('aria-pressed'), 'true');
+    await tap('eye-break-minutes', '0');
+    await tap('map');
+    await page.clock.fastForward(21 * minute);
+    assert.equal(await page.locator('dialog[open]').count(), 0);
+    await tap('chapters');
+    await tap('chap', '1');
 
     const relay = await sceneAudio(page, 'T-009');
     await page.setViewportSize({ width: 320, height: 568 });
@@ -146,7 +219,7 @@ export async function verifyHome(browser, url) {
     await tap('object', '手');
     await page.locator('.scene-quest[data-won=true]').waitFor();
     assert.deepEqual(errors, []);
-    console.log('主屏六种视口、基地三入口、关名与家长手册、单人及亲子接力、解锁和护眼通过');
+    console.log('主屏六种视口、家长手册、亲子接力、每日打卡及护眼提醒通过');
   } finally {
     await page.close();
   }

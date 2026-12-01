@@ -11,9 +11,9 @@ import {
 } from './platform.js';
 import { selectTheme, clearLine, sceneForLevel, activityBackdrop } from './themes.js';
 import { startSession, respond, nextHintDelay, sceneFeedback } from './session.js';
-import { allowOneMore, dailyEnergy, enterLevel, markDailyCompletion, recordResult } from './progress.js';
+import { dailyEnergy, enterLevel, eyeBreakMinutes, eyeBreakOptions, markDailyCompletion, recordResult } from './progress.js';
 import { chargeLines, currentRound } from './battle.js';
-import { baseCards, baseView, chaptersView, energyView, mapView, shortcutsView } from './map-view.js';
+import { baseCards, baseView, chaptersView, energyView, eyeBreakView, mapView, shortcutsView } from './map-view.js';
 import { parentView, collectionView } from './reports-view.js';
 import { createBookLibrary } from './book-library.js';
 import { positionSceneEffects } from './scene-view.js';
@@ -27,8 +27,9 @@ const app = document.querySelector('#app');
 const dialog = document.querySelector('dialog');
 const progress = await loadProgress();
 let lockedUntil = 0;
-let source, catalog, selected, session, gateAnswer, gatePurpose;
+let source, catalog, selected, session, gateAnswer;
 let baseTab = 'collection', handbook = null;
+let eyeBreakElapsed = 0, eyeBreakStarted, eyeBreakTimer, eyeBreakOpen = false, eyeBreakNext;
 const library = createBookLibrary({ app, dialog, progress, persist, navigate, active: () => isActive, notice });
 let arenaOwner, arenaHost, arena;
 let sceneArt = new Map(), collectionArt = new Map(), openingLevel;
@@ -176,13 +177,12 @@ function render() {
       enableTracing(app.querySelector('.trace-pad canvas'), guide);
     }
   }
-  if (page === 'parent') app.innerHTML = parentView(catalog, progress.records, dailyEnergy(progress).cap, handbook, progress.fadingEnabled !== false);
+  if (page === 'parent') app.innerHTML = parentView(catalog, progress, handbook);
   if (page === 'collection')
     app.innerHTML = collectionView(catalog, progress.records);
   syncArena();
 }
 function navigate(to) {
-  const returningFromResult = page === 'play' && session?.phase === 'result';
   clearTimeout(hintTimer);
   clearTimeout(choiceTimer);
   openingLevel = null;
@@ -193,7 +193,7 @@ function navigate(to) {
   if (to !== 'play') session = null;
   render();
   app.scrollTop = 0;
-  if (to === 'map' && returningFromResult && dailyEnergy(progress).full) openEnergy();
+  updateEyeBreak();
 }
 function chooseChapter(number) {
   const track = catalog.subjects[progress.track];
@@ -219,17 +219,15 @@ async function openLevel(id, alternate = false) {
     notice('先完成前面的守护任务，再来解锁这一关。');
     return;
   }
-  if (dailyEnergy(progress).full) {
-    openEnergy();
-    return;
-  }
-  if (openingLevel) return;
+  updateEyeBreak({ id, alternate });
+  if (openingLevel || dialog.open) return;
   const request = { page, selected };
   openingLevel = request;
   const transfer = alternate && ['independent', 'transfer'].includes(progress.records[id]?.best);
   await warmLevel(level, transfer);
   if (openingLevel !== request) return;
   openingLevel = null;
+  updateEyeBreak({ id, alternate });
   if (page !== request.page || selected !== request.selected || dialog.open) return;
   progress.track = trackId;
   selected = level;
@@ -295,13 +293,16 @@ function finish(count) {
   const s = session;
   const wasCleared = progress.records[s.level.level_id]?.cleared;
   recordResult(progress.records, s);
-  markDailyCompletion(progress);
+  const earnedBadge = markDailyCompletion(progress);
   const levels = catalog.subjects[s.level.subject].levels;
   selected = nextPlayable(levels, s.level) ?? s.level;
   chapter = selected.chapter;
   persist();
-  if (!wasCleared && levelNumber(s.level) % 10 === 5) notice('能量宝箱已开启！到守护基地看看新徽章。');
-  if (!wasCleared && levelNumber(s.level) % 10 === 0) notice('章末闪卡已点亮！到守护基地看看吧。');
+  const rewards = [];
+  if (earnedBadge) rewards.push('太棒啦，今日守护勋章已点亮！');
+  if (!wasCleared && levelNumber(s.level) % 10 === 5) rewards.push('能量宝箱已开启！到守护基地看看新徽章。');
+  if (!wasCleared && levelNumber(s.level) % 10 === 0) rewards.push('章末闪卡已点亮！到守护基地看看吧。');
+  if (rewards.length) notice(rewards.join(' '));
   if (progress.sound) combatTone('win');
   if (!s.scene) { speak(clearLine(catalog, s.level)); return; }
   if (!progress.sound) return;
@@ -319,39 +320,83 @@ function openEnergy() {
   openPanel(energyView(catalog.subjects[progress.track], dailyEnergy(progress)));
   arena?.setActive(false);
 }
-function openGate(purpose) {
-  clearTimeout(hintTimer);
+function parentCheck(heading, label, cancel = '') {
   const a = 6 + Math.floor(Math.random() * 4),
     b = 6 + Math.floor(Math.random() * 4);
   gateAnswer = a * b;
-  gatePurpose = purpose;
-  openPanel(`<form method="dialog"><h2 id="panel-title">请家长解锁</h2><label>${a} × ${b} 等于多少？<input name="answer" inputmode="numeric" required autocomplete="off" autofocus></label><p role="status"></p><div class="actions">${button('cancel', '返回')}<button class="primary">${purpose === 'extra' ? '再玩一关' : '进入家长中心'}</button></div></form>`);
+  return `<form method="dialog">${heading}<label>${a} × ${b} 等于多少？<input name="answer" inputmode="numeric" required autocomplete="off"${cancel ? ' autofocus' : ''}></label><p role="status"></p><div class="actions">${cancel}<button class="primary">${label}</button></div></form>`;
+}
+function updateEyeBreak(nextLevel) {
+  clearTimeout(eyeBreakTimer);
+  const now = performance.now();
+  if (eyeBreakStarted !== undefined) {
+    eyeBreakElapsed += now - eyeBreakStarted;
+    eyeBreakStarted = undefined;
+  }
+  const minutes = eyeBreakMinutes(progress);
+  if (!catalog || !isActive || page === 'parent' || eyeBreakOpen || !minutes) return;
+
+  const locked = progress.eyeBreakLocked === true;
+  const pending = locked && progress.eyeBreakPending === true;
+  const remaining = minutes * 60_000 - eyeBreakElapsed;
+  if (!pending && remaining > 0) {
+    eyeBreakStarted = now;
+    eyeBreakTimer = setTimeout(updateEyeBreak, remaining);
+    return;
+  }
+  // Let the child see their result before reminding them at the next navigation.
+  if (dialog.open || (page === 'play' && !nextLevel)) return;
+  eyeBreakOpen = true;
+  eyeBreakNext = nextLevel;
+  if (locked && !pending) {
+    progress.eyeBreakPending = true;
+    persist();
+  }
+  library.stopVoice();
+  const check = locked ? parentCheck('', '请家长验证后继续') : '';
+  openPanel(eyeBreakView(catalog.subjects[progress.track], check));
+  arena?.setActive(false);
 }
 dialog.addEventListener('submit', (e) => {
-  e.preventDefault();
   const input = dialog.querySelector('[name=answer]');
   if (!input) return;
+  e.preventDefault();
   if (Number(input.value) !== gateAnswer) {
     dialog.querySelector('[role=status]').textContent = '请再算一次。';
     input.select();
     return;
   }
-  dialog.close();
-  if (gatePurpose === 'extra') {
-    allowOneMore(progress);
+  if (eyeBreakOpen) {
+    delete progress.eyeBreakPending;
     persist();
-    if (page === 'map') render();
-    notice('可以再完成一关。');
-  } else navigate('parent');
+    dialog.close();
+  } else {
+    dialog.close();
+    navigate('parent');
+  }
+});
+dialog.addEventListener('cancel', (event) => {
+  if (eyeBreakOpen && progress.eyeBreakLocked === true) event.preventDefault();
 });
 dialog.addEventListener('close', () => {
+  if (dialog.open) return;
+  const nextLevel = eyeBreakNext;
+  if (eyeBreakOpen) {
+    eyeBreakOpen = false;
+    eyeBreakNext = undefined;
+    eyeBreakElapsed = 0;
+  }
+  updateEyeBreak();
+  if (dialog.open) return;
   arena?.setActive(isActive);
   scheduleHint();
+  if (nextLevel && isActive) openLevel(nextLevel.id, nextLevel.alternate);
 });
 let isActive = true;
 function setActive(active) {
   isActive = active;
   document.body.toggleAttribute('data-inactive', !active);
+  updateEyeBreak();
   arena?.setActive(active && !dialog.open);
   if (!active) {
     clearTimeout(hintTimer);
@@ -364,7 +409,7 @@ function setActive(active) {
 }
 function back() {
   if (dialog.open) {
-    dialog.close();
+    if (!eyeBreakOpen || progress.eyeBreakLocked !== true) dialog.close();
     return true;
   }
   if (page === 'map') return false;
@@ -444,7 +489,7 @@ function action(name, value, objectId) {
       return;
     case 'parent':
       if (dialog.open) dialog.close();
-      if (page !== 'parent') openGate('parent');
+      if (page !== 'parent') openPanel(parentCheck('<h2 id="panel-title">请家长解锁</h2>', '进入家长中心', button('cancel', '返回')));
       return;
     case 'energy':
       openEnergy();
@@ -455,23 +500,23 @@ function action(name, value, objectId) {
       narrate(text, 'zh-CN', [{ text, clip: gameClip(catalog, 'zh-CN', text, voice) }], voiceUnavailable);
       return;
     }
-    case 'allow-extra':
-      dialog.close();
-      openGate('extra');
-      return;
-    case 'daily-cap': {
-      const cap = Number(value);
-      if (page !== 'parent' || ![0, 3, 5].includes(cap)) return;
-      const energy = dailyEnergy(progress);
-      if (cap !== energy.cap) {
-        progress.dailyCap = cap;
-        progress.daily = { date: energy.date, count: energy.count, extra: 0 };
-        persist();
-        render();
-        app.querySelector('[data-action="daily-cap"][aria-pressed=true]')?.focus();
-      }
+    case 'eye-break-minutes': {
+      const minutes = Number(value);
+      if (page !== 'parent' || !eyeBreakOptions.includes(minutes) || minutes === eyeBreakMinutes(progress)) return;
+      progress.eyeBreakMinutes = minutes;
+      eyeBreakElapsed = 0;
+      persist();
+      render();
+      app.querySelector('[data-action=eye-break-minutes][aria-pressed=true]')?.focus({ preventScroll: true });
       return;
     }
+    case 'eye-break-lock':
+      if (page !== 'parent' || !eyeBreakMinutes(progress)) return;
+      progress.eyeBreakLocked = progress.eyeBreakLocked !== true;
+      persist();
+      render();
+      app.querySelector('[data-action=eye-break-lock]')?.focus({ preventScroll: true });
+      return;
     case 'fading':
       if (page !== 'parent') return;
       progress.fadingEnabled = progress.fadingEnabled === false;
@@ -640,6 +685,7 @@ try {
   if (!catalog.subjects[progress.track]) progress.track = Object.keys(catalog.subjects)[0];
   chooseChapter();
   render();
+  updateEyeBreak();
 } catch (error) {
   console.error(error);
   window.showWelcomeError();

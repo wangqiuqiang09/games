@@ -1,4 +1,11 @@
 const masteryRank = ['seen_demo', 'prompted', 'independent', 'transfer'];
+const dailyGoal = 5;
+
+export const eyeBreakOptions = [10, 15, 20, 0];
+
+export function eyeBreakMinutes(progress) {
+  return eyeBreakOptions.includes(progress.eyeBreakMinutes) ? progress.eyeBreakMinutes : 15;
+}
 
 export function newProgress() {
   return { version: 1, sound: true, track: 'chinese', records: {} };
@@ -8,20 +15,13 @@ export function dailyEnergy(progress, now = new Date()) {
   const date = [now.getFullYear(), now.getMonth() + 1, now.getDate()].join('-');
   const today = progress.daily?.date === date ? progress.daily : {};
   const count = Number.isSafeInteger(today.count) && today.count >= 0 ? today.count : 0;
-  const extra = Number.isSafeInteger(today.extra) && today.extra >= 0 ? today.extra : 0;
-  const cap = progress.dailyCap === 0 || progress.dailyCap === 5 ? progress.dailyCap : 3;
-  const limit = cap ? cap + extra : 0;
-  return { date, count, extra, cap, limit, full: limit > 0 && count >= limit };
+  return { date, count, goal: dailyGoal, achieved: count >= dailyGoal };
 }
 
 export function markDailyCompletion(progress) {
-  const { date, count, extra } = dailyEnergy(progress);
-  progress.daily = { date, count: count + 1, extra };
-}
-
-export function allowOneMore(progress) {
-  const { date, count, cap } = dailyEnergy(progress);
-  if (cap) progress.daily = { date, count, extra: Math.max(0, count + 1 - cap) };
+  const { date, count } = dailyEnergy(progress);
+  progress.daily = { date, count: count + 1 };
+  return count + 1 === dailyGoal;
 }
 
 export function levelStars(record) {

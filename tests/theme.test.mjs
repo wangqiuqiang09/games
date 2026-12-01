@@ -67,7 +67,7 @@ test('只添加第三个剧情包就能选择、进关、出招、结算和收�
   pack.skill_slots.ult_slot_01.math = '流星雨';
   scenario.data.theme_packs.stars = pack;
   const catalog = selectTheme(scenario, 'stars');
-  assert.match(parentView(catalog, {}), /data-value="stars">星星队/);
+  assert.match(parentView(catalog, { records: {} }), /data-value="stars">星星队/);
   const track = catalog.subjects.math,
     l = track.levels[1];
   assert.equal(base.subjects.math.name, '赛罗奥特曼');

@@ -63,7 +63,7 @@ export async function verifyLevels(page, button, tap, subjectId, range) {
   const levels = bounds ? subject.levels.slice(bounds[0]-1, bounds[1]) : subject.levels;
   await page.evaluate(({ subjectId, previous }) => {
     const records = previous ? { [previous]: { cleared: true } } : {};
-    localStorage.setItem('bay-guardian.v1', JSON.stringify({ version: 1, track: subjectId, dailyCap: 0, records }));
+    localStorage.setItem('bay-guardian.v1', JSON.stringify({ version: 1, track: subjectId, eyeBreakMinutes: 0, records }));
   }, { subjectId, previous: bounds && subject.levels[bounds[0]-2]?.level_id });
   await page.reload();
   await page.clock.install();

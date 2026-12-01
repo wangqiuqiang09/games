@@ -60,12 +60,18 @@ export function baseView(catalog, records, sound, active) {
     <div class="base-cards">${baseCards(catalog, records, active)}</div></section>`;
 }
 export function energyView(track, energy) {
-  const { count, limit, full } = energy;
+  const { count, goal, achieved } = energy;
   return `<section class="energy-panel home-panel"><div class="energy-hero">${portrait(track)}</div>
-    <h2 id="panel-title">${full ? '今天守护得太棒啦！' : '今日守护能量'}</h2>
-    <p>${full ? `和${esc(track.shortName)}一起让眼睛休息一下，明天再来点亮新的星星吧！` : `今天已完成 ${count} ${limit ? `/ ${limit} ` : ''}关。`}</p>
-    ${button('cancel', full ? '好的，明天再见！' : '知道啦', '', 'energy-confirm')}
-    ${full ? button('allow-extra', '家长验证后再玩一关', '', 'energy-extra') : ''}</section>`;
+    <h2 id="panel-title">${achieved ? '今日守护勋章已点亮！' : '今日守护能量'}</h2>
+    <p>今天已完成 ${count} 关。${achieved ? '守护得真棒，还可以继续挑战！' : `完成 ${goal} 关就能点亮今日守护勋章。`}</p>
+    ${button('cancel', '继续守护', '', 'energy-confirm')}</section>`;
+}
+export function eyeBreakView(track, parentCheck) {
+  return `<section class="energy-panel home-panel"><div class="energy-hero">${portrait(track)}</div>
+    <h2 id="panel-title">让眼睛休息一下</h2>
+    <p>和${esc(track.shortName)}一起眨眨眼，抬头看看远处吧。</p>
+    <div class="eye-break-horizon" aria-hidden="true"></div>
+    ${parentCheck || button('cancel', '继续守护', '', 'energy-confirm')}</section>`;
 }
 function missionType(l) {
   if (l.rhythm_type === 'tokusatsu_climax')
@@ -96,10 +102,8 @@ export function mapView(catalog, progress, trackId, chapter, level) {
   const milestone = levels.find((l) => levelNumber(l) % 10 === 5);
   const chestOpen = records[milestone?.level_id]?.cleared;
   const bossClear = records[levels.at(-1)?.level_id]?.cleared;
-  const energy = dailyEnergy(progress);
-  const slots = Math.min(energy.limit, 5);
-  const filled = slots ? Math.floor(energy.count * slots / energy.limit) : 0;
-  const steps = Array.from({ length: slots }, (_, i) => `<i class="${i < filled ? 'filled' : ''}"></i>`).join('');
+  const { count, goal, achieved } = dailyEnergy(progress);
+  const steps = Array.from({ length: goal }, (_, i) => `<i class="${i < count ? 'filled' : ''}"></i>`).join('');
   const stars = levelStars(records[level.level_id]);
   const title = levelTitle(catalog, level);
   const description = levelGoal(catalog, level);
@@ -112,7 +116,7 @@ export function mapView(catalog, progress, trackId, chapter, level) {
     <div class="home-layout">
       <header class="home-toolbar">${trackBar(catalog, trackId)}
         <div class="home-utilities">
-          ${button('energy', `${icon('battery')}<span>今日守护能量<span class="home-meter"><span aria-hidden="true">${steps}</span><b>${energy.count}/${energy.limit || '∞'}</b></span></span>`, '', 'home-energy')}
+          ${button('energy', `${icon(achieved ? 'star' : 'battery')}<span>${achieved ? '今日勋章已点亮' : '今日守护能量'}<span class="home-meter"><span aria-hidden="true">${steps}</span><b>${Math.min(count, goal)}/${goal}</b></span></span>`, '', achieved ? 'home-energy achieved' : 'home-energy')}
           ${button('menu', icon('base') + esc(catalog.brand.base), '', 'home-base')}
           <button type="button" class="home-parent" ${attr('parent')} aria-label="家长中心">${icon('lock')}</button>
         </div>
