@@ -1,6 +1,10 @@
 {
   "presentation": {
     "label": "森林探险队",
+    "level_names": {
+      "T-005": "森林蜂蜜餐厅",
+      "Z-005": "给伙伴装四颗点心"
+    },
     "team": "森林探险队",
     "boss": {
       "symbol": "🐻"

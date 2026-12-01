@@ -23,7 +23,7 @@ export async function verifyPictureBooks(browser, url) {
     });
     await page.goto(url);
     const tap = (action, value) => page.locator(`button[data-action="${action}"]${value === undefined ? '' : `[data-value="${value}"]`}`).first().tap();
-    const openBooks = async () => { await tap('menu'); await tap('books'); };
+    const openBooks = async () => { await tap('menu'); await tap('base-tab', 'books'); await tap('books'); };
     const feedbackVisible = () => page.locator('.story-response').evaluate(el => {
       const card = el.getBoundingClientRect();
       const area = el.closest('.reader-body').getBoundingClientRect();
@@ -59,6 +59,7 @@ export async function verifyPictureBooks(browser, url) {
     for (const [width,height] of [[320,568], [844,390], [1024,768]]) {
       await page.setViewportSize({width,height});
       await tap('menu');
+      await tap('base-tab', 'books');
       const rect = await page.locator('dialog [data-action=books]').boundingBox();
       assert.ok(rect && rect.height >= 44 && rect.x >= 0 && rect.x + rect.width <= width);
       await tap('cancel');

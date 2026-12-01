@@ -29,6 +29,10 @@ export function openingLine(catalog, level) {
   return levelIntro(catalog, level, lessonSpeech);
 }
 
+export function homeLine(catalog, level) {
+  return level.mini_game ? lessonSpeech(level.mini_game.stages[0].prompt) : openingLine(catalog, level);
+}
+
 function spokenDialogue(line, track) {
   for (const name of [track.shortName, track.name, track.partner]) {
     if (name && line.startsWith(`${name}：`)) return line.slice(name.length+1);
@@ -45,6 +49,7 @@ export function sceneInstruction(catalog, s) {
   }
   if (s.scene.discover && s.discovered) return catalog.text(s.scene.after_discover);
   if (s.stageIndex) return catalog.text(s.task.stages[s.stageIndex].prompt);
+  if (s.scene.solo_prompt && s.coopMode === 'partner') return catalog.text(s.scene.solo_prompt);
   return catalog.text(s.scene.prompt);
 }
 

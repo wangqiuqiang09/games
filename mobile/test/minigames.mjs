@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { observePlayback } from './adaptive.mjs';
 import { gameClip, lessonSpeech } from '../../game/src/narration.js';
-import { selectTheme } from '../../game/src/themes.js';
+import { levelTitle, selectTheme } from '../../game/src/themes.js';
 
 const gameButton = (page, action, value) => page.locator(
   `button[data-action="${action}"]${value === undefined ? '' : `[data-value="${value}"]`}`,
@@ -95,7 +95,7 @@ export async function verifyMiniChapter(browser, url, chapter) {
           await tap('select',level.level_id);
           await tap('play',level.level_id);
           const plan = level.mini_game;
-          const name = data.minigames[plan.game].themes[theme].name;
+          const name = levelTitle(catalog, level);
           await page.getByRole('heading', {name, exact:true}).waitFor();
           await finishMini(page,plan,tap,{
             checkMistakes:true,

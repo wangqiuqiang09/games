@@ -3,7 +3,7 @@ import { attr, button, esc, icon } from './ui.js';
 
 export function miniSkin(catalog, level) {
   const game = catalog.miniGames[level.mini_game.game];
-  return game.themes[catalog.id] ?? { name: catalog.text(level.title) };
+  return game.themes[catalog.id] ?? {};
 }
 
 function cardFace(card) {

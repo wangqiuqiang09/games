@@ -139,6 +139,7 @@
     },
     "picture_notice": "./art/learning/NOTICE.txt",
     "prompt": "大手先点亮桥头，小手再找出能牵伙伴的字。",
+    "solo_prompt": "小手再找出能牵伙伴的字。",
     "hint": "伸出手一起过桥，找找“手”字。",
     "win": "大手牵小手，你们一起走过了光桥！"
   },

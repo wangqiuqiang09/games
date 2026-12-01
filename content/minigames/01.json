@@ -1,6 +1,7 @@
 {
   "T-005": {
     "game": "PG-01",
+    "target_skill": "认读山、火",
     "prerequisites": [
       "T-001",
       "T-002"
@@ -52,6 +53,7 @@
   },
   "Z-005": {
     "game": "PG-01",
+    "target_skill": "按数取物（4）",
     "prerequisites": [
       "Z-002"
     ],

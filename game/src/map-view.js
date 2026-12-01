@@ -1,8 +1,8 @@
 import { playable, levelNumber, levelOpen, unlockedChapter } from './course.js';
 import { dailyEnergy, levelStars } from './progress.js';
-import { openingLine } from './narration.js';
-import { miniSkin } from './mini-view.js';
-import { sceneForLevel } from './themes.js';
+import { homeLine } from './narration.js';
+import { collectionCards } from './reports-view.js';
+import { levelTitle, levelGoal, sceneForLevel } from './themes.js';
 import { icon, esc, attr, button, illustration, heroImg } from './ui.js';
 
 const numerals = '〇一二三四五六七八九';
@@ -41,11 +41,21 @@ export function chaptersView(track, chapter, records) {
 function closePanel() {
   return `<button type="button" class="panel-close" aria-label="关闭" ${attr('cancel')}>${icon('close')}</button>`;
 }
-export function baseView(catalog, sound) {
+export function baseView(catalog, records, sound, active) {
   const tile = (action, glyph, title) => button(action, icon(glyph) + `<strong>${esc(title)}</strong>`, '', 'station-tile');
-  return `<section class="station-panel home-panel"><header class="panel-head"><h2 id="panel-title">${esc(catalog.brand.base)}</h2>${closePanel()}</header>
-    <div class="station-grid">${tile('collection', 'gem', catalog.brand.collection)}${catalog.books.length ? tile('books', 'book', '绘本角') : ''}${tile('battle', 'bolt', '战斗充能')}${tile('partners', 'team', '携手合作')}${tile('levels', 'map', '关卡手册')}${tile('branches', 'branch', '分支图鉴')}</div>
-    <button type="button" class="station-sound" ${attr('sound')} aria-label="游戏声音" aria-pressed="${sound}">${icon('sound')}<span>声音${sound ? '开' : '关'}</span></button></section>`;
+  const sections = [
+    ['collection', '闪卡收藏'],
+    ...(catalog.books.length ? [['books', '绘本角']] : []),
+    ['challenges', '特别挑战'],
+  ];
+  const tabs = sections.map(([id, title]) => `<button type="button" ${attr('base-tab', id)} aria-pressed="${id === active}">${title}</button>`).join('');
+  const cards = active === 'collection' ? `<h3>${esc(catalog.brand.collection)}</h3>${collectionCards(catalog, records)}`
+    : active === 'books' ? `<div class="station-grid">${tile('books', 'book', '打开绘本角')}</div>`
+      : `<div class="station-grid">${tile('battle', 'bolt', '战斗充能')}${tile('partners', 'team', '携手合作')}</div>`;
+  return `<section class="station-panel home-panel"><header class="panel-head"><h2 id="panel-title">${esc(catalog.brand.base)}</h2>
+    <div class="station-tools"><button type="button" class="station-sound" ${attr('sound')} aria-label="游戏声音" aria-pressed="${sound}">${icon('sound')}</button>${closePanel()}</div></header>
+    <div class="base-tabs" role="group" aria-label="守护基地分类">${tabs}</div>
+    <div class="base-cards">${cards}</div></section>`;
 }
 export function energyView(track, energy) {
   const { count, limit, full } = energy;
@@ -77,7 +87,7 @@ function mapNode(catalog, track, level, current, records) {
   const open = levelOpen(track.levels, level, records);
   const mark = n % 10 === 5 ? icon('gift') : n % 10 === 0 ? illustration(catalog.style.boss, 'home-boss') : n;
   const status = statusOf(level, track, records);
-  return `<button type="button" class="home-node${selected ? ' current' : ''}${stars ? ' done' : ''}" ${attr('select', level.level_id)} aria-pressed="${selected}" aria-disabled="${!open}" aria-label="第${n}关 ${esc(catalog.text(level.title))}，${status}${stars ? `，${stars}颗星` : ''}">
+  return `<button type="button" class="home-node${selected ? ' current' : ''}${stars ? ' done' : ''}" ${attr('select', level.level_id)} aria-pressed="${selected}" aria-disabled="${!open}" aria-label="第${n}关 ${esc(levelTitle(catalog, level))}，${status}${stars ? `，${stars}颗星` : ''}">
     ${selected ? '<small class="home-current">当前</small>' : ''}<span class="home-node-mark">${mark}</span>
     ${stars ? starsOf(stars) : open ? '<small>待点亮</small>' : icon('lock')}</button>`;
 }
@@ -94,8 +104,8 @@ export function mapView(catalog, progress, trackId, chapter, level) {
   const filled = slots ? Math.floor(energy.count * slots / energy.limit) : 0;
   const steps = Array.from({ length: slots }, (_, i) => `<i class="${i < filled ? 'filled' : ''}"></i>`).join('');
   const stars = levelStars(records[level.level_id]);
-  const title = level.mini_game ? miniSkin(catalog, level).name : catalog.text(level.title);
-  const description = catalog.text(level.mini_game?.stages[0].prompt ?? level.scene_activity?.prompt ?? level.task_prompt);
+  const title = levelTitle(catalog, level);
+  const description = levelGoal(catalog, level);
   const glyph = level.tracing_policy?.target_glyph;
   const missionIcon = level.mini_game ? icon('star') : glyph && Array.from(glyph).length <= 2
     ? esc(glyph)
@@ -112,7 +122,7 @@ export function mapView(catalog, progress, trackId, chapter, level) {
       </header>
       <section class="home-stage" aria-labelledby="home-title">
         <div class="home-companion"><div class="home-hero" role="img" aria-label="${esc(track.shortName)}">${portrait(track)}</div>
-          ${button('home-listen', icon('sound') + `<span>${esc(openingLine(catalog, level))}</span>`, '', 'home-speech')}
+          ${button('home-listen', icon('sound') + `<span>${esc(homeLine(catalog, level))}</span>`, '', 'home-speech')}
         </div>
         <div class="home-mission">
           <div class="home-tags"><span>${esc(track.shortName)} · ${esc(track.map.place)}</span><span>${missionType(level)}</span>${starsOf(stars, true)}</div>
@@ -130,23 +140,12 @@ export function mapView(catalog, progress, trackId, chapter, level) {
       </section>
     </div></section>`;
 }
-export function levelsView(catalog, progress, trackId, chapter) {
-  const track = catalog.subjects[trackId];
-  return `<section class="handbook"><div class="map-heading"><h1>关卡手册</h1>${button('map', '返回地图')}</div><div class="handbook-bar">${trackBar(catalog, trackId)}${chapterButton(chapter)}</div>
-    <div class="mission-grid">${track.levels
-      .filter((l) => l.chapter === chapter)
-      .map(
-        (l) =>
-          `<article class="mission-entry"><img loading="lazy" alt="" src="${sceneForLevel(catalog, l)}"><div><small>${l.level_id} · ${missionType(l)} · ${statusOf(l, track, progress.records)}</small><h2>${esc(catalog.text(l.title))}</h2><p>${esc(catalog.text(l.task_prompt))}</p>${levelOpen(track.levels, l, progress.records) ? button('play', '出战试玩', l.level_id, 'launch') : ''}</div></article>`,
-      )
-      .join('')}</div></section>`;
-}
 export function shortcutsView(catalog, trackId, kind, records) {
   const isPartner = kind === 'partners';
   const title = isPartner ? '携手合作' : '战斗充能';
   const tracks = Object.entries(catalog.subjects).sort(
     ([a], [b]) => Number(b === trackId) - Number(a === trackId),
   );
-  const cards = tracks.flatMap(([, t]) => t.levels.filter((l) => levelOpen(t.levels, l, records) && (isPartner ? l.gameplay_mode.startsWith('coop_') : l.rhythm_type === 'tokusatsu_climax')).map((l) => `<article class="mission-entry"><img alt="" src="${sceneForLevel(catalog, l)}"><div><small>${esc(t.name)} · ${l.level_id}</small><h2>${esc(catalog.text(l.title))}</h2>${button('play', title, l.level_id, 'launch')}</div></article>`)).join('');
+  const cards = tracks.flatMap(([, t]) => t.levels.filter((l) => levelOpen(t.levels, l, records) && (isPartner ? l.gameplay_mode.startsWith('coop_') : l.rhythm_type === 'tokusatsu_climax')).map((l) => `<article class="mission-entry"><img alt="" src="${sceneForLevel(catalog, l)}"><div><small>${esc(t.name)} · ${l.level_id}</small><h2>${esc(levelTitle(catalog, l))}</h2>${button('play', title, l.level_id, 'launch')}</div></article>`)).join('');
   return `<section class="sheet"><div class="section-head"><h1>${title}</h1>${button('map', '返回地图')}</div><div class="mission-grid shortcuts-list">${cards || '<p>继续完成守护任务，即可解锁挑战。</p>'}</div></section>`;
 }

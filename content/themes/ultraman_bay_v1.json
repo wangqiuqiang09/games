@@ -1,6 +1,10 @@
 {
   "presentation": {
     "label": "奥特曼海湾",
+    "level_names": {
+      "T-005": "怪兽能量餐厅",
+      "Z-005": "给伙伴装四颗点心"
+    },
     "team": "光之国守护队",
     "boss": {
       "image": "./art/map/monster.jpg"

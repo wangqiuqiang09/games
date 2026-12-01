@@ -1,6 +1,6 @@
 import { nextPlayable } from './course.js';
 import { canTrace, sceneFeedback } from './session.js';
-import { poseImage, activityBackdrop } from './themes.js';
+import { poseImage, activityBackdrop, levelTitle } from './themes.js';
 import { sceneInstruction, sceneWin } from './narration.js';
 import { chargePanel, starVolley } from './charge-view.js';
 import { face } from './tasks.js';
@@ -179,7 +179,7 @@ function practiceScene(track, s) {
       ${sockets ? `<div class="armor-sockets">${sockets}</div>` : ''}<div class="armor-stones">${options}</div></div>`;
   }
   if (kind === 'relay' && s.coopMode === 'family' && !s.shieldReady)
-    return `<div class="relay-bridge"></div>${hotspot('support', '', 'relay-hand', '大手点亮桥头', `${stonePicture(s.scene, expected, '✋')}大手点亮桥头`)}${button('coop', '伙伴陪我接力', '', 'solo-relay')}`;
+    return `<div class="relay-bridge"></div>${hotspot('support', '', 'relay-hand', '大手点亮桥头', `${stonePicture(s.scene, expected, '✋')}大手点亮桥头`)}`;
   if (kind === 'slide')
     return `<div class="tone-route" data-tone-pad><span class="tone-wire"></span><i class="tone-capsule">${esc(expected || stage.order.at(-1))}</i><span class="tone-beacon">${icon('bolt')}</span></div><div class="tone-alternatives" aria-label="也可以点选声调">${options}</div>`;
   const progress =
@@ -258,7 +258,9 @@ export function sceneView(c, track, s) {
       ? c.text(s.castArmed ? sceneFeedback.arm : sceneFeedback.ready)
       : s.mini ? s.message || (s.mini.preview ? s.mini.game.preview.prompt : miniStage(s).prompt)
         : c.text(s.message && s.message !== '做到了，继续！' ? s.message : '') || sceneInstruction(c, s);
-  const title = skin?.name ?? (s.transfer ? s.scene.context : c.text(s.level.title));
+  const title = levelTitle(c, s.level);
+  const context = s.transfer && s.scene.context ? c.text(s.scene.context) : skin?.name;
+  const subtitle = context && context !== title ? context : track.subjectName;
   const avatar = track.actor.portrait ? `<img src="${esc(track.actor.portrait)}" alt="">` : actorArt(track);
   const controls = [];
   if (won) {
@@ -278,12 +280,14 @@ export function sceneView(c, track, s) {
   } else if (s.phase === 'mini') {
     if (!s.mini.preview) controls.push(button('hint', icon('team') + '伙伴提示', '', 'quest-tool'), miniSubmit(s));
   } else if (!ready && !charging) {
+    if (s.scene.kind === 'relay')
+      controls.push(button('coop', icon('team') + (s.coopMode === 'family' ? '回到单人' : '邀请家长'), '', 'quest-tool'));
     if (canTrace(s.level)) controls.push(button('trace', icon('pencil') + '描一描', '', 'quest-tool'));
     controls.push(button('hint', icon('team') + '伙伴提示', '', 'quest-tool'));
     if (s.hint) controls.push(button('assist', icon('play') + '看示范', '', 'quest-tool'));
   }
   return `<section class="scene-quest${s.scene.on_pick ? ' picture-lesson' : ''}" data-kind="${esc(s.scene.kind)}" ${s.transfer ? 'data-transfer' : ''} data-phase="${s.phase}" data-effect="${esc(s.level.success_condition.trigger_effect || '')}" data-won="${won}" data-warning="${s.message === sceneFeedback.short ? 'short' : ''}" style="--backdrop:url('${esc(backdrop)}')">
-    <header class="quest-bar">${button(won ? 'map' : 'back', icon('map') + '地图', '', 'quest-tool')}<div><small>${esc(s.level.level_id)} · ${esc(track.subjectName)}</small><h1>${esc(title)}</h1></div>${won ? '' : button('listen', icon('sound') + (s.audioUnavailable ? '重试朗读' : s.scene.on_pick ? '听提示' : '再听一次'), '', 'quest-tool')}</header>
+    <header class="quest-bar">${button(won ? 'map' : 'back', icon('map') + '地图', '', 'quest-tool')}<div><small>${esc(s.level.level_id)} · ${esc(subtitle)}</small><h1>${esc(title)}</h1></div>${won ? '' : button('listen', icon('sound') + (s.audioUnavailable ? '重试朗读' : s.scene.on_pick ? '听提示' : '再听一次'), '', 'quest-tool')}</header>
     <div class="quest-field" ${won ? 'inert' : ''}>${sceneField(c, track, s)}${s.assisted && s.phase === 'act' ? '<span class="demo-hand" aria-hidden="true">☝</span>' : ''}</div>
     <footer class="quest-footer">${charging ? chargePanel(s) : `<div class="quest-speech" role="status"><div class="quest-portrait">${avatar}</div><div><strong>${won ? (s.result.tier ? `${s.result.tier} 级 · 挑战完成` : '守护完成') : esc(track.shortName)}</strong><p>${esc(line)}</p></div></div><div class="quest-actions">${controls.join('')}</div>`}</footer></section>`;
 }

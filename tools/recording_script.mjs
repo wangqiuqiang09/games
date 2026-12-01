@@ -81,6 +81,7 @@ for (const c of catalogs) for (const track of Object.values(c.subjects)) for (co
       const opening = sceneVoice(c, run);
       const modelsSound = opening.lang === 'en-US' || ['vowel', 'slide'].includes(run.scene.kind);
       say('场景开场、重听', opening, modelsSound ? 'model' : 'guide', sceneInstruction(c, run));
+      if (run.scene.solo_prompt) say('亲子模式开场与重听', c.text(run.scene.prompt), 'guide');
       if (['greet','animals'].includes(run.scene.kind)) say('完成后跟读',opening,'model');
       if (opening.fallback && (c.theme.voice_clips?.['zh-CN']?.[opening.fallback] || c.defaultClips?.['zh-CN']?.[opening.fallback])) say('设备备用提示', opening.fallback, 'guide');
       say('伙伴提示、示范', c.text(run.scene.hint), 'guide');

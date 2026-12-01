@@ -13,13 +13,13 @@ import { selectTheme, clearLine, sceneForLevel, activityBackdrop } from './theme
 import { startSession, respond, nextHintDelay, sceneFeedback } from './session.js';
 import { allowOneMore, dailyEnergy, enterLevel, markDailyCompletion, recordResult } from './progress.js';
 import { chargeLines, currentRound } from './battle.js';
-import { baseView, chaptersView, energyView, mapView, levelsView, shortcutsView } from './map-view.js';
-import { branchesView, parentView, collectionView } from './reports-view.js';
+import { baseView, chaptersView, energyView, mapView, shortcutsView } from './map-view.js';
+import { parentView, collectionView } from './reports-view.js';
 import { createBookLibrary } from './book-library.js';
 import { positionSceneEffects } from './scene-view.js';
 import { playView } from './play-view.js';
 import { button, esc, icon } from './ui.js';
-import { blockLine, gameClip, hintLine, lessonSpeech, miniVoice, openingLine, practiceLine, roundLine, teachingLine, sceneCount, sceneVoice, sceneWin } from './narration.js';
+import { blockLine, gameClip, hintLine, homeLine, lessonSpeech, miniVoice, openingLine, practiceLine, roundLine, teachingLine, sceneCount, sceneVoice, sceneWin } from './narration.js';
 import { connectInput } from './input.js';
 
 const app = document.querySelector('#app');
@@ -27,6 +27,7 @@ const dialog = document.querySelector('dialog');
 const progress = await loadProgress();
 let lockedUntil = 0;
 let source, catalog, selected, session, gateAnswer, gatePurpose;
+let baseTab = 'collection', handbook = null;
 const library = createBookLibrary({ app, dialog, progress, persist, navigate, active: () => isActive, notice });
 let arenaOwner, arenaHost, arena;
 let warmBackdrop;
@@ -128,10 +129,6 @@ function render() {
       selected,
     );
   if (page === 'books' || page === 'reader') library.render(catalog, page);
-  if (page === 'levels')
-    app.innerHTML = levelsView(catalog, progress, progress.track, chapter);
-  if (page === 'branches')
-    app.innerHTML = branchesView(catalog, track, progress.records);
   if (page === 'battle' || page === 'partners')
     app.innerHTML = shortcutsView(catalog, progress.track, page, progress.records);
   if (page === 'map' && selected?.scene_activity) {
@@ -151,7 +148,7 @@ function render() {
       enableTracing(app.querySelector('.trace-pad canvas'), guide);
     }
   }
-  if (page === 'parent') app.innerHTML = parentView(catalog, progress.records, dailyEnergy(progress).cap);
+  if (page === 'parent') app.innerHTML = parentView(catalog, progress.records, dailyEnergy(progress).cap, handbook);
   if (page === 'collection')
     app.innerHTML = collectionView(catalog, progress.records);
   syncArena();
@@ -162,6 +159,7 @@ function navigate(to) {
   library.stopVoice();
   clearDrag();
   page = to;
+  if (to !== 'parent') handbook = null;
   if (to !== 'play') session = null;
   render();
   app.scrollTop = 0;
@@ -349,6 +347,19 @@ function back() {
 }
 connectControls({ back, activeChanged: setActive });
 
+app.addEventListener('change', ({ target }) => {
+  if (page !== 'parent' || !handbook || !target.matches('[data-handbook]')) return;
+  const { handbook: field } = target.dataset;
+  if (field === 'track' && catalog.subjects[target.value]) {
+    handbook.track = target.value;
+    handbook.chapter = catalog.subjects[target.value].levels[0].chapter;
+  } else if (field === 'chapter') {
+    handbook.chapter = Number(target.value);
+  }
+  render();
+  app.querySelector(`[data-handbook="${field}"]`)?.focus();
+});
+
 function action(name, value, objectId) {
   if (!catalog) return;
   if ((page === 'books' || page === 'reader') && library.handle(name, value)) return;
@@ -365,7 +376,20 @@ function action(name, value, objectId) {
       back();
       return;
     case 'menu':
-      openPanel(baseView(catalog, progress.sound));
+      openPanel(baseView(catalog, progress.records, progress.sound, baseTab));
+      return;
+    case 'base-tab':
+      if (!dialog.open || !dialog.querySelector('.station-panel')) return;
+      baseTab = value;
+      dialog.innerHTML = baseView(catalog, progress.records, progress.sound, baseTab);
+      dialog.scrollTop = 0;
+      dialog.querySelector('[data-action=base-tab][aria-pressed=true]')?.focus({ preventScroll: true });
+      return;
+    case 'parent-tab':
+      if (page !== 'parent') return;
+      handbook = value === 'handbook' ? { track: progress.track, chapter } : null;
+      render();
+      app.querySelector('[data-action=parent-tab][aria-pressed=true]')?.focus({ preventScroll: true });
       return;
     case 'chapters':
       openPanel(chaptersView(catalog.subjects[progress.track], chapter, progress.records));
@@ -385,7 +409,7 @@ function action(name, value, objectId) {
       openEnergy();
       return;
     case 'home-listen': {
-      const text = openingLine(catalog, selected);
+      const text = homeLine(catalog, selected);
       const voice = catalog.subjects[progress.track].actor.voice_id;
       narrate(text, 'zh-CN', [{ text, clip: gameClip(catalog, 'zh-CN', text, voice) }], voiceUnavailable);
       return;
@@ -408,10 +432,8 @@ function action(name, value, objectId) {
       return;
     }
     case 'collection':
-    case 'levels':
     case 'partners':
     case 'battle':
-    case 'branches':
       if (dialog.open) dialog.close();
       navigate(name);
       return;
@@ -422,7 +444,6 @@ function action(name, value, objectId) {
       persist();
       if (soundButton) {
         soundButton.setAttribute('aria-pressed', String(progress.sound));
-        soundButton.querySelector('span').textContent = progress.sound ? '声音开' : '声音关';
       }
       return;
     }

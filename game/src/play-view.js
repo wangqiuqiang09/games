@@ -4,6 +4,7 @@ import { practiceBoard } from './practice-board.js';
 import { levelNumber, nextPlayable } from './course.js';
 import {
   levelIntro,
+  levelTitle,
   clearLine,
   sceneForLevel,
   poseImage,
@@ -157,7 +158,7 @@ function combatView(catalog, track, s) {
   if (won) {
     const next = nextPlayable(track.levels, l);
     controls = `<div class="stage-label ribbon dark">${s.result.tier} 级 · 格挡 ${b.blocks} 次</div>
-      <h2>${esc(catalog.text(s.rules.grades.find((g) => g.tier === s.result.tier).title))}</h2><p>${esc(catalog.text(l.title))} · 已通关</p><p>${esc(clearLine(catalog, l))}</p>
+      <h2>${esc(catalog.text(s.rules.grades.find((g) => g.tier === s.result.tier).title))}</h2><p>${esc(levelTitle(catalog, l))} · 已通关</p><p>${esc(clearLine(catalog, l))}</p>
       <div class="actions">${button('map', '回到地图')}${next ? button('play', '进入下一关', next.level_id, 'primary') : button('collection', '打开收藏柜', '', 'primary')}</div>`;
   } else if (s.phase === 'charge') {
     controls = chargePanel(s);
@@ -190,7 +191,7 @@ function combatView(catalog, track, s) {
   if (s.phase === 'fight' && b.hinted && !blocked) feedback = '星星点亮了答案';
   if (won) feedback = s.stars ? `${skill} · ${s.stars} 星追击` : skill;
   return `<section class="stage fight-screen" data-effect="${won ? 'ultimate' : b.effect}" style="--scene:url('${sceneForLevel(catalog, l)}');--attack-time:${s.rules.attack_ms}ms;--finish-time:${s.rules.finish_ms}ms">
-    ${arenaWorld}<div class="stage-top">${button(won ? 'map' : 'back', icon('map') + '地图', '', 'arena-back')}<strong>${esc(catalog.text(l.title))}</strong>
+    ${arenaWorld}<div class="stage-top">${button(won ? 'map' : 'back', icon('map') + '地图', '', 'arena-back')}<strong>${esc(levelTitle(catalog, l))}</strong>
       <div class="battle-hud"><div class="hero-meter"><span>${esc(hero)}${form ? ` · ${esc(form.name)}` : ''}</span><b><i class="timer-lamp"></i>能量 ${b.charge}/${b.rounds.length}${s.stars ? `<small class="hud-stars" aria-label="已攒 ${s.stars} 星">★ ${s.stars}</small>` : ''}</b>${meter(b.charge)}</div><div class="enemy-meter"><span>${esc(enemyName)}</span><b>敌盾 ${b.rounds.length - b.charge}/${b.rounds.length}</b>${meter(b.rounds.length - b.charge)}</div></div>
       ${s.phase === 'fight' || s.phase === 'charge' ? button('listen', icon('sound') + (s.phase === 'charge' ? '听玩法' : '听题'), '', 'arena-back listen-round') : ''}</div>
     <div class="arena">
@@ -219,7 +220,7 @@ export function playView(catalog, track, s) {
   let content = '';
   if (s.phase === 'teach') {
     const intro = levelIntro(catalog, l);
-    content = `<h2>${esc(catalog.text(l.title))}</h2><p>${esc(intro)}</p><div class="teach-target">${esc(s.task.kind === 'load' ? catalog.style.cargo.icon.repeat(s.task.goal) : teachingExample(s.task))}</div><div class="actions">
+    content = `<h2>${esc(levelTitle(catalog, l))}</h2><p>${esc(intro)}</p><div class="teach-target">${esc(s.task.kind === 'load' ? catalog.style.cargo.icon.repeat(s.task.goal) : teachingExample(s.task))}</div><div class="actions">
       ${button('listen', icon('sound') + '听一听')}${canTrace(l) ? button('trace', '描一描') : ''}${button('begin', beginText, '', 'primary')}</div>`;
   } else if (s.phase === 'trace') {
     const glyph = l.tracing_policy.target_glyph;

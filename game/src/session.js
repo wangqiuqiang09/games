@@ -2,6 +2,7 @@ import { practiceAction } from './practice.js';
 import { mission, stoneLine } from './tasks.js';
 import { battleRounds, beginCharge, canUseStar, chargeLines, releaseCharge, strike } from './battle.js';
 import { miniAction, newMini } from './minigame.js';
+import { levelNumber } from './course.js';
 
 export function startSession(level, rules, tier = 'A', alternate = false) {
   const game = level.mini_game;
@@ -28,7 +29,7 @@ export function startSession(level, rules, tier = 'A', alternate = false) {
     step: 0,
     stageIndex: 0,
     shieldReady: false,
-    coopMode: level.gameplay_mode.startsWith('coop_parent')
+    coopMode: level.gameplay_mode.startsWith('coop_parent') && levelNumber(level) % 10 !== 9
       ? 'family'
       : 'partner',
     message: '',
@@ -316,7 +317,7 @@ export function respond(s, name, value, objectId) {
     case 'coop':
       s.coopMode = s.coopMode === 'family' ? 'partner' : 'family';
       s.shieldReady = false;
-      if (s.scene?.kind === 'relay') return s.scene.hint;
+      if (s.scene?.kind === 'relay') return s.coopMode === 'family' ? s.scene.prompt : s.scene.solo_prompt ?? s.scene.prompt;
       break;
     case 'support':
       s.shieldReady = true;

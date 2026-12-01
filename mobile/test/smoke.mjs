@@ -150,9 +150,8 @@ try {
     await page.getByRole('button', { name: '航天员汉字' }).waitFor();
     await tap('menu');
     await page.getByRole('heading', { name: '空间站' }).waitFor();
-    await tap('collection');
     await page.getByRole('heading', { name: '航行日志' }).waitFor();
-    await tap('map');
+    await tap('cancel');
     await tap('play', 'T-001');
     if (!lightweight) await page.locator('.arena-world.live').waitFor();
     await tap('begin');
@@ -191,10 +190,9 @@ try {
     await tap('sound');
     assert.equal(await button('sound').getAttribute('aria-pressed'), 'false');
     await tap('sound');
-    await tap('levels');
+    await tap('cancel');
     await tap('chapters');
     await tap('chap', '1');
-    await tap('map');
     await tap('play', 'T-001');
     await page.locator('.scene-quest[data-kind=inscription]').waitFor();
     await tap('trace');

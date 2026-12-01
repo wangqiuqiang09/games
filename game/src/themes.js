@@ -91,10 +91,19 @@ function escapePattern(key) {
   return key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
 
+export function levelTitle(catalog, level) {
+  return catalog.style.level_names?.[level.level_id] ?? catalog.text(level.title);
+}
+
+export function levelGoal(catalog, level) {
+  return catalog.text(level.mini_game?.stages[0].prompt ?? level.scene_activity?.solo_prompt ??
+    level.scene_activity?.prompt ?? level.task_prompt);
+}
+
 export function levelIntro(catalog, level, formatLine) {
   const battle = catalog.subjects[level.subject].arcBattles[levelNumber(level)];
   const intro = (
-    catalog.theme.level_dialogue_overrides?.[level.level_id]?.intro ??
+    level.scene_activity?.solo_prompt ?? catalog.theme.level_dialogue_overrides?.[level.level_id]?.intro ??
     catalog.text(level.task_prompt)
   );
   const line = formatLine ? formatLine(intro) : intro;

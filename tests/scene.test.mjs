@@ -43,12 +43,17 @@ test('星星去重、亲子接力与真实提示证据', () => {
   for (let i = 0; i < 4; i++) respond(star, 'object', 'star_1');
   assert.equal(star.used.size, 1);
   assert.equal(star.phase, 'act');
+  const solo = startSession(get('T-009'), course.battle);
+  assert.equal(solo.coopMode, 'partner');
+  respond(solo, 'object', '手');
+  assert.equal(solo.result.mastery, 'independent');
   for (const [cue, expected] of [
     [null, 'independent'],
     ['hint', 'prompted'],
     ['assist', 'seen_demo'],
   ]) {
     const s = startSession(get('T-009'), course.battle);
+    respond(s, 'coop');
     respond(s, 'object', '手');
     assert.equal(s.phase, 'act');
     respond(s, 'support');

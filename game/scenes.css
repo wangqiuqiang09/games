@@ -51,8 +51,7 @@
   margin: 2px 0;
 }
 .quest-tool,
-.quest-primary,
-.solo-relay {
+.quest-primary {
   display: inline-flex;
   justify-content: center;
   align-items: center;
@@ -822,8 +821,7 @@
   box-shadow: 0 0 20px #ffda76;
   background: #ffe8a985;
 }
-.relay-hand,
-.solo-relay {
+.relay-hand {
   position: absolute;
   left: 50%;
   top: 25%;
@@ -844,9 +842,6 @@
   font-size: 34px;
   vertical-align: middle;
   margin-right: 6px;
-}
-.solo-relay {
-  top: 70%;
 }
 .picture-piece,
 .armor-slot {
